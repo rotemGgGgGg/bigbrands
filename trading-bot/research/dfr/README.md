@@ -55,3 +55,11 @@ was not checked for the stop, so tight stops looked far better than they are. Fi
 stop is a loss). After the fix: every idea is ~0 or negative in 2024-26, 0 of 16 ALIVE, real never beats both controls.
 The same fix changes nothing in OTE (ote_live.py STRICT gives exactly the same numbers - its stop is 15-25 pt away).
 The earlier --spike grid had the same flaw in its 5 pt rows; its verdict (no edge) stands.
+
+## OTE mega test (ote_mega.py, NQ 2020-2026)
+PART A: entry 0.79 (stop A, target +0.27) beats 0.705: +0.231R / +0.176R (t 7.30 / 4.72). "Half" stops all fail.
+PART B (52 filters vs 300 random filters each): 7 BETTER (chance ~0.5) - all momentum/trend: with VWAP side, with the
+day since 09:30, with the 10:00 price, Noise Band agrees, VXN above 1y median, fast retrace, and NO FVG inside the leg.
+AVP blue / ladder / DFR / 369 bias overlap all make OTE WORSE.
+PART D (one position at a time): no 1-minute FVG in the leg: 2020-23 +0.272R t 7.58 maxDD -35R | 2024-26 +0.306R t 5.46
+maxDD -30R, every year positive (base: +0.098 / +0.116, maxDD -151R). Verifying with ote_fvg_check.py (16 FVG definitions).
