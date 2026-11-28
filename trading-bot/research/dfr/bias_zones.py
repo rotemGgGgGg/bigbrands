@@ -209,8 +209,13 @@ def _main():
 #   exit + flip at the next opposite match whose zone has not been used today; every zone is used once a day.
 #     python dfr/bias_zones.py --day 2026-01-02
 def zones_dated(S, i, N):
+    """zones exactly as the AVP indicator shows them with 'Sessions to show' = N: weekdays are counted (holidays too),
+    so on Friday 2026-01-02 the 6 slots are Jan 2, Jan 1 (holiday, empty), Dec 31, 30, 29, 26 - Dec 24 is NOT shown."""
+    import numpy as _np
     out = []
-    for p in S[max(0, i - N + 1):i + 1]:
+    cut = _np.busday_offset(_np.datetime64(S[i]["d"].date()), -(N - 1), roll="backward")
+    for p in S[max(0, i - N - 3):i + 1]:
+        if _np.datetime64(p["d"].date()) < cut: continue
         Z = day_zones(p, 0.0); tag = str(p["d"].date())
         for name, lst in Z.items():
             for k, (lo, hi) in enumerate(lst):
@@ -227,6 +232,10 @@ def chain(S, i):
     def near(b, z): return z["lo"] - NEAR <= b <= z["hi"] + NEAR
     L = [dict(z, b=b, d=1) for z in Z for b in lo_b if near(b, z)]          # long matches (bias long + zone)
     Sh = [dict(z, b=b, d=-1) for z in Z for b in hi_b if near(b, z)]        # short matches
+    both = {(z["day"], z["lab"]) for z in L} & {(z["day"], z["lab"]) for z in Sh}
+    if both:                                                                # a zone near a long AND a short bias says nothing
+        print("  ambiguous zones (near both a bias long and a bias short) - ignored: " + ", ".join(f"{lab} {d}" for d, lab in sorted(both)))
+        L = [z for z in L if (z["day"], z["lab"]) not in both]; Sh = [z for z in Sh if (z["day"], z["lab"]) not in both]
     h, l, c = s["h"].astype(float), s["l"].astype(float), s["c"].astype(float)
     hm = lambda j: f"{(18 * 60 + j) // 60 % 24:02d}:{(18 * 60 + j) % 60:02d}"
     used = set(); key = lambda z: (z["day"], z["lab"])
