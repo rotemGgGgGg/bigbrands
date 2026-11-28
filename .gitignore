@@ -8,3 +8,4 @@ _BACKUP_site_pre-redesign_2026-06-01/
 !.dev.vars.example
 .env*
 !.env.example
+trading-bot/research/allo/theories_results.json
