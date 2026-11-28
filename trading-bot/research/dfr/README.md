@@ -8,3 +8,10 @@ Result: no edge.
 - Even with ZERO costs the best rows are ≈ 0 R (e.g. fade at −2: 49.7 % wins at 1:1, +0.002 R).
 - Why it *looks* like it works: the levels are reached often (−1: ~68 % of days, −2: ~49 %, −2.5: ~41 %, −4: ~25 %), so price
   frequently "respects" a level on the chart — but stopping there or breaking through are both a coin flip.
+
+## DFR x AVP zones (dfr_zones.py, NQ 2011-2026, run 2026-11-28)
+Question: does a DFR level react differently when it sits inside the blue zone or a VWAP ladder zone (L1/L2/L3)?
+Answer: no. Bounce rate at the first touch is 44-57% in every cell, the same as levels in no zone (46-51%).
+80 cells tested; 0 positive in 2020-26 with t >= 2 (about 2 expected by chance). Best 2011-19 cell (-2 in L1, fade 1R):
+-0.052R -> 2020-26 -0.127R. DFR -1 inside the blue zone bounces slightly LESS (43.8%, n 400) - a weak lean to break
+through, too small to pay costs. Fades lose more in 2011-19 because the Asia range was small in points (cost dominates).
