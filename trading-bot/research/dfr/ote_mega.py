@@ -21,6 +21,7 @@ import itertools, os, sys, numpy as np, pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "allo"))
 from dfr_zones import load, zones as day_zones, HP
 import ote_zones as OZ
+import ote_core as K
 import indicators as ind
 
 TICK, COST, W0, W1, EOD = 0.25, 1.0, 930, 1305, 1305
@@ -109,53 +110,20 @@ def feats(s, d, j, A, B, jA, jB, size, th, band):
 
 # ------------------------------------------------------------------------------------------------ events
 def events(s, level):
-    h, l, c = s["h"], s["l"], s["c"]; th = OZ.TH * s["C"]; out = []
-    state, piv, pivT = 0, None, None; hi, lo, hiT, loT = h[OZ.T0], l[OZ.T0], OZ.T0, OZ.T0; legs = {1: None, -1: None}
-    for j in range(OZ.T0, EOD):
-        for d in (1, -1):
-            g = legs[d]
-            if g is None or g[2]: continue
-            A, B = g[0], g[1]; size = abs(B - A)
-            if size < th: continue
-            if (d == 1 and l[j] < A) or (d == -1 and h[j] > A): g[2] = True; continue
-            e = B - d * level * size
-            if (d == 1 and l[j] <= e - 2 * TICK) or (d == -1 and h[j] >= e + 2 * TICK):
-                g[2] = True
-                if W0 <= j < W1:
-                    res, ex = {}, None
-                    for stn, tg in itertools.product(STOPS, TGTS):
-                        st = A - d * 2 * TICK if stn == "A" else e - d * 0.5 * abs(e - A)
-                        tp = B + d * tg * size; R = abs(e - st)
-                        if (d == 1 and l[j] <= st) or (d == -1 and h[j] >= st): r, xm = -1.0, j
-                        else:
-                            sh, sl = h[j + 1:EOD], l[j + 1:EOD]
-                            ks = np.flatnonzero(sl <= st if d == 1 else sh >= st); kt = np.flatnonzero(sh >= tp if d == 1 else sl <= tp)
-                            ks = ks[0] if len(ks) else None; kt = kt[0] if len(kt) else None
-                            if ks is not None and (kt is None or ks <= kt): r, xm = -1.0, j + 1 + ks
-                            elif kt is not None: r, xm = (tp - e) * d / R, j + 1 + kt
-                            else: r, xm = (c[EOD - 1] - e) * d / R, EOD - 1
-                        res[(stn, tg)] = r - COST / R
-                        if (stn, tg) == ("A", 0.27): ex = xm
-                    band = sorted((B - d * 0.62 * size, B - d * 0.79 * size))
-                    out.append(dict(j=j, d=d, res=res, xm=ex, A=A, B=B, jA=g[3], jB=g[4], size=size, th=th, band=band))
-        if state == 1:
-            if h[j] > hi: hi, hiT = h[j], j; legs[1] = [piv, hi, False, pivT, hiT]
-            if l[j] <= hi - th: state, piv, pivT, lo, loT = -1, hi, hiT, l[j], j; legs[-1] = [hi, lo, False, hiT, j]
-        elif state == -1:
-            if l[j] < lo: lo, loT = l[j], j; legs[-1] = [piv, lo, False, pivT, loT]
-            if h[j] >= lo + th: state, piv, pivT, hi, hiT = 1, lo, loT, h[j], j; legs[1] = [lo, hi, False, loT, j]
-        else:
-            if h[j] > hi: hi, hiT = h[j], j
-            if l[j] < lo: lo, loT = l[j], j
-            if h[j] >= lo + th: state, piv, pivT, hi, hiT = 1, lo, loT, h[j], j; legs[1] = [lo, hi, False, loT, j]
-            elif l[j] <= hi - th: state, piv, pivT, lo, loT = -1, hi, hiT, l[j], j; legs[-1] = [hi, lo, False, hiT, j]
-        for d in (1, -1):
-            g = legs[d]
-            if g is not None and state != d and ((d == 1 and h[j] > g[1]) or (d == -1 and l[j] < g[1])): g[2] = True
+    """OTE fills (ote_core) with R for every stop x target; xm = exit minute of the base (stop A, target +0.27)."""
+    out = []
+    for ev in K.scan(s, level, 2, W0, W1, EOD):
+        res, xm = {}, None
+        for stn, tg in itertools.product(STOPS, TGTS):
+            pts, R, x = K.base_trade(s, ev, tg, stn, TICK, EOD)
+            res[(stn, tg)] = pts / R - COST / R
+            if (stn, tg) == ("A", 0.27): xm = x
+        d, B, size = ev["d"], ev["B"], ev["size"]
+        out.append(dict(j=ev["j"], d=d, res=res, xm=xm, A=ev["A"], B=B, jA=ev["jA"], jB=ev["jB"], size=size, th=ev["th"],
+                        band=sorted((B - d * 0.62 * size, B - d * 0.79 * size))))
     return out
 
 
-# ------------------------------------------------------------------------------------------------ stats
 def dstat(days, r):
     if len(r) < 20: return len(r), np.nan, np.nan
     df = pd.Series(r).groupby(np.asarray(days)).sum()

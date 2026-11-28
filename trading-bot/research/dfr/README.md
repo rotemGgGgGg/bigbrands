@@ -63,3 +63,12 @@ day since 09:30, with the 10:00 price, Noise Band agrees, VXN above 1y median, f
 AVP blue / ladder / DFR / 369 bias overlap all make OTE WORSE.
 PART D (one position at a time): no 1-minute FVG in the leg: 2020-23 +0.272R t 7.58 maxDD -35R | 2024-26 +0.306R t 5.46
 maxDD -30R, every year positive (base: +0.098 / +0.116, maxDD -151R). Verifying with ote_fvg_check.py (16 FVG definitions).
+
+## 2026-11-29: OTE code audit -> ote_core.py (all OTE numbers above must be re-run)
+Two backtest errors found in every OTE script, both in OTE's favour:
+1. A bar that reached the limit AND passed the leg origin A in the same minute killed the leg before the fill check, so a
+   fill that was stopped at once (typical in spikes) was silently skipped instead of counted as a loss.
+2. Legs whose A and B were in the same minute were traded, although the order of high and low inside a bar is unknown.
+All OTE scripts now use ote_core.py (scan / exit_trade / base_trade / one_at_a_time); test_ote_core.py checks 21 hand-made
+cases (fills, same-bar stop, no target in the fill minute, stop before target, windows, shorts, one leg once, one position
+at a time, leg threshold). ote_mega and ote_spike_check give identical trades (cross-check).

@@ -9,6 +9,7 @@ Writes trading-bot/edge-lab/public/js/theories/ote_examples.js (local only, not 
 import os, json, math, numpy as np
 from dfr_zones import load
 import ote_zones as OZ
+import ote_core as K
 from ote_live import TICK, COST
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "edge-lab", "public", "js", "theories", "ote_examples.js")
@@ -16,45 +17,14 @@ W0, W1 = 930, 1305
 
 
 def trades(s):
-    """ote_live.day_trades with the leg's pivot times kept, returning full trade records."""
-    h, l, c = s["h"], s["l"], s["c"]; th = OZ.TH * s["C"]; out = []
-    state, piv, pivT = 0, None, None; hi, lo, hiT, loT = h[OZ.T0], l[OZ.T0], OZ.T0, OZ.T0
-    legs = {1: None, -1: None}; pos = None
-    for j in range(OZ.T0, OZ.T1):
-        if pos is not None:
-            hit = None
-            if (pos["d"] == 1 and l[j] <= pos["st"]) or (pos["d"] == -1 and h[j] >= pos["st"]): hit = (pos["st"], -1.0 - COST / pos["R"])
-            elif (pos["d"] == 1 and h[j] >= pos["tp"]) or (pos["d"] == -1 and l[j] <= pos["tp"]):
-                hit = (pos["tp"], (pos["tp"] - pos["e"]) * pos["d"] / pos["R"] - COST / pos["R"])
-            if hit: out.append(dict(pos, jx=j, px=hit[0], r=hit[1], th=th)); pos = None
-        for d in (1, -1):
-            g = legs[d]
-            if g is None or g[2]: continue
-            A, B = g[0], g[1]; size = abs(B - A)
-            if size < th: continue
-            if (d == 1 and l[j] < A) or (d == -1 and h[j] > A): g[2] = True; continue
-            e = B - d * 0.705 * size
-            if (d == 1 and l[j] <= e - 2 * TICK) or (d == -1 and h[j] >= e + 2 * TICK):
-                g[2] = True
-                if pos is None and W0 <= j < W1:
-                    st = A - d * 2 * TICK
-                    pos = dict(d=d, A=A, B=B, jA=g[3], jB=g[4], e=e, st=st, tp=B + d * 0.27 * size, R=abs(e - st), ji=j, size=size)
-        if state == 1:
-            if h[j] > hi: hi, hiT = h[j], j; legs[1] = [piv, hi, False, pivT, hiT]
-            if l[j] <= hi - th: state, piv, pivT, lo, loT = -1, hi, hiT, l[j], j; legs[-1] = [hi, lo, False, hiT, j]
-        elif state == -1:
-            if l[j] < lo: lo, loT = l[j], j; legs[-1] = [piv, lo, False, pivT, loT]
-            if h[j] >= lo + th: state, piv, pivT, hi, hiT = 1, lo, loT, h[j], j; legs[1] = [lo, hi, False, loT, j]
-        else:
-            if h[j] > hi: hi, hiT = h[j], j
-            if l[j] < lo: lo, loT = l[j], j
-            if h[j] >= lo + th: state, piv, pivT, hi, hiT = 1, lo, loT, h[j], j; legs[1] = [lo, hi, False, loT, j]
-            elif l[j] <= hi - th: state, piv, pivT, lo, loT = -1, hi, hiT, l[j], j; legs[-1] = [hi, lo, False, hiT, j]
-        for d in (1, -1):
-            g = legs[d]
-            if g is not None and state != d and ((d == 1 and h[j] > g[1]) or (d == -1 and l[j] < g[1])): g[2] = True
-    if pos is not None: out.append(dict(pos, jx=OZ.T1 - 1, px=float(c[OZ.T1 - 1]), r=(c[OZ.T1 - 1] - pos["e"]) * pos["d"] / pos["R"] - COST / pos["R"], th=th))
-    return out
+    """the trades ote_live takes (NY 09:30-15:45, target +0.27, one at a time), with full details."""
+    rows = []
+    for ev in K.scan(s, 0.705, 2, W0, W1, OZ.T1, TICK):
+        d = ev["d"]; st = ev["A"] - d * 2 * TICK; tp = ev["B"] + d * 0.27 * ev["size"]
+        pts, xm = K.exit_trade(s, ev["j"], d, ev["e"], st, tp, OZ.T1); R = abs(ev["e"] - st)
+        rows.append(dict(d=d, A=ev["A"], B=ev["B"], jA=ev["jA"], jB=ev["jB"], e=ev["e"], st=st, tp=tp, R=R, ji=ev["j"], j=ev["j"],
+                         size=ev["size"], jx=xm, xm=xm, px=ev["e"] + d * pts, r=pts / R - COST / R, th=ev["th"]))
+    return K.one_at_a_time(rows)
 
 
 def export(s, t, label):

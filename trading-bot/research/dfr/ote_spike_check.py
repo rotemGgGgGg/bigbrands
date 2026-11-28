@@ -16,6 +16,7 @@ Everything is printed for ALL legs and for the fast legs (<= 5 minutes) separate
 import itertools, numpy as np, pandas as pd
 from dfr_zones import load
 import ote_zones as OZ
+import ote_core as K
 
 TICK, W0, W1, EOD = 0.25, 930, 1305, 1305
 NEWS = [(930, 935), (960, 965), (1200, 1205)]                     # 09:30, 10:00, 14:00 NY (+5 min) in session minutes
@@ -31,44 +32,11 @@ def news_day(s):
 
 
 def events(s, thru):
-    """OTE base trades with gross points kept, so cost can be applied afterwards."""
-    h, l, c = s["h"], s["l"], s["c"]; th = OZ.TH * s["C"]; out = []
-    state, piv, pivT = 0, None, None; hi, lo, hiT, loT = h[OZ.T0], l[OZ.T0], OZ.T0, OZ.T0; legs = {1: None, -1: None}
-    for j in range(OZ.T0, EOD):
-        for d in (1, -1):
-            g = legs[d]
-            if g is None or g[2]: continue
-            A, B = g[0], g[1]; size = abs(B - A)
-            if size < th: continue
-            if (d == 1 and l[j] < A) or (d == -1 and h[j] > A): g[2] = True; continue
-            e = B - d * 0.705 * size
-            if (d == 1 and l[j] <= e - thru * TICK) or (d == -1 and h[j] >= e + thru * TICK):
-                g[2] = True
-                if W0 <= j < W1:
-                    st = A - d * 2 * TICK; tp = B + d * 0.27 * size; R = abs(e - st)
-                    if (d == 1 and l[j] <= st) or (d == -1 and h[j] >= st): pts = -R
-                    else:
-                        sh, sl = h[j + 1:EOD], l[j + 1:EOD]
-                        ks = np.flatnonzero(sl <= st if d == 1 else sh >= st); kt = np.flatnonzero(sh >= tp if d == 1 else sl <= tp)
-                        ks = ks[0] if len(ks) else None; kt = kt[0] if len(kt) else None
-                        if ks is not None and (kt is None or ks <= kt): pts = -R
-                        elif kt is not None: pts = (tp - e) * d
-                        else: pts = (c[EOD - 1] - e) * d
-                    out.append(dict(j=j, d=d, R=R, pts=pts, dur=g[4] - g[3]))
-        if state == 1:
-            if h[j] > hi: hi, hiT = h[j], j; legs[1] = [piv, hi, False, pivT, hiT]
-            if l[j] <= hi - th: state, piv, pivT, lo, loT = -1, hi, hiT, l[j], j; legs[-1] = [hi, lo, False, hiT, j]
-        elif state == -1:
-            if l[j] < lo: lo, loT = l[j], j; legs[-1] = [piv, lo, False, pivT, loT]
-            if h[j] >= lo + th: state, piv, pivT, hi, hiT = 1, lo, loT, h[j], j; legs[1] = [lo, hi, False, loT, j]
-        else:
-            if h[j] > hi: hi, hiT = h[j], j
-            if l[j] < lo: lo, loT = l[j], j
-            if h[j] >= lo + th: state, piv, pivT, hi, hiT = 1, lo, loT, h[j], j; legs[1] = [lo, hi, False, loT, j]
-            elif l[j] <= hi - th: state, piv, pivT, lo, loT = -1, hi, hiT, l[j], j; legs[-1] = [hi, lo, False, hiT, j]
-        for d in (1, -1):
-            g = legs[d]
-            if g is not None and state != d and ((d == 1 and h[j] > g[1]) or (d == -1 and l[j] < g[1])): g[2] = True
+    """base OTE trades (ote_core), gross points kept so cost can be applied afterwards."""
+    out = []
+    for ev in K.scan(s, 0.705, thru, W0, W1, EOD):
+        pts, R, xm = K.base_trade(s, ev, 0.27, "A", TICK, EOD)
+        out.append(dict(j=ev["j"], d=ev["d"], R=R, pts=pts, dur=ev["jB"] - ev["jA"]))
     return out
 
 

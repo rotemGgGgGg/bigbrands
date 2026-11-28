@@ -1,4 +1,6 @@
-"""OTE x zones: does an OTE retracement (0.62-0.79) react differently when the OTE band overlaps a zone?
+"""[Superseded by ote_core.py for fills/exits: this early test fills on a touch and drops same-bar fill+stop cases.
+Its conclusion - zones add nothing to OTE - was confirmed with ote_core in ote_mega.py PART B.]
+OTE x zones: does an OTE retracement (0.62-0.79) react differently when the OTE band overlaps a zone?
 
 Legs  : zigzag on 1-minute bars from 00:00 to 15:45 NY, reversal threshold 0.25% of price. A leg A -> B (A = last
         confirmed pivot, B = extreme since) counts once it is >= 0.25%. It stays valid until price passes A or B.
