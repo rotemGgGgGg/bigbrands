@@ -20,6 +20,7 @@ Controls for the chosen variant: FAKE BIAS (14:00-14:45 instead of the lunch) an
     python dfr/bias_zones.py                    (~5-10 minutes, all variants)
     python dfr/bias_zones.py --day 2026-01-02   (seconds: the chain of trades on one day, to check against the chart)
     python dfr/bias_zones.py --chain            (the user's chain rules on 2020-2026, 8 variants + controls, ~5 min)
+    python dfr/bias_zones.py --spike            (stop x R:R grid, real entries vs fake-bias and moved-zone controls, ~15 min)
 """
 import itertools, numpy as np
 from dfr_zones import load, zones as day_zones, HP
@@ -227,7 +228,7 @@ def zones_dated(S, i, N):
     return out
 
 
-def chain(S, i, stop="none", fall="15:55", fake=False, off=0.0, verbose=False):
+def chain(S, i, stop="none", fall="15:55", fake=False, off=0.0, verbose=False, tgtR=None):
     """The user's day: zones used once, bias lines used once, flip at the next unused opposite match.
     stop: none / zone (far edge of the entry zone) / bias (next bias line beyond the entry) / 20pt
     fall: what a trade does when no unused opposite match is left: 15:55 close / blue (today's blue zone, if beyond)
@@ -256,7 +257,7 @@ def chain(S, i, stop="none", fall="15:55", fake=False, off=0.0, verbose=False):
     out, pos, m0 = [], None, T_ON
     def stop_px(z, d, e):
         if stop == "none": return None
-        if stop == "20pt": return e - d * 20
+        if stop.endswith("pt"): return e - d * float(stop[:-2])
         if stop == "zone": return (z["lo"] if d == 1 else z["hi"]) - d * 2 * TICK
         beyond = [x for x in allb if (e - x) * d > 2]                       # next bias line on the losing side
         return ((max(beyond) if d == 1 else min(beyond)) - d * 2 * TICK) if beyond else (z["lo"] if d == 1 else z["hi"]) - d * 2 * TICK
@@ -264,7 +265,7 @@ def chain(S, i, stop="none", fall="15:55", fake=False, off=0.0, verbose=False):
         pts = (px - e) * d - COST; R = abs(e - st) if st is not None else None
         out.append((pts, (pts / R) if R else None, why))
         if verbose: print(f"  {hm(j)}  {why}: exit {px:.2f}  ({pts:+.2f} pt{'' if not R else f', {pts / R:+.2f}R'})")
-    for _ in range(10):
+    for _ in range(12):
         if pos is None:
             px = c[m0 - 1]
             cl = [z for z in L if ok(z) and z["hi"] < px]; cs = [z for z in Sh if ok(z) and z["lo"] > px]
@@ -281,6 +282,7 @@ def chain(S, i, stop="none", fall="15:55", fake=False, off=0.0, verbose=False):
         opp = [z for z in (Sh if d == 1 else L) if ok(z) and ((z["lo"] - e) if d == 1 else (e - z["hi"])) > 0]
         nz = (min(opp, key=lambda z: z["lo"]) if d == 1 else max(opp, key=lambda z: z["hi"])) if opp else None
         t = (nz["lo"] if d == 1 else nz["hi"]) if nz else None
+        if tgtR is not None: nz, t = None, e + d * tgtR * abs(e - st)                  # fixed R:R, no flip
         if t is None and fall == "blue" and ((blue[0] - e) * d > 0 if d == 1 else (e - blue[1]) > 0): t = blue[0] if d == 1 else blue[1]
         seg_h, seg_l = h[m + 1:T_END], l[m + 1:T_END]
         ks = None if st is None else (first(seg_l <= st) if d == 1 else first(seg_h >= st))
@@ -292,6 +294,10 @@ def chain(S, i, stop="none", fall="15:55", fake=False, off=0.0, verbose=False):
         if kt is None:
             close(d, e, st, c[T_END - 1], T_END - 1, "15:55"); break
         m2 = m + 1 + kt
+        if tgtR is not None:
+            close(d, e, st, t, m2, "target"); pos = None; m0 = m2 + 1
+            if m0 >= T_END - 1: break
+            continue
         if nz is None:
             close(d, e, st, t, m2, "blue"); break
         close(d, e, st, t, m2, "opposite match")
@@ -316,6 +322,34 @@ def cstat(rows, a, b):
     for r in x: daily[r[0]] = daily.get(r[0], 0) + r[1]
     dv = np.array(list(daily.values())); Rs = [r[2] for r in x if r[2] is not None]
     return len(x), 100 * (pts > 0).mean(), pts.mean(), dv.mean() / dv.std(ddof=1) * np.sqrt(len(dv)), (np.mean(Rs) if Rs else np.nan)
+
+
+def spike_main():
+    """The user's claim: the matches catch spikes, so the right stop and R:R make it pay. Test it against controls:
+    the SAME stop x R:R grid on (a) real entries, (b) fake bias 14:00-14:45, (c) zones moved 150-600 pt at random.
+    Entries = touches of unused matches (zones and bias lines once a day), fixed stop and target, no flip, flat 15:55."""
+    S = load(); idx = [i for i, s in enumerate(S) if s["d"].year >= 2020 and i >= 8]
+    STOPS_ = ("5pt", "8pt", "12pt", "16pt", "25pt", "40pt"); RRS = (2, 3, 5, 8, 12)
+    rng = np.random.default_rng(21); shift = {i: rng.choice([-1, 1]) * rng.uniform(150, 600) for i in idx}
+    print(f"SPIKE TEST on {len(idx)} sessions: R per trade after 1 pt cost (daily t).  real | fake bias | moved zones\n")
+    print(" stop  R:R |   2020-23 real  fake  moved |   2024-26 real  fake  moved | win% real 24-26 | real beats both controls?")
+    grid = []
+    for st_, rr in itertools.product(STOPS_, RRS):
+        real = [(S[i]["d"], *t) for i in idx for t in chain(S, i, st_, tgtR=rr)]
+        fake = [(S[i]["d"], *t) for i in idx for t in chain(S, i, st_, tgtR=rr, fake=True)]
+        mov = [(S[i]["d"], *t) for i in idx for t in chain(S, i, st_, tgtR=rr, off=shift[i])]
+        R = lambda rows, a, b: (lambda x: (np.mean(x) if len(x) else np.nan, len(x)))([r[2] for r in rows if a <= r[0].year <= b])
+        ra, fa, ma = R(real, 2020, 2023), R(fake, 2020, 2023), R(mov, 2020, 2023)
+        rb, fb, mb = R(real, 2024, 2026), R(fake, 2024, 2026), R(mov, 2024, 2026)
+        win = 100 * np.mean([r[1] > 0 for r in real if r[0].year >= 2024]) if rb[1] else np.nan
+        beats = ra[0] > max(fa[0], ma[0]) and rb[0] > max(fb[0], mb[0])
+        grid.append((st_, rr, ra, rb, beats, cstat(real, 2024, 2026)[3]))
+        print(f" {st_:5} 1:{rr:<2} |   {ra[0]:+.3f} {fa[0]:+.3f} {ma[0]:+.3f} |   {rb[0]:+.3f} {fb[0]:+.3f} {mb[0]:+.3f} |   {win:5.1f}% n {rb[1]:4d} | {'YES' if beats else 'no'}", flush=True)
+    nb = sum(g[4] for g in grid)
+    print(f"\nReal entries beat BOTH controls in both periods in {nb} of {len(grid)} cells (by chance alone about {len(grid) / 9:.0f}).")
+    st_, rr, ra, rb, _, tb = max(grid, key=lambda g: g[2][0] if np.isfinite(g[2][0]) else -9)
+    print(f"CHOSEN ON 2020-23: stop {st_}, 1:{rr}: 2020-23 {ra[0]:+.3f}R -> 2024-26 {rb[0]:+.3f}R, daily t {tb:.2f}")
+    print(f"VERDICT: {'ALIVE' if rb[0] > 0 and tb >= 3.0 and nb >= len(grid) // 2 else 'no spike edge'}  (needs the chosen cell positive with daily t >= 3 on 2024-26 AND real > controls in at least half the cells)")
 
 
 def chain_main():
@@ -351,5 +385,7 @@ if __name__ == "__main__":
         chain(S, hits[0], stop=st_, verbose=True)
     elif "--chain" in sys.argv:
         chain_main()
+    elif "--spike" in sys.argv:
+        spike_main()
     else:
         _main()
