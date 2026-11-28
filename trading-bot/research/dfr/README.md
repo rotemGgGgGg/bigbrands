@@ -48,3 +48,10 @@ short at "here").
 | 20 pt | blue | -1.37 -1.19 | +1.55 0.90 |
 Controls: fake bias (14:00-14:45) -2.30 pt/trade; zones moved 150-600 pt p = 0.29. Years: 2020 +372, 2021 -395,
 2022 -1290, 2023 -481, 2024 -166, 2025 -183, 2026 +42 points. Without a stop it wins 60% but the losers run.
+
+## 16 variations of 369 Bias x zones (bias_ideas.py) + a backtest flaw found and fixed
+First run: 5 pt stop / 1:8 looked positive in every idea - AND in every control. Cause: the minute in which a limit filled
+was not checked for the stop, so tight stops looked far better than they are. Fixed (a fill minute that also touches the
+stop is a loss). After the fix: every idea is ~0 or negative in 2024-26, 0 of 16 ALIVE, real never beats both controls.
+The same fix changes nothing in OTE (ote_live.py STRICT gives exactly the same numbers - its stop is 15-25 pt away).
+The earlier --spike grid had the same flaw in its 5 pt rows; its verdict (no edge) stands.
