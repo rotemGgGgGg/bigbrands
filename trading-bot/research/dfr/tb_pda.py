@@ -5,10 +5,12 @@ zone half-overlapped the lower wick of the Wednesday 2026-07-08 candle; stop 29,
 
 Rules, fixed before the run:
   1. Matching candles ('blue'): daily candles (18:00-17:00 session) with the SAME WEEKDAY as today, inside the lookback:
-     '200w' (the indicator setting), '52w', or '5c' (only the last 5 such candles).
+     '200w' (the indicator setting) or '52w'. (On the chart every Wednesday is blue - checked on the daily screenshot.)
   2. Each matching candle gives two zones: upper wick [max(o,c), h] and lower wick [l, min(o,c)].
      A wick smaller than 2 pt counts as 'no wick' -> the zone is the body plus that wick.
-  3. At the START (18:00 session open, or 09:30) take the zone CLOSEST to price (price inside a zone -> no trade).
+  3. At the START (18:00 session open, or 09:30), among the zones fully below or above price (price sits inside some
+     wick almost every day with 200 weeks of candles): 'near' = the closest one; 'cluster' = the closest one whose near
+     edge has another candle's near edge within 10 pt (Jun 10 + Jul 8 in the 2026-10-21 trade).
      Zone below -> long, above -> short.
   4. Only if an AVP zone (blue = prev close +/-0.15%, ladders = VWAP +/- k*S, half-height 0.1*S) overlaps that zone.
      Entry 'avp' = limit at the near edge of the overlap; 'zone' = limit at the near edge of the time-based zone.
@@ -35,7 +37,8 @@ import sys, itertools, numpy as np, pandas as pd
 import ote_core as K
 
 TICK, COST, MIN_STOP, WICK, EOD, HP = 0.25, 1.0, 8.0, 2.0, 1305, 0.0015
-LBS, STARTS, ENTRIES = ("200w", "52w", "5c"), ("18:00", "09:30"), ("avp", "zone")
+LBS, STARTS, ENTRIES, PICKS = ("200w", "52w"), ("18:00", "09:30"), ("avp", "zone"), ("near", "cluster")
+CLUSTER = 10.0
 STOPS, TGTS = ("candle", "avp"), ("next", "next1R", "2R", "3R", "15:45")
 START_MIN = {"18:00": 0, "09:30": 930}
 
@@ -100,15 +103,42 @@ def matching(S, i, lb, wd):
     return out
 
 
-def plan(S, i, lb, wd, start="18:00", entry="avp", use_avp=True):
+def pick_zone(Z, p0, pick):
+    """-> (candle index, zone) or None. Only zones fully below or fully above price count (on the chart price sits
+    inside some wick almost every day with 200 weeks of candles). 'near' = the closest such zone. 'cluster' = the
+    closest zone whose near edge has the near edge of ANOTHER candle's zone within CLUSTER pt on the same side
+    (the 2026-10-21 trade: Jun 10 high 29,854.00 and Jul 8 high 29,848.75)."""
+    side = [(k, z, 1 if z[1] < p0 else -1) for k, z in Z if not (z[0] <= p0 <= z[1])]
+    edge = lambda z, d: z[1] if d == 1 else z[0]
+    if pick == "cluster":                                            # sorted by near edge: only neighbours within 10 pt
+        keep = []
+        for dd in (1, -1):
+            x = sorted(((edge(z, d), k, z, d) for k, z, d in side if d == dd), key=lambda r: r[0])
+            for q, (e0, k, z, d) in enumerate(x):
+                ok = False
+                for r in range(q - 1, -1, -1):
+                    if e0 - x[r][0] > CLUSTER: break
+                    if x[r][1] != k: ok = True; break
+                if not ok:
+                    for r in range(q + 1, len(x)):
+                        if x[r][0] - e0 > CLUSTER: break
+                        if x[r][1] != k: ok = True; break
+                if ok: keep.append((k, z, d))
+        side = keep
+    if not side: return None
+    k, z, _ = min(side, key=lambda x: abs(p0 - edge(x[1], x[2])))
+    return k, z
+
+
+def plan(S, i, lb, wd, start="18:00", entry="avp", use_avp=True, pick="near"):
     """-> dict with the setup of day i, or None. Everything is known at the start minute."""
     s = S[i]; m = matching(S, i, lb, wd)
     if not m: return None
     Z = [(k, z) for k in m for z in zones_of(S, k, i)]
     j0 = START_MIN[start]; p0 = float(s["o"][0]) if j0 == 0 else float(s["c"][j0 - 1])
-    dist = lambda z: 0.0 if z[0] <= p0 <= z[1] else min(abs(p0 - z[0]), abs(p0 - z[1]))
-    k0, z0 = min(Z, key=lambda kz: dist(kz[1]))
-    if dist(z0) == 0.0: return None
+    kz = pick_zone(Z, p0, pick)
+    if kz is None: return None
+    k0, z0 = kz
     d = 1 if z0[1] < p0 else -1
     near = z0[1] if d == 1 else z0[0]; far = z0[0] if d == 1 else z0[1]
     n, avp_far, e = None, None, near
@@ -142,13 +172,13 @@ def trade(s, P, stop, tgt):
     return (pts - COST) / risk, risk, j
 
 
-def collect(S, idx, lb, start, entry, mode):
+def collect(S, idx, lb, start, entry, mode, pick="near"):
     """day -> list of plans (one for real / noavp, four for other)."""
     out = {}
     for i in idx:
         wd = S[i]["d"].weekday()
         wds = [wd] if mode != "other" else [w for w in range(5) if w != wd]
-        out[i] = [P for w in wds for P in [plan(S, i, lb, w, start, entry, use_avp=(mode != "noavp"))] if P]
+        out[i] = [P for w in wds for P in [plan(S, i, lb, w, start, entry, use_avp=(mode != "noavp"), pick=pick)] if P]
     return out
 
 
@@ -186,13 +216,14 @@ def day_trace(S, date):
             print(f"  {ds} ({S[k]['d'].day_name()}) as the chart shows it on {date}: upper {u0:.2f}-{u1:.2f}   lower {d0:.2f}-{d1:.2f}")
     for lb, start in itertools.product(LBS, STARTS):
         m = matching(S, i, lb, wd); j0 = START_MIN[start]; p0 = float(s["o"][0]) if j0 == 0 else float(s["c"][j0 - 1])
-        Z = sorted(((min(abs(p0 - z[0]), abs(p0 - z[1])), k, z) for k in m for z in zones_of(S, k, i)), key=lambda x: x[0])[:5]
-        print(f"\nlookback {lb}, start {start}: {len(m)} matching candles. 5 closest zones to {p0:.2f}:")
+        dz = lambda z: 0.0 if z[0] <= p0 <= z[1] else min(abs(p0 - z[0]), abs(p0 - z[1]))
+        Z = sorted(((dz(z), k, z) for k in m for z in zones_of(S, k, i)), key=lambda x: x[0])[:8]
+        print(f"\nlookback {lb}, start {start}: {len(m)} matching candles. 8 closest zones to {p0:.2f} (0 = price inside it):")
         for dd, k, z in Z: print(f"   {S[k]['d'].date()}  {z[0]:.2f}-{z[1]:.2f}  ({dd:.1f} pt away)")
-        for entry in ENTRIES:
-            P = plan(S, i, lb, wd, start, entry)
-            if not P: print(f"   entry {entry}: no setup (price inside the closest zone, or no AVP zone overlaps it)"); continue
-            print(f"   entry {entry}: zone {P['zone'][0]:.2f}-{P['zone'][1]:.2f} ({S[P['src']]['d'].date()}), {'LONG' if P['d'] == 1 else 'SHORT'}, "
+        for pick, entry in itertools.product(PICKS, ENTRIES):
+            P = plan(S, i, lb, wd, start, entry, pick=pick)
+            if not P: print(f"   pick {pick}, entry {entry}: no setup (no zone outside price, or no AVP zone overlaps it)"); continue
+            print(f"   pick {pick}, entry {entry}: zone {P['zone'][0]:.2f}-{P['zone'][1]:.2f} ({S[P['src']]['d'].date()}), {'LONG' if P['d'] == 1 else 'SHORT'}, "
                   f"AVP {P['avp']}, limit {P['e']:.2f}, next time-based level {P['nxt']}")
             for sp, tg in itertools.product(STOPS, TGTS):
                 r = trade(s, P, sp, tg)
@@ -204,20 +235,20 @@ if __name__ == "__main__":
     S = load(); prep(S)
     if "--day" in sys.argv: day_trace(S, sys.argv[sys.argv.index("--day") + 1]); raise SystemExit
     idx = [k for k, s in enumerate(S) if s["d"].year >= 2020 and S[k]["d"] - S[0]["d"] > pd.Timedelta(weeks=200)]
-    print("                                      |      REAL 2020-23       |      REAL 2024-26       | OTHER DAYS 24-26 | NO AVP 24-26")
-    print(" lookback start entry stop   target   |   n  win%   avgR    t   |   n  win%   avgR    t   |   avgR    t      |   avgR    t")
+    print("                                              |      REAL 2020-23       |      REAL 2024-26       | OTHER DAYS 24-26 | NO AVP 24-26")
+    print(" pick    lookback start entry stop   target   |   n  win%   avgR    t   |   n  win%   avgR    t   |   avgR    t      |   avgR    t")
     best = None
-    for lb, start, entry in itertools.product(LBS, STARTS, ENTRIES):
-        PR, PO, PN = (collect(S, idx, lb, start, entry, m) for m in ("real", "other", "noavp"))
+    for pick, lb, start, entry in itertools.product(PICKS, LBS, STARTS, ENTRIES):
+        PR, PO, PN = (collect(S, idx, lb, start, entry, m, pick) for m in ("real", "other", "noavp"))
         for sp, tg in itertools.product(STOPS, TGTS):
             R, O, N = run(S, PR, sp, tg), run(S, PO, sp, tg), run(S, PN, sp, tg)
             a, b, o, n = st(R, 2020, 2023), st(R, 2024, 2026), st(O, 2024, 2026), st(N, 2024, 2026)
-            print(f" {lb:8} {start:5} {entry:5} {sp:6} {tg:7}  | {a[0]:4d} {a[1]:5.1f} {a[2]:+.3f} {a[3]:5.2f} | {b[0]:4d} {b[1]:5.1f} {b[2]:+.3f} {b[3]:5.2f} |"
+            print(f" {pick:7} {lb:8} {start:5} {entry:5} {sp:6} {tg:7}  | {a[0]:4d} {a[1]:5.1f} {a[2]:+.3f} {a[3]:5.2f} | {b[0]:4d} {b[1]:5.1f} {b[2]:+.3f} {b[3]:5.2f} |"
                   f" {o[2]:+.3f} {o[3]:5.2f}    | {n[2]:+.3f} {n[3]:5.2f}", flush=True)
-            if a[0] >= 100 and not np.isnan(a[3]) and (best is None or a[3] > best[0][3]): best = (a, b, o, n, (lb, start, entry, sp, tg))
+            if a[0] >= 100 and not np.isnan(a[3]) and (best is None or a[3] > best[0][3]): best = (a, b, o, n, (pick, lb, start, entry, sp, tg))
     if best is None: raise SystemExit("\nno setting has 100 trades in 2020-23")
     a, b, o, n, key = best
     alive = b[3] >= 3.0 and b[2] > o[2] and b[2] > n[2]
-    print(f"\nCHOSEN on 2020-23: lookback {key[0]}, start {key[1]}, entry {key[2]}, stop {key[3]}, target {key[4]} (t {a[3]:.2f})")
+    print(f"\nCHOSEN on 2020-23: pick {key[0]}, lookback {key[1]}, start {key[2]}, entry {key[3]}, stop {key[4]}, target {key[5]} (t {a[3]:.2f})")
     print(f"JUDGED on 2024-26: {b[0]} trades, win {b[1]:.1f}%, {b[2]:+.3f}R, t {b[3]:.2f} | other weekdays {o[2]:+.3f}R | no AVP {n[2]:+.3f}R")
     print("VERDICT: " + ("ALIVE - next step ES/YM with the same rules" if alive else "DEAD"))

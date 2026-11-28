@@ -78,7 +78,7 @@ S4, i4 = build(WIN, Sx=40.0)          # ladders 9956-9964 / 9916-9924 / 9876-988
 res.append(check("10 no AVP overlap -> no setup", T.plan(S4, i4, "200w", 1), None))
 res.append(check("10 NO AVP control -> entry 9910", T.plan(S4, i4, "200w", 1, use_avp=False)["e"], 9910.0))
 S5, i5 = build({929: (9906, 9905, 9905), **WIN})
-res.append(check("11 start 09:30 with price inside the zone -> no setup", T.plan(S5, i5, "200w", 1, "09:30"), None))
+res.append(check("11 start 09:30, price 9905 inside Sep 1 upper -> that zone is skipped, Sep 1 lower 9850-9890 used", T.plan(S5, i5, "200w", 1, "09:30")["zone"], (9850.0, 9890.0)))
 res.append(check("11 start 18:00 the same day still has the setup", T.plan(S5, i5, "200w", 1, "18:00") is not None, True))
 res.append(check("12 Monday candles (above) -> short", T.plan(S, i, "200w", 0, use_avp=False)["d"], -1))
 res.append(check("13 1c = only the last Tuesday", T.matching(S, i, "1c", 1), [S.index(next(s for s in S if str(s["d"].date()) == "2026-09-15"))]))
@@ -96,5 +96,19 @@ k8 = next(k for k, s in enumerate(R) if str(s["d"].date()) == "2026-09-08"); k22
 res.append(check("14 AVP inputs moved by the gap on the roll day", R[k14]["C"], 10500.0 + 300.0))
 res.append(check("14 Sep 8 lower wick seen from Sep 22 = 10000-10040", T.zones_of(R, k8, k22)[1], (10000.0, 10040.0)))
 res.append(check("14 a candle after the roll is not shifted", T.zones_of(R, k14 + 1, k22)[0], R[k14 + 1]["zones"][0]))
+# 15. cluster pick: near edges (tops of zones below price) Sep 1 9910, Sep 8 9760, Sep 15 (above) ... add a Tuesday whose
+#     upper zone top is 9765 -> Sep 8 (9760) and it (9765) form a cluster; 'near' still takes Sep 1 (9910, closest).
+C = []
+for d in pd.bdate_range("2026-08-24", "2026-09-22"):
+    if d.weekday() == 1 and d < pd.Timestamp("2026-09-22"):
+        lo = {25: 9705.0, 1: 9850.0, 8: 9700.0, 15: 10100.0}[d.day]
+        C.append(sess(d, lo + 40, lo + 60, lo, lo + 50))
+    else: C.append(sess(d, 10500, 10520, 10480, 10500))
+C.append(sess("2026-09-22", 10000, 10000, 10000, 10000, bars=WIN, Sx=102.0)); T.prep(C, {}); ic = len(C) - 1
+Zc = [(k, z) for k in T.matching(C, ic, "200w", 1) for z in T.zones_of(C, k, ic)]
+res.append(check("15 near = Sep 1 upper 9900-9910", T.pick_zone(Zc, 10000.0, "near")[1], (9900.0, 9910.0)))
+res.append(check("15 cluster = Aug 25 upper 9755-9765 (Sep 8 top 9760 within 10 pt; the closer of the two)", T.pick_zone(Zc, 10000.0, "cluster")[1], (9755.0, 9765.0)))
+res.append(check("15 no cluster when the other edge is 11 pt away", T.pick_zone([(0, (9750.0, 9760.0)), (1, (9760.0, 9771.0))], 10000.0, "cluster"), None))
+res.append(check("15 a zone that contains price is never picked", T.pick_zone([(0, (9990.0, 10010.0)), (1, (9900.0, 9910.0))], 10000.0, "near")[1], (9900.0, 9910.0)))
 print(f"\n{sum(res)} of {len(res)} checks passed")
 raise SystemExit(0 if all(res) else 1)
