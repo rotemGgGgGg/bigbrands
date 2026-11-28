@@ -6,7 +6,9 @@ evaluated per trade, t on daily sums, choose 2020-23 / judge 2024-26.
   1. by leg duration (minutes from A to B): 1-2, 3-5, 6-15, 16-30, 31+
   2. cost per trade 1 / 2 / 3 / 5 pt (slippage on spikes)
   3. fill only if price trades 2 / 4 / 8 ticks through the limit
-  4. without the news / open minutes (08:30, 09:30, 10:00, 14:00 + 5 minutes)
+  4. without NEWS DAYS (FOMC days, exact; CPI/NFP/PPI-type days found from the 08:30 spike: the 08:30-08:31 range is
+     at least 4x the median 1-minute range of 08:00-08:29), and separately without the open/news MINUTES of every day
+     (09:30, 10:00, 14:00 + 5 minutes; entries start at 09:30, so 08:30 itself is never traded)
 Everything is printed for ALL legs and for the fast legs (<= 5 minutes) separately.
 
     python dfr/ote_spike_check.py      (~10 minutes)
@@ -16,7 +18,16 @@ from dfr_zones import load
 import ote_zones as OZ
 
 TICK, W0, W1, EOD = 0.25, 930, 1305, 1305
-NEWS = [(870, 875), (930, 935), (960, 965), (1200, 1205)]          # 08:30, 09:30, 10:00, 14:00 NY (+5 min) in session minutes
+NEWS = [(930, 935), (960, 965), (1200, 1205)]                     # 09:30, 10:00, 14:00 NY (+5 min) in session minutes
+import os, re
+FOMC = set(re.search(r'F = """(.*?)"""', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "quant_loop", "iter03_fomc.py")).read(), re.S).group(1).split())
+
+
+def news_day(s):
+    """FOMC date, or an 08:30 release day detected from the NQ 08:30 spike."""
+    if str(s["d"].date()) in FOMC: return True
+    rng = s["h"][840:870] - s["l"][840:870]; spike = s["h"][870:872].max() - s["l"][870:872].min()
+    return bool(spike >= 4 * max(np.median(rng), 0.25))
 
 
 def events(s, thru):
@@ -76,7 +87,8 @@ if __name__ == "__main__":
     S = load(); idx = [k for k, s in enumerate(S) if s["d"].year >= 2020 and k >= 20]
     EV = {}
     for thru in (2, 4, 8):
-        EV[thru] = [dict(x, day=S[k]["d"]) for k in idx for x in events(S[k], thru)]
+        EV[thru] = [dict(x, day=S[k]["d"], news=news_day(S[k])) for k in idx for x in events(S[k], thru)]
+    nd = sum(news_day(S[k]) for k in idx); print(f"news days found: {nd} of {len(idx)} sessions (FOMC + 08:30 spike days)\n", flush=True)
     E = EV[2]; fast = lambda x: x["dur"] <= 5
     hdr = "                                     | 2020-23:  n    avgR  t(d)  median risk | 2024-26:  n    avgR  t(d)  median risk"
     print("1. BY LEG DURATION (cost 1 pt, fill 2 ticks through)\n" + hdr)
@@ -88,10 +100,13 @@ if __name__ == "__main__":
     print("\n3. FILL DEPTH (cost 1 pt)\n" + hdr)
     for thru in (2, 4, 8):
         line(f"all legs, {thru} ticks through", EV[thru]); line(f"legs <= 5 min, {thru} ticks through", [x for x in EV[thru] if fast(x)])
-    print("\n4. WITHOUT NEWS / OPEN MINUTES (08:30, 09:30, 10:00, 14:00 + 5 min), cost 1 pt\n" + hdr)
+    print("\n4a. WITHOUT NEWS DAYS (FOMC + 08:30 spike days), cost 1 pt\n" + hdr)
+    line("all legs, no news days", [x for x in E if not x["news"]]); line("legs <= 5 min, no news days", [x for x in E if fast(x) and not x["news"]])
+    line("ONLY news days, all legs", [x for x in E if x["news"]]); line("ONLY news days, legs <= 5 min", [x for x in E if fast(x) and x["news"]])
+    print("\n4b. WITHOUT THE OPEN / NEWS MINUTES of every day (09:30, 10:00, 14:00 + 5 min), cost 1 pt\n" + hdr)
     quiet = lambda x: not any(a <= x["j"] < b for a, b in NEWS)
-    line("all legs, no news minutes", [x for x in E if quiet(x)]); line("legs <= 5 min, no news minutes", [x for x in E if fast(x) and quiet(x)])
-    line("legs > 5 min, no news minutes", [x for x in E if not fast(x) and quiet(x)])
-    print("\n5. HARSHEST: fill 4 ticks through, cost 3 pt, no news minutes\n" + hdr)
-    H = [x for x in EV[4] if quiet(x)]
+    line("all legs, no such minutes", [x for x in E if quiet(x)]); line("legs <= 5 min, no such minutes", [x for x in E if fast(x) and quiet(x)])
+    line("legs > 5 min, no such minutes", [x for x in E if not fast(x) and quiet(x)])
+    print("\n5. HARSHEST: fill 4 ticks through, cost 3 pt, no news days, no open/news minutes\n" + hdr)
+    H = [x for x in EV[4] if quiet(x) and not x["news"]]
     line("all legs", H, 3.0); line("legs <= 5 min", [x for x in H if fast(x)], 3.0); line("legs > 5 min", [x for x in H if not fast(x)], 3.0)
