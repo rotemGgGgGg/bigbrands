@@ -35,7 +35,7 @@ def load():
         tp = (h + l + c) / 3; vv = v[:1320]
         vw = (tp[:1320] * vv).sum() / max(vv.sum(), 1); sg = np.sqrt((vv * (tp[:1320] - vw) ** 2).sum() / max(vv.sum(), 1))
         if prev is not None and len(hist) >= 3:
-            S.append(dict(d=d, o=o.astype(np.float32), h=h.astype(np.float32), l=l.astype(np.float32), c=c.astype(np.float32),
+            S.append(dict(d=d, o=o.astype(np.float32), v=v.astype(np.float32), h=h.astype(np.float32), l=l.astype(np.float32), c=c.astype(np.float32),
                           C=prev[0], M=prev[1], Sx=1.10 * np.mean(hist[-3:])))
         prev = (g.c.iloc[-1], vw); hist.append(sg)
     return S
