@@ -18,3 +18,19 @@ Reading: a real effect in volatile regimes (2018, 2021-2026), robust to 3 pt cos
 are larger now; weak in calm 2011-2017 where 2 pt costs erase it. Regime dependence is the main risk.
 Next: realistic costs (commission + 1 tick each side ~ 0.75 pt), MNQ/prop sizing, a volatility-regime filter chosen on
 2011-2019 only, then a forward paper test.
+
+## All of allo's indicators (test_all.py, Nov 28 2026), Sharpe on % returns, cost 1 pt
+Part B - Noise Band (allo settings) + one filter, kept only if it helps 2011-19:
+| filter | Sharpe 2011-19 | Sharpe 2020-26 | trades |
+|---|---|---|---|
+| none | 0.32 | 1.14 | 2841 |
+| weekly bias | 0.03 | 0.97 | 1390 (drop) |
+| VXN above 1y median | 0.63 | 0.84 | 1453 (kept in-sample, worse out of sample) |
+| opening volume high | 0.17 | 0.91 | 1614 (drop) |
+| side of 10:00 price | 0.33 | 1.14 | 2771 (no change) |
+| side of 4H EQ | 0.32 | 1.15 | 2826 (no change) |
+| all kept | 0.58 | 0.85 | 1416 -> worse than no filter out of sample |
+Part A - each level alone (avg R, t): every FADE loses in 2011-19 (t -2.7 to -4.1) and mostly in 2020-26;
+breakouts are flat to slightly positive: IV Walls break 2020-26 +0.042R t 1.39, Omega break +0.087R t 1.76 (placebo p 0.05),
+both ~0 in 2011-19.
+Reading: intraday NQ rewards momentum and punishes fading levels. Noise Band without filters stays the best candidate.
