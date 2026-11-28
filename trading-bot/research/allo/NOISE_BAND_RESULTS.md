@@ -40,3 +40,9 @@ AVP blue-zone fade alone: 2011-19 -0.096R (t -3.49), 2020-26 -0.089R (t -2.53). 
 in 2020-26 (best: IV Wall near the zone +0.004R, n 326). The "all kept" combination leaves 28 + 7 trades - too few to mean
 anything. Conclusion: AVP as an entry does not work, with or without allo's other indicators.
 Next: use his levels as TARGETS for Noise Band momentum entries (nb_levels.py).
+
+## Noise Band + allo's levels as targets (nb_levels.py)
+Sharpe 2011-19 / 2020-26: base 0.32 / 1.14; first level -1.55 / 1.27; >=0.5 dev -0.09 / 1.30; >=1 dev 0.20 / 1.23;
+>=2 dev 0.29 / 1.17. No variant beats the base on 2011-19, so none is selected (the 2020-26 gains are not usable).
+Conclusion: none of allo's levels adds value as entry, filter or target. Plain Noise Band remains the model.
+Next: the paper's own volatility sizing (nb_sizing.py).
