@@ -46,3 +46,9 @@ Sharpe 2011-19 / 2020-26: base 0.32 / 1.14; first level -1.55 / 1.27; >=0.5 dev 
 >=2 dev 0.29 / 1.17. No variant beats the base on 2011-19, so none is selected (the 2020-26 gains are not usable).
 Conclusion: none of allo's levels adds value as entry, filter or target. Plain Noise Band remains the model.
 Next: the paper's own volatility sizing (nb_sizing.py).
+
+## Volatility sizing (nb_sizing.py)
+Sharpe / maxDD% 2011-19 | 2020-26: fixed 1x 0.32 / -14.1 | 1.14 / -13.6; vol 1% cap 4x 0.25 / -15.4 | 1.36 / -6.6;
+vol 2% cap 4x 0.22 / -28.4 | 1.37 / -12.6. Worse on 2011-19, so rejected by the rule (2020-26 gains not usable).
+Pattern across every test: changes that help 2020-26 hurt 2011-19 - the edge is a post-2020 momentum regime.
+Model kept: plain Noise Band, allo settings, fixed size. Next step: live paper trading on MNQ.
