@@ -1,7 +1,7 @@
 """Theory Board backtest: every pre-registered idea from Edge Lab's Theory Board (T01-T34), rules frozen.
 
 Data: NQ 1-minute (Databento), sessions 18:00 -> 17:00 NY, trades only 09:30-15:45 NY.
-Blue zone = previous session close at 17:00 +/- 45 pt.  Ladder = VWAP(D-1, 16:00) +/- k*S (k = 1..3), half 0.1*S.
+Blue zone = previous session close at 17:00 +/- 0.15% (about 45 pt at NQ 30,000; scales with price).  Ladder = VWAP(D-1, 16:00) +/- k*S (k = 1..3), half 0.1*S.
 Each idea has exactly 3 target variants fixed in advance. One trade per idea per day. Cost 1 NQ point per trade.
 Selection: the variant with the best average R on 2011-2019 (at least 100 trades). 2020-2026 is judged once.
 PASS = 2020-26 average R > 0, t >= 3.3 (corrected for ~100 tests), >= 100 trades, and for level ideas a placebo
@@ -14,7 +14,7 @@ import os, json, numpy as np, pandas as pd
 import indicators as ind
 
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "")
-COST, T2, H, PASS_T = 1.0, 0.5, 45.0, 3.3          # cost per trade, 2 ticks, blue half-height, t threshold
+COST, T2, HP, PASS_T = 1.0, 0.5, 0.0015, 3.3       # cost per trade, 2 ticks, blue half-height (0.15% = ~45 pt at 30k), t threshold
 EOD = 375                                          # 15:45 as RTH minute index
 LEVEL_IDEAS = {"T01", "T02", "T03", "T05", "T06", "T08", "T09", "T10", "T11", "T12", "T15", "T17", "T18"} | {f"T{k}" for k in range(19, 35)}
 
@@ -62,7 +62,7 @@ def load():
 
 # ---------------------------------------------------------------------------------------------- level context (shiftable for placebo)
 def ctx(s, off=0.0):
-    C = s["C"] + off; M = s["M"] + off; Sx = s["S"]
+    C = s["C"] + off; M = s["M"] + off; Sx = s["S"]; H = HP * s["C"]
     lad = [M + k * Sx for k in (-3, -2, -1, 1, 2, 3)]
     em = s["o"][0] * s["vxn"] / 100 * np.sqrt(1 / 365) if np.isfinite(s["vxn"]) else np.nan
     return dict(C=C, BL=C - H, BH=C + H, lad=lad, lh=0.1 * Sx, onh=s["onh"] + off, onl=s["onl"] + off, PDH=s["PDH"] + off, PDL=s["PDL"] + off,
@@ -89,12 +89,14 @@ def mkt(i5, d, st, s):
 
 
 def touch(s, X, a=0, b=72):
-    """First 5m bar in [a, b) inside the blue zone; direction = the side price came from (+1 from above -> long)."""
-    for i in range(max(a, 1), b):
-        if s["l5"][i] <= X["BH"] and s["h5"][i] >= X["BL"]:
-            ref = s["c5"][i - 1]
-            d = 1 if ref > X["BH"] else (-1 if ref < X["BL"] else 0)
-            return (i, d) if d else (None, 0)
+    """First 5m bar in [a, b) that enters the blue zone from outside; direction = the side price came from (+1 from above -> long).
+    If the day opens inside the zone, wait until price has closed outside it."""
+    o5, h5, l5, c5 = s["o5"], s["h5"], s["l5"], s["c5"]
+    side = 1 if o5[a] > X["BH"] else (-1 if o5[a] < X["BL"] else 0)
+    for i in range(a, b):
+        if side and l5[i] <= X["BH"] and h5[i] >= X["BL"]: return i, side
+        if c5[i] > X["BH"]: side = 1
+        elif c5[i] < X["BL"]: side = -1
     return None, 0
 
 
