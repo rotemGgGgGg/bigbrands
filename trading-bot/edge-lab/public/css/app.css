@@ -520,10 +520,11 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 @media (max-width: 720px) { .usage-strip .u-reset { display: none; } .u-track { width: 40px; } .model-chip span { max-width: 70px; overflow: hidden; text-overflow: ellipsis; } }
 
 /* Theory Board */
-.th-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+.th-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .th-card[hidden] { display: none; }
 .th-chart { background: var(--bg-2); border: 1px solid var(--border-soft); border-radius: var(--r); padding: 6px; margin-bottom: 14px; }
-.th-idea { margin: 0 0 12px; color: var(--fg); line-height: 1.6; }
+.th-idea { margin: 0 0 10px; color: var(--fg); line-height: 1.55; font-size: 13.5px; }
+.th-card .th-chart svg { max-height: 220px; width: 100%; }
 .th-rules, .th-defs { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13px; line-height: 1.55; }
 .th-rules dt, .th-defs dt { color: var(--fg-2); font-weight: 500; white-space: nowrap; }
 .th-rules dd, .th-defs dd { margin: 0; color: var(--fg); }

@@ -36,6 +36,27 @@ REG = [
  dict(id="layers", name="Layers 13M (FVG multi-TF)", market="NQ", status="DEAD", family="Multi-timeframe",
       rule="D/4H/1H gap → touch → 15m confirm → 1m entry → stop → target × 960 filters = 13,271,040 strategies.", rr=None, p="n.s.",
       note="17 survivors vs 22 for random zones; 1 of 17 positive in 2022–26. Daily gaps beat random levels by ~0.1R, still ~0 after costs."),
+ dict(id="avpzones2", name="AVP Blue Zone & Ladder", market="NQ", status="DEAD", family="Price levels",
+      rule="Fade / break / retest of the AVP blue zone and ladder levels, 72 + 288 settings (zone type, width, target, window). 2020-26.", rr=None, p="n.s.",
+      note="0 significant settings. Fade in the blue zone -0.09R. Zones moved 150-600 pt score the same."),
+ dict(id="allo", name="allo Indicators", market="NQ", status="DEAD", family="Price levels",
+      rule="IV Walls, Omega, 10AM Dist, 4H EQ, GEX - alone, as a filter and as a target, also combined with the AVP zones.", rr=None, p="n.s.",
+      note="Fading levels loses intraday on NQ. No filter or target beat random filters with the same keep rate. 'All together' = 7 trades."),
+ dict(id="theoryboard", name="Theory Board · 34 ICT ideas", market="NQ", status="DEAD", family="ICT × zones",
+      rule="34 pre-registered ideas (sweep, FVG, iFVG, BPR, CISD, MSS, breaker, 21 blue-zone touches), rules fixed before the run, R:R ≥ 3.", rr=3.0, p="n.s.",
+      note="0 of 34 passed: 30 ran and failed, 4 could not run or had too few trades. Best 2020-26: +0.33R t 2.4, needed t ≥ 3.3."),
+ dict(id="dfrzones", name="DFR Levels × Zones", market="NQ", status="DEAD", family="Fib levels",
+      rule="DFR -1 / -2 / -2.5 / -4 (Asia 21:00-00:00 range) inside the blue zone, a ladder, or no zone.", rr=None, p="n.s.",
+      note="Bounce rate 44-57% everywhere - a coin flip. 0 of 8 cells beat the shifted-zone control."),
+ dict(id="ote", name="OTE · NY hours", market="NQ", status="DEAD", family="ICT / retracement",
+      rule="Zigzag leg ≥ 0.25%, limit at 0.705, stop beyond A, target B + 0.27 × leg (≈3.3R), NY 09:30-15:45, 1 pt cost.", rr=3.3, p="n.s.",
+      note="Looked +0.13R - a backtest bug (same-minute legs, skipped stop-in-fill-minute trades). Audited engine + 24 unit tests: -0.140R t -8.25 (2020-23), -0.007R t -0.30 (2024-26)."),
+ dict(id="otefvg", name="OTE · no FVG / × zones", market="NQ", status="DEAD", family="ICT / retracement",
+      rule="OTE filtered by 'no FVG in the leg' (16 definitions) and by overlap with the blue zone / DFR / ladder.", rr=3.3, p="n.s.",
+      note="Zones add nothing. The 'no FVG' edge (+0.3R) was the same intrabar bug: those legs were 1-2 minute spikes."),
+ dict(id="bias369", name="369 Bias × Zones", market="NQ", status="DEAD", family="Time & price",
+      rule="Lunch (12:00-12:45) high/low of the past N days sets the bias; trade the next zone that matches, flip on the next match. 16 stop/target variants.", rr=None, p="n.s.",
+      note="Real entries beat controls in 3 of 30 cells (chance). 0 of 16 variants alive after the fill-minute fix."),
  dict(id="multi", name="8-Market Portfolio", market="DAX · Gold · JPN · Oil …", status="DEAD", family="Portfolio", rule="Same sleeves on non-US markets.", rr=None, p="n.s.", note="Non-US sleeves fail OOS."),
 ]
 SPEC = {
@@ -72,5 +93,5 @@ for r in REG:
     r.update(SPEC.get(r["id"], {}))
 SPD = json.load(open("sp.json"))
 json.dump(dict(sp=SPD, updated=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), book=BOOK, strategies=REG,
-               theories_tested=2480000 + 1850000 + 31716 + 540 + 13271040), open("data.json", "w"))
+               theories_tested=2480000 + 1850000 + 31716 + 540 + 13271040 + 830), open("data.json", "w"))
 print("ok", len(REG))
