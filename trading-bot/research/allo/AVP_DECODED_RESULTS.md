@@ -31,3 +31,17 @@ negative for the last three years. His chart table (+7.49R on 24 trades) is one 
 - Best out-of-sample even when cherry-picked: blue, 45, 2R, NY PM: +0.042R, t 1.48 (in-sample +0.019R) -> not significant.
 - The VWAP-ladder and "all zones" sets are no better than the blue zone alone.
 Final: no version of the decoded indicator has an edge on NQ 2011-2026.
+
+## QQQ option levels (Databento OPRA open interest, Aug-Nov 2026) - rebuilt GexSuite-style levels
+Calibration on allo's Oct 29 chart: Put Wall 0DTE 29772 vs his 29775, Gamma Flip 29895 vs his 29890 (match);
+his [+] strike lines are not open interest (likely intraday volume) - not reproduced.
+Discovery period Aug 3 - Nov 27 2026 (83 days), 5m RTH, 1 pt cost:
+| test | trades | avg R | t | vs placebo |
+|---|---|---|---|---|
+| fade at option levels | 74 | -0.398 | -3.26 | worse than all 200 placebo runs |
+| fade at option level + blue zone (2R) | 25 | -0.125 | -0.52 | p 0.65 |
+| H1 breakout at option levels | 52 | -0.154 | -0.88 | p 0.83 |
+| H2 gamma regime on blue zone | 27 | -0.535 | -2.73 | p 0.85 |
+| H3 allo's posted style (confluence fade, far targets) | 19 | -0.238 | -0.79 | p 0.70 |
+Every pre-registered idea fails even on the period it was drawn from, so the May-Jul out-of-sample download (~$38)
+was NOT bought: an idea that loses in-sample has no case for an out-of-sample test. AVP + option levels: closed.
