@@ -3,6 +3,7 @@ import { api } from "../api.js";
 import { $, esc, fmt, signCls, skeleton, emptyState } from "../util.js";
 import { icon } from "../icons.js";
 import { sparkline, lineChart } from "../charts.js";
+import { marketIcons } from "../markets.js";
 
 export default async function overview(main) {
   main.innerHTML = skeleton([60, 90, 300]);
@@ -68,7 +69,7 @@ const mini = (l, v, cls = "") => `<div><div class="label">${esc(l)}</div><div cl
 const gate = (k, t, d) => `<div class="kpi"><div class="kpi-label mono">${k}</div><div style="font-size:13.5px;margin-top:6px;font-weight:500">${t}</div><div class="caption" style="margin-top:4px;white-space:normal">${d}</div></div>`;
 
 function liveRow(s) {
-  return `<a class="list-item" href="#strategies/${s.id}"><div class="li-main"><div class="li-title">${esc(s.name)}</div><div class="li-sub">${esc(s.market)} · ${fmt.n(s.perYear)}/yr · win ${fmt.pct(s.winRate)}</div></div>${sparkline(s.spark, 110, 28)}<div class="li-right"><div class="${signCls(s.oosAvg)}">${fmt.rr(s.oosAvg, 3)}</div><div class="caption">2020–26</div></div></a>`;
+  return `<a class="list-item" href="#strategies/${s.id}">${marketIcons(s.market, 24)}<div class="li-main"><div class="li-title">${esc(s.name)}</div><div class="li-sub">${esc(s.market)} · ${fmt.n(s.perYear)}/yr · win ${fmt.pct(s.winRate)}</div></div>${sparkline(s.spark, 110, 28)}<div class="li-right"><div class="${signCls(s.oosAvg)}">${fmt.rr(s.oosAvg, 3)}</div><div class="caption">2020–26</div></div></a>`;
 }
 
 function activity(a) {

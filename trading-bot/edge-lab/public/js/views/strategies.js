@@ -2,6 +2,7 @@
 import { api } from "../api.js";
 import { $, $$, esc, fmt, signCls, skeleton, emptyState, debounce } from "../util.js";
 import { icon } from "../icons.js";
+import { marketIcons, marketBadge } from "../markets.js";
 import { state } from "../state.js";
 import { sparkline, lineChart, barChart, fanChart } from "../charts.js";
 
@@ -66,7 +67,7 @@ function row(s) {
   const has = s.hasTrades;
   return `<tr class="clickable" data-id="${s.id}" tabindex="0">
     <td class="chk">${has ? `<input type="checkbox" class="checkbox" data-id="${s.id}" ${ui.picked.has(s.id) ? "checked" : ""} aria-label="Compare ${esc(s.name)}">` : ""}</td>
-    <td class="name l">${esc(s.name)}<small>${esc(s.market)} · ${esc(s.family)}</small></td>
+    <td class="name l"><div class="name-mk">${marketIcons(s.market, 20)}<div>${esc(s.name)}<small>${esc(s.market)} · ${esc(s.family)}</small></div></div></td>
     <td class="l"><span class="pill ${s.status.toLowerCase()}">${s.status.toLowerCase()}</span></td>
     <td>${has ? fmt.n(s.n) : "—"}</td><td>${has ? fmt.pct(s.winRate) : "—"}</td><td>${has ? c(s.expectancy) : "—"}</td><td>${has ? fmt.n(s.payoff, 2) : "—"}</td>
     <td>${has ? fmt.t(s.t) : "—"}</td><td>${has ? fmt.n(s.maxDD, 1) : "—"}</td><td>${has ? c(s.isAvg) : "—"}</td><td>${has ? c(s.oosAvg) : "—"}</td>
@@ -95,7 +96,7 @@ async function inspector(main, id) {
   <div class="page wide">
     <a class="crumb fade-in" href="#strategies">${icon("arrowLeft", 13)} Strategies</a>
     <div class="page-head fade-in"><div><div class="row" style="gap:10px"><h1>${esc(s.name)}</h1><span class="pill ${s.status.toLowerCase()}">${s.status.toLowerCase()}</span></div>
-      <p>${esc(s.market)} · ${esc(s.family)}${has ? ` · ${fmt.n(s.n)} trades, ${esc(s.first.slice(0, 4))}–${esc(s.last.slice(0, 4))} · units: ${esc(s.units)}` : ""}</p></div>
+      <p class="mk-line">${marketBadge(s.market, 18)} · ${esc(s.family)}${has ? ` · ${fmt.n(s.n)} trades, ${esc(s.first.slice(0, 4))}–${esc(s.last.slice(0, 4))} · units: ${esc(s.units)}` : ""}</p></div>
       <div class="actions"><button class="btn sm" id="ask">${icon("chat", 14)} Ask the agent</button>${has ? `<a class="btn sm" href="#montecarlo/${s.id}">${icon("dice", 14)} Monte Carlo</a>` : ""}<a class="btn sm primary" href="#experiments/new?base=${s.id}">${icon("copy", 14)} New variation</a></div></div>
     ${has ? `<div class="kpis fade-in d1" style="--n:6">
       ${k("Expectancy", fmt.rr(s.expectancy, 3), `t ${fmt.t(s.t)}`, signCls(s.expectancy))}${k("Win rate", fmt.pct(s.winRate), `payoff ${fmt.n(s.payoff, 2)}`)}
