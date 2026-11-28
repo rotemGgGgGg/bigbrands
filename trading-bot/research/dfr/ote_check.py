@@ -34,7 +34,7 @@ def ote_trades(s, fill_ticks, cost, first_only):
                         if (d == 1 and l[m] <= st) or (d == -1 and h[m] >= st): r = -1.0; break
                         if (d == 1 and h[m] >= tp) or (d == -1 and l[m] <= tp): r = (tp - e) * d / R; break
                     if r is None: r = (c[OZ.T1 - 1] - e) * d / R
-                    out.append((k, r - cost / R))
+                    out.append((k, r - cost / R, j))
                 if first_only: return out
         if state == 1:
             if h[j] > hi: hi = h[j]; legs[1] = [piv, hi, False]
@@ -64,12 +64,32 @@ if __name__ == "__main__":
     for fill in (0, 1, 2):
         for cost in (0.0, 1.0):
             for first in (False, True):
-                T = [(s["d"].year, k, r) for s in S for k, r in ote_trades(s, fill, cost, first)]
+                T = [(s["d"].year, k, r) for s in S for k, r, _ in ote_trades(s, fill, cost, first)]
                 for k, name in ((0, "B"), (1, "ext")):
                     a = st([r for y, kk, r in T if y <= 2023 and kk == k]); b = st([r for y, kk, r in T if y >= 2024 and kk == k])
                     f = st([r for y, kk, r in T if kk == k])
                     print(f" {['touch', '1 tick', '2 ticks'][fill]:8}  {cost:4.0f}  {'first' if first else 'all  '}   | {name:6}  |"
                           f"       {a[0]:6d} {a[1]:+.3f} {a[2]:6.2f} |      {b[0]:6d} {b[1]:+.3f} {b[2]:6.2f} | {f[0]:6d} {f[1]:+.3f} {f[2]:6.2f}", flush=True)
                 if fill == 2 and cost == 1.0 and first: keep = T
+    print("\nBY TIME OF DAY - strict fills (2 ticks through), 1 pt cost, all trades, target ext.")
+    print("t is computed on DAILY sums (all trades of a day added up), so same-day trades cannot inflate it.")
+    print(" window          | 2020-23 (choose): days  trades  R/day    t | 2024-26 (judge): days  trades  R/day    t")
+    WIN = (("00:00-03:00", 360, 540), ("03:00-09:30 London", 540, 930), ("09:30-12:00 NY AM", 930, 1080), ("12:00-15:45 NY PM", 1080, 1305))
+    rows = {w[0]: [] for w in WIN}
+    for s in S:
+        for k, r, j in ote_trades(s, 2, 1.0, False):
+            if k != 1: continue
+            for name, a0, a1 in WIN:
+                if a0 <= j < a1: rows[name].append((s["d"], r))
+    for name, _, _ in WIN:
+        for lo, hi, tag in ((2020, 2023, "a"), (2024, 2026, "b")):
+            x = [(d, r) for d, r in rows[name] if lo <= d.year <= hi]
+            daily = {}
+            for d, r in x: daily[d] = daily.get(d, 0.0) + r
+            v = np.array(list(daily.values()))
+            t = v.mean() / v.std(ddof=1) * np.sqrt(len(v)) if len(v) > 2 else np.nan
+            if tag == "a": line = f" {name:15} |       {len(v):5d}  {len(x):6d} {v.mean() if len(v) else np.nan:+.3f} {t:5.2f}"
+            else: line += f" |      {len(v):5d}  {len(x):6d} {v.mean() if len(v) else np.nan:+.3f} {t:5.2f}"
+        print(line, flush=True)
     print("\nYEAR BY YEAR - strictest version (2 ticks through, 1 pt cost, first trade of the day), target ext, avg R:")
     print("  " + "  ".join(f"{y}:{np.mean([r for yy, k, r in keep if yy == y and k == 1]):+.2f}" for y in sorted({y for y, _, _ in keep})))
