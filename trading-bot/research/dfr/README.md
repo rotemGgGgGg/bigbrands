@@ -86,3 +86,11 @@ Verdict after the audit (user's run, before rule 6): OTE -0.155R / -0.024R (NY 0
 the trades in both scans averaged only +0.05R / +0.08R).
 FINAL (rule 6 included, user's run): NY 09:30-15:45 ext 2020-23 -0.140R t -8.25 | 2024-26 -0.007R t -0.30.
 NY AM ext -0.151 / -0.037. OTE is CLOSED.
+
+## Time-based PDA x AVP (tb_pda.py, 2026-11-28) - DEAD
+Sav FX 'Time based PDA' (Focus Day): every same-weekday daily candle is a 'matching' candle (checked on the daily chart).
+Prices back-adjusted with the real roll gaps (multi/databento_rolls.py, $0.53) - the user's chart is B-ADJ.
+The 'cluster' rule reproduces the user's 2026-10-21 trade exactly (Jun 10 wick, entry 29,854, +1.36R vs his 1.37).
+160 settings (pick near/cluster x 200w/52w x 18:00/09:30 x entry x stop x target), 33 unit tests.
+Chosen on 2020-23: near, 52w, 09:30, avp entry, candle stop, 15:45 (t 1.86) -> 2024-26 +0.041R t 0.23; no-AVP control +0.113R.
+Cluster rows: mostly negative 2020-23 (down to t -3.76), some positive 2024-26 (max t 1.99) = noise across 160 settings.

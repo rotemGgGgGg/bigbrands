@@ -57,6 +57,9 @@ REG = [
  dict(id="bias369", name="369 Bias × Zones", market="NQ", status="DEAD", family="Time & price",
       rule="Lunch (12:00-12:45) high/low of the past N days sets the bias; trade the next zone that matches, flip on the next match. 16 stop/target variants.", rr=None, p="n.s.",
       note="Real entries beat controls in 3 of 30 cells (chance). 0 of 16 variants alive after the fill-minute fix."),
+ dict(id="tbpda", name="Time-based PDA × AVP", market="NQ", status="DEAD", family="Time & price",
+      rule="Same-weekday daily candles (200 / 52 weeks, back-adjusted like B-ADJ), nearest wick zone or a two-wick cluster, AVP zone overlap, stop beyond the candle or the AVP zone, target next time-based level / 2R / 3R / 15:45. 160 settings.", rr=None, p="n.s.",
+      note="Reproduced the 2026-10-21 trade exactly (+1.36R). Chosen on 2020-23 (t 1.86) -> 2024-26 +0.04R t 0.23. Without AVP +0.11R. Cluster rule negative in 2020-23."),
  dict(id="multi", name="8-Market Portfolio", market="DAX · Gold · JPN · Oil …", status="DEAD", family="Portfolio", rule="Same sleeves on non-US markets.", rr=None, p="n.s.", note="Non-US sleeves fail OOS."),
 ]
 SPEC = {
