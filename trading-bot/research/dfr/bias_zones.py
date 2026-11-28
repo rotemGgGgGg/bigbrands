@@ -184,6 +184,9 @@ if __name__ == "__main__":
         if str(S[i]["d"].date()) == "2026-01-02":
             s = S[i]; N = s["d"].weekday() + 2; lo_b, hi_b = bias_levels(S, i, N); Z = zone_list(S, i, N)
             print(f"\n2026-01-02 (N={N}): price 09:25 {s['c'][T_ON - 1]:.2f}")
+            print(f"  TODAY's AVP (compare with the TradingView dashboard): blue {s['C']:.2f}  ladder S {s['Sx']:.2f}  "
+                  + "  ".join(f"{k:+d}s {s['M'] + k * s['Sx']:.2f}" for k in (3, 2, 1, -1, -2, -3))
+                  + f"   | offset-free checks: +1s minus blue = {s['M'] + s['Sx'] - s['C']:.2f}")
             print("  bias longs : " + ", ".join(f"{x:.2f}" for x in lo_b) + "\n  bias shorts: " + ", ".join(f"{x:.2f}" for x in hi_b))
             print("  long matches : " + ", ".join(f"{col} {lo:.2f}-{hi:.2f} (bias {b:.2f})" for lo, hi, col, b in matches(lo_b, Z)))
             print("  short matches: " + ", ".join(f"{col} {lo:.2f}-{hi:.2f} (bias {b:.2f})" for lo, hi, col, b in matches(hi_b, Z)))
