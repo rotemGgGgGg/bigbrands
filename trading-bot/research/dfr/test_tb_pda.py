@@ -33,7 +33,7 @@ def build(today_bars, Sx=102.0):
         else:
             S.append(sess(d, 10500, 10520, 10480, 10500))
     S.append(sess("2026-09-22", 10000, 10000, 10000, 10000, bars=today_bars, Sx=Sx))
-    T.prep(S, badj=False)
+    T.prep(S, {})
     return S, len(S) - 1
 
 
@@ -90,10 +90,10 @@ for d in pd.bdate_range("2026-09-01", "2026-09-22"):
     if str(d.date()) == "2026-09-08": R.append(sess(d, 9740, 9760, 9700, 9750))
     else: R.append(sess(d, base, base + 5, base - 5, base))
 R[0]["o"][0] = R[0]["c"][-1]
-T.prep(R)
-k8 = next(k for k, s in enumerate(R) if str(s["d"].date()) == "2026-09-08"); k22 = len(R) - 1
 k14 = next(k for k, s in enumerate(R) if str(s["d"].date()) == "2026-09-14")
-res.append(check("14 roll found on Sep 14 with gap +300", (k14 in T.rolls(R), T.rolls(R).get(k14)), (True, 300.0)))
+T.prep(R, {k14: 300.0})
+k8 = next(k for k, s in enumerate(R) if str(s["d"].date()) == "2026-09-08"); k22 = len(R) - 1
+res.append(check("14 AVP inputs moved by the gap on the roll day", R[k14]["C"], 10500.0 + 300.0))
 res.append(check("14 Sep 8 lower wick seen from Sep 22 = 10000-10040", T.zones_of(R, k8, k22)[1], (10000.0, 10040.0)))
 res.append(check("14 a candle after the roll is not shifted", T.zones_of(R, k14 + 1, k22)[0], R[k14 + 1]["zones"][0]))
 print(f"\n{sum(res)} of {len(res)} checks passed")

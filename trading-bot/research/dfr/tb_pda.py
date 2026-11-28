@@ -20,8 +20,8 @@ Rules, fixed before the run:
   6. Target: 'next' = the near edge of the next time-based zone in the trade direction (none -> hold to 15:45);
      'next1R' = the first such level at least 1R away; also 2R / 3R / 15:45.
 Prices are BACK-ADJUSTED like the user's TradingView chart (B-ADJ): the data is raw NQ.v.0, so at every quarterly roll
-the gap (first 18:00 open of the new contract - last 17:00 close of the old one; the session with the biggest gap in
-days 1-21 of Mar/Jun/Sep/Dec) is added to every older candle, and to C and M (the AVP inputs) on the roll day.
+the real gap (new contract - old contract at 17:00, from multi/databento_rolls.py) is added to every older candle, and
+to C and M (the AVP inputs) on the roll day.
 Without it a July candle would sit ~250 pt away from where the indicator draws it.
 Controls (the same code, one thing changed):
   OTHER DAYS - matching candles from each of the 4 OTHER weekdays (mean of the 4). Tests 'time based'.
@@ -60,19 +60,22 @@ def candle_zones(o, h, l, c):
 
 
 def rolls(S):
-    """-> {session index: gap} of the quarterly contract rolls in raw continuous data (see the docstring)."""
-    best = {}
-    for k in range(1, len(S)):
-        d = S[k]["d"]
-        if d.month not in (3, 6, 9, 12) or d.day > 21: continue
-        g = float(S[k]["o"][0]) - float(S[k - 1]["c"][-1]); key = (d.year, d.month)
-        if key not in best or abs(g) > abs(best[key][1]): best[key] = (k, g)
-    return dict(best.values())
+    """-> {session index: gap} from $EDGE_DATA/databento/NQ_rolls.json (multi/databento_rolls.py: the real spread between
+    the old and the new contract at 17:00 before NQ.v.0 switches). Guessing from 1-minute gaps does not work: a weekend
+    gap looks the same as a roll (it found 'rolls' of -394 on a Monday)."""
+    import os, json
+    from dfr_zones import DATA, SYMBOL
+    f = DATA + f"databento/{SYMBOL}_rolls.json"
+    if not os.path.exists(f):
+        raise SystemExit(f"missing {f}\nrun first:  python multi\\databento_rolls.py   (shows the price)  then  --yes")
+    G = json.load(open(f)); pos = {str(s["d"].date()): k for k, s in enumerate(S)}
+    return {pos[d]: g for d, g in G.items() if d in pos}
 
 
-def prep(S, badj=True):
-    """daily candles, back-adjustment and the raw zones, once. S[k]['G'] = sum of the roll gaps up to session k."""
-    R = rolls(S) if badj else {}; G = 0.0
+def prep(S, R=None):
+    """daily candles, back-adjustment and the raw zones, once. R = {session index: roll gap} (None = from the file,
+    {} = no adjustment). S[k]['G'] = sum of the roll gaps up to session k."""
+    R = rolls(S) if R is None else R; G = 0.0
     for k, s in enumerate(S):
         if k in R:
             G += R[k]; s["C"] = s["C"] + R[k]; s["M"] = s["M"] + R[k]      # AVP inputs come from the old contract
@@ -174,7 +177,13 @@ def day_trace(S, date):
     print(f"{date} ({s['d'].day_name()}): open 18:00 = {s['o'][0]:.2f}, price 09:30 = {s['c'][929]:.2f}   (raw NQ data; MNQ1! can differ by the roll)")
     print("AVP zones: " + "  ".join(f"{n} {a:.2f}-{b:.2f}" for n, a, b in avp_zones(s)))
     rl = [f"{S[k]['d'].date()} {S[k]['roll']:+.2f}" for k in range(i + 1) if S[k].get("roll") is not None][-4:]
-    print("last rolls found (gap added to older candles): " + "  ".join(rl))
+    print("last rolls (gap added to older candles): " + "  ".join(rl))
+    if "--show" in sys.argv:
+        for ds in sys.argv[sys.argv.index("--show") + 1:]:
+            k = next((k for k, x in enumerate(S) if str(x["d"].date()) == ds), None)
+            if k is None or k >= i: print(f"  --show {ds}: not an earlier session in the data"); continue
+            (u0, u1), (d0, d1) = zones_of(S, k, i)
+            print(f"  {ds} ({S[k]['d'].day_name()}) as the chart shows it on {date}: upper {u0:.2f}-{u1:.2f}   lower {d0:.2f}-{d1:.2f}")
     for lb, start in itertools.product(LBS, STARTS):
         m = matching(S, i, lb, wd); j0 = START_MIN[start]; p0 = float(s["o"][0]) if j0 == 0 else float(s["c"][j0 - 1])
         Z = sorted(((min(abs(p0 - z[0]), abs(p0 - z[1])), k, z) for k in m for z in zones_of(S, k, i)), key=lambda x: x[0])[:5]
