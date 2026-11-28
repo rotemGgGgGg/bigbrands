@@ -15,3 +15,10 @@ Answer: no. Bounce rate at the first touch is 44-57% in every cell, the same as 
 80 cells tested; 0 positive in 2020-26 with t >= 2 (about 2 expected by chance). Best 2011-19 cell (-2 in L1, fade 1R):
 -0.052R -> 2020-26 -0.127R. DFR -1 inside the blue zone bounces slightly LESS (43.8%, n 400) - a weak lean to break
 through, too small to pay costs. Fades lose more in 2011-19 because the Asia range was small in points (cost dominates).
+
+## OTE (no zone needed) - first result that holds in both periods (ote_check.py, 2020-2026 only)
+Zones add nothing to OTE (ote_zones.py: OTE in no zone is as good as OTE in any zone). OTE itself, strict fills
+(2 ticks through the 0.705 limit), 1 pt cost, target B + 0.27 leg, t on DAILY sums:
+NY AM 09:30-12:00: 2020-23 +1.04 R/day t 5.03 | 2024-26 +0.66 R/day t 3.80.  NY PM: t 3.93 | 2.87.
+Overnight / London ~0 - which is why "first trade of the day" (mostly overnight) was negative.
+Not tradeable as is (~9 overlapping trades a day). Next: ote_live.py, one position at a time. Then ES/YM holdout.
