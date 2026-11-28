@@ -14,7 +14,7 @@ Variants (the user asked to try several): entry 2 (on the bias line / on the zon
   stop     : zone far edge + 2 ticks / 10 pt / 20 pt / target-based (1/3 of the distance to the planned exit)
   life     : until 10:30 / 12:00 / 15:55
   fallback : 15:55 close / next AVP zone of any colour / the 2nd next zone / 3R / 5R
-Max 3 legs a day, one position at a time, flat 15:55, 1 pt cost per leg. Only 2020-2026: choose on 2020-23, judge 2024-26.
+Max 3 legs a day, one position at a time, flat 15:55, 1 pt cost per leg, stops never closer than 8 pt. Only 2020-2026: choose on 2020-23, judge 2024-26.
 Controls for the chosen variant: FAKE BIAS (14:00-14:45 instead of the lunch) and zones moved 150-600 pt at random.
 
     python dfr/bias_zones.py        (~5-10 minutes)
@@ -23,6 +23,7 @@ import itertools, numpy as np
 from dfr_zones import load, zones as day_zones
 
 COST, TICK, NEAR, T_ON, T_END, MAXLEG = 1.0, 0.25, 15.0, 925, 1315, 3
+MIN_STOP = 8.0                                   # a stop is never closer than 8 pt (a 0.5 pt stop turned 100 pt into +200R)
 LIFE = {"10:30": 990, "12:00": 1080, "15:55": T_END}
 STOPS = ("zone", "10pt", "20pt", "target/3")
 FALLS = ("15:55", "zone1", "zone2", "3R", "5R")
@@ -105,8 +106,8 @@ def run_day(s, L, Sh, Z, stop, life, fall, entry="bias", trace=None):
         else:
             dist = abs(tgt - e) if tgt is not None else 60.0
             st = e - d * max(dist / 3, 4.0)
+        if abs(e - st) < MIN_STOP: st = e - d * MIN_STOP
         R = abs(e - st)
-        if R <= 0: return out
         if tgt is None and fall in ("3R", "5R"): tgt = e + d * (3 if fall == "3R" else 5) * R
         seg_h, seg_l = h[m + 1:T_END], l[m + 1:T_END]
         ks = first(seg_l <= st) if d == 1 else first(seg_h >= st)
@@ -114,14 +115,14 @@ def run_day(s, L, Sh, Z, stop, life, fall, entry="bias", trace=None):
         hm = lambda j: f"{(18 * 60 + j) // 60 % 24:02d}:{(18 * 60 + j) % 60:02d}"
         if trace is not None: trace.append(f"{hm(m)} {'LONG ' if d == 1 else 'SHORT'} at {e:.2f} ({col}) stop {st:.2f} target {'-' if tgt is None else f'{tgt:.2f}'}")
         if ks is not None and (kt is None or ks <= kt):
-            out.append((-1.0 - COST / R, col, kind))
+            out.append((-1.0 - COST / R, col, kind, -R - COST))
             if trace is not None: trace.append(f"{hm(m + 1 + ks)} stopped at {st:.2f} -> {-1 - COST / R:+.2f}R")
             return out
         if kt is None:
-            out.append(((c[T_END - 1] - e) * d / R - COST / R, col, kind))
+            out.append(((c[T_END - 1] - e) * d / R - COST / R, col, kind, (c[T_END - 1] - e) * d - COST))
             if trace is not None: trace.append(f"15:55 closed at {c[T_END - 1]:.2f} -> {out[-1][0]:+.2f}R")
             return out
-        out.append(((tgt - e) * d / R - COST / R, col, kind))
+        out.append(((tgt - e) * d / R - COST / R, col, kind, (tgt - e) * d - COST))
         if trace is not None: trace.append(f"{hm(m + 1 + kt)} target {tgt:.2f} -> {out[-1][0]:+.2f}R")
         if kind != "opposite match": return out
         # flip into the opposite match (it is the next limit, filled at the same price)
@@ -138,37 +139,37 @@ def run(S, idx, stop, life, fall, fake=False, offs=None, entry="bias"):
         s = S[i]; N = s["d"].weekday() + 2
         lo_b, hi_b = bias_levels(S, i, N, *((1200, 1245) if fake else (1080, 1125)))
         Z = zone_list(S, i, N, offs() if offs else 0.0)
-        for r, col, kind in run_day(s, matches(lo_b, Z), matches(hi_b, Z), Z, stop, life, fall, entry):
-            rows.append((s["d"], r, col, kind))
+        for r, col, kind, pts in run_day(s, matches(lo_b, Z), matches(hi_b, Z), Z, stop, life, fall, entry):
+            rows.append((s["d"], r, col, kind, pts))
     return rows
 
 
 def stat(rows, a, b):
-    x = [(d, r) for d, r, *_ in rows if a <= d.year <= b]
-    r = np.array([v for _, v in x])
+    x = [(d, r, p) for d, r, c, k, p in rows if a <= d.year <= b]
+    r = np.array([v for _, v, _ in x]); pt = np.array([p for *_, p in x])
     if len(r) < 3: return len(r), np.nan, np.nan, np.nan, np.nan
     daily = {}
-    for d, v in x: daily[d] = daily.get(d, 0) + v
+    for d, v, _ in x: daily[d] = daily.get(d, 0) + v
     dv = np.array(list(daily.values()))
-    return len(r), 100 * (r > 0).mean(), r.mean(), dv.mean() / dv.std(ddof=1) * np.sqrt(len(dv)), r.sum()
+    return len(r), 100 * (r > 0).mean(), r.mean(), dv.mean() / dv.std(ddof=1) * np.sqrt(len(dv)), pt.mean()
 
 
 if __name__ == "__main__":
     S = load(); idx = [i for i, s in enumerate(S) if s["d"].year >= 2020 and i >= 6]
     print(f"{len(idx)} sessions {S[idx[0]]['d'].date()} .. {S[idx[-1]]['d'].date()}\n", flush=True)
-    print(" entry stop      life   fallback | 2020-23 (choose): n  win%   avgR    t   sumR | 2024-26 (judge): n  win%   avgR    t   sumR")
+    print(" entry stop      life   fallback | 2020-23 (choose): n  win%   avgR    t  pts/tr | 2024-26 (judge): n  win%   avgR    t  pts/tr")
     res = []
     for entry, stop, life, fall in itertools.product(("bias", "zone"), STOPS, LIFE, FALLS):
         rows = run(S, idx, stop, life, fall, entry=entry); a, b = stat(rows, 2020, 2023), stat(rows, 2024, 2026)
         res.append(((entry, stop, life, fall), a, b, rows))
-        print(f" {entry:5} {stop:9} {life:5}  {fall:8} |       {a[0]:5d} {a[1]:5.1f} {a[2]:+.3f} {a[3]:5.2f} {a[4]:+6.0f} |      {b[0]:5d} {b[1]:5.1f} {b[2]:+.3f} {b[3]:5.2f} {b[4]:+6.0f}", flush=True)
+        print(f" {entry:5} {stop:9} {life:5}  {fall:8} |       {a[0]:5d} {a[1]:5.1f} {a[2]:+.3f} {a[3]:5.2f} {a[4]:+6.1f} |      {b[0]:5d} {b[1]:5.1f} {b[2]:+.3f} {b[3]:5.2f} {b[4]:+6.1f}", flush=True)
     ok = [x for x in res if x[1][0] >= 100 and np.isfinite(x[1][2])]
     print(f"\n120 variants. Positive in 2024-26 with t >= 2: {sum(1 for x in res if x[2][0] >= 30 and x[2][3] >= 2)} (chance alone ~3)")
     if not ok: raise SystemExit("no variant with >= 100 trades in 2020-23")
     (entry, stop, life, fall), a, b, rows = max(ok, key=lambda x: x[1][2])
     print(f"CHOSEN ON 2020-23: entry {entry}, stop {stop}, life {life}, fallback {fall}: 2020-23 {a[2]:+.3f}R t {a[3]:.2f} -> 2024-26 {b[2]:+.3f}R t {b[3]:.2f} (n {b[0]})")
-    print("  by zone colour (2020-26): " + "  ".join(f"{c}: n {len(v)} {np.mean(v):+.3f}R" for c in ("blue", "red", "green") if (v := [r for d, r, col, k in rows if col == c])))
-    print("  by exit (2020-26): " + "  ".join(f"{k}: n {len(v)} {np.mean(v):+.3f}R" for k in sorted({k for *_, k in rows}) if (v := [r for d, r, col, kk in rows if kk == k])))
+    print("  by zone colour (2020-26): " + "  ".join(f"{c}: n {len(v)} {np.mean(v):+.3f}R" for c in ("blue", "red", "green") if (v := [r for d, r, col, k, p in rows if col == c])))
+    print("  by exit (2020-26): " + "  ".join(f"{k}: n {len(v)} {np.mean(v):+.3f}R" for k in sorted({x[3] for x in rows}) if (v := [r for d, r, col, kk, p in rows if kk == k])))
     print("  by year, sum R: " + "  ".join(f"{y}:{sum(r for d, r, *_ in rows if d.year == y):+.0f}" for y in range(2020, 2027)))
     fk = run(S, idx, stop, life, fall, fake=True, entry=entry); fb = stat(fk, 2024, 2026)
     print(f"CONTROL fake bias (14:00-14:45 instead of the lunch), same variant: 2024-26 {fb[2]:+.3f}R t {fb[3]:.2f} (n {fb[0]})")
