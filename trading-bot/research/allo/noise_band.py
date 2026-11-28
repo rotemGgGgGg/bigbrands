@@ -34,7 +34,7 @@ def days():
     return out
 
 
-def run(D, model):
+def run(D, model, cost=COST, side=0):
     res = []
     for i in range(N + 1, len(D)):
         d, o, h, l, c, v = D[i]; op = o[0]; pc = D[i - 1][4][-1]
@@ -48,16 +48,16 @@ def run(D, model):
             if pos:                                             # stop check at the checkpoint
                 if model == "paper": stop = max(up[t - 1], vw[t - 1]) if pos == 1 else min(lo[t - 1], vw[t - 1])
                 if (pos == 1 and px <= stop) or (pos == -1 and px >= stop):
-                    pnl += pos * (px - entry) - COST; pos = 0
+                    pnl += pos * (px - entry) - cost; pos = 0
             if not pos and t <= EXIT - 15:
-                if px > up[t - 1]: pos, entry = 1, px
-                elif px < lo[t - 1]: pos, entry = -1, px
+                if px > up[t - 1] and side >= 0: pos, entry = 1, px
+                elif px < lo[t - 1] and side <= 0: pos, entry = -1, px
                 if pos:
                     trades += 1
                     if model == "allo": stop = entry - 0.25 * dev[t - 1] if pos == 1 else entry + 1.5 * dev[t - 1]
-        if pos: pnl += pos * (c[EXIT - 1] - entry) - COST
-        res.append((d, pnl, trades))
-    return pd.DataFrame(res, columns=["d", "pts", "n"]).set_index("d")
+        if pos: pnl += pos * (c[EXIT - 1] - entry) - cost
+        res.append((d, pnl, trades, op))
+    return pd.DataFrame(res, columns=["d", "pts", "n", "open"]).set_index("d")
 
 
 def report(r, name):
@@ -71,7 +71,22 @@ def report(r, name):
     print(" by year ($ per NQ): " + "  ".join(f"{y}:{r[r.index.year == y].pts.sum() * PT / 1000:+.0f}k" for y in sorted(set(r.index.year))))
 
 
+def robust(D, model):
+    print(f"\nROBUSTNESS - {model}")
+    for name, kw in (("cost 1 pt", {}), ("cost 2 pt", {"cost": 2.0}), ("cost 3 pt", {"cost": 3.0}),
+                     ("longs only", {"side": 1}), ("shorts only", {"side": -1})):
+        r = run(D, model, **kw); pct = r.pts / r.open * 100                # daily return in % of NQ (1 contract, unlevered)
+        eq = (r.pts * PT).cumsum(); dd = (eq - eq.cummax()).min()
+        post = r[r.index >= "2024-06-01"]; pp = post.pts / post.open
+        line = f"  {name:12} %/day {pct.mean():+.4f}  Sharpe {pct.mean() / pct.std() * np.sqrt(252):5.2f}  t {pct.mean() / pct.std() * np.sqrt(len(pct)):5.2f}"
+        line += f"  maxDD ${dd / 1000:6.1f}k  | after publication (Jun 2024+): Sharpe {pp.mean() / pp.std() * np.sqrt(252):5.2f}, {len(post)} days"
+        print(line)
+    r = run(D, model); pct = r.pts / r.open * 100
+    print("  by year, % of NQ per year: " + "  ".join(f"{y}:{pct[pct.index.year == y].sum():+.1f}%" for y in sorted(set(r.index.year))))
+
+
 if __name__ == "__main__":
     D = days(); print(f"{len(D)} RTH days {D[0][0].date()} .. {D[-1][0].date()}", flush=True)
     report(run(D, "paper"), "PAPER rules (trailing stop max(band, VWAP))")
     report(run(D, "allo"), "ALLO settings (fixed stop 0.25 long / 1.5 short x band deviation)")
+    robust(D, "paper"); robust(D, "allo")
