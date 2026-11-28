@@ -2,7 +2,7 @@
 
 Every idea changes one thing (add / remove / tighten). For each idea:
   entries are found three ways on the same days: REAL (lunch 12:00-12:45 bias), FAKE bias (14:00-14:45), MOVED zones
-  (every zone shifted 150-600 pt at random per day). Exits: the same 16 cells, stop {5, 8, 12, 20} pt x R:R {2, 3, 5, 8},
+  (every zone shifted 150-600 pt at random per day). Exits: the same 16 cells, stop {5, 8, 12, 20} pt x R:R {2, 3, 5, 8} (fill minute checked for the stop),
   flat 15:55, 1 pt cost. Each entry is its own trade (t is computed on DAILY sums, so same-day trades cannot inflate it).
   Choose the cell on 2020-23 (REAL, >= 150 trades), judge on 2024-26.
 ALIVE = chosen cell 2024-26 daily t >= 3.0 AND real > both controls in that cell AND real beats both controls in both
@@ -76,11 +76,17 @@ def entries(S, i, P, fake=False, off=0.0):
     return out[:1] if P["first"] else out
 
 
-def exits(s, m, d, e):
-    """R for every (stop, R:R) cell; stop first inside a minute; flat 15:55."""
+def exits(s, m, d, e, limit=True):
+    """R for every (stop, R:R) cell; stop first inside a minute; flat 15:55.
+    limit=True: the fill minute itself is checked for the stop (a limit filled in a minute that also ran through the stop
+    is a loss) - without this, tight stops looked far better than they are."""
     h, l, c = s["h"], s["l"], s["c"]; seg_h, seg_l = h[m + 1:T_END], l[m + 1:T_END]; res = {}
     for st in STOPS:
-        sp = e - d * st; ks = first(seg_l <= sp) if d == 1 else first(seg_h >= sp)
+        sp = e - d * st
+        if limit and ((d == 1 and l[m] <= sp) or (d == -1 and h[m] >= sp)):
+            for rr in RRS: res[(st, rr)] = -1.0 - COST / st
+            continue
+        ks = first(seg_l <= sp) if d == 1 else first(seg_h >= sp)
         for rr in RRS:
             tp = e + d * rr * st; kt = first(seg_h >= tp) if d == 1 else first(seg_l <= tp)
             if ks is not None and (kt is None or ks <= kt): r = -1.0
@@ -95,7 +101,7 @@ def run(S, idx, P, fake=False, shift=None):
     for i in idx:
         s = S[i]
         for m, d, e in entries(S, i, P, fake, shift[i] if shift else 0.0):
-            rows.append((s["d"], exits(s, m, d, e)))
+            rows.append((s["d"], exits(s, m, d, e, limit=P["trig"] != "reject")))
     return rows
 
 
