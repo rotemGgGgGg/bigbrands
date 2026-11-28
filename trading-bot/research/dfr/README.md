@@ -34,3 +34,17 @@ Strict fills (2 ticks through), 1 pt cost, flat 15:45, t on daily sums:
 Max drawdown 68-157 R, longest losing streak 14-33. NY AM ext by year: 2020 +353R, 2021 -5, 2022 +436, 2023 -137,
 2024 +23, 2025 +108, 2026 +168. Zones (blue/ladder/DFR) add nothing on top.
 Next: the same rules, unchanged, on ES / YM / RTY 2020-2026 (never looked at) - EDGE_SYMBOL=ES python dfr/ote_live.py.
+
+## 369 Bias x AVP zones - the user's chain (bias_zones.py --chain, NQ 2020-2026) - FAILS
+Rules from the user's 2026-01-02 trade: match = bias line within 15 pt of an AVP zone (zones shown like the indicator,
+N = weekday-based sessions), entry on the zone touch, flip at the next unused opposite match, every zone and every bias
+line used once a day, ambiguous zones (near a long AND a short bias) ignored. 2026-01-02 reproduces (short +3s, long,
+short at "here").
+| stop | no-match exit | 2020-23 pts/trade t(d) | 2024-26 pts/trade t(d) |
+|---|---|---|---|
+| none | 15:55 | -7.41 -2.31 (60% win) | -7.87 -1.40 (63% win) |
+| zone | blue | -1.43 -1.23 | +0.86 0.38 |
+| bias line | blue | -1.45 -1.11 | -0.34 -0.14 |
+| 20 pt | blue | -1.37 -1.19 | +1.55 0.90 |
+Controls: fake bias (14:00-14:45) -2.30 pt/trade; zones moved 150-600 pt p = 0.29. Years: 2020 +372, 2021 -395,
+2022 -1290, 2023 -481, 2024 -166, 2025 -183, 2026 +42 points. Without a stop it wins 60% but the losers run.
