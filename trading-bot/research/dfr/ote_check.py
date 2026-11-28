@@ -3,7 +3,8 @@
   fill  : touch (as in ote_zones) / price must trade 1 tick or 2 ticks THROUGH the 0.705 limit (realistic queue)
   cost  : 0 pt (gross edge) / 1 pt
   per day : every touch / only the first OTE trade of the day (removes correlated trades)
-Reported for ote_B (target the leg extreme) and ote_ext (target +0.27), 2011-19 vs 2020-26, plus year by year.
+Reported for ote_B (target the leg extreme) and ote_ext (target +0.27). Only 2020-2026 is used (NQ above 7,000, so a
+1 pt cost is realistic): choose on 2020-23, judge on 2024-26, and the full 2020-26 for reference. Plus year by year.
 
     python dfr/ote_check.py      (~10 minutes)
 """
@@ -57,16 +58,18 @@ def st(x):
 
 
 if __name__ == "__main__":
-    S = load(); print(f"{len(S)} sessions", flush=True)
-    print("\n fill        cost  per day | target  | 2011-19: n   avgR     t  | 2020-26: n   avgR     t")
+    S = [s for s in load() if s["d"].year >= 2020]; print(f"{len(S)} sessions {S[0]['d'].date()} .. {S[-1]['d'].date()}", flush=True)
+    print("\n fill        cost  per day | target  | 2020-23 (choose): n  avgR     t | 2024-26 (judge): n  avgR     t | 2020-26: n   avgR     t")
     keep = None
     for fill in (0, 1, 2):
         for cost in (0.0, 1.0):
             for first in (False, True):
                 T = [(s["d"].year, k, r) for s in S for k, r in ote_trades(s, fill, cost, first)]
                 for k, name in ((0, "B"), (1, "ext")):
-                    a = st([r for y, kk, r in T if y <= 2019 and kk == k]); b = st([r for y, kk, r in T if y >= 2020 and kk == k])
-                    print(f" {['touch', '1 tick', '2 ticks'][fill]:8}  {cost:4.0f}  {'first' if first else 'all  '}   | {name:6}  | {a[0]:6d} {a[1]:+.3f} {a[2]:6.2f} | {b[0]:6d} {b[1]:+.3f} {b[2]:6.2f}", flush=True)
+                    a = st([r for y, kk, r in T if y <= 2023 and kk == k]); b = st([r for y, kk, r in T if y >= 2024 and kk == k])
+                    f = st([r for y, kk, r in T if kk == k])
+                    print(f" {['touch', '1 tick', '2 ticks'][fill]:8}  {cost:4.0f}  {'first' if first else 'all  '}   | {name:6}  |"
+                          f"       {a[0]:6d} {a[1]:+.3f} {a[2]:6.2f} |      {b[0]:6d} {b[1]:+.3f} {b[2]:6.2f} | {f[0]:6d} {f[1]:+.3f} {f[2]:6.2f}", flush=True)
                 if fill == 2 and cost == 1.0 and first: keep = T
     print("\nYEAR BY YEAR - strictest version (2 ticks through, 1 pt cost, first trade of the day), target ext, avg R:")
     print("  " + "  ".join(f"{y}:{np.mean([r for yy, k, r in keep if yy == y and k == 1]):+.2f}" for y in sorted({y for y, _, _ in keep})))
