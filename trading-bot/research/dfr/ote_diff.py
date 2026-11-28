@@ -5,6 +5,8 @@ is put in one of three groups, matched by (day, entry minute, direction, A, B):
   BOTH      - found by the old and the new scan (must have identical results)
   OLD ONLY  - removed by the audit (expected: legs whose A and B are in the same minute)
   NEW ONLY  - added by the audit (expected: a fill in a bar that also passed A)
+The new scan includes rule 6 (a limit only rests on the right side of the market), so trades whose entry price was already
+crossed when the leg became known are in OLD ONLY too.
 If n x avgR of the three groups adds up to the old and the new totals, the change is fully explained.
 
     python dfr/ote_diff.py
@@ -69,7 +71,9 @@ if __name__ == "__main__":
                 r1, r2 = R(s, e), R(s, nm[kk]); mismatch += abs(r1 - r2) > 1e-9; groups["BOTH"].append((s["d"].year, r1))
             else:
                 groups["OLD ONLY"].append((s["d"].year, R(s, e)))
-                w = "A and B in the same minute" if e["jA"] == e["jB"] else "other (leg history changed)"; why_old[w] = why_old.get(w, 0) + 1
+                pc = s["c"][e["j"] - 1]; through = (e["d"] == 1 and pc <= e["e"]) or (e["d"] == -1 and pc >= e["e"])
+                w = "A and B in the same minute" if e["jA"] == e["jB"] else ("price already through the entry (rule 6)" if through else "other (leg history changed)")
+                why_old[w] = why_old.get(w, 0) + 1
         for kk, e in nm.items():
             if kk not in om:
                 groups["NEW ONLY"].append((s["d"].year, R(s, e)))
@@ -85,5 +89,5 @@ if __name__ == "__main__":
     print(f" trades in BOTH with different results: {mismatch} (must be 0)")
     ob, nb = sum(r for _, r in old_tot), sum(r for _, r in new_tot)
     both = sum(r for _, r in groups["BOTH"]); oo = sum(r for _, r in groups["OLD ONLY"]); nn = sum(r for _, r in groups["NEW ONLY"])
-    print(f" check: OLD total {ob:+.1f} = BOTH {both:+.1f} + OLD ONLY {oo:+.1f} -> {'OK' if abs(ob - both - oo) < 1e-6 else 'MISMATCH'}")
-    print(f"        NEW total {nb:+.1f} = BOTH {both:+.1f} + NEW ONLY {nn:+.1f} -> {'OK' if abs(nb - both - nn) < 1e-6 else 'MISMATCH'}")
+    print(f" check: OLD total {ob:+.1f} = BOTH {both:+.1f} + OLD ONLY {oo:+.1f}   (difference {ob - both - oo:+.4f}, must be ~0)")
+    print(f"        NEW total {nb:+.1f} = BOTH {both:+.1f} + NEW ONLY {nn:+.1f}   (difference {nb - both - nn:+.4f}, must be ~0)")

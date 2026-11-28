@@ -72,3 +72,12 @@ Two backtest errors found in every OTE script, both in OTE's favour:
 All OTE scripts now use ote_core.py (scan / exit_trade / base_trade / one_at_a_time); test_ote_core.py checks 21 hand-made
 cases (fills, same-bar stop, no target in the fill minute, stop before target, windows, shorts, one leg once, one position
 at a time, leg threshold). ote_mega and ote_spike_check give identical trades (cross-check).
+
+## 2026-11-29 (2): where the OTE edge came from (ote_diff.py, user's run)
+Old scan +0.109 / +0.107 R -> new scan -0.156 / -0.049 R. Trade by trade:
+- 1,970 trades removed: legs whose A and B were in the same minute. They averaged +0.69R / +0.61R (+1,324R in total) -
+  a look-ahead artefact (the order of high and low inside one bar is unknown). This was most of the "edge".
+- 4,217 trades added: the fill bar also passed A. They average -1.07R.
+- 22,163 trades in both: +0.048R (2020-23) / +0.077R (2024-26).
+Rule 6 added (a limit only rests on the right side of the market) because part of the added trades had their entry
+already crossed when the leg became known. Pre-set verdict: OTE lives only if positive with daily t >= 3 in both periods.

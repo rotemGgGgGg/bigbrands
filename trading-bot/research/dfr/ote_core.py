@@ -11,6 +11,8 @@ Rules that keep the backtest honest (each one fixed a real bug found on 2026-11-
   4. Inside any later minute the stop is checked before the target.
   5. A leg is only used once; it dies when price passes A, or when its extreme is passed while the zigzag points the
      other way.
+  6. A limit only exists on the right side of the market: a long limit needs the previous minute's close ABOVE the entry
+     (a short: below). If price is already through the entry when the leg is known, there is no resting order - no trade.
 Session minutes: 0 = 18:00 NY, 930 = 09:30, 1305 = 15:45.
 """
 import numpy as np
@@ -20,7 +22,7 @@ TH_PCT, TICK, T0 = 0.0025, 0.25, 360
 
 def scan(s, level=0.705, thru=2, w0=930, w1=1305, eod=1305, tick=TICK):
     """All OTE fills of one session with entry minute in [w0, w1). Returns dicts: j, d, A, B, jA, jB, size, th, e."""
-    h, l = s["h"], s["l"]; th = TH_PCT * s["C"]; out = []
+    h, l, c = s["h"], s["l"], s["c"]; th = TH_PCT * s["C"]; out = []
     state, piv, pivT = 0, None, None
     hi, lo, hiT, loT = h[T0], l[T0], T0, T0
     legs = {1: None, -1: None}                                       # d -> [A, B, used, jA, jB]
@@ -35,7 +37,8 @@ def scan(s, level=0.705, thru=2, w0=930, w1=1305, eod=1305, tick=TICK):
             fill = (l[j] <= e - thru * tick) if d == 1 else (h[j] >= e + thru * tick)
             if fill:                                                 # rule 2: a fill first, the stop check decides later
                 g[2] = True
-                if w0 <= j < w1: out.append(dict(j=j, d=d, A=A, B=B, jA=jA, jB=jB, size=size, th=th, e=e))
+                resting = (c[j - 1] > e) if d == 1 else (c[j - 1] < e)   # rule 6
+                if resting and w0 <= j < w1: out.append(dict(j=j, d=d, A=A, B=B, jA=jA, jB=jB, size=size, th=th, e=e))
             elif (d == 1 and l[j] < A) or (d == -1 and h[j] > A):
                 g[2] = True                                          # passed the origin without a fill: leg dead
         if state == 1:

@@ -70,5 +70,12 @@ results.append(check("11 one at a time keeps j 5 and 11", [r["j"] for r in K.one
 # 12. leg below the threshold is ignored (20 pt < 25 pt)
 s = session({940: (10015, 10000, 10015), 941: (10020, 10015, 10020), 942: (10020, 10005, 10006)})
 results.append(check("12 leg smaller than 0.25% ignored", len(K.scan(s)), 0))
+# 13. rule 6: the minute that makes B closes already below the entry -> no resting limit, no trade
+s = session({940: (10030, 10000, 10030), 941: (10040, 10005, 10006), 942: (10010, 9999.8, 10001)})
+results.append(check("13 leg to 10040 closed through its entry -> no long on it", len([x for x in K.scan(s) if x["d"] == 1 and x["B"] == 10040]), 0))
+results.append(check("13b the older leg to 10030 was resting -> its fill counts", len([x for x in K.scan(s) if x["d"] == 1 and x["B"] == 10030]), 1))
+# 14. rule 6 mirror for a short
+s = session({940: (10000, 9970, 9970), 941: (9995, 9960, 9994), 942: (10000.2, 9990, 9999)})
+results.append(check("14 leg to 9960 closed through its entry -> no short on it", len([x for x in K.scan(s) if x["d"] == -1 and x["B"] == 9960]), 0))
 print(f"\n{sum(results)} of {len(results)} checks passed")
 raise SystemExit(0 if all(results) else 1)
