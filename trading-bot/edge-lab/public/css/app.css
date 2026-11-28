@@ -518,3 +518,17 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .card { transition: border-color .2s var(--ease); }
 .card:hover { border-color: var(--border-strong); }
 @media (max-width: 720px) { .usage-strip .u-reset { display: none; } .u-track { width: 40px; } .model-chip span { max-width: 70px; overflow: hidden; text-overflow: ellipsis; } }
+
+/* Theory Board */
+.th-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+.th-card[hidden] { display: none; }
+.th-chart { background: var(--bg-2); border: 1px solid var(--border-soft); border-radius: var(--r); padding: 6px; margin-bottom: 14px; }
+.th-idea { margin: 0 0 12px; color: var(--fg); line-height: 1.6; }
+.th-rules, .th-defs { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13px; line-height: 1.55; }
+.th-rules dt, .th-defs dt { color: var(--fg-2); font-weight: 500; white-space: nowrap; }
+.th-rules dd, .th-defs dd { margin: 0; color: var(--fg); }
+.th-list { margin: 0; padding-inline-start: 18px; line-height: 1.7; font-size: 13px; }
+.th-foot { display: flex; gap: 14px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 12px; }
+.th-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.chip { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--fg-2); font: inherit; font-size: 12px; cursor: pointer; }
+.chip.on { color: var(--fg); border-color: var(--border-strong); background: rgba(255, 255, 255, .05); }

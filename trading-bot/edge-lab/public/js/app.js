@@ -15,11 +15,14 @@ import history from "./views/history.js";
 import graveyard from "./views/graveyard.js";
 import settings from "./views/settings.js";
 import learn from "./views/learn.js";
+import theories from "./views/theories.js";
 
-const VIEWS = { welcome, research, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn };
+const LOCAL = document.documentElement.dataset.static !== "1";          // Theory Board is local only for now
+const VIEWS = { welcome, research, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn, ...(LOCAL ? { theories } : {}) };
 const NAV = [
   ["overview", "Overview", "overview"], ["strategies", "Strategies", "strategies"], ["experiments", "Experiments", "flask"],
   ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"], ["learn", "Learn", "book"],
+  ...(LOCAL ? [["theories", "Theory Board", "flask"]] : []),
 ];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
