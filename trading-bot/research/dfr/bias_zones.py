@@ -17,7 +17,8 @@ Variants (the user asked to try several): entry 2 (on the bias line / on the zon
 Max 3 legs a day, one position at a time, flat 15:55, 1 pt cost per leg, stops never closer than 8 pt. Only 2020-2026: choose on 2020-23, judge 2024-26.
 Controls for the chosen variant: FAKE BIAS (14:00-14:45 instead of the lunch) and zones moved 150-600 pt at random.
 
-    python dfr/bias_zones.py        (~5-10 minutes)
+    python dfr/bias_zones.py                    (~5-10 minutes, all variants)
+    python dfr/bias_zones.py --day 2026-01-02   (seconds: the chain of trades on one day, to check against the chart)
 """
 import itertools, numpy as np
 from dfr_zones import load, zones as day_zones
@@ -154,7 +155,7 @@ def stat(rows, a, b):
     return len(r), 100 * (r > 0).mean(), r.mean(), dv.mean() / dv.std(ddof=1) * np.sqrt(len(dv)), pt.mean()
 
 
-if __name__ == "__main__":
+def _main():
     S = load(); idx = [i for i, s in enumerate(S) if s["d"].year >= 2020 and i >= 6]
     print(f"{len(idx)} sessions {S[idx[0]]['d'].date()} .. {S[idx[-1]]['d'].date()}\n", flush=True)
     print(" entry stop      life   fallback | 2020-23 (choose): n  win%   avgR    t  pts/tr | 2024-26 (judge): n  win%   avgR    t  pts/tr")
@@ -200,3 +201,77 @@ if __name__ == "__main__":
             hi_, lo_ = s["h"][930:1315], s["l"][930:1315]
             print(f"  the day 09:30-15:55: high {hi_.max():.2f} at {(18 * 60 + 930 + int(hi_.argmax())) // 60 % 24:02d}:{(18 * 60 + 930 + int(hi_.argmax())) % 60:02d},"
                   f" low {lo_.min():.2f} at {(18 * 60 + 930 + int(lo_.argmin())) // 60 % 24:02d}:{(18 * 60 + 930 + int(lo_.argmin())) % 60:02d}, close {s['c'][1314]:.2f}")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# ONE-DAY CHAIN CHECK (user's rules as explained 2026-11-28, no stops yet):
+#   match = bias line inside a zone or within 15 pt; entry when price TOUCHES the matched zone (limit on its near edge);
+#   exit + flip at the next opposite match whose zone has not been used today; every zone is used once a day.
+#     python dfr/bias_zones.py --day 2026-01-02
+def zones_dated(S, i, N):
+    out = []
+    for p in S[max(0, i - N + 1):i + 1]:
+        Z = day_zones(p, 0.0); tag = str(p["d"].date())
+        for name, lst in Z.items():
+            for k, (lo, hi) in enumerate(lst):
+                if name == "blue": lab, col = "blue", "blue"
+                else:
+                    sgn = "+" if (lo + hi) / 2 > p["M"] else "-"; lab, col = f"{sgn}{name[1]}s", ("red" if sgn == "+" else "green")
+                out.append(dict(lo=lo, hi=hi, col=col, lab=lab, day=tag))
+    return out
+
+
+def chain(S, i):
+    s = S[i]; N = s["d"].weekday() + 2
+    lo_b, hi_b = bias_levels(S, i, N); Z = zones_dated(S, i, N)
+    def near(b, z): return z["lo"] - NEAR <= b <= z["hi"] + NEAR
+    L = [dict(z, b=b, d=1) for z in Z for b in lo_b if near(b, z)]          # long matches (bias long + zone)
+    Sh = [dict(z, b=b, d=-1) for z in Z for b in hi_b if near(b, z)]        # short matches
+    h, l, c = s["h"].astype(float), s["l"].astype(float), s["c"].astype(float)
+    hm = lambda j: f"{(18 * 60 + j) // 60 % 24:02d}:{(18 * 60 + j) % 60:02d}"
+    used = set(); key = lambda z: (z["day"], z["lab"])
+    p0 = c[T_ON - 1]
+    print(f"{s['d'].date()} N={N}  price 09:25 {p0:.2f}   (TradingView MNQ1! back-adjusted prices differ by a constant)")
+    print(f"  today's AVP: blue {s['C']:.2f}  S {s['Sx']:.2f}  " + "  ".join(f"{k:+d}s {s['M'] + k * s['Sx']:.2f}" for k in (3, 2, 1, -1, -2, -3)))
+    for nm, M in (("LONG matches ", L), ("SHORT matches", Sh)):
+        print(f"  {nm}: " + "; ".join(f"bias {m['b']:.2f} ~ {m['col']} {m['lab']} {m['day']} [{m['lo']:.2f}-{m['hi']:.2f}]" for m in sorted(M, key=lambda m: -m["b"])))
+    pos = None; m0 = T_ON; total = 0.0
+    for _ in range(8):
+        # candidate orders: nearest unused long zone below price (limit at zone top), nearest unused short zone above (zone bottom)
+        px = c[m0 - 1] if pos is None else pos["e"]
+        if pos is None:
+            cl = [z for z in L if key(z) not in used and z["hi"] < px]; cs = [z for z in Sh if key(z) not in used and z["lo"] > px]
+            ol = max(cl, key=lambda z: z["hi"]) if cl else None; os_ = min(cs, key=lambda z: z["lo"]) if cs else None
+            fl = first(l[m0:T_END] <= ol["hi"]) if ol else None; fs = first(h[m0:T_END] >= os_["lo"]) if os_ else None
+            if fl is None and fs is None: print("  no more fills"); break
+            if fs is None or (fl is not None and fl < fs): z, e, m = ol, ol["hi"], m0 + fl
+            else: z, e, m = os_, os_["lo"], m0 + fs
+            used.add(key(z)); pos = dict(d=z["d"], e=e, m=m, z=z)
+            print(f"  {hm(m)}  {'LONG ' if z['d'] == 1 else 'SHORT'} {e:.2f}  zone {z['col']} {z['lab']} of {z['day']}  (bias {z['b']:.2f}, {abs(z['b'] - (z['lo'] + z['hi']) / 2):.1f} pt from the zone centre)")
+        d, e, m = pos["d"], pos["e"], pos["m"]
+        opp = [z for z in (Sh if d == 1 else L) if key(z) not in used and ((z["lo"] - e) if d == 1 else (e - z["hi"])) > 0]
+        if not opp:
+            r = (c[T_END - 1] - e) * d; total += r
+            print(f"  15:55  exit {c[T_END - 1]:.2f}  ({r:+.2f} pt) - no opposite match left"); break
+        z = min(opp, key=lambda z: z["lo"]) if d == 1 else max(opp, key=lambda z: z["hi"])
+        t = z["lo"] if d == 1 else z["hi"]
+        k = first(h[m + 1:T_END] >= t) if d == 1 else first(l[m + 1:T_END] <= t)
+        if k is None:
+            r = (c[T_END - 1] - e) * d; total += r
+            print(f"  15:55  exit {c[T_END - 1]:.2f}  ({r:+.2f} pt) - target {t:.2f} not reached"); break
+        r = (t - e) * d; total += r; m2 = m + 1 + k; used.add(key(z))
+        print(f"  {hm(m2)}  exit {t:.2f} ({r:+.2f} pt) and FLIP {'SHORT' if d == 1 else 'LONG '} {t:.2f}  zone {z['col']} {z['lab']} of {z['day']} (bias {z['b']:.2f})")
+        pos = dict(d=-d, e=t, m=m2, z=z)
+    hi_, lo_ = h[930:T_END], l[930:T_END]
+    print(f"  total {total:+.2f} pt   | day 09:30-15:55 high {hi_.max():.2f} at {hm(930 + int(hi_.argmax()))}, low {lo_.min():.2f} at {hm(930 + int(lo_.argmin()))}")
+
+
+if __name__ == "__main__":
+    import sys
+    if "--day" in sys.argv:
+        day = sys.argv[sys.argv.index("--day") + 1]; S = load()
+        hits = [i for i, x in enumerate(S) if str(x["d"].date()) == day]
+        if not hits: sys.exit(f"{day} not in the data")
+        chain(S, hits[0])
+    else:
+        _main()
