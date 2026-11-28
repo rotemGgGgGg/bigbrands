@@ -532,3 +532,4 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .th-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .chip { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--fg-2); font: inherit; font-size: 12px; cursor: pointer; }
 .chip.on { color: var(--fg); border-color: var(--border-strong); background: rgba(255, 255, 255, .05); }
+.pill.th-blue { color: #8fb0ff; border-color: rgba(90, 140, 255, .35); }
