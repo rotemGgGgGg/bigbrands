@@ -9,3 +9,4 @@ _BACKUP_site_pre-redesign_2026-06-01/
 .env*
 !.env.example
 trading-bot/research/allo/theories_results.json
+trading-bot/edge-lab/public/js/theories/ote_examples.js

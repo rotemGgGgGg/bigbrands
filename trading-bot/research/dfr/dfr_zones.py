@@ -23,19 +23,19 @@ A0, A1, T0, T1 = 180, 360, 360, 1305           # session minutes (18:00 = 0): As
 def load():
     z = np.load(DATA + f"databento/{SYMBOL}.npz")
     t = pd.to_datetime(z["t"] * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None)
-    df = pd.DataFrame({k: z[k] for k in "hlcv"}, index=t)
+    df = pd.DataFrame({k: z[k] for k in "ohlcv"}, index=t)
     df["sess"] = (df.index + pd.Timedelta(hours=6)).normalize()
     S, prev, hist = [], None, []
     for d, g in df.groupby("sess"):
         if len(g) < 600 or d.weekday() >= 5: continue
         r = g.reindex(pd.date_range(d - pd.Timedelta(hours=6), periods=1380, freq="1min"))
         r["c"] = r.c.ffill().bfill()
-        for k in "hl": r[k] = r[k].fillna(r.c)
-        h, l, c, v = (r[k].values.astype(float) for k in "hlcv"); v = np.nan_to_num(v)
+        for k in "ohl": r[k] = r[k].fillna(r.c)
+        o, h, l, c, v = (r[k].values.astype(float) for k in "ohlcv"); v = np.nan_to_num(v)
         tp = (h + l + c) / 3; vv = v[:1320]
         vw = (tp[:1320] * vv).sum() / max(vv.sum(), 1); sg = np.sqrt((vv * (tp[:1320] - vw) ** 2).sum() / max(vv.sum(), 1))
         if prev is not None and len(hist) >= 3:
-            S.append(dict(d=d, h=h.astype(np.float32), l=l.astype(np.float32), c=c.astype(np.float32),
+            S.append(dict(d=d, o=o.astype(np.float32), h=h.astype(np.float32), l=l.astype(np.float32), c=c.astype(np.float32),
                           C=prev[0], M=prev[1], Sx=1.10 * np.mean(hist[-3:])))
         prev = (g.c.iloc[-1], vw); hist.append(sg)
     return S
