@@ -41,39 +41,35 @@ def gamma(S, K, T, iv):
     return np.exp(-0.5 * d1 ** 2) / np.sqrt(2 * np.pi) / (S * iv * np.sqrt(T))
 
 
-def levels(day):
+def levels(day, iv=IV):
     df = oi_for(day); S = nq_prev_close(day) / RATIO; d = pd.Timestamp(day)
     exp = pd.to_datetime(df.exp.astype(str)); df = df[exp >= d].copy(); exp = pd.to_datetime(df.exp.astype(str))
-    df["T"] = ((exp - d).dt.days + 6.5 / 24) / 365                           # to the close of the expiry day
+    df["dte"] = (exp - d).dt.days; df["T"] = (df.dte + 6.5 / 24) / 365
     near = df[(df.strike > S * 0.95) & (df.strike < S * 1.05)]
     def gex(spot, sub):
-        g = gamma(spot, sub.strike.values, sub["T"].values, IV) * sub.oi.values * 100 * spot ** 2 * 0.01
-        return g * sub.cp.values
-    out = {"spot QQQ": S, "spot NQ": S * RATIO}
-    for tag, sub in (("", near), (" 0DTE", near[near.exp == int(day.replace("-", ""))])):
+        return gamma(spot, sub.strike.values, sub["T"].values, iv) * sub.oi.values * 100 * spot ** 2 * 0.01 * sub.cp.values
+    res = {}
+    for tag, mx in (("0DTE", 0), ("<=1d", 1), ("<=3d", 3), ("<=7d", 7), ("<=30d", 30), ("all", 9999)):
+        sub = near[near.dte <= mx]
         if not len(sub): continue
-        g = gex(S, sub); sub = sub.assign(g=g)
-        c = sub[sub.cp == 1].groupby("strike").g.sum(); p = sub[sub.cp == -1].groupby("strike").g.sum()
-        out["Call Wall" + tag] = c.idxmax(); out["Put Wall" + tag] = p.idxmin()
-        grid = np.linspace(S * 0.97, S * 1.03, 241); tot = np.array([gex(x, sub).sum() for x in grid])
-        sgn = np.where(np.diff(np.sign(tot)) != 0)[0]
-        if len(sgn): out["Gamma Flip" + tag] = grid[sgn[np.argmin(abs(grid[sgn] - S))]]
-    conc = near.groupby("strike").oi.sum(); top = conc[(conc.index > S * 0.985) & (conc.index < S * 1.015)].sort_values(ascending=False)
-    q = top.rank(pct=True)
-    heavy = {k: ("[+++]" if q[k] > 0.9 else "[++]" if q[k] > 0.75 else "[+]") for k in top.index[:12]}
-    return out, heavy
+        g = sub.assign(g=gex(S, sub))
+        c = g[g.cp == 1].groupby("strike").g.sum(); p = g[g.cp == -1].groupby("strike").g.sum()
+        grid = np.linspace(S * 0.97, S * 1.03, 361); tot = np.array([gex(x, sub).sum() for x in grid])
+        sg = np.where(np.diff(np.sign(tot)) != 0)[0]
+        flips = sorted(grid[sg], key=lambda x: abs(x - S))[:2]
+        oi = sub.groupby("strike").oi.sum(); top = oi[(oi.index > S * 0.98) & (oi.index < S * 1.02)].sort_values(ascending=False)[:8]
+        res[tag] = dict(call=c.idxmax(), put=p.idxmin(), flips=flips, top=list(top.index))
+    return S, res
 
 
 if __name__ == "__main__":
     day = sys.argv[1] if len(sys.argv) > 1 else "2026-10-29"
-    out, heavy = levels(day)
-    print(f"{day}  QQQ spot ~{out['spot QQQ']:.2f}  (NQ {out['spot NQ']:.0f}, ratio {RATIO}, IV {IV})")
-    print("\nour levels (QQQ -> NQ):")
-    for k, v in out.items():
-        if k.startswith("spot"): continue
-        print(f"  {k:16} QQQ {v:8.2f}  -> NQ {v * RATIO:9.0f}")
-    print("\nheaviest strikes near spot (open interest, all expiries):")
-    for k, tag in sorted(heavy.items(), reverse=True): print(f"  QQQ {k:7.1f} {tag:6} -> NQ {k * RATIO:9.0f}")
+    for iv in (0.18, 0.22, 0.28):
+        S, res = levels(day, iv)
+        print(f"\n{day}  IV {iv}  QQQ spot ~{S:.2f} (NQ {S * RATIO:.0f}); all prices below in NQ points")
+        for tag, r in res.items():
+            print(f"  {tag:6} call wall {r['call'] * RATIO:7.0f}  put wall {r['put'] * RATIO:7.0f}  gamma flip "
+                  + " / ".join(f"{f * RATIO:.0f}" for f in r["flips"]))
+            if iv == 0.22: print(f"         top OI strikes (QQQ): " + ", ".join(f"{k:g}" for k in r["top"]))
     if day in ALLO:
-        print("\nallo's chart (NQ):")
-        for k, v in ALLO[day].items(): print(f"  {k:20} {v}")
+        print("\nallo's chart (NQ):  " + ",  ".join(f"{k} {v}" for k, v in ALLO[day].items()))
