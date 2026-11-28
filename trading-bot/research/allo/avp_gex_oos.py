@@ -20,7 +20,7 @@ def breakouts(s, lo, hi, a, b):
     return out
 
 
-def run(s, zone_sigs):
+def run(s, zone_sigs, targets=None):
     """zone_sigs: list of signal lists (one per zone). One position at a time, one trade per zone."""
     cands = sorted((x + (zi,)) for zi, sigs in enumerate(zone_sigs) for x in sigs)
     used = set(); free = 0; out = []; end = bt.WIN["RTH"][1]
@@ -28,10 +28,14 @@ def run(s, zone_sigs):
         if i < free or zi in used: continue
         R = abs(e - st)
         if R <= 0: continue
-        tp = e + d * T * R; res = None
+        if targets is None: TT = T
+        else:
+            far = [abs(x - e) / R for x in targets if (x - e) * d >= 2 * R]
+            TT = min(far) if far else 4.0
+        tp = e + d * TT * R; res = None
         for j in range((i + 1) * 5, end):
             if (d == -1 and s["h1"][j] >= st) or (d == 1 and s["l1"][j] <= st): res = -1.0; break
-            if (d == -1 and s["l1"][j] <= tp) or (d == 1 and s["h1"][j] >= tp): res = T; break
+            if (d == -1 and s["l1"][j] <= tp) or (d == 1 and s["h1"][j] >= tp): res = TT; break
         if res is None: j = end - 1; res = d * (s["c1"][j] - e) / R
         out.append(res - COST / R); used.add(zi); free = j // 5 + 1
     return out
@@ -84,3 +88,19 @@ if __name__ == "__main__":
     p = (np.sum(pl >= m) + 1) / (len(pl) + 1)
     print(f"H2 gamma regime on blue zone : trades {n:4d}  avg {m:+.3f}R  t {t:5.2f}  | shuffled mean {np.nanmean(pl):+.3f}R  p = {p:.3f}"
           f"  -> {'PASS' if m > 0 and p < 0.05 else 'fail'}   (positive-gamma days {sum(lab)}/{len(lab)})")
+
+    # H3
+    def h3(shift_fn):
+        r = []
+        for s in S:
+            off = shift_fn(); blue = s["closes"][0]; L = lv[s["d"]]
+            if not any(abs(x - blue) <= 60 for x in L): continue
+            lo, hi = blue + off - H, blue + off + H
+            tg = [x + off for x in L] + [round((blue + off) / 100 + k) * 100 for k in range(-15, 16)]
+            r += run(s, [bt.signals(s, lo, hi, a, b)], targets=tg)
+        return r
+    real = h3(lambda: 0.0); n, m, t = stat(real)
+    pl = np.array([np.mean(x) if (x := h3(lambda: rng.choice([-1, 1]) * rng.uniform(150, 600))) else np.nan for _ in range(200)])
+    p = (np.sum(pl >= m) + 1) / (np.sum(~np.isnan(pl)) + 1)
+    print(f"H3 allo style (confluence)   : trades {n:4d}  avg {m:+.3f}R  t {t:5.2f}  | placebo mean {np.nanmean(pl):+.3f}R  p = {p:.3f}"
+          f"  -> {'PASS' if m > 0 and p < 0.05 else 'fail'}")

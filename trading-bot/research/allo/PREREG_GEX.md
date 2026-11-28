@@ -20,3 +20,9 @@ blue-zone FADE (the AVP counter-close); if BELOW (negative gamma) take the blue-
 
 Both fail -> option levels + AVP are closed. One passes -> it earns a longer test (2025 data) before any trading.
 No parameter is changed after seeing May-Jul.
+
+H3 - allo's posted style (added Nov 28 2026, still BEFORE the May-Jul download; read off his screenshots #71-#80):
+blue zone that has an option level (put wall / call wall / gamma flip, <=7d) within 60 pt of its centre -> blue-zone
+FADE (AVP counter-close), stop = far edge + 2 ticks, target = the nearest option level or round 100-pt number beyond
+the entry that is at least 2R away (if none within the day's reach, 4R); flat 16:00.
+  Pass: mean R > 0 and placebo p < 0.05 (blue zone and its levels shifted together by +/-150..600 pt, 200 runs).
