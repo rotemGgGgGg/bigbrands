@@ -34,3 +34,9 @@ Part A - each level alone (avg R, t): every FADE loses in 2011-19 (t -2.7 to -4.
 breakouts are flat to slightly positive: IV Walls break 2020-26 +0.042R t 1.39, Omega break +0.087R t 1.76 (placebo p 0.05),
 both ~0 in 2011-19.
 Reading: intraday NQ rewards momentum and punishes fading levels. Noise Band without filters stays the best candidate.
+
+## AVP as the base + each confirmation (avp_combos.py)
+AVP blue-zone fade alone: 2011-19 -0.096R (t -3.49), 2020-26 -0.089R (t -2.53). Every single confirmation stays negative
+in 2020-26 (best: IV Wall near the zone +0.004R, n 326). The "all kept" combination leaves 28 + 7 trades - too few to mean
+anything. Conclusion: AVP as an entry does not work, with or without allo's other indicators.
+Next: use his levels as TARGETS for Noise Band momentum entries (nb_levels.py).
