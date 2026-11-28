@@ -81,3 +81,6 @@ Old scan +0.109 / +0.107 R -> new scan -0.156 / -0.049 R. Trade by trade:
 - 22,163 trades in both: +0.048R (2020-23) / +0.077R (2024-26).
 Rule 6 added (a limit only rests on the right side of the market) because part of the added trades had their entry
 already crossed when the leg became known. Pre-set verdict: OTE lives only if positive with daily t >= 3 in both periods.
+Verdict after the audit (user's run, before rule 6): OTE -0.155R / -0.024R (NY 09:30-15:45, ext), every filter and the
+"no FVG" result gone. OTE is closed unless the rule-6 run is positive with daily t >= 3 in both periods (not expected:
+the trades in both scans averaged only +0.05R / +0.08R).

@@ -547,7 +547,7 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .tb-tag.sure { color: #8fb89a; border-color: rgba(143,184,154,.35); }
 .tb-tag.likely { color: var(--warm); border-color: rgba(224,164,88,.35); }
 .tb-tag.guess { color: var(--muted); }
-.tb-cand { border: 1px solid rgba(143,184,154,.28); border-radius: calc(var(--r-lg) + 4px); padding: 22px; margin: 8px 0 20px; background: radial-gradient(1200px 300px at 100% 0, rgba(143,184,154,.06), transparent 60%); }
+.tb-cand { border: 1px solid rgba(231,71,71,.28); border-radius: calc(var(--r-lg) + 4px); padding: 22px; margin: 8px 0 20px; background: radial-gradient(1200px 300px at 100% 0, rgba(143,184,154,.06), transparent 60%); }
 .tb-cand-head { margin-bottom: 16px; }
 .tb-cand-head h2 { font-size: 22px; font-weight: 500; margin: 10px 0 4px; letter-spacing: -.02em; }
 .tb-cand-head p { margin: 0; color: var(--fg-2); }

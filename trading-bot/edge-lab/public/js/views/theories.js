@@ -28,7 +28,8 @@ export default async function theories(main) {
       <div class="card-body"><ul class="tb-bl">${BOTTOM_LINE.map((b) => `<li>${tag(b.tag)}<span>${esc(b.text)}</span></li>`).join("")}</ul></div></section>
 
     <section class="tb-cand fade-in d2">
-      <div class="tb-cand-head"><span class="pill tb-pass">מועמד · עבר על NQ</span><h2>OTE בשעות ניו יורק</h2>
+      <div class="tb-cand-head"><span class="pill dead">נפסל אחרי בדיקת קוד</span><h2>OTE בשעות ניו יורק</h2>
+        <div class="tb-next" style="border-color:rgba(231,71,71,.35);margin:10px 0"><b>שימו לב</b><span>${esc(OTE.status)}</span></div>
         <p>כניסה בתיקון של 0.705 בתוך תנועה של לפחות 0.25%, בכיוון התנועה. ~30% הצלחה, מנצחת ≈ 3.3R.</p></div>
       <div class="tb-grid1">
         <div class="card"><div class="card-head"><span class="card-title">החוקים (נעולים)</span></div><div class="card-body">
