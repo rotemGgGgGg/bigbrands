@@ -10,7 +10,7 @@ Setup (rules as described):
              short limit at the BOTTOM of the nearest short-match zone above price.
   trade    = whichever fills first. Exit at the next opposite match (and FLIP into it, as on 2026-01-02).
              If there is no opposite match beyond the entry, the trade rides to a fallback exit.
-Variants (the user asked to try several): stop 4 x limit life 3 x fallback exit 5 = 60.
+Variants (the user asked to try several): entry 2 (on the bias line / on the zone edge) x stop 4 x limit life 3 x fallback 5 = 120.
   stop     : zone far edge + 2 ticks / 10 pt / 20 pt / target-based (1/3 of the distance to the planned exit)
   life     : until 10:30 / 12:00 / 15:55
   fallback : 15:55 close / next AVP zone of any colour / the 2nd next zone / 3R / 5R
@@ -59,12 +59,28 @@ def first(mask):
     return int(k[0]) if len(k) else None
 
 
-def run_day(s, L, Sh, Z, stop, life, fall):
+def orders(L, Sh, p0, entry):
+    """limit orders: entry='zone' -> on the matched zone's edge; entry='bias' -> on the bias line itself.
+    Each order is (price, far edge for the zone stop, colour); nearest to price first."""
+    if entry == "zone":
+        lng = sorted({(hi, lo, col) for lo, hi, col, b in L if hi < p0}, reverse=True)
+        sht = sorted({(lo, hi, col) for lo, hi, col, b in Sh if lo > p0})
+    else:
+        lb, sb = {}, {}
+        for lo, hi, col, b in L:
+            if b < p0: lb[b] = (min(lb[b][0], lo), lb[b][1] if lb[b][1] == "blue" else col) if b in lb else (lo, col)
+        for lo, hi, col, b in Sh:
+            if b > p0: sb[b] = (max(sb[b][0], hi), sb[b][1] if sb[b][1] == "blue" else col) if b in sb else (hi, col)
+        lng = sorted(((b, min(v[0], b), v[1]) for b, v in lb.items()), reverse=True)
+        sht = sorted((b, max(v[0], b), v[1]) for b, v in sb.items())
+    return lng, sht
+
+
+def run_day(s, L, Sh, Z, stop, life, fall, entry="bias", trace=None):
     """returns list of (R, colour, exit kind)"""
     h, l, c = s["h"].astype(float), s["l"].astype(float), s["c"].astype(float)
     p0 = c[T_ON - 1]
-    lng = sorted({(hi, lo, col) for lo, hi, col, b in L if hi < p0}, reverse=True)    # entry = zone top, nearest first
-    sht = sorted({(lo, hi, col) for lo, hi, col, b in Sh if lo > p0})                 # entry = zone bottom, nearest first
+    lng, sht = orders(L, Sh, p0, entry)
     edges = sorted({e for lo, hi, _ in Z for e in (lo, hi)})
     if not lng and not sht: return []
     m_end = LIFE[life]
@@ -95,11 +111,18 @@ def run_day(s, L, Sh, Z, stop, life, fall):
         seg_h, seg_l = h[m + 1:T_END], l[m + 1:T_END]
         ks = first(seg_l <= st) if d == 1 else first(seg_h >= st)
         kt = None if tgt is None else (first(seg_h >= tgt) if d == 1 else first(seg_l <= tgt))
+        hm = lambda j: f"{(18 * 60 + j) // 60 % 24:02d}:{(18 * 60 + j) % 60:02d}"
+        if trace is not None: trace.append(f"{hm(m)} {'LONG ' if d == 1 else 'SHORT'} at {e:.2f} ({col}) stop {st:.2f} target {'-' if tgt is None else f'{tgt:.2f}'}")
         if ks is not None and (kt is None or ks <= kt):
-            out.append((-1.0 - COST / R, col, kind)); return out
+            out.append((-1.0 - COST / R, col, kind))
+            if trace is not None: trace.append(f"{hm(m + 1 + ks)} stopped at {st:.2f} -> {-1 - COST / R:+.2f}R")
+            return out
         if kt is None:
-            out.append(((c[T_END - 1] - e) * d / R - COST / R, col, kind)); return out
+            out.append(((c[T_END - 1] - e) * d / R - COST / R, col, kind))
+            if trace is not None: trace.append(f"15:55 closed at {c[T_END - 1]:.2f} -> {out[-1][0]:+.2f}R")
+            return out
         out.append(((tgt - e) * d / R - COST / R, col, kind))
+        if trace is not None: trace.append(f"{hm(m + 1 + kt)} target {tgt:.2f} -> {out[-1][0]:+.2f}R")
         if kind != "opposite match": return out
         # flip into the opposite match (it is the next limit, filled at the same price)
         m = m + 1 + kt; d = -d
@@ -109,13 +132,13 @@ def run_day(s, L, Sh, Z, stop, life, fall):
     return out
 
 
-def run(S, idx, stop, life, fall, fake=False, offs=None):
+def run(S, idx, stop, life, fall, fake=False, offs=None, entry="bias"):
     rows = []
     for i in idx:
         s = S[i]; N = s["d"].weekday() + 2
         lo_b, hi_b = bias_levels(S, i, N, *((1200, 1245) if fake else (1080, 1125)))
         Z = zone_list(S, i, N, offs() if offs else 0.0)
-        for r, col, kind in run_day(s, matches(lo_b, Z), matches(hi_b, Z), Z, stop, life, fall):
+        for r, col, kind in run_day(s, matches(lo_b, Z), matches(hi_b, Z), Z, stop, life, fall, entry):
             rows.append((s["d"], r, col, kind))
     return rows
 
@@ -133,26 +156,26 @@ def stat(rows, a, b):
 if __name__ == "__main__":
     S = load(); idx = [i for i, s in enumerate(S) if s["d"].year >= 2020 and i >= 6]
     print(f"{len(idx)} sessions {S[idx[0]]['d'].date()} .. {S[idx[-1]]['d'].date()}\n", flush=True)
-    print(" stop      life   fallback | 2020-23 (choose): n  win%   avgR    t   sumR | 2024-26 (judge): n  win%   avgR    t   sumR")
+    print(" entry stop      life   fallback | 2020-23 (choose): n  win%   avgR    t   sumR | 2024-26 (judge): n  win%   avgR    t   sumR")
     res = []
-    for stop, life, fall in itertools.product(STOPS, LIFE, FALLS):
-        rows = run(S, idx, stop, life, fall); a, b = stat(rows, 2020, 2023), stat(rows, 2024, 2026)
-        res.append(((stop, life, fall), a, b, rows))
-        print(f" {stop:9} {life:5}  {fall:8} |       {a[0]:5d} {a[1]:5.1f} {a[2]:+.3f} {a[3]:5.2f} {a[4]:+6.0f} |      {b[0]:5d} {b[1]:5.1f} {b[2]:+.3f} {b[3]:5.2f} {b[4]:+6.0f}", flush=True)
+    for entry, stop, life, fall in itertools.product(("bias", "zone"), STOPS, LIFE, FALLS):
+        rows = run(S, idx, stop, life, fall, entry=entry); a, b = stat(rows, 2020, 2023), stat(rows, 2024, 2026)
+        res.append(((entry, stop, life, fall), a, b, rows))
+        print(f" {entry:5} {stop:9} {life:5}  {fall:8} |       {a[0]:5d} {a[1]:5.1f} {a[2]:+.3f} {a[3]:5.2f} {a[4]:+6.0f} |      {b[0]:5d} {b[1]:5.1f} {b[2]:+.3f} {b[3]:5.2f} {b[4]:+6.0f}", flush=True)
     ok = [x for x in res if x[1][0] >= 100 and np.isfinite(x[1][2])]
-    print(f"\n60 variants. Positive in 2024-26 with t >= 2: {sum(1 for x in res if x[2][0] >= 30 and x[2][3] >= 2)} (chance alone ~1.5)")
+    print(f"\n120 variants. Positive in 2024-26 with t >= 2: {sum(1 for x in res if x[2][0] >= 30 and x[2][3] >= 2)} (chance alone ~3)")
     if not ok: raise SystemExit("no variant with >= 100 trades in 2020-23")
-    (stop, life, fall), a, b, rows = max(ok, key=lambda x: x[1][2])
-    print(f"CHOSEN ON 2020-23: stop {stop}, life {life}, fallback {fall}: 2020-23 {a[2]:+.3f}R t {a[3]:.2f} -> 2024-26 {b[2]:+.3f}R t {b[3]:.2f} (n {b[0]})")
+    (entry, stop, life, fall), a, b, rows = max(ok, key=lambda x: x[1][2])
+    print(f"CHOSEN ON 2020-23: entry {entry}, stop {stop}, life {life}, fallback {fall}: 2020-23 {a[2]:+.3f}R t {a[3]:.2f} -> 2024-26 {b[2]:+.3f}R t {b[3]:.2f} (n {b[0]})")
     print("  by zone colour (2020-26): " + "  ".join(f"{c}: n {len(v)} {np.mean(v):+.3f}R" for c in ("blue", "red", "green") if (v := [r for d, r, col, k in rows if col == c])))
     print("  by exit (2020-26): " + "  ".join(f"{k}: n {len(v)} {np.mean(v):+.3f}R" for k in sorted({k for *_, k in rows}) if (v := [r for d, r, col, kk in rows if kk == k])))
     print("  by year, sum R: " + "  ".join(f"{y}:{sum(r for d, r, *_ in rows if d.year == y):+.0f}" for y in range(2020, 2027)))
-    fk = run(S, idx, stop, life, fall, fake=True); fb = stat(fk, 2024, 2026)
+    fk = run(S, idx, stop, life, fall, fake=True, entry=entry); fb = stat(fk, 2024, 2026)
     print(f"CONTROL fake bias (14:00-14:45 instead of the lunch), same variant: 2024-26 {fb[2]:+.3f}R t {fb[3]:.2f} (n {fb[0]})")
     rng = np.random.default_rng(9); pl = []
     oos = [i for i in idx if S[i]["d"].year >= 2024]
     for _ in range(20):
-        pr = run(S, oos, stop, life, fall, offs=lambda: rng.choice([-1, 1]) * rng.uniform(150, 600)); pl.append(stat(pr, 2024, 2026)[2])
+        pr = run(S, oos, stop, life, fall, offs=lambda: rng.choice([-1, 1]) * rng.uniform(150, 600), entry=entry); pl.append(stat(pr, 2024, 2026)[2])
     pl = np.array(pl); p = (np.sum(pl >= b[2]) + 1) / (np.sum(np.isfinite(pl)) + 1)
     print(f"CONTROL zones moved at random (20 runs): mean {np.nanmean(pl):+.3f}R, p = {p:.3f}")
     print(f"VERDICT: {'PASS' if b[0] >= 100 and b[2] > 0 and b[3] >= 3.0 and p < 0.05 else 'fail'}  (needs 2024-26 t >= 3.0, >= 100 trades, placebo p < 0.05)")
@@ -163,4 +186,13 @@ if __name__ == "__main__":
             print("  bias longs : " + ", ".join(f"{x:.2f}" for x in lo_b) + "\n  bias shorts: " + ", ".join(f"{x:.2f}" for x in hi_b))
             print("  long matches : " + ", ".join(f"{col} {lo:.2f}-{hi:.2f} (bias {b:.2f})" for lo, hi, col, b in matches(lo_b, Z)))
             print("  short matches: " + ", ".join(f"{col} {lo:.2f}-{hi:.2f} (bias {b:.2f})" for lo, hi, col, b in matches(hi_b, Z)))
-            print("  trades (chosen variant): " + ", ".join(f"{r:+.2f}R {col} [{k}]" for r, col, k in run_day(s, matches(lo_b, Z), matches(hi_b, Z), Z, stop, life, fall)))
+            L, Sh = matches(lo_b, Z), matches(hi_b, Z)
+            for en in ("bias", "zone"):
+                lg, sh = orders(L, Sh, s["c"][T_ON - 1], en)
+                print(f"  [{en}] long limits (nearest first): " + ", ".join(f"{x[0]:.2f}" for x in lg[:4]) + "  | short limits: " + ", ".join(f"{x[0]:.2f}" for x in sh[:4]))
+                for st_ in ("zone", "20pt"):
+                    tr = []; run_day(s, L, Sh, Z, st_, "15:55", "15:55", en, tr)
+                    print(f"    entry {en}, stop {st_}, life 15:55, fallback 15:55: " + " | ".join(tr))
+            hi_, lo_ = s["h"][930:1315], s["l"][930:1315]
+            print(f"  the day 09:30-15:55: high {hi_.max():.2f} at {(18 * 60 + 930 + int(hi_.argmax())) // 60 % 24:02d}:{(18 * 60 + 930 + int(hi_.argmax())) % 60:02d},"
+                  f" low {lo_.min():.2f} at {(18 * 60 + 930 + int(lo_.argmin())) // 60 % 24:02d}:{(18 * 60 + 930 + int(lo_.argmin())) % 60:02d}, close {s['c'][1314]:.2f}")
