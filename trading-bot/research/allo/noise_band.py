@@ -34,9 +34,9 @@ def days():
     return out
 
 
-def run(D, model, cost=COST, side=0):
+def run(D, model, cost=COST, side=0, allow=None, start=0):
     res = []
-    for i in range(N + 1, len(D)):
+    for i in range(max(N + 1, start), len(D)):
         d, o, h, l, c, v = D[i]; op = o[0]; pc = D[i - 1][4][-1]
         moves = np.array([np.abs(D[j][4] / D[j][1][0] - 1) for j in range(i - N, i)])
         sig = moves.mean(0)
@@ -50,8 +50,8 @@ def run(D, model, cost=COST, side=0):
                 if (pos == 1 and px <= stop) or (pos == -1 and px >= stop):
                     pnl += pos * (px - entry) - cost; pos = 0
             if not pos and t <= EXIT - 15:
-                if px > up[t - 1] and side >= 0: pos, entry = 1, px
-                elif px < lo[t - 1] and side <= 0: pos, entry = -1, px
+                want = 1 if (px > up[t - 1] and side >= 0) else (-1 if (px < lo[t - 1] and side <= 0) else 0)
+                if want and (allow is None or allow(i, t, want)): pos, entry = want, px
                 if pos:
                     trades += 1
                     if model == "allo": stop = entry - 0.25 * dev[t - 1] if pos == 1 else entry + 1.5 * dev[t - 1]
