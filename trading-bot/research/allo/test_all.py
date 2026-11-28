@@ -21,7 +21,7 @@ def bars5(day):
     return o[::5], h.reshape(78, 5).max(1), l.reshape(78, 5).min(1), c[4::5]
 
 
-def trades(day, zones, mode):
+def trades(day, zones, mode, allow=None):
     o5, h5, l5, c5 = bars5(day); h1, l1, c1 = day[2], day[3], day[4]
     cands = []
     for zi, (lo, hi, a, b) in enumerate(zones):
@@ -48,6 +48,7 @@ def trades(day, zones, mode):
     out = []; used = set(); free = 0
     for i, d, e, st, zi in sorted(cands):
         if i < free or zi in used: continue
+        if allow is not None and not allow(i * 5 + 5, d): continue
         R = abs(e - st)
         if R <= 0: continue
         tp = e + d * T * R; res = None
