@@ -497,7 +497,7 @@ def target_px(o, tg, s, X):
     return p[1], True
 
 
-def execute(s, X, o, tg):
+def execute(s, X, o, tg, info=None):
     h, l, c = s["h"], s["l"], s["c"]; d, e, st = o["d"], o["e"], o["st"]
     R = abs(e - st)
     if R <= 0 or (st - e) * d >= 0: return None
@@ -512,10 +512,13 @@ def execute(s, X, o, tg):
         for j in range(m, min(m + o["exp"], EOD)):
             if (d == 1 and l[j] <= e) or (d == -1 and h[j] >= e): f = j; break
         if f is None: return None
+        if info is not None: info.update(fill=f, tp=tp, exit=f)
         if (d == 1 and l[f] <= st) or (d == -1 and h[f] >= st): return -1.0 - COST / R
         start = f + 1
     else: start = m
+    if info is not None: info.update(fill=start if not o["lim"] else info["fill"], tp=tp)
     for j in range(start, EOD):
+        if info is not None: info["exit"] = j
         if (d == 1 and l[j] <= st) or (d == -1 and h[j] >= st): return -1.0 - COST / R
         if tp is not None and ((d == 1 and h[j] >= tp) or (d == -1 and l[j] <= tp)): return (tp - e) * d / R - COST / R
     return (c[EOD - 1] - e) * d / R - COST / R
