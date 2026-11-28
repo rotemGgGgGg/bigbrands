@@ -84,3 +84,5 @@ already crossed when the leg became known. Pre-set verdict: OTE lives only if po
 Verdict after the audit (user's run, before rule 6): OTE -0.155R / -0.024R (NY 09:30-15:45, ext), every filter and the
 "no FVG" result gone. OTE is closed unless the rule-6 run is positive with daily t >= 3 in both periods (not expected:
 the trades in both scans averaged only +0.05R / +0.08R).
+FINAL (rule 6 included, user's run): NY 09:30-15:45 ext 2020-23 -0.140R t -8.25 | 2024-26 -0.007R t -0.30.
+NY AM ext -0.151 / -0.037. OTE is CLOSED.
