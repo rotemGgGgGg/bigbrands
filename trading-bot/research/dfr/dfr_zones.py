@@ -14,13 +14,14 @@ Selection on 2011-19 (best cell, fade or break, >= 100 events), judged once on 2
 import os, itertools, numpy as np, pandas as pd
 
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "")
+SYMBOL = os.environ.get("EDGE_SYMBOL", "NQ").upper()      # NQ (default), ES, YM, RTY - set EDGE_SYMBOL to switch market
 COST, HP, K = 1.0, 0.0015, (1.0, 2.0, 2.5, 4.0)
 ZT = ("blue", "L1", "L2", "L3", "none")
 A0, A1, T0, T1 = 180, 360, 360, 1305           # session minutes (18:00 = 0): Asia 21:00-00:00, trade 00:00-15:45
 
 
 def load():
-    z = np.load(DATA + "databento/NQ.npz")
+    z = np.load(DATA + f"databento/{SYMBOL}.npz")
     t = pd.to_datetime(z["t"] * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None)
     df = pd.DataFrame({k: z[k] for k in "hlcv"}, index=t)
     df["sess"] = (df.index + pd.Timedelta(hours=6)).normalize()

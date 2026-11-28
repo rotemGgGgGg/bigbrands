@@ -5,6 +5,8 @@ No packages: plain HTTPS to Databento's historical API. The key is read from the
 
     python multi/databento_nq.py            # prints the price of the whole download, downloads nothing
     python multi/databento_nq.py --yes      # downloads year by year (resumable) and builds the .npz
+    python multi/databento_nq.py --symbol ES --from 2020          # other CME index futures: ES, YM, RTY (price only)
+    python multi/databento_nq.py --symbol ES --from 2020 --yes    # ... and download
 
 Output: $EDGE_DATA/databento/NQ_<year>.npy (t, o, h, l, c, v, rows) and $EDGE_DATA/databento/NQ.npz
 t = UTC epoch minutes of the bar open; prices in index points; v = contracts.
@@ -15,8 +17,11 @@ import numpy as np
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "")
 OUT = DATA + "databento/"
 API = "https://hist.databento.com/v0/"
-Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m")
-FIRST, CTX = 2011, ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or None)
+def _arg(name, default):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+SYM = _arg("--symbol", "NQ").upper()
+Q = dict(dataset="GLBX.MDP3", symbols=f"{SYM}.v.0", stype_in="continuous", schema="ohlcv-1m")
+FIRST, CTX = int(_arg("--from", 2011)), ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or None)
 
 
 def call(endpoint, params, timeout=600):
@@ -46,7 +51,7 @@ def cost(y):
 
 
 def fetch(y):
-    f = OUT + f"NQ_{y}.npy"
+    f = OUT + f"{SYM}_{y}.npy"
     if os.path.exists(f) and y < dt.date.today().year: return np.load(f)
     raw = call("timeseries.get_range", {**Q, **span(y), "encoding": "csv", "pretty_px": "true", "pretty_ts": "false",
                                          "map_symbols": "false", "compression": "none"})
@@ -70,5 +75,5 @@ if __name__ == "__main__":
         sys.exit(0)
     a = np.concatenate([fetch(y) for y in years])
     a = a[np.argsort(a[:, 0], kind="stable")]; a = a[np.r_[True, np.diff(a[:, 0]) > 0]]
-    np.savez_compressed(OUT + "NQ.npz", t=a[:, 0].astype(np.int64), o=a[:, 1], h=a[:, 2], l=a[:, 3], c=a[:, 4], v=a[:, 5])
-    print(f"done: {len(a):,} bars -> {OUT}NQ.npz")
+    np.savez_compressed(OUT + f"{SYM}.npz", t=a[:, 0].astype(np.int64), o=a[:, 1], h=a[:, 2], l=a[:, 3], c=a[:, 4], v=a[:, 5])
+    print(f"done: {len(a):,} bars -> {OUT}{SYM}.npz")

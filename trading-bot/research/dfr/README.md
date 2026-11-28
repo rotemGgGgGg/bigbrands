@@ -22,3 +22,15 @@ Zones add nothing to OTE (ote_zones.py: OTE in no zone is as good as OTE in any 
 NY AM 09:30-12:00: 2020-23 +1.04 R/day t 5.03 | 2024-26 +0.66 R/day t 3.80.  NY PM: t 3.93 | 2.87.
 Overnight / London ~0 - which is why "first trade of the day" (mostly overnight) was negative.
 Not tradeable as is (~9 overlapping trades a day). Next: ote_live.py, one position at a time. Then ES/YM holdout.
+
+## OTE one position at a time (ote_live.py, NQ 2020-2026) - PASSES on NQ
+Strict fills (2 ticks through), 1 pt cost, flat 15:45, t on daily sums:
+| window | target | 2020-23 n/day win% avgR t | 2024-26 n/day win% avgR t |
+|---|---|---|---|
+| NY AM 09:30-12:00 | B | 6.2 36.1% +0.116 4.85 | 4.4 33.5% +0.072 2.46 |
+| NY AM 09:30-12:00 | ext | 5.6 28.7% +0.117 4.01 | 4.0 27.7% +0.106 3.08 |
+| NY 09:30-15:45 | B | 10.9 36.1% +0.093 4.88 | 7.2 35.6% +0.097 3.61 |
+| NY 09:30-15:45 | ext | 9.6 29.7% +0.114 4.87 | 6.3 30.5% +0.134 4.33 |
+Max drawdown 68-157 R, longest losing streak 14-33. NY AM ext by year: 2020 +353R, 2021 -5, 2022 +436, 2023 -137,
+2024 +23, 2025 +108, 2026 +168. Zones (blue/ladder/DFR) add nothing on top.
+Next: the same rules, unchanged, on ES / YM / RTY 2020-2026 (never looked at) - EDGE_SYMBOL=ES python dfr/ote_live.py.

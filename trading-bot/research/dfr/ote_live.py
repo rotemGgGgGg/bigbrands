@@ -7,13 +7,16 @@ Rules (fixed before this run, from ote_check.py where NY AM was the best window 
   window : entries 09:30-12:00 NY (also shown: 09:30-15:45); every position closed at 15:45; cost 1 pt per trade
 Choose on 2020-23, judge on 2024-26.
 
-    python dfr/ote_live.py
+    python dfr/ote_live.py                              (NQ)
+    set EDGE_SYMBOL=ES  then  python dfr/ote_live.py    (same rules, untouched market - Windows cmd)
 """
 import numpy as np
 from dfr_zones import load
 import ote_zones as OZ
 
-TICK = 0.25
+from dfr_zones import SYMBOL
+# per market: tick size and a conservative round-trip cost (commission + about 2 ticks of slippage), in index points
+TICK, COST = {"NQ": (0.25, 1.0), "ES": (0.25, 0.75), "YM": (1.0, 3.0), "RTY": (0.1, 0.4)}[SYMBOL]
 WINS = (("NY AM 09:30-12:00", 930, 1080), ("NY 09:30-15:45", 930, 1305))
 
 
@@ -24,8 +27,8 @@ def day_trades(s, w0, w1, tgt):
     for j in range(OZ.T0, OZ.T1):
         if pos is not None:                                      # manage the open position (stop first)
             d, e, st, tp, R, j_in = pos
-            if (d == 1 and l[j] <= st) or (d == -1 and h[j] >= st): out.append((j_in, -1.0 - 1.0 / R)); pos = None
-            elif (d == 1 and h[j] >= tp) or (d == -1 and l[j] <= tp): out.append((j_in, (tp - e) * d / R - 1.0 / R)); pos = None
+            if (d == 1 and l[j] <= st) or (d == -1 and h[j] >= st): out.append((j_in, -1.0 - COST / R)); pos = None
+            elif (d == 1 and h[j] >= tp) or (d == -1 and l[j] <= tp): out.append((j_in, (tp - e) * d / R - COST / R)); pos = None
         for d in (1, -1):                                        # leg bookkeeping + entry signals
             g = legs[d]
             if g is None or g[2]: continue
@@ -36,7 +39,7 @@ def day_trades(s, w0, w1, tgt):
             if (d == 1 and l[j] <= e - 2 * TICK) or (d == -1 and h[j] >= e + 2 * TICK):
                 g[2] = True
                 if pos is None and w0 <= j < w1:
-                    st = A - d * 0.5; tp = B if tgt == "B" else B + d * 0.27 * size
+                    st = A - d * 2 * TICK; tp = B if tgt == "B" else B + d * 0.27 * size
                     pos = (d, e, st, tp, abs(e - st), j)
         if state == 1:
             if h[j] > hi: hi = h[j]; legs[1] = [piv, hi, False]
@@ -52,7 +55,7 @@ def day_trades(s, w0, w1, tgt):
             g = legs[d]
             if g is not None and state != d and ((d == 1 and h[j] > g[1]) or (d == -1 and l[j] < g[1])): g[2] = True
     if pos is not None:
-        d, e, st, tp, R, j_in = pos; out.append((j_in, (c[OZ.T1 - 1] - e) * d / R - 1.0 / R))
+        d, e, st, tp, R, j_in = pos; out.append((j_in, (c[OZ.T1 - 1] - e) * d / R - COST / R))
     return out
 
 
@@ -69,7 +72,8 @@ def report(rows, lo, hi):
 
 
 if __name__ == "__main__":
-    S = [s for s in load() if s["d"].year >= 2020]; print(f"{len(S)} sessions {S[0]['d'].date()} .. {S[-1]['d'].date()}\n", flush=True)
+    S = [s for s in load() if s["d"].year >= 2020]
+    print(f"{SYMBOL}: {len(S)} sessions {S[0]['d'].date()} .. {S[-1]['d'].date()}, cost {COST} pt per trade\n", flush=True)
     print(" window             target | 2020-23 (choose): n  /day  win%   avgR  t(d)  maxDD  lose |"
           " 2024-26 (judge): n  /day  win%   avgR  t(d)  maxDD  lose")
     for name, w0, w1 in WINS:
