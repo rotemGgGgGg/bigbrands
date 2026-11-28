@@ -2,7 +2,7 @@
 import { esc } from "../util.js";
 import { state } from "../state.js";
 import { THEORIES, RULES, DEFS, chart } from "../theories/content.js";
-import { KPIS, BOTTOM_LINE, JOURNEY, OTE, RESULTS, NOT_RUN } from "../theories/findings.js";
+import { KPIS, BOTTOM_LINE, OPEN, JOURNEY, OTE, RESULTS, NOT_RUN } from "../theories/findings.js";
 import { tradeChart, tradeStory, yearBars, hourBars } from "../theories/tradechart.js";
 
 const tag = (t) => `<span class="tb-tag ${t === "ודאי" ? "sure" : t === "סביר" ? "likely" : "guess"}">${t}</span>`;
@@ -26,6 +26,8 @@ export default async function theories(main) {
 
     <section class="card tb-sec fade-in d1"><div class="card-head"><span class="card-title">השורה התחתונה</span></div>
       <div class="card-body"><ul class="tb-bl">${BOTTOM_LINE.map((b) => `<li>${tag(b.tag)}<span>${esc(b.text)}</span></li>`).join("")}</ul></div></section>
+    <section class="card tb-sec fade-in d1"><div class="card-head"><span class="card-title">מה נשאר פתוח · הצעדים הבאים</span></div>
+      <div class="card-body"><ul class="tb-bl">${OPEN.map((b) => `<li>${tag(b.tag)}<span>${esc(b.text)}</span></li>`).join("")}</ul></div></section>
 
     <section class="tb-cand fade-in d2">
       <div class="tb-cand-head"><span class="pill dead">נפסל אחרי בדיקת קוד</span><h2>OTE בשעות ניו יורק</h2>
