@@ -201,5 +201,10 @@ if barstate.islast
         string d0 = array.size(sf) > 0 ? array.get(sf, 0) : ""
         string info = "GEX  " + d0 + (array.size(sf) > 2 ? "  " + array.get(sf, 2) + " " + array.get(sf, 1) : "")
         bool stale = d0 != str.format_time(timenow, "yyyy-MM-dd", "America/New_York")
-        table.cell(INFO, 0, 0, stale ? info + "  · not today" : info, text_color = stale ? color.white : color.gray,
-             bgcolor = stale ? color.new(C_PUT, 25) : color.new(color.black, 100), text_size = size.small)
+        float near = na                                              // closest drawn level to price
+        for q in dp
+            near := na(near) ? math.abs(q - close) : math.min(near, math.abs(q - close))
+        bool far = not na(near) and near > close * 0.03
+        string warn = (stale ? "  · not today" : "") + (far ? "  · levels " + str.tostring(near, "#,###") + " pt from price (old string?)" : "")
+        table.cell(INFO, 0, 0, info + warn, text_color = stale or far ? color.white : color.gray,
+             bgcolor = stale or far ? color.new(C_PUT, 25) : color.new(color.black, 100), text_size = size.small)
