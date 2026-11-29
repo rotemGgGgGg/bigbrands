@@ -94,3 +94,13 @@ The 'cluster' rule reproduces the user's 2026-10-21 trade exactly (Jun 10 wick, 
 160 settings (pick near/cluster x 200w/52w x 18:00/09:30 x entry x stop x target), 33 unit tests.
 Chosen on 2020-23: near, 52w, 09:30, avp entry, candle stop, 15:45 (t 1.86) -> 2024-26 +0.041R t 0.23; no-AVP control +0.113R.
 Cluster rows: mostly negative 2020-23 (down to t -3.76), some positive 2024-26 (max t 1.99) = noise across 160 settings.
+
+Re-run 2026-11-29 with the user's wick rule (long only from UPPER wicks below price, short only from LOWER wicks above,
+targets from the opposite wick; 38 tests): chosen near/52w/09:30/avp/candle/15:45 (t 0.97) -> 2024-26 +0.031R t 0.10,
+no-AVP +0.156R. Still DEAD.
+
+## Time-candle matrix (time_matrix.py, 2026-11-29) - noise
+Every 5m / 1m candle pair (A predicts B), same day and yesterday->today, 2.97M pairs; placebo = B from a random day.
+|t|>=4 pairs 2012-19, real vs placebo: 5m same 2 vs 2-3, 5m prev 5 vs 0-6, 1m same 70 vs 42-52, 1m prev 79 vs 92-100.
+The 1m excess is adjacent-minute reversals (bid/ask bounce, e.g. 23:59->00:00). 2020-26 holdout: same sign 48-60%,
+-0.82 to -1.01 pt per trade after 1 pt cost.

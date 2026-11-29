@@ -59,7 +59,10 @@ REG = [
       note="Real entries beat controls in 3 of 30 cells (chance). 0 of 16 variants alive after the fill-minute fix."),
  dict(id="tbpda", name="Time-based PDA × AVP", market="NQ", status="DEAD", family="Time & price",
       rule="Same-weekday daily candles (200 / 52 weeks, back-adjusted like B-ADJ), nearest wick zone or a two-wick cluster, AVP zone overlap, stop beyond the candle or the AVP zone, target next time-based level / 2R / 3R / 15:45. 160 settings.", rr=None, p="n.s.",
-      note="Reproduced the 2026-10-21 trade exactly (+1.36R). Chosen on 2020-23 (t 1.86) -> 2024-26 +0.04R t 0.23. Without AVP +0.11R. Cluster rule negative in 2020-23."),
+      note="Reproduced the 2026-10-21 trade exactly (+1.36R). Re-run with the user's wick rule (long only from upper wicks, short from lower): chosen on 2020-23 (t 0.97) -> 2024-26 +0.03R t 0.10. Without AVP +0.16R. Cluster rule negative in 2020-23."),
+ dict(id="timematrix", name="Time-candle matrix", market="NQ", status="DEAD", family="Time & price",
+      rule="Does the 5m / 1m candle at time A predict the candle at time B? Every pair: same day and yesterday->today, 2.97M pairs, vs B taken from a random day.", rr=None, p="n.s.",
+      note="Strong pairs (t>=4) real vs random-day placebo: 5m 2 vs 3 and 5 vs 6; 1m 70 vs ~47 (adjacent-minute bid/ask bounce) and 79 vs ~95. 2020-26: same direction 48-60%, -0.8 to -1.0 pt after cost."),
  dict(id="multi", name="8-Market Portfolio", market="DAX · Gold · JPN · Oil …", status="DEAD", family="Portfolio", rule="Same sleeves on non-US markets.", rr=None, p="n.s.", note="Non-US sleeves fail OOS."),
 ]
 SPEC = {
