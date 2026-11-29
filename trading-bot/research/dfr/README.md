@@ -105,7 +105,7 @@ Every 5m / 1m candle pair (A predicts B), same day and yesterday->today, 2.97M p
 The 1m excess is adjacent-minute reversals (bid/ask bounce, e.g. 23:59->00:00). 2020-26 holdout: same sign 48-60%,
 -0.82 to -1.01 pt per trade after 1 pt cost.
 
-## Lookback cycles x AVP (lookback.py, 2026-11-29) - DEAD
+## Lookback cycles x AVP (lookback.py, 2026-11-29) - OPEN (version 1 found no edge; more versions to come)
 09:30 anchor, marks at T - n x {90m,3h,6h,12h,24h} within 24h/3d/7d, wick rule, proximity 1-3, 4 roles, 290 settings, 20 tests.
 Chosen 2020-23: entry+avp / 24h / 24h / prox 1 / next (t 1.54) -> 2024-26 -0.193R t -0.56 (shifted -0.058, no AVP -0.379).
 Fading lookback levels loses everywhere (t down to -11.7) and so do the same marks shifted 25-65 min: price runs through
