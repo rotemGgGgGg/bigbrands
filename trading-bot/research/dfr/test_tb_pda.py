@@ -78,7 +78,8 @@ S4, i4 = build(WIN, Sx=40.0)          # ladders 9956-9964 / 9916-9924 / 9876-988
 res.append(check("10 no AVP overlap -> no setup", T.plan(S4, i4, "200w", 1), None))
 res.append(check("10 NO AVP control -> entry 9910", T.plan(S4, i4, "200w", 1, use_avp=False)["e"], 9910.0))
 S5, i5 = build({929: (9906, 9905, 9905), **WIN})
-res.append(check("11 start 09:30, price 9905 inside Sep 1 upper -> that zone is skipped, Sep 1 lower 9850-9890 used", T.plan(S5, i5, "200w", 1, "09:30")["zone"], (9850.0, 9890.0)))
+res.append(check("11 start 09:30, price 9905 inside Sep 1 upper -> skipped; Sep 1 LOWER wick not allowed for a long; Sep 8 upper 9750-9760 has no AVP -> no setup", T.plan(S5, i5, "200w", 1, "09:30"), None))
+res.append(check("11b ... without the AVP condition the long comes from Sep 8 upper wick 9750-9760", T.plan(S5, i5, "200w", 1, "09:30", use_avp=False)["zone"], (9750.0, 9760.0)))
 res.append(check("11 start 18:00 the same day still has the setup", T.plan(S5, i5, "200w", 1, "18:00") is not None, True))
 res.append(check("12 Monday candles (above) -> short", T.plan(S, i, "200w", 0, use_avp=False)["d"], -1))
 res.append(check("13 1c = only the last Tuesday", T.matching(S, i, "1c", 1), [S.index(next(s for s in S if str(s["d"].date()) == "2026-09-15"))]))
@@ -105,10 +106,16 @@ for d in pd.bdate_range("2026-08-24", "2026-09-22"):
         C.append(sess(d, lo + 40, lo + 60, lo, lo + 50))
     else: C.append(sess(d, 10500, 10520, 10480, 10500))
 C.append(sess("2026-09-22", 10000, 10000, 10000, 10000, bars=WIN, Sx=102.0)); T.prep(C, {}); ic = len(C) - 1
-Zc = [(k, z) for k in T.matching(C, ic, "200w", 1) for z in T.zones_of(C, k, ic)]
+Zc = [(k, z, kind) for k in T.matching(C, ic, "200w", 1) for z, kind in zip(T.zones_of(C, k, ic), ("up", "dn"))]
 res.append(check("15 near = Sep 1 upper 9900-9910", T.pick_zone(Zc, 10000.0, "near")[1], (9900.0, 9910.0)))
 res.append(check("15 cluster = Aug 25 upper 9755-9765 (Sep 8 top 9760 within 10 pt; the closer of the two)", T.pick_zone(Zc, 10000.0, "cluster")[1], (9755.0, 9765.0)))
-res.append(check("15 no cluster when the other edge is 11 pt away", T.pick_zone([(0, (9750.0, 9760.0)), (1, (9760.0, 9771.0))], 10000.0, "cluster"), None))
-res.append(check("15 a zone that contains price is never picked", T.pick_zone([(0, (9990.0, 10010.0)), (1, (9900.0, 9910.0))], 10000.0, "near")[1], (9900.0, 9910.0)))
+res.append(check("15 no cluster when the other edge is 11 pt away", T.pick_zone([(0, (9750.0, 9760.0), "up"), (1, (9760.0, 9771.0), "up")], 10000.0, "cluster"), None))
+res.append(check("15 a zone that contains price is never picked", T.pick_zone([(0, (9990.0, 10010.0), "up"), (1, (9900.0, 9910.0), "up")], 10000.0, "near")[1], (9900.0, 9910.0)))
+# 16. the user's wick rule: a lower wick below price is never a long; an upper wick above price is never a short
+res.append(check("16 lower wick below price -> no long", T.pick_zone([(0, (9900.0, 9910.0), "dn")], 10000.0, "near"), None))
+res.append(check("16 upper wick above price -> no short", T.pick_zone([(0, (10090.0, 10100.0), "up")], 10000.0, "near"), None))
+res.append(check("16 lower wick above price -> short", T.pick_zone([(0, (10090.0, 10100.0), "dn")], 10000.0, "near")[1], (10090.0, 10100.0)))
+P16 = T.plan(S, i, "200w", 1)
+res.append(check("16 long target = next LOWER wick above (Sep 15 lower 10100)", P16["nxt"], 10100.0))
 print(f"\n{sum(res)} of {len(res)} checks passed")
 raise SystemExit(0 if all(res) else 1)

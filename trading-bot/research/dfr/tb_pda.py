@@ -8,7 +8,9 @@ Rules, fixed before the run:
      '200w' (the indicator setting) or '52w'. (On the chart every Wednesday is blue - checked on the daily screenshot.)
   2. Each matching candle gives two zones: upper wick [max(o,c), h] and lower wick [l, min(o,c)].
      A wick smaller than 2 pt counts as 'no wick' -> the zone is the body plus that wick.
-  3. At the START (18:00 session open, or 09:30), among the zones fully below or above price (price sits inside some
+  3. A LONG only comes from the UPPER wick of a candle below price, a SHORT only from the LOWER wick of a candle above
+     (the user's rule; no wick -> the body). The target of a long is the next LOWER wick above (and the mirror).
+     At the START (18:00 session open, or 09:30), among those zones fully below or above price (price sits inside some
      wick almost every day with 200 weeks of candles): 'near' = the closest one; 'cluster' = the closest one whose near
      edge has another candle's near edge within 10 pt (Jun 10 + Jul 8 in the 2026-10-21 trade).
      Zone below -> long, above -> short.
@@ -108,7 +110,8 @@ def pick_zone(Z, p0, pick):
     inside some wick almost every day with 200 weeks of candles). 'near' = the closest such zone. 'cluster' = the
     closest zone whose near edge has the near edge of ANOTHER candle's zone within CLUSTER pt on the same side
     (the 2026-10-21 trade: Jun 10 high 29,854.00 and Jul 8 high 29,848.75)."""
-    side = [(k, z, 1 if z[1] < p0 else -1) for k, z in Z if not (z[0] <= p0 <= z[1])]
+    side = [(k, z, 1 if z[1] < p0 else -1) for k, z, kind in Z if not (z[0] <= p0 <= z[1])
+            and ((z[1] < p0 and kind == "up") or (z[0] > p0 and kind == "dn"))]   # long: upper wicks below, short: lower wicks above
     edge = lambda z, d: z[1] if d == 1 else z[0]
     if pick == "cluster":                                            # sorted by near edge: only neighbours within 10 pt
         keep = []
@@ -134,7 +137,7 @@ def plan(S, i, lb, wd, start="18:00", entry="avp", use_avp=True, pick="near"):
     """-> dict with the setup of day i, or None. Everything is known at the start minute."""
     s = S[i]; m = matching(S, i, lb, wd)
     if not m: return None
-    Z = [(k, z) for k in m for z in zones_of(S, k, i)]
+    Z = [(k, z, kind) for k in m for z, kind in zip(zones_of(S, k, i), ("up", "dn"))]
     j0 = START_MIN[start]; p0 = float(s["o"][0]) if j0 == 0 else float(s["c"][j0 - 1])
     kz = pick_zone(Z, p0, pick)
     if kz is None: return None
@@ -148,7 +151,8 @@ def plan(S, i, lb, wd, start="18:00", entry="avp", use_avp=True, pick="near"):
         nm, lo, hi, a, b = max(ov, key=lambda x: x[2]) if d == 1 else min(ov, key=lambda x: x[1])
         n, avp_far = nm, (a if d == 1 else b)
         if entry == "avp": e = hi if d == 1 else lo
-    nxt = sorted([z[0] for _, z in Z if z[0] > near]) if d == 1 else sorted([z[1] for _, z in Z if z[1] < near], reverse=True)
+    nxt = (sorted(z[0] for _, z, kind in Z if kind == "dn" and z[0] > near) if d == 1     # long target: next LOWER wick above
+           else sorted((z[1] for _, z, kind in Z if kind == "up" and z[1] < near), reverse=True))
     return dict(d=d, e=e, far=far, avp=n, avp_far=avp_far, src=k0, zone=z0, p0=p0, j0=j0, levels=nxt, nxt=nxt[0] if nxt else None)
 
 
