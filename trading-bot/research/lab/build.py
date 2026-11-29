@@ -63,6 +63,9 @@ REG = [
  dict(id="timematrix", name="Time-candle matrix", market="NQ", status="DEAD", family="Time & price",
       rule="Does the 5m / 1m candle at time A predict the candle at time B? Every pair: same day and yesterday->today, 2.97M pairs, vs B taken from a random day.", rr=None, p="n.s.",
       note="Strong pairs (t>=4) real vs random-day placebo: 5m 2 vs 3 and 5 vs 6; 1m 70 vs ~47 (adjacent-minute bid/ask bounce) and 79 vs ~95. 2020-26: same direction 48-60%, -0.8 to -1.0 pt after cost."),
+ dict(id="lookback", name="Lookback cycles × AVP", market="NQ", status="DEAD", family="Time & price",
+      rule="09:30 anchor; candles at T - n x 90m/3h/6h/12h/24h within 24h/3d/7d (clock time, B-ADJ); user's wick rule; proximity 1-3; roles entry / entry+AVP / AVP entry with lookback stop / AVP entry with lookback target. 290 settings.", rr=None, p="n.s.",
+      note="Chosen on 2020-23 (entry+AVP, 24h, t 1.54) -> 2024-26 -0.19R t -0.56. Fading the lookback levels loses (down to t -11) exactly like the same marks shifted 25-65 min: the times add nothing."),
  dict(id="multi", name="8-Market Portfolio", market="DAX · Gold · JPN · Oil …", status="DEAD", family="Portfolio", rule="Same sleeves on non-US markets.", rr=None, p="n.s.", note="Non-US sleeves fail OOS."),
 ]
 SPEC = {
