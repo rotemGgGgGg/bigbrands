@@ -175,3 +175,8 @@ Factory: best 2012-19 t 1.22 (2/10/react/zone/15:45/NY), 2020-26 +0.092R t 0.73 
 User: 'the target was a time-based level for shorts' (a single lower wick). With the wide zone stop (161 pt) the first
 lower wick >= 1R above the entry on 10-21 is 30,078 -> R:R 1.37, exactly the user's trade.
 ## LOOP round 4 - `tb_cluster.py` target 'wick' (tests 10/10): cluster entry + zone stop + next single opposite wick >= 1R
+Round 4 result: the user's exact rule reproduces 10-21 (+1.32R vs the user's 1.37). Over 14 years: best wick-target
+combo (2/10/react/zone/wick/NY) 2012-19 +0.046R t 0.85, 2020-26 +0.051R t 0.60 (n 123) vs other weekday -0.139R.
+0 combos t >= 2 in both periods. NO EDGE - but in the top rows the real weekday is above the control every time (small).
+## LOOP round 5 - `tb_refine.py` (tests 13/13): the user's base + entry (touch/react/MSS/FVG/OTE) x filter (EMA, bias,
+AVP near the level, calm/wild yesterday) x window; 90 combos, chosen 2012-19, control other weekday. Result: pending.
