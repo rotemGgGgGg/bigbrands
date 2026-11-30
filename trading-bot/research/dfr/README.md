@@ -133,3 +133,11 @@ Caveat: 2020-26 was also used by the map to KEEP the cell, so it is not clean ou
 of it is 'far from VWAP at the open -> momentum'. Clean test on unused data: `avp_l3_unseen.py` (NQ < 2012, ES proxy).
 Result `avp_l3_unseen.py` (frozen rule, unused data): NQ 2011 20 trades -5.72 pts t -1.51; ES proxy 2010-25 137 trades
 -0.90 pts t -0.67, null mean -0.63 -> p 0.53, years +7/-9. FAIL. Loophole left: ES proxy uses a time-weighted 'VWAP'.
+
+## TIME LAB (`time_lab.py`, tests `test_time_lab.py` 19/19)
+The time-based-candle theory widened into 4 families, ~9,200 one-trade-a-day cells, values in bps of price:
+F1 memory (same time slot yesterday / last week / last 5 days -> today's candle), F2 shape (direction, close location,
+wicks of the candle at time A -> 15m..15:45 after), F3 levels (yesterday's / last week's same-time high-low touched at the
+same time -> bounce/through, plus a magnet test vs placebo levels), F4 break (first break of the time candle's range ->
+follow/fade). Chosen 2012-19, judged 2020-26, 3 nulls per family. Random walk: real = null; planted effect: found.
+Result: pending (user's PC).
