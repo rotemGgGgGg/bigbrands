@@ -38,6 +38,7 @@ const httpApi = {
   detect: () => req("POST", "/api/agent/detect"),
   overview: () => req("GET", "/api/overview"),
   strategies: () => req("GET", "/api/strategies"),
+  creative: () => req("GET", "/api/creative"),
   strategy: (id) => req("GET", `/api/strategies/${encodeURIComponent(id)}`),
   sp: () => req("GET", "/api/sp"),
   montecarlo: (body) => req("POST", "/api/montecarlo", body),

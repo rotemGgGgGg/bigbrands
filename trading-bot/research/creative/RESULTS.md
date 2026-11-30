@@ -50,3 +50,13 @@ COMBINED BOOK (walk-forward Sharpe weights, 10% vol, 2016-26 out of sample):
 - GOTOBI + RDM: Sharpe 1.71 (t 5.7), CAGR 22.6%, maxDD -18.5%, 10/11 years positive (2024 -3.8%); prop 3% vol 73% payout / 13% fail
 - GOTOBI + TSMOM + REVERSAL + TOM + RDM: Sharpe 1.73, CAGR 21.9%, maxDD -16.6%, 10/11 years (2024 -2.3%)
 Correlation RDM vs others |r| <= 0.10.
+
+# CREATIVE LAB (crazy_lab.py, tests 27/27) - 12 original time-based theories, one run, a null per theory
+PTMAP (price x clock memory map), CLOCKWICK (same-weekday high/low touched at the clock time it was printed), SWEEP
+(same-weekday wick cluster swept and reclaimed), SPEED (arrival speed at yesterday's / overnight high-low), ECHO (analog
+nights vote), GHOST (toward yesterday's price at the same clock time), MIRROR (move into 03:00 / 09:30 vs out of it),
+FIBTIME (Fibonacci minutes after the open), XCLOCK (yesterday's high/low clock time = reversal time), RVOL (volume vs the
+same 5 minutes on past days), CALENDAR (turn of month, OPEX, quarter end), DEJAVU (same 09:30 price after the same night).
+Choose 2012-19, judge 2020-26, 20 nulls each; alive = IS t >= 2 and OOS t >= 2 and above every null.
+Random-walk run (4,042 fake days, 5 nulls): all 12 dead, ~2 minutes. Real run: pending (user's PC).
+Edge Lab > Creative Lab (local only; not in the static/published build).

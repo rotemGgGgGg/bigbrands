@@ -11,6 +11,8 @@ const OUT = path.join(ROOT, "dist");
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
+// Creative Lab is local only (not published yet): drop its files from the static build.
+for (const p of ["js/views/creative.js", "js/creative"]) fs.rmSync(path.join(OUT, p), { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "js", "engine"), { recursive: true });
 for (const f of ["stats.mjs", "enrich.mjs", "montecarlo.mjs", "portfolio.mjs"]) fs.copyFileSync(path.join(ROOT, "server", "lib", f), path.join(OUT, "js", "engine", f));
 fs.mkdirSync(path.join(OUT, "data"), { recursive: true });

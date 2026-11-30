@@ -282,6 +282,11 @@ route("GET", "/api/strategies/:id", (req, res, p) => {
   return s ? send(res, 200, s) : fail(res, 404, "Strategy not found");
 });
 route("GET", "/api/sp", (req, res) => send(res, 200, data.load().sp || {}));
+// Creative Lab (local only): results of research/creative/crazy_lab.py ({} until the first run).
+route("GET", "/api/creative", (req, res) => {
+  const f = process.env.CREATIVE_RESULTS || path.join(RESEARCH, "creative", "crazy_results.json");
+  try { send(res, 200, JSON.parse(fs.readFileSync(f, "utf8"))); } catch { send(res, 200, {}); }
+});
 
 route("POST", "/api/montecarlo", async (req, res) => {
   const b = await body(req);
