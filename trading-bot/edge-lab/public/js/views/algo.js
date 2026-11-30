@@ -5,7 +5,7 @@ import { esc } from "../util.js";
 import { state } from "../state.js";
 
 const usd = (v, sign = false) => (v == null ? "—" : `${v < 0 ? "−" : sign && v > 0 ? "+" : ""}$${Math.abs(Math.round(v)).toLocaleString("en-US")}`);
-const k = (v) => (v == null ? "" : `${v < 0 ? "−" : "+"}$${Math.abs(v) < 1000 ? Math.round(Math.abs(v)) : (Math.abs(v) / 1000).toFixed(1) + "k"}`);
+const k = (v) => (v == null ? "" : `${v < 0 ? "−" : "+"}$${Math.abs(v) < 1000 ? Math.round(Math.abs(v)) : (Math.abs(v) / 1000).toFixed(Math.abs(v) >= 100000 ? 0 : 1) + "k"}`);
 const nice = (a, b, n) => { const raw = (b - a) / n, mag = Math.pow(10, Math.floor(Math.log10(raw || 1))), st = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw) || raw; const out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(v); return out; };
 const num = (v, d = 2) => (v == null ? "—" : Number(v).toFixed(d));
 const pct = (v) => (v == null ? "—" : `${Number(v).toFixed(1)}%`);
@@ -40,7 +40,7 @@ function equity(curve, oosStart) {
   const yT = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i).filter((y) => (y - y0) % 2 === 0).map((y) => { const t = new Date(`${y}-01-01`).getTime(); return t < x0 ? "" : `<text x="${X(t)}" y="${H - 4}" class="al-tick" text-anchor="middle">${y}</text>`; }).join("");
   return `<svg viewBox="0 0 ${W} ${H}" class="al-svg" role="img" aria-label="Equity and drawdown">
     <rect x="${ox}" y="${T - 18}" width="${W - R - ox}" height="${D0 + ddH - T + 18}" class="al-oos-shade"/>
-    <text x="${L + 8}" y="${T - 6}" class="al-zone">IN-SAMPLE · RULES BUILT</text><text x="${ox + 8}" y="${T - 6}" class="al-zone">OUT-OF-SAMPLE · RULES FROZEN</text>
+    <text x="${L + 8}" y="${T - 6}" class="al-zone">2012–2019 · IN-SAMPLE</text><text x="${ox + 8}" y="${T - 6}" class="al-zone">2020–2026 · SHOWN, NOT BLIND</text>
     ${eqT}<path d="${line}" class="al-eq"/><circle cx="${X(x1)}" cy="${Y(curve[curve.length - 1][1])}" r="4" class="al-dot"/>
     <text x="${L + 8}" y="${D0 - 8}" class="al-zone">DRAWDOWN FROM THE LAST HIGH</text><line x1="${L}" x2="${W - R}" y1="${D0}" y2="${D0}" class="al-axis"/>
     <path d="${dd}" class="al-dd"/>${ddT}${yT}</svg>`;
@@ -98,10 +98,10 @@ export default async function algo(main) {
       <p class="al-lede">Our own intraday strategy on Nasdaq-100 futures: when the morning disagrees with yesterday, it goes with the morning and holds to the close. Here is how it did on ${ok ? `${a.years} years` : "fifteen years"} of minute data, and soon how it does on today's market, day by day.</p>
       <div class="al-kpis">
         <div><b>${ok ? usd(a.net) : "—"}</b><span>net profit, ${ok ? `${A.first.slice(0, 4)} – ${A.last.slice(0, 4)}` : "full test"}</span></div>
-        <div><b>${ok ? num(o.pf) : "—"}</b><span>profit factor, out of sample</span></div>
-        <div><b>${ok ? usd(o.maxdd) : "—"}</b><span>deepest drawdown, out of sample</span></div>
+        <div><b>${ok ? num(o.pf) : "—"}</b><span>profit factor, 2020–2026</span></div>
+        <div><b>${ok ? usd(o.maxdd) : "—"}</b><span>deepest drawdown, 2020–2026</span></div>
       </div>
-      <p class="al-foot mono">${ok ? `Backtest, 1 NQ contract per trade, after ${esc(A.cost)}. Out of sample: ${esc(A.split.oos)}, this exact version run once.` : "Run  python lab\\algo_build.py  on your computer to fill this page."}</p>
+      <p class="al-foot mono">${ok ? `Backtest, 1 NQ contract per trade, after ${esc(A.cost)}. Split: ${esc(A.split.is_)} / ${esc(A.split.oos)}. Not a blind test: see “How we tested it”.` : "Run  python lab\\algo_build.py  on your computer to fill this page."}</p>
     </section>
 
     <section class="al-sec">
@@ -122,17 +122,17 @@ export default async function algo(main) {
     ${ok ? `
     <section class="al-sec">
       ${pill("THE BACKTEST")}
-      <h2>Fifteen years, split in two.</h2>
-      <p class="al-p">The family was found on ${esc(A.split.is_)} by a factory of 2.48 million theories; this exact version (the 1% emergency stop, the 15:45 exit) was fixed before ${esc(A.split.oos)} was run. ${o.years ? `${o.years_pos} of ${o.years} out-of-sample years made money.` : ""}</p>
-      <div class="al-card">${yearBars(A.years)}<div class="al-legend"><span><i class="is"></i>In-sample, ${esc(A.split.is_)}</span><span><i class="oos"></i>Out-of-sample, ${esc(A.split.oos)}</span><span><i class="neg"></i>Losing year</span></div></div>
+      <h2>Fifteen years, shown in two.</h2>
+      <p class="al-p">The family was found by a factory of 2.48 million theories on 2012–2021 data. The 1% emergency stop was picked from a table that covered every year. So ${esc(A.split.oos)} is shown, but it was not a blind test. ${o.years ? `${o.years_pos} of ${o.years} years in 2020–2026 made money; ${a.years_pos} of ${a.years} overall.` : ""}</p>
+      <div class="al-card">${yearBars(A.years)}<div class="al-legend"><span><i class="is"></i>In-sample, ${esc(A.split.is_)}</span><span><i class="oos"></i>${esc(A.split.oos)} (not a blind test)</span><span><i class="neg"></i>Losing year</span></div></div>
       <div class="al-card"><div class="al-cap">EQUITY AND DRAWDOWN, 1 NQ</div>${equity(A.curve, `${A.split.oos.slice(0, 4)}-01-01`)}
-        <div class="al-legend"><span><i class="is"></i>In-sample</span><span><i class="oos"></i>Out-of-sample</span><span><i class="neg"></i>Drawdown: how far below the last high</span></div></div>
+        <div class="al-legend"><span><i class="is"></i>2012–2019</span><span><i class="oos"></i>2020–2026</span><span><i class="neg"></i>Drawdown: how far below the last high</span></div></div>
       <div class="al-card"><div class="al-cap">EVERY MONTH, RED ONES INCLUDED</div>${monthGrid(A.months)}
         <p class="al-note">${Object.values(A.months).flat().filter((v) => v != null).length} months, ${Object.values(A.months).flat().filter((v) => v != null && v < 0).length} of them red. Net per month, 1 NQ, after costs.</p></div>
       <div class="al-card"><div class="al-scroll"><table class="al-table"><thead><tr><th>YEAR</th><th>DATA</th><th>TRADES</th><th>NET</th><th>WON</th><th>PROFIT FACTOR</th><th>DEEPEST DRAWDOWN</th></tr></thead><tbody>
         ${A.years.map((y) => `<tr><td>${y.year}</td><td class="muted">${y.data}</td><td>${y.trades}</td><td class="${y.net < 0 ? "neg" : ""}">${usd(y.net)}</td><td>${pct(y.win)}</td><td>${num(y.pf)}</td><td>${usd(y.maxdd)}</td></tr>`).join("")}
       </tbody></table></div></div>
-      <div class="al-card"><div class="al-scroll"><table class="al-table al-metrics"><thead><tr><th>1 NQ, ALL COSTS</th><th>IN-SAMPLE ${esc(A.split.is_)}</th><th>OUT-OF-SAMPLE ${esc(A.split.oos)}</th><th>ALL</th></tr></thead><tbody>
+      <div class="al-card"><div class="al-scroll"><table class="al-table al-metrics"><thead><tr><th>1 NQ, ALL COSTS</th><th>IN-SAMPLE ${esc(A.split.is_)}</th><th>${esc(A.split.oos)} (NOT BLIND)</th><th>ALL</th></tr></thead><tbody>
         ${metricRows.map(([n, f]) => `<tr><td>${n}</td><td class="muted">${f(i)}</td><td class="strong">${f(o)}</td><td class="muted">${f(a)}</td></tr>`).join("")}
       </tbody></table></div></div>
       <div class="al-card"><div class="al-cap">LATEST BACKTEST TRADES</div><div class="al-scroll"><table class="al-table"><thead><tr><th>DAY</th><th>SIDE</th><th>ENTRY</th><th>EXIT</th><th>RESULT</th></tr></thead><tbody>
@@ -152,7 +152,7 @@ export default async function algo(main) {
         <div class="al-card al-list"><ul>
           <li>Born in a factory of 2.48 million time × price theories: 142 survivors against 2 in a shuffled-day placebo. Almost all of them were this one family.</li>
           <li>The same trade on days when the morning AGREES with yesterday loses money. Shuffling 'yesterday' between days 1,000 times: p = 0.004.</li>
-          <li>To be exact: 2020–2026 was seen by the factory's later gates, so it is not perfectly blind. The S&P 500 shows the same sign but about a quarter of the size.</li>
+          <li>To be exact: 2020–2021 helped find the family, and the 1% stop was chosen on a table of all years. Nothing here is a blind out-of-sample test. The S&amp;P 500 shows the same sign but about a quarter of the size (p 0.06).</li><li>Dollars grow with the price of NQ (about 2,500 in 2012, 25,000+ in 2026), so the recent years weigh far more in dollars than in percent.</li>
           <li>That is why the next step is paper trading: the only test nobody can tune.</li>
         </ul></div>
       </div>

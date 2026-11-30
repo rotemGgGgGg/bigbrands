@@ -5,8 +5,8 @@ Rules (frozen; this is RDM with an emergency stop - research/creative/d_confirm.
   If they point opposite ways -> enter in TODAY's direction at the 09:44 close. One trade a day, NQ, 1 contract.
   Emergency stop 1.00% (100 bp) from the entry, filled 1 tick worse. Otherwise flat at the 15:45 close.
 Costs: 1 NQ point per round trip ($20: commission + slippage), plus 1 tick on a stop fill.
-Split: 2012-2019 in-sample (the family was found in 2012-2021 data by the theory factory), 2020-2026 out-of-sample for
-this exact version (stop and exit fixed before looking). Data: Databento NQ.v.0 1-minute (2011 only feeds yesterday).
+Split shown: 2012-2019 / 2020-2026. NOT a blind test: the family was found on 2012-2021 data (theory factory) and the 1%
+stop was picked from d_risk.py's table over all years. Data: Databento NQ.v.0 1-minute (2011 only feeds yesterday).
 
     python lab\\algo_build.py           (writes lab/algo.json; then republish the page)
 """
