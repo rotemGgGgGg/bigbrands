@@ -180,3 +180,7 @@ combo (2/10/react/zone/wick/NY) 2012-19 +0.046R t 0.85, 2020-26 +0.051R t 0.60 (
 0 combos t >= 2 in both periods. NO EDGE - but in the top rows the real weekday is above the control every time (small).
 ## LOOP round 5 - `tb_refine.py` (tests 13/13): the user's base + entry (touch/react/MSS/FVG/OTE) x filter (EMA, bias,
 AVP near the level, calm/wild yesterday) x window; 90 combos, chosen 2012-19, control other weekday. Result: pending.
+Round 5 result: best 2012-19 combo (react/none/NY) t 0.86 -> 2020-26 -0.011R t -0.16 vs other weekday -0.017R.
+0 combos t >= 2 in both periods (control 0). The real-vs-other-weekday gap of round 4 is gone. NO EDGE.
+Loop so far (rounds 1-5, ~650 combos of the user's time-based rule, incl. the exact rule that reproduces 10-21):
+nothing reaches t 1.3 even on the years it was chosen on.
