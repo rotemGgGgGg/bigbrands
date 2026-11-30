@@ -150,3 +150,9 @@ Wait for a 5-min reaction candle that tags a same-weekday wick zone and closes b
 window; confluence score (# candles tagged), AVP overlap, hours (London / NY AM / all), day-side bias; target next
 time-based level >= 1R / 2R / 3R / 15:45. 144 combos, chosen 2012-19, judged 2020-26, control = random other weekday.
 Random walk: 0 combos with t >= 2 in both periods. Result: pending.
+Round 1 result (user's PC): best 2012-19 combo t 0.17 (nothing works even in-sample); 2020-26 chosen -0.586R t -3.52.
+0 combos with t >= 2 in both periods (control 0). NO EDGE. Fixed after the run: the other-weekday control got
+yesterday's candle (1-4 days old) while the real weekday's youngest is 7 days - controls now skip candles < 5 days.
+A paired 'real vs 4 other weekdays' test was built and dropped: on random data its % ranged 32-67% (the 144 combos
+share trades), so it could not decide anything. Round 2 = `tb_trader.py --day` on the user's own trades, to check the
+code sees what the user sees.

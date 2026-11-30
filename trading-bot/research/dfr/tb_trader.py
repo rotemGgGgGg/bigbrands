@@ -17,7 +17,8 @@ CONTROL 'other weekday': the same code with the zones of a RANDOM OTHER weekday.
 better, 'time-based' adds nothing - the reaction alone does the work.
 Choose on 2012-19 (>= 100 trades), judge 2020-26 once. ALIVE = 2020-26 t >= 2.5 and above the control.
 
-    python dfr\\tb_trader.py           (~5-15 minutes)
+    python dfr\\tb_trader.py                      (~5-15 minutes)
+    python dfr\\tb_trader.py --day 2026-10-21     (every reaction signal of one day, to compare with the chart)
 """
 import itertools, numpy as np, pandas as pd
 import ote_core as K
@@ -28,10 +29,13 @@ SCORES, AVPS, WINS, BIAS, TGTS = (1, 2, 3), ("any", "need"), ("lon", "ny", "all"
 WIN = {"lon": (90, 120), "ny": (186, 210), "all": (84, 252)}            # 5-min bar index: 0 = 18:00
 
 
-def day_zones(S, i, wd, lb="200w"):
-    """-> arrays (lo, hi, kind +1 = upper wick, src candle) of the same-weekday zones, back-adjusted to day i."""
+def day_zones(S, i, wd, lb="200w", min_age=0):
+    """-> arrays (lo, hi, kind +1 = upper wick, src candle) of the same-weekday zones, back-adjusted to day i.
+    min_age: skip candles younger than this many calendar days (controls: other weekdays use min_age 5, so their
+    youngest candle is 5-9 days old like the real weekday's 7 - otherwise the control gets yesterday's candle)."""
     lo, hi, kd, src = [], [], [], []
     for k in TB.matching(S, i, lb, wd):
+        if (S[i]["d"] - S[k]["d"]).days < min_age: continue
         for (a, b), kind in zip(TB.zones_of(S, k, i), (1, -1)):
             lo.append(a); hi.append(b); kd.append(kind); src.append(k)
     return np.array(lo), np.array(hi), np.array(kd), np.array(src)
@@ -90,9 +94,31 @@ def factory(S, idx, SIG):
     return res
 
 
+def day_trace(S, date):
+    """every reaction signal of one day, in NY time, with the candles behind it - to compare with the chart."""
+    i = next((k for k, s in enumerate(S) if str(s["d"].date()) == date), None)
+    if i is None: raise SystemExit(f"{date}: no session")
+    s = S[i]; wd = s["d"].weekday(); Z = day_zones(S, i, wd)
+    print(f"{date} ({s['d'].day_name()}): {len(Z[0])} zones from {len(set(Z[3].tolist()))} earlier {s['d'].day_name()}s (200 weeks), "
+          f"yesterday's close {float(s['C']):.2f}")
+    sig = signals(s, Z)
+    if not sig: print("  no reaction signal today")
+    for b, d, sc, av, e, st, lev in sig:
+        t = 18 * 60 + 5 * b; hm = f"{t // 60 % 24:02d}:{t % 60:02d}"
+        lo, hi, kd, src = Z
+        L = s["l"][5 * b:5 * b + 5].min(); H = s["h"][5 * b:5 * b + 5].max()
+        m = (kd == d) & ((hi >= L) & (lo <= L) if d == 1 else (lo <= H) & (hi >= H))
+        cs = sorted({str(S[k]["d"].date()) for k in src[m]})
+        nx = next((x for x in lev if abs(x - e) >= abs(e - st)), None)
+        print(f"  {hm}  {'LONG ' if d == 1 else 'SHORT'} at {e:.2f}  stop {st:.2f}  score {sc}  AVP {'yes' if av else 'no '}"
+              f"  next level >= 1R: {'%.2f' % nx if nx is not None else 'none'}  candles: {', '.join(cs[:4])}")
+
+
 if __name__ == "__main__":
+    import sys
     from dfr_zones import load
     S = load(); TB.prep(S)
+    if "--day" in sys.argv: day_trace(S, sys.argv[sys.argv.index("--day") + 1]); raise SystemExit
     idx = [i for i, s in enumerate(S) if s["d"].year >= 2012]
     rng = np.random.default_rng(21)
     print(f"{len(idx)} sessions. Signals (real weekday and a random other weekday) ...", flush=True)
@@ -100,7 +126,7 @@ if __name__ == "__main__":
     for q, i in enumerate(idx):
         wd = S[i]["d"].weekday()
         SR[i] = signals(S[i], day_zones(S, i, wd))
-        SC[i] = signals(S[i], day_zones(S, i, int(rng.choice([w for w in range(5) if w != wd]))))
+        SC[i] = signals(S[i], day_zones(S, i, int(rng.choice([w for w in range(5) if w != wd])), min_age=5))
         if q % 500 == 0: print(f"  {q}/{len(idx)}", flush=True)
     R, Cn = factory(S, idx, SR), factory(S, idx, SC)
     print("\n score avp  win bias  tgt   |  2012-19: n  win%   avgR    t  |  2020-26: n  win%   avgR    t  | other weekday 20-26")
