@@ -64,6 +64,7 @@ export const api = {
       live: live.map(summary), recentExperiments: exps.slice(0, 5), activity,
     };
   },
+  algo: () => fetch("data/algo.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
   strategies: async () => (await load()).strategies.map(summary),
   async strategy(id) { const s = (await load()).strategies.find((x) => x.id === id); return s || fail("Strategy not found"); },
   sp: async () => (await load()).reg.sp || {},
