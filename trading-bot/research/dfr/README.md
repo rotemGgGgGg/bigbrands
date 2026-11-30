@@ -123,3 +123,8 @@ Every touch of every AVP zone (blue, L1-L3) by 30-min slot x first/repeat x hori
 +/-0.25-0.75 S each day. Bugs caught before any real run: zone names, cost charged before the direction (gave 'follow'
 cells free +1 pt: 113 fake survivors on random data). Random-walk data after the fixes: 0-1 cells, 0 kept.
 Result: pending (run on the user's PC).
+
+### AVP x TIME result (user's PC, 2012-2026)
+Map: REAL 4 cells |t|>=3 / 4 kept vs NULL 4,4,6 / 2,1,4 kept -> the map as a whole is NOT above luck.
+One cell held: FIRST L3 touch 09:30-09:59 -> FOLLOW (120m: 2012-19 t 3.83 n 204; 2020-26 t 3.42, +34 pts n 129).
+Confirmation of that single lead: `avp_l3_open.py` (40 nulls with levels at the same distance from VWAP, years, exits).
