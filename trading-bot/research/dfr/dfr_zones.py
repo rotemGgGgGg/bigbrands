@@ -33,6 +33,7 @@ def load():
         for k in "ohl": r[k] = r[k].fillna(r.c)
         o, h, l, c, v = (r[k].values.astype(float) for k in "ohlcv"); v = np.nan_to_num(v)
         tp = (h + l + c) / 3; vv = v[:1320]
+        if vv.sum() <= 0: vv = np.ones_like(vv)          # no volume (HistData ES proxy): time-weighted VWAP
         vw = (tp[:1320] * vv).sum() / max(vv.sum(), 1); sg = np.sqrt((vv * (tp[:1320] - vw) ** 2).sum() / max(vv.sum(), 1))
         if prev is not None and len(hist) >= 3:
             S.append(dict(d=d, o=o.astype(np.float32), v=v.astype(np.float32), h=h.astype(np.float32), l=l.astype(np.float32), c=c.astype(np.float32),

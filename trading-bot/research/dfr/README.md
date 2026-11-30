@@ -128,3 +128,6 @@ Result: pending (run on the user's PC).
 Map: REAL 4 cells |t|>=3 / 4 kept vs NULL 4,4,6 / 2,1,4 kept -> the map as a whole is NOT above luck.
 One cell held: FIRST L3 touch 09:30-09:59 -> FOLLOW (120m: 2012-19 t 3.83 n 204; 2020-26 t 3.42, +34 pts n 129).
 Confirmation of that single lead: `avp_l3_open.py` (40 nulls with levels at the same distance from VWAP, years, exits).
+Result `avp_l3_open.py`: 120m 2020-26 +34.2 pts, t 3.32, 7/7 years positive; 40 nulls mean t +1.52, best +3.56 -> p 0.03.
+Caveat: 2020-26 was also used by the map to KEEP the cell, so it is not clean out-of-sample; null mean +1.52 says most
+of it is 'far from VWAP at the open -> momentum'. Clean test on unused data: `avp_l3_unseen.py` (NQ < 2012, ES proxy).
