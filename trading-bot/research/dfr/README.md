@@ -116,3 +116,10 @@ ES = free HistData S&P 500 (multi/histdata_npz.py). v1 at AVP zones: 120 setting
 Factory 405 combos (location x PSP x confirm x window x target) + null factory (ES from random days): best real t 1.69 vs
 best null t 2.14; 0 combos t>=2 in both periods. Leads fixed and run on unseen 2012-19 (20 null runs):
 A any/1PSP/EMA/AM/15:45 -0.109R t -2.15 (no PSP -0.074, p 0.85); B asia/2PSP/EMA/AM/3R -0.063R (no PSP -0.020, p 0.35).
+
+## AVP x TIME map (`avp_time.py`, tests `test_avp_time.py` 21/21)
+Every touch of every AVP zone (blue, L1-L3) by 30-min slot x first/repeat x horizon 15/30/60/120m; direction chosen on
+2012-19 (|t| >= 3, n >= 80), kept only if 2020-26 has the same sign and is positive after 1 pt cost. Null = zones moved
++/-0.25-0.75 S each day. Bugs caught before any real run: zone names, cost charged before the direction (gave 'follow'
+cells free +1 pt: 113 fake survivors on random data). Random-walk data after the fixes: 0-1 cells, 0 kept.
+Result: pending (run on the user's PC).
