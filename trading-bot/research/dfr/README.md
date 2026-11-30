@@ -110,3 +110,9 @@ The 1m excess is adjacent-minute reversals (bid/ask bounce, e.g. 23:59->00:00). 
 Chosen 2020-23: entry+avp / 24h / 24h / prox 1 / next (t 1.54) -> 2024-26 -0.193R t -0.56 (shifted -0.058, no AVP -0.379).
 Fading lookback levels loses everywhere (t down to -11.7) and so do the same marks shifted 25-65 min: price runs through
 levels (momentum), the cycle times add nothing. A few small cells (n 60-75) look +0.8R in both periods with t ~1: noise.
+
+## PSP (psp.py, psp_factory.py, psp_confirm.py, 2026-11-30) - DEAD
+ES = free HistData S&P 500 (multi/histdata_npz.py). v1 at AVP zones: 120 settings, best 2020-23 t 0.38 -> 2024-25 -0.08R.
+Factory 405 combos (location x PSP x confirm x window x target) + null factory (ES from random days): best real t 1.69 vs
+best null t 2.14; 0 combos t>=2 in both periods. Leads fixed and run on unseen 2012-19 (20 null runs):
+A any/1PSP/EMA/AM/15:45 -0.109R t -2.15 (no PSP -0.074, p 0.85); B asia/2PSP/EMA/AM/3R -0.063R (no PSP -0.020, p 0.35).

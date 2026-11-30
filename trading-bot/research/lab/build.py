@@ -63,6 +63,9 @@ REG = [
  dict(id="timematrix", name="Time-candle matrix", market="NQ", status="DEAD", family="Time & price",
       rule="Does the 5m / 1m candle at time A predict the candle at time B? Every pair: same day and yesterday->today, 2.97M pairs, vs B taken from a random day.", rr=None, p="n.s.",
       note="Strong pairs (t>=4) real vs random-day placebo: 5m 2 vs 3 and 5 vs 6; 1m 70 vs ~47 (adjacent-minute bid/ask bounce) and 79 vs ~95. 2020-26: same direction 48-60%, -0.8 to -1.0 pt after cost."),
+ dict(id="psp", name="PSP × AVP / PSP factory", market="NQ · ES", status="DEAD", family="ICT / SMT",
+      rule="PSP = NQ and ES 5-min candles close in opposite colours (ES = free HistData S&P 500). v1: 2 PSP at AVP zones (120 settings). Factory: 5 locations (AVP, 1h swing, PDH/PDL, Asia range, any) x 1/2/no PSP x MSS/EMA x windows x targets (405).", rr=None, p="0.85",
+      note="v1 best 2020-23 t 0.38 -> 2024-25 -0.08R. Factory best t 1.69 vs fake-PSP best t 2.14. Its two leads tested fixed on unseen 2012-19: -0.11R (t -2.15, worse than without PSP, p 0.85) and -0.06R (p 0.35)."),
  dict(id="multi", name="8-Market Portfolio", market="DAX · Gold · JPN · Oil …", status="DEAD", family="Portfolio", rule="Same sleeves on non-US markets.", rr=None, p="n.s.", note="Non-US sleeves fail OOS."),
 ]
 SPEC = {
