@@ -66,6 +66,20 @@ ch = L.choose(rows)
 check("judge: planted cell chosen, direction fade", (ch["key"], ch["dir"]), (["a"], "fade"))
 check("judge: net 2020-26 ~ +4 bps (5 - 1 cost)", abs(ch["oos_bps"] - 4.0) < 0.5, True)
 
+# ROUND 2: yesterday RTH up (09:30 10000 -> 15:59 10050); today 09:00 open 10100, at 09:44 10080 (down = disagrees)
+y = day({930: 10000.0, 1319: 10050.0}, "2024-10-21"); y["o"][930] = 10000.0
+t = day({900: 10100.0, 944: 10080.0, 1080: 10060.0, 1305: 10040.0}, "2024-10-22", 10100.0); t["o"][900] = 10100.0
+n_ = day({929: 10000.0}, "2024-10-23", 10000.0)
+D = L.Data([y, t, n_])
+check("ys: yesterday up", float(L._ys(D)[1]), 1.0)
+check("ts 09:45 vs 09:00 open: down", float(L._ts(D, 945, "0900")[1]), -1.0)
+c = L.d_core(D, None)
+check("D_CORE 09:45/0900/15:45: short 10080 -> 10040 = +40 pts at 10100 px", round(float(c[(945, "0900", L.EOD)][1]), 4), round(40 / 10100 * 1e4, 4))
+check("D_CORE 12:00 exit: 10080 -> 10060 = +20", round(float(c[(945, "0900", 1080)][1]), 4), round(20 / 10100 * 1e4, 4))
+check("D_AGREE: disagree day -> no trade", bool(np.isnan(L.d_agree(D, None)[(945,)][1])), True)
+e = L.d_exit(D, None)
+check("D_EXIT next 09:30: short 10080 -> next day 10000 = +80", round(float(e[(945, "next 09:30")][1]), 4), round(80 / 10100 * 1e4, 4))
+
 # random walk: every theory runs, nothing alive (SWEEP needs tb zones -> covered by tb tests; skipped here for speed)
 rng = np.random.default_rng(7); S = []; px = 10000.0
 for d in pd.bdate_range("2011-06-01", "2026-06-30")[::2]:

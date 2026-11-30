@@ -67,9 +67,9 @@ export default async function creative(main) {
   const best = Object.values(by).filter((t) => t.chosen?.oos_t != null).sort((a, b) => b.chosen.oos_t - a.chosen.oos_t)[0];
   main.innerHTML = `
   <div class="page wide tb cl" dir="rtl">
-    <div class="page-head fade-in"><div><h1>Creative Lab</h1><p>12 תאוריות מבוססות זמן שלא קיבלנו מאף אחד — נכתבו לפני ההרצה, רצות כולן בהרצה אחת, כל אחת מול נאל משלה. מקומי בלבד.</p></div></div>
+    <div class="page-head fade-in"><div><h1>Creative Lab</h1><p>סבב 1: 12 תאוריות מבוססות זמן שלא קיבלנו מאף אחד. סבב 2: ${IDEAS.filter((i) => i.round === 2).length} שאלות על המשפחה היחידה ששרדה. הכל נכתב לפני ההרצה, כל אחת מול נאל משלה. מקומי בלבד.</p></div></div>
     <div class="tb-kpis fade-in d1">
-      <div class="tb-kpi"><b>${IDEAS.length}</b><span>תאוריות</span><small>~100 הגדרות</small></div>
+      <div class="tb-kpi"><b>${IDEAS.length}</b><span>תאוריות</span><small>סבב 1 + סבב 2</small></div>
       <div class="tb-kpi"><b>${ran}</b><span>רצו</span><small>${res.updated ? `עודכן ${esc(res.updated)}` : "עוד לא רץ"}</small></div>
       <div class="tb-kpi"><b class="${alive ? "cl-alive-n" : ""}">${alive}</b><span>חיות</span><small>עברו בחירה + שיפוט + נאל</small></div>
       <div class="tb-kpi"><b>${best ? `t ${n2(best.chosen.oos_t)}` : "—"}</b><span>הכי חזקה ב-2020-26</span><small>${best ? esc(best.id) : "—"}</small></div>
@@ -81,7 +81,7 @@ export default async function creative(main) {
         <pre dir="ltr">cd C:\\Users\\User\\bigbrands\\trading-bot\\research
 git pull
 python creative\\test_crazy_lab.py
-python creative\\crazy_lab.py</pre>
+python creative\\crazy_lab.py --round 2</pre>
         <p class="cl-note">${res.nulls ? `ריצה אחרונה: ${res.sessions} ימי מסחר · ${res.nulls} נאלים לכל תאוריה · עמלה ${res.cost_pt} נק'` : "אחרי ההרצה הדף מתעדכן לבד (רענון)."}</p>
       </div></section>
     </div>

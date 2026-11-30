@@ -37,6 +37,7 @@ Writes creative/crazy_results.json (the Creative Lab page in Edge Lab reads it).
 
     python creative\\crazy_lab.py                 (all 12, 20 nulls each - ~10-40 minutes)
     python creative\\crazy_lab.py --only ECHO      (one theory)       --nulls 3   (fewer nulls)
+    python creative\\crazy_lab.py --round 1        (the 12 above)      --round 2 (default: the survivor family)  --round all
 """
 import os, sys, json, time, numpy as np, pandas as pd
 
@@ -322,6 +323,117 @@ THEORIES = {"PTMAP": t_ptmap, "CLOCKWICK": t_clockwick, "SWEEP": t_sweep, "SPEED
             "MIRROR": t_mirror, "FIBTIME": t_fibtime, "XCLOCK": t_xclock, "RVOL": t_rvol, "CALENDAR": t_calendar, "DEJAVU": t_dejavu}
 
 
+# ------------------------------------------------------------------------------------------------ ROUND 2: the survivor
+# The one family that survived the 2.48M-theory factory: today's early move DISAGREES with yesterday's RTH candle ->
+# go with today, hold to the close. Round 2 asks WHY and WHEN, each question against its own null.
+# NOTE: the family was found on data up to 2021, so 2020-26 is not virgin here - the nulls decide, not the years.
+TS_ = (945, 960, 990)                                    # 09:45, 10:00, 10:30
+
+
+def _ys(D):
+    y = np.zeros(D.n); ok = np.r_[False, np.diff(D.d.values).astype("timedelta64[D]").astype(int) <= 4]
+    y[1:] = np.sign(D.c[:-1, 1319] - D.o[:-1, 930]); return np.where(ok, y, 0.0)
+
+
+def _ref(D, r):
+    if r == "0900": return D.o[:, 900]
+    if r == "0930": return D.o[:, 930]
+    if r == "1800": return D.o[:, 0]
+    p = np.full(D.n, np.nan); p[1:] = D.c[:-1, 1379] + (D.G[1:] - D.G[:-1]); return p      # 'pclose'
+
+
+def _ts(D, T, r="0900"):
+    return np.nan_to_num(np.sign(D.c[:, T - 1] - _ref(D, r)))
+
+
+def _ret(D, T, d, X=EOD):
+    """bps of a trade in direction d (array) entered at the close of minute T-1, exit at minute X or 'next' (next 09:29)."""
+    e = D.c[:, T - 1]
+    if X == "next":
+        x = np.full(D.n, np.nan); gap = np.diff(D.d.values).astype("timedelta64[D]").astype(int)
+        x[:-1] = np.where(gap <= 4, D.c[1:, 929] - (D.G[1:] - D.G[:-1]), np.nan)
+    else: x = D.c[:, X]
+    return np.where(d != 0, d * (x - e) / D.px * 1e4, np.nan)
+
+
+def _perm(D, a, rng):
+    return a if rng is None else a[rng.permutation(D.n)]
+
+
+def d_core(D, rng):
+    ys = _perm(D, _ys(D), rng); out = {}
+    for T in TS_:
+        for r in ("0900", "0930", "1800", "pclose"):
+            ts = _ts(D, T, r); m = (ts != 0) & (ys != 0) & (ts != ys)
+            for X in (EOD, 1080): out[(T, r, X)] = np.where(m, _ret(D, T, ts, X), np.nan)
+    return out
+
+
+def d_agree(D, rng):
+    ys = _perm(D, _ys(D), rng); out = {}
+    for T in TS_:
+        ts = _ts(D, T); m = (ts != 0) & (ts == ys)
+        out[(T,)] = np.where(m, _ret(D, T, ts), np.nan)
+    return out
+
+
+def d_bigy(D, rng):
+    ys0 = _ys(D); sz = np.full(D.n, np.nan); sz[1:] = np.abs(D.c[:-1, 1319] - D.o[:-1, 930]) / D.atr[1:]
+    ys, sz = _perm(D, ys0, rng), _perm(D, sz, rng); out = {}
+    for T in TS_:
+        ts = _ts(D, T); dis = (ts != 0) & (ys != 0) & (ts != ys)
+        for b, (lo, hi) in {"small": (0, .3), "mid": (.3, .6), "big": (.6, 99)}.items():
+            out[(T, b)] = np.where(dis & (sz >= lo) & (sz < hi), _ret(D, T, ts), np.nan)
+    return out
+
+
+def d_streak(D, rng):
+    y1 = _ys(D); y2 = np.r_[0.0, y1[:-1]]; st = _perm(D, np.where(y2 == 0, 0, np.where(y1 == y2, 2, 1)), rng)
+    ys = _perm(D, y1, rng) if rng is not None else y1; out = {}
+    for T in TS_:
+        ts = _ts(D, T); dis = (ts != 0) & (ys != 0) & (ts != ys)
+        for k, v in (("2-day streak", 2), ("yesterday only", 1)): out[(T, k)] = np.where(dis & (st == v), _ret(D, T, ts), np.nan)
+    return out
+
+
+def d_vol(D, rng):
+    med = pd.Series(D.rng).rolling(60).median().shift(1).values
+    reg = _perm(D, np.where(np.isfinite(med), np.where(D.atr >= med, 1, -1), 0), rng); ys = _ys(D); out = {}
+    for T in TS_:
+        ts = _ts(D, T); dis = (ts != 0) & (ys != 0) & (ts != ys)
+        for k, v in (("calm", -1), ("wild", 1)): out[(T, k)] = np.where(dis & (reg == v), _ret(D, T, ts), np.nan)
+    return out
+
+
+def d_gap(D, rng):
+    pc = _ref(D, "pclose"); ys = _ys(D); out = {}
+    for T in TS_:
+        ts = _ts(D, T); g = _perm(D, np.nan_to_num(np.sign(D.c[:, 929] - pc)), rng); dis = (ts != 0) & (ys != 0) & (ts != ys)
+        for k in ("gap agrees", "gap disagrees"):
+            out[(T, k)] = np.where(dis & ((g == ts) if k == "gap agrees" else (g == -ts)), _ret(D, T, ts), np.nan)
+    return out
+
+
+def d_weekday(D, rng):
+    wd = _perm(D, D.wd.astype(float), rng); ys = _ys(D); ts = _ts(D, 945); dis = (ts != 0) & (ys != 0) & (ts != ys)
+    return {(["Mon", "Tue", "Wed", "Thu", "Fri"][w],): np.where(dis & (wd == w), _ret(D, 945, ts), np.nan) for w in range(5)}
+
+
+def d_exit(D, rng):
+    ys = _perm(D, _ys(D), rng); out = {}
+    for T in (945, 990):
+        ts = _ts(D, T); m = (ts != 0) & (ys != 0) & (ts != ys)
+        for name, X in (("11:00", 1020), ("12:00", 1080), ("14:00", 1200), ("15:45", EOD), ("next 09:30", "next")):
+            out[(T, name)] = np.where(m, _ret(D, T, ts, X), np.nan)
+    return out
+
+
+ROUND2 = {"D_CORE": d_core, "D_AGREE": d_agree, "D_BIGY": d_bigy, "D_STREAK": d_streak, "D_VOL": d_vol, "D_GAP": d_gap,
+          "D_WEEKDAY": d_weekday, "D_EXIT": d_exit}
+ROUND1 = dict(THEORIES)
+THEORIES.update(ROUND2)
+
+
 # ------------------------------------------------------------------------------------------------ judging
 def tstat(x):
     x = x[np.isfinite(x)]
@@ -380,7 +492,9 @@ if __name__ == "__main__":
     import tb_pda as TB
     from dfr_zones import load
     args = sys.argv[1:]
-    only = args[args.index("--only") + 1].upper().split(",") if "--only" in args else list(THEORIES)
+    rnd = args[args.index("--round") + 1] if "--round" in args else "2"
+    pick = list(ROUND1) if rnd == "1" else list(ROUND2) if rnd == "2" else list(THEORIES)
+    only = args[args.index("--only") + 1].upper().split(",") if "--only" in args else pick
     nnull = int(args[args.index("--nulls") + 1]) if "--nulls" in args else 20
     S = load(); TB.prep(S); D = Data(S)
     print(f"{D.n} sessions {D.d[0].date()} .. {D.d[-1].date()}. {len(only)} theories x (real + {nnull} nulls). Values bps, cost 1 pt.\n", flush=True)

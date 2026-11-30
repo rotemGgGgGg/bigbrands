@@ -64,3 +64,9 @@ negative after cost (nothing to choose). Only SWEEP shows something: 0.1% sweep 
 hold to 15:45 -> 2012-19 +1.9 bp t 0.54 (n 588), 2020-26 +15.9 bp t 1.93 (n 234), nulls best t 1.02. IS too weak to
 call it - a watch item, not alive.
 Edge Lab > Creative Lab (local only; not in the static/published build).
+
+## CREATIVE LAB round 2 (crazy_lab.py --round 2, tests 41/41): 8 questions on the one surviving family
+'Today's early move disagrees with yesterday's RTH candle -> go with today': D_CORE (reference / entry / exit), D_AGREE
+(control: agree days), D_BIGY (yesterday's size), D_STREAK (2-day streak), D_VOL (calm / wild), D_GAP (overnight agrees),
+D_WEEKDAY, D_EXIT (11:00 ... next 09:30). Nulls: yesterday's direction / the label taken from a random day.
+The family was found on data up to 2021 -> 2020-26 is not virgin here; the nulls decide. Result: pending.
