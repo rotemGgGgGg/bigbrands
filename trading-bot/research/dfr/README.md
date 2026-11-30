@@ -172,3 +172,6 @@ Round 3 result: the code now sees the user's 10-21 entry and stop (level 29,851.
 29,854.75 / 29,693.25) but NOT the target (no short cluster above; the user's 30,077.25 is not a 2-candle cluster).
 Factory: best 2012-19 t 1.22 (2/10/react/zone/15:45/NY), 2020-26 +0.092R t 0.73 (n 123) vs other weekday -0.131R.
 0 combos with t >= 2 in both periods (control 0). k=3 levels are too rare after 2020 (n < 30). NO EDGE.
+User: 'the target was a time-based level for shorts' (a single lower wick). With the wide zone stop (161 pt) the first
+lower wick >= 1R above the entry on 10-21 is 30,078 -> R:R 1.37, exactly the user's trade.
+## LOOP round 4 - `tb_cluster.py` target 'wick' (tests 10/10): cluster entry + zone stop + next single opposite wick >= 1R

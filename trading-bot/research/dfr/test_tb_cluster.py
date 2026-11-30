@@ -31,6 +31,8 @@ check("ny window: the touch was at 01:30 -> no trade", C.trade_day(S[4], L, Sh, 
 check("k=3 -> no level, no trade", C.trade_day(S[4], *C.levels(Z, 3, 10.0), "touch", "zone", "next", "lon", 10.0), None)
 r = C.trade_day(S[4], L, Sh, "touch", "zone", "2R", "lon", 10.0)
 check("2R = 10123.5 hit: (76 - 1) / 38", round(r, 6), round(75 / 38, 6))
+r = C.trade_day(S[4], L, Sh, "touch", "zone", "wick", "lon", 10.0, Z)
+check("wick target: first lower wick >= 1R above = 10200 (D's 10205 is next): (152.5 - 1) / 38", round(r, 6), round(151.5 / 38, 6))
 # react: the 5-min bar 90 low 10040 (within tol 10 of 10047.5) closes 10040 -> no close back above -> no trade
 check("react: no close back above the level -> none", C.trade_day(S[4], L, Sh, "react", "zone", "next", "lon", 10.0), None)
 

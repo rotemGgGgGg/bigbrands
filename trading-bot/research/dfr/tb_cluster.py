@@ -10,7 +10,9 @@ So, mechanically:
            (comes from the other side, extreme within `tol` of it) and closes back out; entry at that close.
   STOP   'zone' = 2 ticks beyond the FAR edge of the cluster's wick zones (the user) | 'react' = beyond the reaction
            extreme. Never < 8 pt.
-  TARGET 'next' = the next opposite cluster (long: lower-wick cluster above) at least 1R away (the user) | 2R | 15:45.
+  TARGET 'wick' (round 4, the user: 'the target was a time-based level for shorts') = the next single opposite wick
+         (long: lower-wick low above) at least 1R away - with the wide zone stop that is 30,078 on 2026-10-21, R:R 1.37
+         exactly like the user's trade | 'next' = the next opposite cluster (long: lower-wick cluster above) at least 1R away (the user) | 2R | 15:45.
   One trade a day: the first level touched in the window. Windows: 'lon' 01:00-04:00 (the user's 01:30), 'ny'
   09:30-11:30, 'all' 01:00-15:00. k 2/3, tol 5/10/20.
   2 x 3 x 2 x 2 x 3 x 3 = 216 combinations.
@@ -26,7 +28,7 @@ import tb_pda as TB
 import tb_trader as T
 
 TICK, COST, MIN_STOP, EOD = 0.25, 1.0, 8.0, 1305
-KS, TOLS, ENTRIES, STOPS, TGTS, WINS = (2, 3), (5.0, 10.0, 20.0), ("touch", "react"), ("zone", "react"), ("next", "2R", "15:45"), ("lon", "ny", "all")
+KS, TOLS, ENTRIES, STOPS, TGTS, WINS = (2, 3), (5.0, 10.0, 20.0), ("touch", "react"), ("zone", "react"), ("wick", "next", "2R", "15:45"), ("lon", "ny", "all")
 WIN = {"lon": (84, 120), "ny": (186, 210), "all": (84, 252)}
 
 
@@ -54,7 +56,7 @@ def levels(Z, k, tol):
     return L, S
 
 
-def trade_day(s, LV, SV, entry, stop, tgt, win, tol):
+def trade_day(s, LV, SV, entry, stop, tgt, win, tol, Z=None):
     """first level touched in the window -> R after cost, or None."""
     w0, w1 = WIN[win]; h, l, c = s["h"], s["l"], s["c"]
     p0 = float(c[5 * w0 - 1])
@@ -81,7 +83,11 @@ def trade_day(s, LV, SV, entry, stop, tgt, win, tol):
         st = base - d * 2 * TICK
         if d * (e - st) < MIN_STOP: st = e - d * MIN_STOP
         risk = abs(e - st)
-        if tgt == "next":
+        if tgt == "wick":                                                        # round 4: the user's target
+            lo, hi, kd, _ = Z
+            opp = sorted(lo[(kd == -1) & (lo - e >= risk)]) if d == 1 else sorted(hi[(kd == 1) & (e - hi >= risk)], reverse=True)
+            tp = float(opp[0]) if len(opp) else None
+        elif tgt == "next":
             opp = sorted(x[0] for x in SV if x[0] - e >= risk) if d == 1 else sorted((x[0] for x in LV if e - x[0] >= risk), reverse=True)
             tp = opp[0] if opp else None
         elif tgt == "15:45": tp = None
@@ -97,7 +103,7 @@ def run(S, idx, ZZ):
         LVS = {i: levels(ZZ[i], k, tol) for i in idx}
         for entry, stop, tgt, win in itertools.product(ENTRIES, STOPS, TGTS, WINS):
             if entry == "touch" and stop == "react": continue
-            rows = [(S[i]["d"].year, r) for i in idx for r in [trade_day(S[i], *LVS[i], entry, stop, tgt, win, tol)] if r is not None]
+            rows = [(S[i]["d"].year, r) for i in idx for r in [trade_day(S[i], *LVS[i], entry, stop, tgt, win, tol, ZZ[i])] if r is not None]
             res[(k, tol, entry, stop, tgt, win)] = (T.stat(rows, 2012, 2019), T.stat(rows, 2020, 2026))
     return res
 
@@ -111,9 +117,9 @@ def day_trace(S, date):
         print(f"{date} k={k} tol={tol}: long levels below / short levels above the open {p:.2f} (nearest 6):")
         print("   long : " + "  ".join(f"{l:.2f}(n{n}, stop {f:.2f})" for l, f, n in sorted([x for x in L if x[0] < p], key=lambda x: -x[0])[:6]))
         print("   short: " + "  ".join(f"{l:.2f}(n{n}, stop {f:.2f})" for l, f, n in sorted([x for x in Sh if x[0] > p], key=lambda x: x[0])[:6]))
-        for win in ("lon", "all"):
-            r = trade_day(s, L, Sh, "touch", "zone", "next", win, tol)
-            print(f"   trade touch/zone/next/{win}: {'none' if r is None else f'{r:+.2f}R'}")
+        for tgt in ("next", "wick"):
+            r = trade_day(s, L, Sh, "touch", "zone", tgt, "lon", tol, Z)
+            print(f"   trade touch/zone/{tgt}/lon: {'none' if r is None else f'{r:+.2f}R'}")
 
 
 if __name__ == "__main__":
