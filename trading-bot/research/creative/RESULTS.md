@@ -58,5 +58,9 @@ nights vote), GHOST (toward yesterday's price at the same clock time), MIRROR (m
 FIBTIME (Fibonacci minutes after the open), XCLOCK (yesterday's high/low clock time = reversal time), RVOL (volume vs the
 same 5 minutes on past days), CALENDAR (turn of month, OPEX, quarter end), DEJAVU (same 09:30 price after the same night).
 Choose 2012-19, judge 2020-26, 20 nulls each; alive = IS t >= 2 and OOS t >= 2 and above every null.
-Random-walk run (4,042 fake days, 5 nulls): all 12 dead, ~2 minutes. Real run: pending (user's PC).
+Random-walk run (4,042 fake days, 5 nulls): all 12 dead, ~2 minutes.
+REAL RUN (4,087 sessions 2011-2026, 20 nulls each, ~7 min): ALL 12 DEAD. In 9 of 12 even the best 2012-19 setting is
+negative after cost (nothing to choose). Only SWEEP shows something: 0.1% sweep of a same-weekday wick cluster, reclaimed,
+hold to 15:45 -> 2012-19 +1.9 bp t 0.54 (n 588), 2020-26 +15.9 bp t 1.93 (n 234), nulls best t 1.02. IS too weak to
+call it - a watch item, not alive.
 Edge Lab > Creative Lab (local only; not in the static/published build).
