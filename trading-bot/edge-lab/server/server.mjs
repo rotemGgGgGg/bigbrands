@@ -284,7 +284,10 @@ route("GET", "/api/strategies/:id", (req, res, p) => {
 route("GET", "/api/sp", (req, res) => send(res, 200, data.load().sp || {}));
 // The Algo: research/lab/algo.json from lab/algo_build.py ({} until the first build).
 route("GET", "/api/algo", (req, res) => {
-  try { send(res, 200, JSON.parse(fs.readFileSync(process.env.ALGO_JSON || path.join(LAB, "algo.json"), "utf8"))); } catch { send(res, 200, {}); }
+  let a = {}, b = null;
+  try { a = JSON.parse(fs.readFileSync(process.env.ALGO_JSON || path.join(LAB, "algo.json"), "utf8")); } catch { /* not built yet */ }
+  try { b = JSON.parse(fs.readFileSync(path.join(LAB, "book.json"), "utf8")); } catch { /* not built yet */ }
+  send(res, 200, b ? { ...a, book: b } : a);
 });
 // Creative Lab (local only): results of research/creative/crazy_lab.py ({} until the first run).
 route("GET", "/api/creative", (req, res) => {

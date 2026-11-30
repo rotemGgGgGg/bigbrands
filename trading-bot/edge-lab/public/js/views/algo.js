@@ -75,6 +75,50 @@ function calendar(live) {
 
 const pill = (t) => `<span class="al-pill">${t}</span>`;
 
+function bookChart(B) {
+  const C = B.curve, W = 1000, H = 300, L = 54, R = 120, T = 16, Bt = 26;
+  const xs = C.map((c) => new Date(c[0]).getTime()), x0 = xs[0], x1 = xs[xs.length - 1];
+  const all = C.flatMap((c) => c.slice(1)), mx = Math.max(...all), mn = Math.min(0, ...all);
+  const X = (t) => L + ((t - x0) / (x1 - x0)) * (W - L - R), Y = (v) => T + (1 - (v - mn) / (mx - mn || 1)) * (H - T - Bt);
+  const cls = ["al-bk-book", "al-bk-rdm", "al-bk-gt"], names = ["The Book", ...B.legs.map((l) => l.name)];
+  const ends = [0, 1, 2].map((j) => ({ j, y: Y(C[C.length - 1][j + 1]) + 4 })).sort((p, q) => p.y - q.y);
+  for (let q = 1; q < ends.length; q++) if (ends[q].y - ends[q - 1].y < 16) ends[q].y = ends[q - 1].y + 16;      // keep labels apart
+  const ly = Object.fromEntries(ends.map((e) => [e.j, e.y]));
+  const lines = [0, 1, 2].map((j) => `<path class="${cls[j]}" d="${C.map((c, i) => `${i ? "L" : "M"}${X(xs[i]).toFixed(1)},${Y(c[j + 1]).toFixed(1)}`).join("")}"/>
+      <text class="al-bk-lbl ${cls[j]}-t" x="${W - R + 8}" y="${ly[j]}">${names[j]}</text>`).join("");
+  const grid = nice(mn, mx, 4).map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="al-grid"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="al-tick">${Math.round(v)}R</text>`).join("");
+  const y0 = new Date(x0).getFullYear(), y1 = new Date(x1).getFullYear();
+  const yT = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i).filter((y) => (y - y0) % 2 === 0).map((y) => { const t = new Date(`${y}-01-01`).getTime(); return t < x0 ? "" : `<text x="${X(t)}" y="${H - 6}" class="al-tick" text-anchor="middle">${y}</text>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="al-svg" role="img" aria-label="The Book and its legs">${grid}${lines}${yT}</svg>`;
+}
+
+function bookSection(B) {
+  if (!B || !B.book) return "";
+  const b = B.book, sh = (x) => num(x.sharpe);
+  const legRows = B.legs.map((l) => { const s = B.leg_stats[l.id]; return `<tr><td>${esc(l.name)}</td><td>${Math.round(l.weight * 100)}%</td><td>${sh(s.is_)}</td><td class="strong">${sh(s.oos)}</td><td>${s.all.years_pos} of ${s.all.years}</td><td>${num(s.all.maxdd, 1)}R</td></tr>`; }).join("");
+  const yrs = Object.entries(B.years);
+  return `
+    <section class="al-sec">
+      ${pill("THE BOOK")}
+      <h2>Everything that works, in one algo.</h2>
+      <p class="al-p">Only strategies that are LIVE and passed their permutation tests: RDM on Nasdaq futures and the Gotobi fix flow on the yen. Each one carries the same risk. They almost never move together (correlation ${num(B.corr)}), so the book is smoother than either leg alone.</p>
+      <div class="al-kpis al-kpis4">
+        <div><b>${sh(b.all)}</b><span>Sharpe, 2012 – 2026</span></div>
+        <div><b>${sh(b.oos)}</b><span>Sharpe, 2020 – 2026</span></div>
+        <div><b>${b.all.years_pos}/${b.all.years}</b><span>profitable years</span></div>
+        <div><b>${num(B.corr)}</b><span>correlation of the legs</span></div>
+      </div>
+      <div class="al-card" style="margin-top:22px"><div class="al-cap">THE BOOK AND ITS LEGS, CUMULATIVE</div>${bookChart(B)}
+        <p class="al-note">Units: ${esc(B.units)}. Legs scaled to equal daily risk on 2012–2019, then kept.</p></div>
+      <div class="al-card"><div class="al-scroll"><table class="al-table"><thead><tr><th>LEG</th><th>RISK SHARE</th><th>SHARPE 2012–19</th><th>SHARPE 2020–26</th><th>YEARS +</th><th>MAX DD</th></tr></thead><tbody>
+        ${legRows}<tr class="al-bk-row"><td>The Book</td><td>100%</td><td>${sh(b.is_)}</td><td class="strong">${sh(b.oos)}</td><td>${b.all.years_pos} of ${b.all.years}</td><td>${num(b.all.maxdd, 1)}R</td></tr>
+      </tbody></table></div></div>
+      <div class="al-card"><div class="al-scroll"><table class="al-table"><thead><tr><th>YEAR</th>${B.legs.map((l) => `<th>${esc(l.name.toUpperCase())}</th>`).join("")}<th>THE BOOK</th></tr></thead><tbody>
+        ${yrs.map(([y, v]) => `<tr><td>${y}</td>${B.legs.map((l) => `<td class="${v[l.id] < 0 ? "neg" : ""}">${v[l.id] > 0 ? "+" : ""}${num(v[l.id], 1)}R</td>`).join("")}<td class="strong ${v.book < 0 ? "neg" : ""}">${v.book > 0 ? "+" : ""}${num(v.book, 1)}R</td></tr>`).join("")}
+      </tbody></table></div><p class="al-note">Left out on purpose: ${B.left_out.map(esc).join("; ")}.</p></div>
+    </section>`;
+}
+
 export default async function algo(main) {
   let A = {};
   try { A = await api.algo(); } catch { A = {}; }
@@ -104,6 +148,8 @@ export default async function algo(main) {
       <p class="al-foot mono">${ok ? `Backtest, 1 NQ contract per trade, after ${esc(A.cost)}. Split: ${esc(A.split.is_)} / ${esc(A.split.oos)}. Not a blind test: see “How we tested it”.` : "Run  python lab\\algo_build.py  on your computer to fill this page."}</p>
     </section>
 
+    ${bookSection(A.book)}
+
     <section class="al-sec">
       ${pill("PAPER")}
       <h2>Every paper trading day.</h2>
@@ -121,7 +167,7 @@ export default async function algo(main) {
 
     ${ok ? `
     <section class="al-sec">
-      ${pill("THE BACKTEST")}
+      ${pill("THE NQ LEG · IN DOLLARS")}
       <h2>Fifteen years, shown in two.</h2>
       <p class="al-p">The family was found by a factory of 2.48 million theories on 2012–2021 data. The 1% emergency stop was picked from a table that covered every year. So ${esc(A.split.oos)} is shown, but it was not a blind test. ${o.years ? `${o.years_pos} of ${o.years} years in 2020–2026 made money; ${a.years_pos} of ${a.years} overall.` : ""}</p>
       <div class="al-card">${yearBars(A.years)}<div class="al-legend"><span><i class="is"></i>In-sample, ${esc(A.split.is_)}</span><span><i class="oos"></i>${esc(A.split.oos)} (not a blind test)</span><span><i class="neg"></i>Losing year</span></div></div>
