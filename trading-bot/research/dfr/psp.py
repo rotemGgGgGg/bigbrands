@@ -18,7 +18,8 @@ CONTROLS: 'no PSP' (same touches, the 2 candles need not be PSP - tests PSP) and
 150-600 pt at random each day - tests AVP). Choose on the first half of the ES years (<= 2023), judge 2024-26 once.
 ALIVE = 2024-26 daily t >= 3.0 AND better than both controls.
 
-Needs ES 1-minute data next to NQ:  python multi\\databento_nq.py --symbol ES --from 2020   (price)  then add --yes
+Needs ES 1-minute data next to NQ (databento/ES.npz). Free: the HistData S&P 500 (SPXUSD) zips ->
+    python multi\\histdata_npz.py SPXUSD ES       (paid alternative: python multi\\databento_nq.py --symbol ES --from 2020)
     python dfr\\psp.py
 """
 import os, sys, itertools, numpy as np, pandas as pd
@@ -38,10 +39,18 @@ def five(s):
     return s["_5"]
 
 
+BODY = 0.0001                                              # a candle has a colour only if its body >= 0.01% of price
+
+
+def colour(x):
+    body = x[3] - x[0]
+    return np.where(np.abs(body) >= BODY * np.abs(x[3]), np.sign(body), 0.0)
+
+
 def psp_mask(nq, es):
-    """True where the NQ and ES 5-min candles close in opposite colours."""
-    a = np.sign(nq[3] - nq[0]); b = np.sign(es[3] - es[0])
-    return (a * b) < 0
+    """True where the NQ and ES 5-min candles close in opposite colours (near-flat candles have no colour: with the
+    free HistData S&P 500 index as 'ES', a tiny body could flip colour versus the real futures)."""
+    return (colour(nq) * colour(es)) < 0
 
 
 def zones_of(s, off=0.0):
@@ -117,7 +126,7 @@ def st(rows, a, b):
 if __name__ == "__main__":
     import dfr_zones as DZ
     if not os.path.exists(DZ.DATA + "databento/ES.npz"):
-        raise SystemExit("ES data missing. Run:  python multi\\databento_nq.py --symbol ES --from 2020   (shows the price)  then add --yes")
+        raise SystemExit("ES data missing. Free: download the HistData SPXUSD zips (see multi\\histdata_npz.py), then  python multi\\histdata_npz.py SPXUSD ES")
     S = DZ.load(); TB.prep(S)
     DZ.SYMBOL = "ES"; E = {str(x["d"].date()): x for x in DZ.load()}
     days = [s for s in S if str(s["d"].date()) in E]
