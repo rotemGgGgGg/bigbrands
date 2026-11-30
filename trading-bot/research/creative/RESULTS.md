@@ -70,3 +70,9 @@ Edge Lab > Creative Lab (local only; not in the static/published build).
 (control: agree days), D_BIGY (yesterday's size), D_STREAK (2-day streak), D_VOL (calm / wild), D_GAP (overnight agrees),
 D_WEEKDAY, D_EXIT (11:00 ... next 09:30). Nulls: yesterday's direction / the label taken from a random day.
 The family was found on data up to 2021 -> 2020-26 is not virgin here; the nulls decide. Result: pending.
+Round 2 result (user's PC, 20 nulls): all 'dead' by the strict rule (OOS t >= 2 AND above the BEST of 20 nulls), but:
+D_CORE 09:45 vs 09:00 open, to 15:45: 2012-19 +8.72 bp t 3.76 (n 997), 2020-26 +7.04 bp t 1.86 (n 882), best null 2.34.
+D_AGREE (same trade on AGREE days): +0.37 bp t 0.17 / -3.14 bp t -0.90 -> the disagreement is what carries it.
+Big yesterday +16.6 / +11.5 bp; wild regime +11.6 / +9.4 bp (t 1.94); best exit 15:45; no weekday effect.
+Next: d_confirm.py - frozen rule, disagree vs agree per year, 1000-shuffle permutation p (calibrated: 40 random walks
+-> 7% at p <= 0.05, 0% at p <= 0.01), and the S&P 500 proxy (never used).
