@@ -156,3 +156,9 @@ yesterday's candle (1-4 days old) while the real weekday's youngest is 7 days - 
 A paired 'real vs 4 other weekdays' test was built and dropped: on random data its % ranged 32-67% (the 144 combos
 share trades), so it could not decide anything. Round 2 = `tb_trader.py --day` on the user's own trades, to check the
 code sees what the user sees.
+Round 2 (`--day 2026-10-21`): the code SEES the user's trade - 01:35 LONG 29,853.50 from the Jun 10 / Jul 8 candles (user:
+01:30, 29,854.75, same candles); its later 'next level' 30,078.00 = the user's target 30,077.25. Differences: the code's
+stop is the reaction low (29,836) vs the user's below the whole candle zone (29,693.25); its first 'next level >= 1R' is
+29,914.50 (the user skipped it); and it sees ~38 signals a day - 396 zones from 198 Wednesdays cover almost every price,
+and an AVP zone overlaps almost every signal (the AVP filter is nearly always true). Open question to the user: does the
+indicator show every candle of 200 weeks, or only zones price has not traded through since (unmitigated)?
