@@ -131,3 +131,5 @@ Confirmation of that single lead: `avp_l3_open.py` (40 nulls with levels at the 
 Result `avp_l3_open.py`: 120m 2020-26 +34.2 pts, t 3.32, 7/7 years positive; 40 nulls mean t +1.52, best +3.56 -> p 0.03.
 Caveat: 2020-26 was also used by the map to KEEP the cell, so it is not clean out-of-sample; null mean +1.52 says most
 of it is 'far from VWAP at the open -> momentum'. Clean test on unused data: `avp_l3_unseen.py` (NQ < 2012, ES proxy).
+Result `avp_l3_unseen.py` (frozen rule, unused data): NQ 2011 20 trades -5.72 pts t -1.51; ES proxy 2010-25 137 trades
+-0.90 pts t -0.67, null mean -0.63 -> p 0.53, years +7/-9. FAIL. Loophole left: ES proxy uses a time-weighted 'VWAP'.
