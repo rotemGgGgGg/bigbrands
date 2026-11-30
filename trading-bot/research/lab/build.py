@@ -8,7 +8,7 @@ REG = [
       note="Replicated vendor CASE01. +$175K 2012–26 at 1 lot ×3. Units: normalised R (1 = avg 2012–19 day).", series="gotobi"),
  dict(id="rdm", name="RDM", market="NQ", status="LIVE", family="Intraday momentum",
       rule="09:45: if 09:00→09:45 move disagrees with yesterday's RTH candle, trade today's direction to 15:55. Skip FOMC.", rr=1.25, p="0.004",
-      note="Born in the theory factory (2.48M theories, 142 real vs 2 placebo). Units: normalised R.", series="rdm"),
+      note="Born in the theory factory (2.48M theories, 142 real vs 2 placebo). Units: normalised R. Nov 2026 independent re-build on Databento NQ (exit 15:45): +7.9 bp/trade, t 3.7, 15/15 years, win 53%, payoff 1.14; same trade on AGREE days -0.9 bp; 1,000-shuffle p 0.004. S&P proxy same sign, weaker (+1.2 bp, p 0.06). Worst day -573 bp: a 100 bp emergency stop keeps t 3.1 and caps it at -104 bp.", series="rdm"),
  dict(id="rdm10", name="RDM 1:10", market="NQ", status="LIVE", family="Convex",
       rule="RDM entry, stop 0.15 × ATR(14 sessions), target 10R, flat 15:55. Cost 1 pt.", rr=10.0, p="0.000",
       note="Pine: rdm_convex.pine. 20% win, avg winner 5.1R, worst losing streak 34. Random-direction null median +0.16R.", series="rdm10"),
