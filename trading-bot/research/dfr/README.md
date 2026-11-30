@@ -144,3 +144,9 @@ Result (user's PC, 9,176 cells): chosen/kept/STRONG  F1 1/0/0 (null 0/0/0 x3), F
 F3 4/3/0 (null 2/1/0, 0, 0), F4 0/0/0. ZERO strong cells; every kept cell has 2020-26 t < 1. Cost-free: F1 11/1 and F4
 12/2 vs null ~5/0 and ~2/0 -> faint real structure (same-slot memory, range breaks) but far smaller than 1 pt cost.
 Magnet 5.54% vs placebo 5.20% (placebo shift also moves levels slightly farther, so not clean). Verdict: no tradeable edge.
+
+## LOOP round 1 - `tb_trader.py` (tests 14/14): Time-based PDA traded like a discretionary trader
+Wait for a 5-min reaction candle that tags a same-weekday wick zone and closes back out; any zone, any time in the
+window; confluence score (# candles tagged), AVP overlap, hours (London / NY AM / all), day-side bias; target next
+time-based level >= 1R / 2R / 3R / 15:45. 144 combos, chosen 2012-19, judged 2020-26, control = random other weekday.
+Random walk: 0 combos with t >= 2 in both periods. Result: pending.
