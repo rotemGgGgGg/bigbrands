@@ -140,4 +140,7 @@ F1 memory (same time slot yesterday / last week / last 5 days -> today's candle)
 wicks of the candle at time A -> 15m..15:45 after), F3 levels (yesterday's / last week's same-time high-low touched at the
 same time -> bounce/through, plus a magnet test vs placebo levels), F4 break (first break of the time candle's range ->
 follow/fade). Chosen 2012-19, judged 2020-26, 3 nulls per family. Random walk: real = null; planted effect: found.
-Result: pending (user's PC).
+Result (user's PC, 9,176 cells): chosen/kept/STRONG  F1 1/0/0 (null 0/0/0 x3), F2 8/4/0 (null 7/2/0, 8/2/1, 3/1/0),
+F3 4/3/0 (null 2/1/0, 0, 0), F4 0/0/0. ZERO strong cells; every kept cell has 2020-26 t < 1. Cost-free: F1 11/1 and F4
+12/2 vs null ~5/0 and ~2/0 -> faint real structure (same-slot memory, range breaks) but far smaller than 1 pt cost.
+Magnet 5.54% vs placebo 5.20% (placebo shift also moves levels slightly farther, so not clean). Verdict: no tradeable edge.
