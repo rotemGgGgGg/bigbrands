@@ -21,7 +21,7 @@ dollars and the same target rule. A small target wins often by geometry; only be
 Choose on 2012-19, judge 2020-26 once. ALIVE = 2020-26 daily t >= 3.0 AND avgR above the random control.
 PROP: the chosen version, 1% risk per trade, every week of 2020-26 as a start: pass = +8% before -10% total or -5% in a day.
 
-    python multi\\duka.py XAUUSD          (free Dukascopy 1-minute gold, once)
+    python multi\\duka.py XAUUSD          (free Dukascopy 1-minute gold, once)  - or the HistData zips, see load()
     python gold\\crt_gold.py
 """
 import os, sys, itertools, numpy as np, pandas as pd
@@ -35,13 +35,36 @@ TGTS, TIMES = ("0.5R", "1R", "1.5R", "2R", "mid", "opp"), (60, 120, 240)
 
 
 def load(path=None):
-    """Dukascopy XAUUSD npz -> dict of 1-minute arrays in New York time (t = NY wall-clock epoch minutes)."""
-    z = np.load(path or DATA + "duka/XAUUSD.npz")
-    ny = pd.to_datetime(z["t"] * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None)
-    t = (ny.values.astype("datetime64[m]").astype(np.int64))
+    """Gold 1-minute in New York time (t = NY wall-clock epoch minutes). Source 1: Dukascopy (multi/duka.py XAUUSD).
+    Source 2: HistData zips (HISTDATA_COM_ASCII_XAUUSD_M1_<year>.zip in edge-data/histdata/) - their clock is EST
+    WITHOUT daylight saving (UTC-5 all year), converted here to real New York time."""
+    import glob, zipfile, io
+    f = path or DATA + "duka/XAUUSD.npz"
+    if os.path.exists(f):
+        z = np.load(f)
+        ny = pd.to_datetime(z["t"] * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None)
+        o, h, l, c = (z[k].astype(float) for k in "ohlc")
+    else:
+        zips = sorted(glob.glob(DATA + "histdata/*XAUUSD*.zip"))
+        if not zips:
+            raise SystemExit("No gold data. Either  python multi\\duka.py XAUUSD  (Dukascopy, may refuse)  or download the HistData\n"
+                             "XAUUSD 1-minute zips (every year 2012 -> now) from\n"
+                             "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/xauusd\n"
+                             "and put them unchanged in " + DATA + "histdata\\")
+        parts = []
+        for zf in zips:
+            with zipfile.ZipFile(zf) as zz:
+                n = [x for x in zz.namelist() if x.endswith(".csv")][0]
+                parts.append(pd.read_csv(io.BytesIO(zz.read(n)), sep=";", header=None, names=["t", "o", "h", "l", "c", "v"]))
+        d = pd.concat(parts)
+        utc = pd.to_datetime(d.t.astype(str), format="%Y%m%d %H%M%S") + pd.Timedelta(hours=5)
+        ny = pd.DatetimeIndex(utc).tz_localize("UTC").tz_convert("America/New_York").tz_localize(None)
+        o, h, l, c = (d[k].values.astype(float) for k in "ohlc")
+        print(f"HistData: {len(zips)} files", flush=True)
+    t = ny.values.astype("datetime64[m]").astype(np.int64)
     k = np.argsort(t, kind="stable"); t = t[k]
     keep = np.r_[True, np.diff(t) > 0]
-    return dict(t=t[keep], o=z["o"][k][keep].astype(float), h=z["h"][k][keep].astype(float), l=z["l"][k][keep].astype(float), c=z["c"][k][keep].astype(float))
+    return dict(t=t[keep], o=o[k][keep], h=h[k][keep], l=l[k][keep], c=c[k][keep])
 
 
 def ema(x, n):
