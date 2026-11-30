@@ -43,4 +43,4 @@ const P = {
   database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
 };
 export const icon = (name, size = 16, sw = 1.6) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
-export const logo = (size = 14) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18.5 9 11l4.5 4.5L20.5 5.5" stroke="#E74747" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+export const logo = (size = 14) => `<img class="edge-logo" src="img/edge-lab-logo.png" width="${size}" height="${size}" alt="Edge Lab logo">`;

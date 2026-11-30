@@ -778,7 +778,7 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 
 /* Home launcher: one clean screen, one selection bar */
 .hm { min-height: calc(100vh - 40px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 16px 140px; text-align: center; }
-.hm-mark { width: 60px; height: 60px; border-radius: 18px; border: 1px solid var(--border); display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(231,71,71,.16), transparent 70%); }
+.hm-mark { width: 88px; height: 88px; display: grid; place-items: center; background: radial-gradient(circle, rgba(255,0,0,.16), transparent 65%); } .hm-mark .edge-logo { width: 88px; height: 88px; }
 .hm h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 600; letter-spacing: -.045em; margin: 0; }
 .hm-line { display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 13px; flex-wrap: wrap; justify-content: center; }
 .hm-line b { color: var(--fg); font-weight: 500; } .hm-line i { width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong); }
@@ -789,3 +789,4 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .hm-sub { color: var(--muted); font-size: 14px; min-height: 20px; }
 .hm-keys { color: #3f3f46; font-size: 11px; letter-spacing: .14em; margin-top: 6px; }
 @media (max-width: 760px) { .hm-bar { flex-wrap: wrap; justify-content: center; border-radius: 22px; } .hm-opt { padding: 10px 14px; } .hm-keys { display: none; } }
+.edge-logo { display: block; object-fit: contain; }

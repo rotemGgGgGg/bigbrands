@@ -10,8 +10,8 @@
   #edge-intro.out{opacity:0;pointer-events:none}
   #edge-intro .scene{position:absolute;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;transform:translateY(10px);transition:opacity ${0.7 * T}s ease,transform ${0.9 * T}s cubic-bezier(.2,.7,.2,1)}
   #edge-intro .scene.on{opacity:1;transform:none} #edge-intro .scene.off{opacity:0;transform:translateY(-10px)}
-  #edge-intro .mark{width:96px;height:96px;border-radius:26px;border:1px solid #232327;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(231,71,71,.18),transparent 70%)}
-  #edge-intro .mark path{stroke-dasharray:40;stroke-dashoffset:40;animation:ei-draw ${1.6 * T}s cubic-bezier(.6,0,.2,1) ${0.3 * T}s forwards}
+  #edge-intro .mark{width:150px;height:150px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,0,0,.2),transparent 62%)}
+  #edge-intro .mark img{width:100%;height:100%;object-fit:contain;clip-path:inset(0 100% 0 0);animation:ei-wipe ${1.5 * T}s cubic-bezier(.6,0,.2,1) ${0.25 * T}s forwards}
   #edge-intro .name{font-size:clamp(40px,8vw,72px);font-weight:600;letter-spacing:-.045em;display:flex}
   #edge-intro .name span{opacity:0;transform:translateY(8px);animation:ei-up ${0.5 * T}s ease forwards}
   #edge-intro .bar{width:min(260px,60vw);height:2px;background:#18181b;border-radius:2px;overflow:hidden}
@@ -25,12 +25,12 @@
   #edge-intro .sub{color:#6b6b73;font-size:14px;letter-spacing:.04em}
   #edge-intro .skip{position:absolute;bottom:24px;right:28px;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;color:#3f3f46}
   #edge-intro .glow{position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(231,71,71,.13),transparent 65%);filter:blur(20px);animation:ei-breathe ${6 * T}s ease-in-out infinite}
-  @keyframes ei-draw{to{stroke-dashoffset:0}} @keyframes ei-up{to{opacity:1;transform:none}} @keyframes ei-load{to{width:100%}}
+  @keyframes ei-wipe{to{clip-path:inset(0 0 0 0)}} @keyframes ei-up{to{opacity:1;transform:none}} @keyframes ei-load{to{width:100%}}
   @keyframes ei-breathe{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.08);opacity:1}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
   const el = document.createElement("div"); el.id = "edge-intro"; el.setAttribute("role", "presentation");
   el.innerHTML = `<div class="glow"></div>
-    <div class="scene" id="ei1"><div class="mark"><svg width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M3.5 18.5 9 11l4.5 4.5L20.5 5.5" stroke="#E74747" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="scene" id="ei1"><div class="mark"><img src="img/edge-lab-logo.png" alt="Edge Lab"></div>
       <div class="name">${[..."Edge Lab"].map((c, i) => `<span style="animation-delay:${(0.9 + i * 0.07) * T}s">${c === " " ? "&nbsp;" : c}</span>`).join("")}</div>
       <div class="bar"><i></i></div><div class="pct" id="eipct">LOADING 0%</div></div>
     <div class="scene" id="ei2"><div class="row"><div>built by ${claude}</div><div>deployed on ${lovable}</div></div></div>

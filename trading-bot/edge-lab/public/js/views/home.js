@@ -17,7 +17,7 @@ export default async function home(main) {
   let s = null; try { const A = await api.algo(); s = A.book?.book?.all ? { sh: A.book.book.all.sharpe, yp: `${A.book.book.all.years_pos}/${A.book.book.all.years}`, c: A.book.corr } : null; } catch { /* numbers optional */ }
   main.innerHTML = `
   <div class="hm">
-    <div class="hm-mark">${logo(30)}</div>
+    <div class="hm-mark">${logo(88)}</div>
     <h1>Where to?</h1>
     ${s ? `<div class="hm-line mono"><span><b>${s.sh.toFixed(2)}</b> Sharpe</span><i></i><span><b>${s.yp}</b> years up</span><i></i><span><b>${s.c.toFixed(2)}</b> correlation</span></div>` : ""}
     <nav class="hm-bar" role="tablist" aria-label="Choose a page">
