@@ -5,7 +5,7 @@ indicator("Gamma Levels · clean", "Gamma", overlay = true, max_lines_count = 10
 
 string TXT   = input.text_area("", "Levels text", tooltip = "Paste Quin's answer as it is: \"Call Resistance: 25,850  Put Support: 27,000 …\" (a list, one line or a table).")
 string SRC   = input.string("NDX → chart (auto)", "Levels are for", options = ["NDX → chart (auto)", "Same as chart"], tooltip = "NDX levels are moved to NQ / MNQ prices with the NQ ÷ NDX ratio at yesterday's 16:00 close (the futures premium).")
-string MODE  = input.string("Simple", "Mode", options = ["Simple", "Clean"], tooltip = "Simple: every label says in a few words what to expect there, and the panel says what kind of day it is.\nClean: names and prices only.")
+string MODE  = input.string("Simple", "Mode", options = ["Simple", "Clean"], tooltip = "Simple: every label says what is needed there from where price is now (e.g. HVL above price → 'below it · fast day · needs to be taken'), and the panel says what kind of day it is.\nClean: names and prices only.")
 string SHOW  = input.string("Key + GEX", "Levels", options = ["Key", "Key + GEX", "All"], tooltip = "Key: Call Resistance, Put Support, HVL, Gamma Wall and their 0DTE versions.\nKey + GEX: + GEX 1–5.\nAll: + GEX 6–10.")
 float  MULT  = input.float(0.0, "Multiplier (0 = auto)", step = 0.0001, tooltip = "Leave 0. Type a number only to force the conversion yourself (NQ price ÷ NDX price).")
 
@@ -35,18 +35,17 @@ var array<string> TAG = array.from("CALL RES 0DTE", "PUT SUP 0DTE", "HVL 0DTE", 
      "GEX 10", "GEX 9", "GEX 8", "GEX 7", "GEX 6", "GEX 5", "GEX 4", "GEX 3", "GEX 2", "GEX 1")
 var array<string> GRP = array.from("res", "sup", "hvl", "gw", "res", "sup", "hvl", "gw", "rng", "rng",
      "gex", "gex", "gex", "gex", "gex", "gex", "gex", "gex", "gex", "gex")
-var array<string> WHY = array.from(
-     "today's ceiling · fades by the close",
-     "today's floor · fades by the close",
-     "today's calm/fast line",
-     "today's magnet · strong stop",
-     "ceiling · rallies slow here · break & hold = squeeze up",
-     "floor · dips get bought · break & hold = fast drop",
-     "above = calm, ranges · below = fast, trends",
-     "magnet · strong stop",
-     "expected low · ~2 days in 3 stay above",
-     "expected high · ~2 days in 3 stay below",
-     "pause zone", "pause zone", "pause zone", "pause zone", "pause zone", "pause zone", "pause zone", "pause zone", "pause zone", "pause zone")
+// what to expect at a level, from where price is now (Simple mode)
+say(string g, string tag, float p) =>
+    bool   ab = close > p
+    string s  = switch g
+        "hvl" => ab ? "above it · calm day · must hold" : "below it · fast day · needs to be taken"
+        "res" => ab ? "taken · now support" : "ceiling · needs to be taken for a squeeze ↑"
+        "sup" => ab ? "floor · expect a bounce" : "lost · needs to be taken back"
+        "gw"  => "magnet · price gets pulled here"
+        "rng" => tag == "1D MAX" ? (ab ? "above the day's max · stretched" : "top of today's range") : (ab ? "bottom of today's range" : "below the day's min · stretched")
+        => ab ? "pause zone ↓" : "pause zone ↑"
+    str.contains(tag, "0DTE") ? s + " · today only" : s
 
 rank(string g) => g == "hvl" ? 0 : g == "res" or g == "sup" ? 1 : g == "gw" ? 2 : g == "rng" ? 3 : 4
 colOf(string g) => g == "res" ? C_RES : g == "sup" ? C_SUP : g == "hvl" ? C_HVL : g == "gw" ? C_GW : g == "rng" ? C_RNG : C_GEX
@@ -89,7 +88,6 @@ if barstate.islast
     array<float>  P = array.new<float>()
     array<string> T = array.new<string>()
     array<string> G = array.new<string>()
-    array<string> W = array.new<string>()
     float hvl = na
     for i = 0 to NM.size() - 1
         string nm  = NM.get(i)
@@ -103,7 +101,6 @@ if barstate.islast
                 P.push(p)
                 T.push(TAG.get(i))
                 G.push(GRP.get(i))
-                W.push(WHY.get(i))
     int n = P.size()
     int xL = bar_index - 300
     int xR = bar_index + 4
@@ -131,7 +128,7 @@ if barstate.islast
                     tags := tags == "" ? T.get(k) : tags + " · " + T.get(k)
                     if rank(G.get(k)) < rank(gb) or why == ""
                         gb  := G.get(k)
-                        why := W.get(k)
+                        why := say(G.get(k), T.get(k), p)
             done.push(p)
             color c   = colOf(gb)
             bool  key = gb == "hvl" or gb == "res" or gb == "sup"
