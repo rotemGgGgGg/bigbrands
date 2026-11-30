@@ -20,7 +20,7 @@ export default async function welcome(main, _params, { refreshHealth }) {
     <div class="welcome-screen">
       <div class="welcome-top"><span class="brand-mark" style="width:26px;height:26px;border-radius:8px;border:1px solid var(--border);display:grid;place-items:center">${logo(14)}</span>
         <span style="font-weight:500">Edge Lab</span>
-        <div class="right"><a class="btn ghost sm" href="#overview">Open workspace ${icon("arrowRight", 13)}</a></div></div>
+        <div class="right"><a class="btn ghost sm" href="#home">Open workspace ${icon("arrowRight", 13)}</a></div></div>
       <div class="greeting"><h1>Hello, <em>Mr. ${esc(name)}.</em></h1><p>Your research environment is ready.</p></div>
       <div id="bar-host" style="width:min(720px,100%)"></div>
       <div id="offline" style="width:min(720px,100%);margin-top:12px"></div>

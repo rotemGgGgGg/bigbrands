@@ -775,3 +775,17 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .al-stats-row { margin-bottom: 10px; }
 @media (max-width: 980px) { .al-legs { grid-template-columns: 1fr; } .al-flow { grid-template-columns: repeat(2, 1fr); } .al-arrow { display: none; } }
 @media (max-width: 760px) { .al-surface-wrap { height: 230px; margin: 0 -16px -20px; } .al-surface-cap { bottom: 26px; } .al-mini { grid-template-columns: 1fr 1fr; } .al-corr-n { font-size: 48px; } }
+
+/* Home launcher: one clean screen, one selection bar */
+.hm { min-height: calc(100vh - 40px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 16px 140px; text-align: center; }
+.hm-mark { width: 60px; height: 60px; border-radius: 18px; border: 1px solid var(--border); display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(231,71,71,.16), transparent 70%); }
+.hm h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 600; letter-spacing: -.045em; margin: 0; }
+.hm-line { display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 13px; flex-wrap: wrap; justify-content: center; }
+.hm-line b { color: var(--fg); font-weight: 500; } .hm-line i { width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong); }
+.hm-bar { display: flex; gap: 6px; padding: 6px; border: 1px solid var(--border); border-radius: 999px; background: rgba(14,14,16,.8); backdrop-filter: blur(8px); margin-top: 18px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.hm-bar::-webkit-scrollbar { display: none; }
+.hm-opt { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; color: var(--fg-2); text-decoration: none; font-size: 14.5px; white-space: nowrap; transition: background .2s var(--ease), color .2s var(--ease); }
+.hm-opt:hover, .hm-opt.on { color: var(--fg); background: rgba(255,255,255,.07); } .hm-opt.on { box-shadow: inset 0 0 0 1px var(--border-strong); } .hm-opt.on svg { color: var(--accent); }
+.hm-sub { color: var(--muted); font-size: 14px; min-height: 20px; }
+.hm-keys { color: #3f3f46; font-size: 11px; letter-spacing: .14em; margin-top: 6px; }
+@media (max-width: 760px) { .hm-bar { flex-wrap: wrap; justify-content: center; border-radius: 22px; } .hm-opt { padding: 10px 14px; } .hm-keys { display: none; } }
