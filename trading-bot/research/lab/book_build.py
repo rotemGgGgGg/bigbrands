@@ -46,7 +46,11 @@ def build(T):
                 left_out=["RDM 1:10 and RDM Runner: same signal as RDM (would double one bet)", "WATCH and DEAD strategies"],
                 units="book R (1 = average absolute daily P&L of the book in 2012-2019)",
                 corr=round(float(D.loc[(D != 0).any(axis=1)].corr().iloc[0, 1]), 3),
-                book=per(book), leg_stats={k: per(W[k]) for k in LEGS}, years=yrs, curve=curve, curve_keys=["book"] + list(LEGS))
+                book=per(book), leg_stats={k: per(W[k]) for k in LEGS}, years=yrs, curve=curve, curve_keys=["book"] + list(LEGS),
+                daily=dict(start=book.index[0].strftime("%Y-%m-%d"), dates=[d.strftime("%Y-%m-%d") for d in book.index[book != 0]],
+                           r=[round(float(v), 3) for v in book[book != 0].values], n_days=int(len(book))),
+                months={str(y): [round(float(v), 1) for v in book[book.index.year == y].groupby(book[book.index.year == y].index.month).sum().reindex(range(1, 13)).fillna(0).values]
+                        for y in sorted(set(book.index.year))})
 
 
 if __name__ == "__main__":

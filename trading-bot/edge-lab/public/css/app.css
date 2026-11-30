@@ -742,3 +742,36 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .al-bk-row td { font-weight: 600; border-top: 1px solid var(--border-strong); }
 @media (max-width: 760px) { .al-kpis4 { grid-template-columns: 1fr 1fr; } .al-kpis4 > div:nth-child(3) { border-left: 0; } }
 .al-kpis4 { text-align: center; }
+
+/* The Algo v2: surface, logos, simulation, legs, flow */
+.al-hero { padding-bottom: 20px; }
+.al-lede { font-size: 19px; }
+.al-surface-wrap { position: relative; height: 340px; margin: 4px -24px -40px; }
+.al-surface { width: 100%; height: 100%; display: block; }
+.al-surface-cap { position: absolute; bottom: 52px; left: 0; right: 0; font-size: 11px; color: var(--muted); letter-spacing: .12em; }
+.al-hero-kpis { position: relative; z-index: 2; max-width: 980px; }
+.al-markets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin-top: 22px; align-items: center; }
+.al-mkt { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--muted); opacity: .55; }
+.al-mkt.on { opacity: 1; color: var(--fg); border-color: var(--border-strong); background: rgba(255,255,255,.03); }
+.al-markets small { width: 100%; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.al-logo { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; }
+.al-logo img, .al-logo svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-logo.lg { width: 34px; height: 34px; border-radius: 9px; }
+.al-legs { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 18px; margin-bottom: 18px; }
+.al-leg { margin-bottom: 0; display: flex; flex-direction: column; gap: 10px; }
+.al-leg-h { display: flex; gap: 12px; align-items: center; } .al-leg-h b { display: block; font-size: 16px; font-weight: 600; } .al-leg-h small { color: var(--muted); font-size: 12.5px; }
+.al-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .al-corr .al-mini { grid-template-columns: 1fr 1fr; }
+.al-mini > div { border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; } .al-mini b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; } .al-mini span { color: var(--muted); font-size: 11px; }
+.al-corr { justify-content: space-between; } .al-corr-n { font-size: 64px; font-weight: 600; letter-spacing: -.04em; line-height: 1; } .al-corr p { color: var(--muted); font-size: 13px; margin: 0; }
+.al-l-book { fill: none; stroke: #f4f4f5; stroke-width: 2; } .al-l-rdm { fill: none; stroke: #9a9aa3; stroke-width: 1.5; } .al-l-gt { fill: none; stroke: rgba(231,71,71,.9); stroke-width: 1.5; } .al-l-dd { fill: none; stroke: rgba(231,71,71,.9); stroke-width: 1; }
+.al-lbl { font-size: 12.5px; font-family: var(--sans); } .al-l-book-t { fill: #f4f4f5; font-weight: 600; } .al-l-rdm-t { fill: #a1a1aa; } .al-l-gt-t { fill: #ef6b6b; }
+.al-fan-o { fill: rgba(255,255,255,.06); } .al-fan-i { fill: rgba(255,255,255,.12); } .al-fan-med { fill: none; stroke: #f4f4f5; stroke-width: 2; stroke-dasharray: 6 5; }
+.al-h-pos { fill: rgba(143,184,154,.55); } .al-h-neg { fill: rgba(231,71,71,.6); }
+.al-mk-mid { stroke: #f4f4f5; stroke-width: 2; } .al-mk-lo { stroke: rgba(231,71,71,.9); stroke-width: 1.5; stroke-dasharray: 4 4; } .al-mk-hi { stroke: rgba(143,184,154,.9); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.al-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 22px; }
+.al-step { position: relative; border: 1px solid var(--border); border-radius: 16px; padding: 16px 14px; background: linear-gradient(180deg, rgba(20,20,23,.92), rgba(14,14,16,.92)); display: flex; flex-direction: column; gap: 8px; }
+.al-step b { font-size: 15px; font-weight: 600; } .al-step small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.al-arrow { position: absolute; right: -12px; top: 26px; font-style: normal; color: var(--accent); font-size: 14px; z-index: 2; }
+.al-stats-row { margin-bottom: 10px; }
+@media (max-width: 980px) { .al-legs { grid-template-columns: 1fr; } .al-flow { grid-template-columns: repeat(2, 1fr); } .al-arrow { display: none; } }
+@media (max-width: 760px) { .al-surface-wrap { height: 230px; margin: 0 -16px -20px; } .al-surface-cap { bottom: 26px; } .al-mini { grid-template-columns: 1fr 1fr; } .al-corr-n { font-size: 48px; } }
