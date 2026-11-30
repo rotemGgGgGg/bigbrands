@@ -76,3 +76,8 @@ D_AGREE (same trade on AGREE days): +0.37 bp t 0.17 / -3.14 bp t -0.90 -> the di
 Big yesterday +16.6 / +11.5 bp; wild regime +11.6 / +9.4 bp (t 1.94); best exit 15:45; no weekday effect.
 Next: d_confirm.py - frozen rule, disagree vs agree per year, 1000-shuffle permutation p (calibrated: 40 random walks
 -> 7% at p <= 0.05, 0% at p <= 0.01), and the S&P 500 proxy (never used).
+d_confirm result (frozen rule): NQ 2011-2026 disagree +7.12 bp/trade (t 3.35, n 1,997, win 52.5%) vs agree -0.94 bp;
+disagree > agree 12/16 years; permutation p 0.004. 2011 (before the factory's data) -5.78 bp.
+S&P 500 proxy (never used, HistData index, cost 0.5 pt): disagree +1.15 bp (t 0.68) vs agree -1.86; 9/16 years; p 0.061.
+Pre-set bar (ES p <= 0.05) missed -> NOT CONFIRMED on a second market. Same sign, about 1/4 the size.
+Status: strongest NQ lead of the whole project, on watch (not buried, not alive). Open: real ES futures (paid), paper.
