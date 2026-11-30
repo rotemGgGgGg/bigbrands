@@ -168,3 +168,7 @@ Level = near edges of >= k different same-weekday candles within tol pt (the 10-
 far edge of the cluster's wick zones (the user), target = next opposite cluster >= 1R (the user) / 2R / 15:45; touch or
 reaction entry; London / NY / all; k 2-3, tol 5/10/20. 216 combos (180 valid), control = other weekday (fair age).
 Random walk: 0 combos with t >= 2 in both periods. Result: pending.
+Round 3 result: the code now sees the user's 10-21 entry and stop (level 29,851.38 n2, stop 29,681.25 vs the user's
+29,854.75 / 29,693.25) but NOT the target (no short cluster above; the user's 30,077.25 is not a 2-candle cluster).
+Factory: best 2012-19 t 1.22 (2/10/react/zone/15:45/NY), 2020-26 +0.092R t 0.73 (n 123) vs other weekday -0.131R.
+0 combos with t >= 2 in both periods (control 0). k=3 levels are too rare after 2020 (n < 30). NO EDGE.
