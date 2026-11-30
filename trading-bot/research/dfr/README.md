@@ -162,3 +162,9 @@ stop is the reaction low (29,836) vs the user's below the whole candle zone (29,
 29,914.50 (the user skipped it); and it sees ~38 signals a day - 396 zones from 198 Wednesdays cover almost every price,
 and an AVP zone overlaps almost every signal (the AVP filter is nearly always true). Open question to the user: does the
 indicator show every candle of 200 weeks, or only zones price has not traded through since (unmitigated)?
+User: all 200 weeks of zones stay on the chart; the trader picks by eye.
+## LOOP round 3 - `tb_cluster.py` (tests 9/9): the user's eye = clusters
+Level = near edges of >= k different same-weekday candles within tol pt (the 10-21 trade: Jun 10 + Jul 8). Stop beyond the
+far edge of the cluster's wick zones (the user), target = next opposite cluster >= 1R (the user) / 2R / 15:45; touch or
+reaction entry; London / NY / all; k 2-3, tol 5/10/20. 216 combos (180 valid), control = other weekday (fair age).
+Random walk: 0 combos with t >= 2 in both periods. Result: pending.
