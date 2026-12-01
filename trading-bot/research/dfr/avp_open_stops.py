@@ -15,6 +15,10 @@ Also printed (information, not selection): 2012-19 avg R by STOP type and by ENT
 stop goes, on its own.
 
     python dfr\\avp_open_stops.py          (~3-10 minutes)
+
+RESULT (user's PC, 2026-12-01): every stop type loses on average in 2012-19 (own -0.18R, s25 -0.26R ... nfar -0.10R:
+  the wider the stop, the less it loses - noise, not an edge); mid entry -0.13R vs near -0.15R. Best 2012-19 t 1.90
+  (30m q.75 near s50 mid long) -> 2020-26 -0.182R, t -1.62. Family null best +2.25, p 0.95. NO EDGE.
 """
 import itertools, numpy as np, pandas as pd
 import ote_core as K
