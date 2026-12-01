@@ -102,8 +102,16 @@ const _PRODUCTS = [
     image:"assets/products/n7.png" },
   { id:"n8", brand:"Lenovo", name:"Lenovo ThinkBook 14x (Core Ultra 5 226V)", category:"מחשבים חדשים", status:"stock", price:4490, wasPrice:5390, badge:"חדש", mpn:"22BG001EIV",
     desc:`מחשב נייד Lenovo ThinkBook 14x עם מעבד Intel Core Ultra 5 מהדור החדש וכרטיס גרפי Intel Arc — דק, קל ומהיר לעבודה עסקית יומיומית. כולל Windows 11 Pro.`,
-    specs:`14" | Intel Core Ultra 5 226V | 16GB RAM | 512GB SSD | Intel Arc 130V | Windows 11 Pro | אחריות שנתיים`,
+    specs:`14" | Intel Core Ultra 5 226V | 16GB RAM | 512GB SSD | Intel Arc 130V | Windows 11 Pro | אחריות 3 שנים באתר הלקוח`,
     image:"assets/products/n8.png" },
+  { id:"n9", brand:"Lenovo", name:"Lenovo IdeaPad Slim 3 15ABR8 (Ryzen 7 5825U)", category:"מחשבים חדשים", status:"stock", price:3190, badge:"חדש", mpn:"82XM01D0IV",
+    desc:`מחשב נייד Lenovo IdeaPad Slim 3 עם מעבד AMD Ryzen 7 ומסך 15.6 אינץ' — מתאים לעבודה, ללימודים ולשימוש ביתי. כולל Windows 11 Pro.`,
+    specs:`15.6" FHD (1920x1080) IPS | AMD Ryzen 7 5825U | 16GB DDR4 | 512GB NVMe SSD | Windows 11 Pro | אחריות שנה`,
+    image:"" },
+  { id:"n10", brand:"Dell", name:"Dell Latitude 5440 (i5-1335U, 32GB)", category:"מחשבים חדשים", status:"stock", price:2990, badge:"חדש",
+    desc:`מחשב נייד עסקי Dell Latitude 5440 עם 32GB זיכרון — לעבודה חלקה עם תוכנות רבות במקביל. כולל Windows 11 Pro.`,
+    specs:`14" FHD | Intel Core i5-1335U | 32GB RAM | 512GB SSD | Intel Graphics | Windows 11 Pro`,
+    image:"" },
 
   /* ── באנדלים ── */
   { id:"b1", brand:"HP", name:"באנדל מקצועי HP — מחשב + מסך + מקלדת ועכבר", category:"באנדלים", status:"stock", price:1075, wasPrice:1265, badge:"חיסכון 15%",
