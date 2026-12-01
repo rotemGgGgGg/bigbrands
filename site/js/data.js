@@ -107,11 +107,11 @@ const _PRODUCTS = [
   { id:"n9", brand:"Lenovo", name:"Lenovo IdeaPad Slim 3 15ABR8 (Ryzen 7 5825U)", category:"מחשבים חדשים", status:"stock", price:3190, badge:"חדש", mpn:"82XM01D0IV",
     desc:`מחשב נייד Lenovo IdeaPad Slim 3 עם מעבד AMD Ryzen 7 ומסך 15.6 אינץ' — מתאים לעבודה, ללימודים ולשימוש ביתי. כולל Windows 11 Pro.`,
     specs:`15.6" FHD (1920x1080) IPS | AMD Ryzen 7 5825U | 16GB DDR4 | 512GB NVMe SSD | Windows 11 Pro | אחריות שנה`,
-    image:"" },
+    image:"assets/products/n9.png" },
   { id:"n10", brand:"Dell", name:"Dell Latitude 5440 (i5-1335U, 32GB)", category:"מחשבים חדשים", status:"stock", price:2990, badge:"חדש",
     desc:`מחשב נייד עסקי Dell Latitude 5440 עם 32GB זיכרון — לעבודה חלקה עם תוכנות רבות במקביל. כולל Windows 11 Pro.`,
     specs:`14" FHD | Intel Core i5-1335U | 32GB RAM | 512GB SSD | Intel Graphics | Windows 11 Pro`,
-    image:"" },
+    image:"assets/products/n10.png" },
 
   /* ── באנדלים ── */
   { id:"b1", brand:"HP", name:"באנדל מקצועי HP — מחשב + מסך + מקלדת ועכבר", category:"באנדלים", status:"stock", price:1075, wasPrice:1265, badge:"חיסכון 15%",
