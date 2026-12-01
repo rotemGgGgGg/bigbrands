@@ -16,7 +16,11 @@ PROTOCOL
      2020-26 t >= the real one. This is what makes 1,728 tries honest: luck gets 1,728 tries too.
 LEAD = chosen 2020-26 t >= 2.5 AND avg R > 0 at 2.25 pt AND family p <= 0.05.
 
-    python dfr\\avp_open_factory.py          (~5-20 minutes)
+    python dfr\\avp_open_factory.py          (~2 minutes)
+
+RESULT (user's PC, 2026-12-01): 324 settings with >= 60 trades; best 2012-19 t only 1.40 (30m, q .5, green entry, >= 1.5R,
+  long) -> 2020-26 n 62, +0.138R, t 0.58. Family null: luck's chosen 2020-26 t mean -0.20, best +1.17 -> p 0.20. NO EDGE.
+  The open-fail setup is closed as a rule; only the live journal (avp_journal.csv) can still show discretion adds edge.
 """
 import itertools, numpy as np, pandas as pd
 import tb_pda as TB
