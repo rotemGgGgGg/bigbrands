@@ -21,4 +21,8 @@ Per year (R): 2017 +5.8, 2018 +8.0, 2019 +18.2, 2020 +34.8, 2021 +39.7, 2022 -0.
 Caveats: 2020-21 made ~2/3 of it; 2022-26 is ~+0.02R/trade (flat). Coins move together, so the basket t (3.9) overstates
 the evidence. Coins picked as today's big names = survivorship bias. All 8 beat their shuffled twins on average (trend
 persistence in crypto looks real), 3 of 8 individually at p <= 0.05.
-NQ / FX / gold: pending (data on the user's PC).
+## NQ (Databento daily, back-adjusted, run on the user's PC 2026-12-01, cost 1 pt)
+121 trades 2011-01..2026-11 | win 51.2% | -0.024R | payoff 0.90 | PF 0.95 | t -0.26 | CAGR -0.2% | max DD -7.5%.
+2012-19: 67 tr, -0.097R, PF 0.82. 2020-26: 54 tr, +0.066R, PF 1.16, t 0.49. Shuffled twins +0.031R -> p 0.682.
+Verdict: no edge on NQ - the rule does not beat the same bars in shuffled order. (Not moved to the graveyard; user's call.)
+FX / gold: not run - c28 found no duka/*.npz under EDGE_DATA on the PC.
