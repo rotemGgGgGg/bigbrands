@@ -22,12 +22,17 @@ LEAD = 2020-26 t >= 2.5 AND avg R > 0 after 2.25 pt AND p <= 0.05 AND >= 5 of 7 
 
     python dfr\\avp_open_fail.py                     (~3-10 minutes)
     python dfr\\avp_open_fail.py --day 2026-12-01    (one day, every number, to compare with the chart)
+    python dfr\\avp_open_fail.py --minrr 2           (second and LAST variant: only 1:2-or-better setups, like the trade)
+
+RESULT 1 (user's PC, 2026-12-01, data to 2026-11-27): every setting negative in 2012-19; chosen W30 q.5 -> 2020-26 +0.018R
+  t 0.39, 0.000R at 2.25 pt, shifted-zone null p 0.28. No edge as a plain rule.
 """
 import sys, numpy as np, pandas as pd
 import tb_pda as TB
 import ote_core as K
 
 TICK, EOD, OPEN, MIN_RISK, NNULL = 0.25, 1305, 930, 4.0, 40
+MIN_RR = 0.0                      # --minrr 2: only setups whose target is >= 2R away (the user's 1:2)
 WS, QS = (5, 15, 30), (0.0, 0.5, 0.75)
 
 
@@ -55,11 +60,11 @@ def plan(s, W, q, off=0.0):
     miss_up = hi < A[0] and (q == 0 or (A[0] > o0 and hi - o0 >= q * (A[0] - o0)))
     if miss_up and b >= 1:
         e, st, tp = B[1], Z[b - 1][1] - 2 * TICK, A[0]
-        if e - st >= MIN_RISK: out.append((1, e, st, tp))
+        if e - st >= MIN_RISK and (tp - e) >= MIN_RR * (e - st): out.append((1, e, st, tp))
     miss_dn = lo > B[1] and (q == 0 or (B[1] < o0 and o0 - lo >= q * (o0 - B[1])))
     if miss_dn and a + 1 < len(Z):
         e, st, tp = A[0], Z[a + 1][0] + 2 * TICK, B[1]
-        if st - e >= MIN_RISK: out.append((-1, e, st, tp))
+        if st - e >= MIN_RISK and (e - tp) >= MIN_RR * (st - e): out.append((-1, e, st, tp))
     return out
 
 
@@ -120,6 +125,7 @@ def day_trace(S, date):
 
 
 if __name__ == "__main__":
+    if "--minrr" in sys.argv: MIN_RR = float(sys.argv[sys.argv.index("--minrr") + 1]); print(f"ONLY setups with target >= {MIN_RR}R")
     S = load_all()
     if "--day" in sys.argv: day_trace(S, sys.argv[sys.argv.index("--day") + 1]); raise SystemExit
     idx = [k for k, s in enumerate(S) if s["d"].year >= 2012]

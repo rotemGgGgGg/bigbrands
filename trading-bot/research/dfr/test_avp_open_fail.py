@@ -42,6 +42,9 @@ check("short plan: at 9985, stop 10090.5, target 9910", F.plan(s, 5, 0.75), [(-1
 check("short filled, target: pts 75 - 1", F.trade(s, 5, 0.75)[1], 74.0)
 check("cost 2.25 -> 72.75", F.trade(s, 5, 0.75, cost=2.25)[1], 72.75)
 
+F.MIN_RR = 2.0
+check("--minrr 2: 75 pt target on 105.5 risk is under 2R -> no long", F.plan(sess({**up, 950: 10014.0}, 10050.0), 5, 0.75), [])
+F.MIN_RR = 0.0
 # random walk: no setting should look like an edge
 rng = np.random.default_rng(7); S = []; px = 10000.0
 for d in pd.bdate_range("2012-01-02", periods=2500):
