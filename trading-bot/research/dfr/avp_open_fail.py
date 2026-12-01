@@ -26,6 +26,8 @@ LEAD = 2020-26 t >= 2.5 AND avg R > 0 after 2.25 pt AND p <= 0.05 AND >= 5 of 7 
 
 RESULT 1 (user's PC, 2026-12-01, data to 2026-11-27): every setting negative in 2012-19; chosen W30 q.5 -> 2020-26 +0.018R
   t 0.39, 0.000R at 2.25 pt, shifted-zone null p 0.28. No edge as a plain rule.
+RESULT 2 (--minrr 2): chosen W30 q.5 -> 2020-26 n 98, +0.095R, win 35.7%, t 0.51, +0.057R at 2.25 pt, null p 0.40,
+  4/7 years up. No edge. Mechanical version closed; the user's discretion is tested live in avp_journal.csv.
 """
 import sys, numpy as np, pandas as pd
 import tb_pda as TB
