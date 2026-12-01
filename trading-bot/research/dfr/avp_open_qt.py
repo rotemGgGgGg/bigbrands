@@ -14,6 +14,11 @@ judged once on 2020-26, FAMILY NULL x 20 (the whole search on AVP zones moved +/
 Also printed: the best 'qt' and the best 'any' settings on 2012-19 and how they do on 2020-26.
 
     python dfr\\avp_open_qt.py          (~20-40 minutes)
+
+RESULT (user's PC, 2026-12-01): 2012-19 avg R over all settings: no gap -0.140, gap in zone -0.154, QT gap -0.130,
+  gap but not QT -0.207 (QT picks less-bad gaps, but every bucket loses). Best 'qt' 2012-19 t 1.63 -> 2020-26 -0.137R t -0.85.
+  Chosen overall = the no-gap setting of avp_open_stops (2020-26 -0.182R). Family null best +1.03, p 0.85. NO EDGE.
+  The AVP open-fail family (plain, 1:2, colours, half entry, stops, QT FVG) is closed; only the live journal remains.
 """
 import itertools, numpy as np, pandas as pd
 import ote_core as K
