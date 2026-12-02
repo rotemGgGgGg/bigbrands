@@ -61,3 +61,17 @@ Arrow pairs look like entry + exit: long = blue below then red above, short = re
 - 2026-11-20: it finds the sweep AT 17:00 Israel (the 26,504 high) and an MSS at 17:15 - the same place the author's red arrow sits.
   But his arrow is at the high itself, before any MSS -> either the arrows mark something else, or the bot enters earlier.
 - Other days: no clean match yet. Needs the exact arrow minutes (zoomed screenshots).
+
+## Lesson 2 (bias, top-down) - what it adds
+- Bias from the big maps: monthly -> daily -> 4H -> 1H. A finished buy model + SMT at the high (NQ makes the high,
+  S&P does not = "divergence") -> sell bias until the monthly gap below is reached. Trades only with the bias.
+- Timeframe alignment: 4H gap -> trade 15m; 1H gap -> trade 5m. Every later break of structure in the trend is joined
+  the same way (MSS -> back to the first gap -> continuation). One asset's sweep / SMT is enough.
+- Fits the bot's tape: 8 of 12 trades were shorts during the fall 27,700 -> 25,600 (16-20.11).
+
+## mmxm2.py (strict lesson model: body close beyond the last fractal swing + gap in the leg -> limit at the nearest gap)
+32 variants (1/2/3/5 min, fractal 1/2, with/without the prior sweep, near edge / mid): best 1 of 12 trades (18.11 16:30),
+p 0.20 vs random twins. The lesson's model, coded literally, does NOT reproduce the bot's entries.
+Example why: 16.11 14:06 - his short sits in the first 1m gap of a straight drop; the last swing low broke BEFORE that
+gap existed, so there is no fresh MSS at the entry. The bot seems to enter the first gap of a displacement leg, with the
+trend, without waiting for a new structure break.
