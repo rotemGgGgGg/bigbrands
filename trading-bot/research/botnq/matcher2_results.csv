@@ -1,0 +1,225 @@
+rule,scope,hits,signals,p
+brk N15 with,all,6,688,0.004
+mom 30pt/3m with,all,5,526,0.01
+brk N10 with,all,6,836,0.024
+brk N5 with,all,7,1125,0.026
+mom 30pt/3m with,win,4,89,0.028
+brk N30 with,all,4,450,0.042
+disp 2m K1.5,all,2,115,0.044
+brk N60 with,all,3,277,0.056
+mom 80pt/10m with,all,2,135,0.072
+mom 80pt/10m with,win,2,29,0.092
+brk N30 with,win,3,74,0.094
+disp 2m K1.5,win,2,36,0.138
+disp 2m K2.0,all,1,38,0.138
+disp 5m K1.5,all,1,48,0.146
+fvg 1m W10 G0 cont,win,3,91,0.148
+brk N5 with,win,4,159,0.162
+fvg 1m W10 G6 cont,all,3,407,0.164
+brk N15 with,win,3,97,0.17
+fvg 1m W40 G6 cont,all,3,473,0.174
+fvg 1m W20 G0 cont,all,4,790,0.178
+fvg 1m W20 G0 cont,win,3,99,0.18
+fvg 1m W20 G6 cont,all,3,441,0.18
+fvg 1m W10 G0 cont,all,4,734,0.182
+brk N60 with,win,2,51,0.188
+brk N10 with,win,3,119,0.212
+fvg 2m W10 G3 fade,all,2,257,0.216
+fvg 2m W20 G3 fade,all,2,289,0.22
+fvg 5m W20 G0 cont,win,1,19,0.22
+fvg 1m W40 G0 cont,win,3,105,0.23
+mom 50pt/5m with,all,2,270,0.238
+fvg 5m W20 G3 cont,win,1,17,0.238
+fvg 3m W10 G3 cont,win,1,16,0.244
+mom 50pt/3m with,all,2,274,0.248
+fvg 3m W20 G3 fade,win,1,20,0.26
+fvg 1m W10 G6 cont,win,2,59,0.262
+fvg 2m W10 G0 fade,all,2,317,0.266
+fvg 2m W40 G3 fade,all,2,318,0.268
+fvg 3m W20 G6 cont,win,1,18,0.268
+fvg 1m W40 G0 cont,all,4,847,0.272
+fvg 1m W20 G6 cont,win,2,64,0.276
+fvg 3m W10 G3 fade,win,1,16,0.278
+fvg 3m W20 G6 fade,win,1,18,0.278
+fvg 3m W10 G0 cont,win,1,17,0.28
+fvg 1m W40 G6 cont,win,2,67,0.286
+fvg 1m W20 G3 cont,all,3,604,0.29
+disp 2m K2.0,win,1,20,0.292
+fvg 2m W10 G6 cont,win,1,22,0.294
+fvg 5m W40 G3 cont,win,1,22,0.294
+fvg 3m W10 G0 fade,win,1,17,0.296
+fvg 3m W40 G6 cont,win,1,22,0.296
+disp 5m K1.5,win,1,19,0.296
+fvg 2m W20 G0 fade,all,2,356,0.298
+fvg 3m W20 G3 cont,win,1,20,0.298
+fvg 5m W40 G0 cont,win,1,24,0.298
+fvg 3m W10 G6 fade,win,1,14,0.304
+fvg 1m W10 G3 cont,all,3,557,0.306
+fvg 3m W10 G6 cont,win,1,14,0.308
+fvg 3m W20 G0 fade,win,1,21,0.31
+fvg 3m W20 G0 cont,win,1,21,0.312
+fvg 5m W20 G3 cont,all,1,109,0.316
+mom 80pt/5m with,all,1,125,0.316
+fvg 1m W10 G3 cont,win,2,73,0.318
+fvg 5m W40 G3 cont,all,1,132,0.326
+fvg 3m W40 G6 fade,win,1,22,0.33
+mom 80pt/3m with,all,1,111,0.332
+fvg 2m W20 G6 cont,win,1,27,0.334
+fvg 3m W40 G3 cont,win,1,25,0.334
+fvg 1m W40 G3 cont,all,3,647,0.338
+fvg 5m W20 G0 cont,all,1,128,0.348
+fvg 2m W40 G0 fade,all,2,393,0.35
+fvg 3m W10 G6 fade,all,1,139,0.354
+fvg 3m W40 G3 fade,win,1,25,0.354
+fvg 2m W40 G6 cont,win,1,30,0.376
+fvg 2m W10 G0 cont,win,1,30,0.384
+mom 80pt/5m with,win,1,32,0.384
+fvg 3m W10 G6 cont,all,1,139,0.388
+fvg 3m W40 G0 fade,win,1,27,0.39
+fvg 1m W20 G3 cont,win,2,80,0.396
+fvg 3m W10 G3 cont,all,1,169,0.396
+fvg 3m W40 G0 cont,win,1,27,0.396
+fvg 1m W40 G3 cont,win,2,85,0.398
+brk N30 sweep,all,2,415,0.4
+fvg 2m W10 G3 cont,win,1,29,0.402
+fvg 3m W20 G6 fade,all,1,161,0.408
+fvg 3m W40 G6 fade,all,1,183,0.414
+fvg 3m W10 G3 fade,all,1,169,0.418
+fvg 5m W40 G0 cont,all,1,152,0.42
+fvg 2m W10 G3 fade,win,1,29,0.424
+fvg 2m W10 G0 fade,win,1,30,0.426
+fvg 3m W40 G6 cont,all,1,183,0.43
+fvg 3m W10 G0 fade,all,1,188,0.432
+fvg 2m W20 G0 cont,win,1,35,0.44
+mom 50pt/10m fade,win,1,36,0.44
+fvg 2m W20 G3 fade,win,1,34,0.442
+fvg 2m W20 G0 fade,win,1,35,0.446
+fvg 3m W20 G3 cont,all,1,199,0.446
+mom 50pt/10m with,win,1,36,0.448
+fvg 2m W40 G3 cont,win,1,38,0.46
+fvg 3m W20 G6 cont,all,1,161,0.464
+mom 30pt/10m with,win,1,41,0.466
+fvg 3m W10 G0 cont,all,1,188,0.468
+fvg 2m W20 G3 cont,win,1,34,0.474
+fvg 2m W40 G3 fade,win,1,38,0.478
+fvg 3m W20 G0 cont,all,1,222,0.49
+fvg 2m W10 G6 cont,all,1,207,0.498
+fvg 3m W20 G3 fade,all,1,199,0.518
+fvg 3m W40 G3 fade,all,1,229,0.528
+fvg 2m W40 G0 fade,win,1,42,0.53
+fvg 3m W20 G0 fade,all,1,222,0.53
+brk N60 sweep,all,1,233,0.53
+mom 50pt/10m fade,all,1,227,0.534
+fvg 2m W10 G3 cont,all,1,257,0.548
+fvg 2m W20 G6 cont,all,1,232,0.548
+mom 50pt/5m with,win,1,51,0.55
+fvg 2m W40 G0 cont,win,1,42,0.562
+mom 50pt/10m with,all,1,227,0.572
+fvg 3m W40 G3 cont,all,1,229,0.574
+brk N15 sweep,all,2,579,0.58
+fvg 2m W40 G6 cont,all,1,254,0.58
+fvg 3m W40 G0 fade,all,1,260,0.59
+fvg 3m W40 G0 cont,all,1,260,0.6
+disp 1m K1.5,all,1,268,0.6
+fvg 1m W20 G6 fade,win,1,64,0.612
+fvg 1m W10 G6 fade,win,1,59,0.62
+fvg 2m W20 G3 cont,all,1,289,0.624
+mom 50pt/5m fade,all,1,270,0.638
+mom 30pt/10m with,all,1,312,0.64
+disp 1m K1.5,win,1,63,0.644
+fvg 2m W10 G0 cont,all,1,317,0.65
+fvg 2m W40 G3 cont,all,1,318,0.654
+mom 30pt/5m with,win,1,65,0.656
+mom 50pt/3m with,win,1,63,0.658
+mom 30pt/5m fade,win,1,65,0.66
+fvg 1m W10 G0 fade,all,2,734,0.682
+fvg 1m W40 G6 fade,win,1,67,0.684
+brk N10 sweep,all,2,708,0.688
+fvg 2m W20 G0 cont,all,1,356,0.688
+brk N30 sweep,win,1,69,0.694
+fvg 1m W10 G3 fade,win,1,73,0.708
+fvg 2m W40 G0 cont,all,1,393,0.714
+fvg 1m W20 G0 fade,all,2,790,0.72
+brk N15 sweep,win,1,84,0.742
+fvg 1m W20 G3 fade,win,1,80,0.748
+fvg 1m W40 G3 fade,win,1,85,0.756
+mom 30pt/5m fade,all,1,446,0.766
+fvg 1m W10 G6 fade,all,1,407,0.768
+fvg 1m W20 G6 fade,all,1,441,0.768
+brk N10 sweep,win,1,103,0.776
+fvg 1m W40 G0 fade,all,2,847,0.786
+mom 30pt/5m with,all,1,446,0.79
+fvg 1m W40 G6 fade,all,1,473,0.794
+brk N5 sweep,all,2,961,0.798
+mom 30pt/3m fade,win,1,89,0.8
+fvg 1m W20 G0 fade,win,1,99,0.802
+fvg 1m W10 G0 fade,win,1,91,0.804
+fvg 1m W40 G0 fade,win,1,105,0.83
+mom 30pt/3m fade,all,1,526,0.856
+brk N5 sweep,win,1,121,0.858
+fvg 1m W20 G3 fade,all,1,604,0.872
+fvg 1m W10 G3 fade,all,1,557,0.884
+fvg 1m W40 G3 fade,all,1,647,0.906
+fvg 2m W10 G6 fade,all,0,207,1.0
+fvg 2m W10 G6 fade,win,0,22,1.0
+fvg 2m W20 G6 fade,all,0,232,1.0
+fvg 2m W20 G6 fade,win,0,27,1.0
+fvg 2m W40 G6 fade,all,0,254,1.0
+fvg 2m W40 G6 fade,win,0,30,1.0
+fvg 5m W10 G0 cont,all,0,102,1.0
+fvg 5m W10 G0 cont,win,0,17,1.0
+fvg 5m W10 G0 fade,all,0,102,1.0
+fvg 5m W10 G0 fade,win,0,17,1.0
+fvg 5m W10 G3 cont,all,0,86,1.0
+fvg 5m W10 G3 cont,win,0,15,1.0
+fvg 5m W10 G3 fade,all,0,86,1.0
+fvg 5m W10 G3 fade,win,0,15,1.0
+fvg 5m W10 G6 cont,all,0,76,1.0
+fvg 5m W10 G6 cont,win,0,12,1.0
+fvg 5m W10 G6 fade,all,0,76,1.0
+fvg 5m W10 G6 fade,win,0,12,1.0
+fvg 5m W20 G0 fade,all,0,128,1.0
+fvg 5m W20 G0 fade,win,0,19,1.0
+fvg 5m W20 G3 fade,all,0,109,1.0
+fvg 5m W20 G3 fade,win,0,17,1.0
+fvg 5m W20 G6 cont,all,0,95,1.0
+fvg 5m W20 G6 cont,win,0,13,1.0
+fvg 5m W20 G6 fade,all,0,95,1.0
+fvg 5m W20 G6 fade,win,0,13,1.0
+fvg 5m W40 G0 fade,all,0,152,1.0
+fvg 5m W40 G0 fade,win,0,24,1.0
+fvg 5m W40 G3 fade,all,0,132,1.0
+fvg 5m W40 G3 fade,win,0,22,1.0
+fvg 5m W40 G6 cont,all,0,114,1.0
+fvg 5m W40 G6 cont,win,0,17,1.0
+fvg 5m W40 G6 fade,all,0,114,1.0
+fvg 5m W40 G6 fade,win,0,17,1.0
+brk N60 sweep,win,0,48,1.0
+disp 1m K2.0,all,0,80,1.0
+disp 1m K2.0,win,0,27,1.0
+disp 1m K3.0,all,0,14,1.0
+disp 1m K3.0,win,0,8,1.0
+disp 2m K3.0,all,0,9,1.0
+disp 2m K3.0,win,0,8,1.0
+disp 3m K1.5,all,0,70,1.0
+disp 3m K1.5,win,0,27,1.0
+disp 3m K2.0,all,0,29,1.0
+disp 3m K2.0,win,0,17,1.0
+disp 3m K3.0,all,0,8,1.0
+disp 3m K3.0,win,0,7,1.0
+disp 5m K2.0,all,0,20,1.0
+disp 5m K2.0,win,0,13,1.0
+disp 5m K3.0,all,0,8,1.0
+disp 5m K3.0,win,0,7,1.0
+mom 30pt/10m fade,all,0,312,1.0
+mom 30pt/10m fade,win,0,41,1.0
+mom 50pt/3m fade,all,0,274,1.0
+mom 50pt/3m fade,win,0,63,1.0
+mom 50pt/5m fade,win,0,51,1.0
+mom 80pt/3m with,win,0,38,1.0
+mom 80pt/3m fade,all,0,111,1.0
+mom 80pt/3m fade,win,0,38,1.0
+mom 80pt/5m fade,all,0,125,1.0
+mom 80pt/5m fade,win,0,32,1.0
+mom 80pt/10m fade,all,0,135,1.0
+mom 80pt/10m fade,win,0,29,1.0
