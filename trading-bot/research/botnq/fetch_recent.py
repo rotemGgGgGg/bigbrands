@@ -1,0 +1,29 @@
+"""NQ 1-minute bars for the BOT NQ days after our main data ends (27.11.2026 -> today), straight from Databento.
+Prints the price first; downloads only with --yes. Writes botnq/recent_1m.csv in the same columns as nov_1m.csv
+(date = New York trading date, ny, il, o, h, l, c, v) for 04:00-16:00 New York.
+
+    python botnq\\fetch_recent.py              (price only)
+    python botnq\\fetch_recent.py --yes        then:  git add botnq\\recent_1m.csv  &  git commit -m "recent bars"  &  git push
+"""
+import os, sys, io, csv, datetime as dt
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "multi"))
+import databento_nq as DB                                   # reuses its key handling and retries (key from DATABENTO_API_KEY)
+
+START, END = "2026-11-27", (dt.date.today() + dt.timedelta(days=1)).isoformat()
+Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m", start=START, end=END)
+
+if __name__ == "__main__":
+    c = float(DB.call("metadata.get_cost", Q, timeout=120))
+    print(f"NQ 1-minute {START} -> {END}: ${c:.2f}")
+    if "--yes" not in sys.argv: sys.exit("price only - run again with --yes to download")
+    raw = DB.call("timeseries.get_range", {**Q, "encoding": "csv", "pretty_px": "true", "pretty_ts": "false",
+                                           "map_symbols": "false", "compression": "none"})
+    out = ["date,ny,il,o,h,l,c,v"]
+    for r in csv.DictReader(io.StringIO(raw.decode())):
+        utc = dt.datetime(1970, 1, 1) + dt.timedelta(seconds=int(r["ts_event"]) // 1_000_000_000)
+        ny, il = utc - dt.timedelta(hours=5), utc + dt.timedelta(hours=2)        # Dec: EST (UTC-5), Israel (UTC+2)
+        if not (4 <= ny.hour < 16): continue
+        out.append(f"{ny.date()},{ny:%H:%M},{il:%H:%M},{float(r['open']):.2f},{float(r['high']):.2f},{float(r['low']):.2f},"
+                   f"{float(r['close']):.2f},{int(float(r['volume']))}")
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recent_1m.csv")
+    open(f, "w").write("\n".join(out) + "\n"); print(f"{len(out) - 1} bars -> {f}")
