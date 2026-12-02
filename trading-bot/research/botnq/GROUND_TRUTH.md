@@ -75,3 +75,12 @@ p 0.20 vs random twins. The lesson's model, coded literally, does NOT reproduce 
 Example why: 16.11 14:06 - his short sits in the first 1m gap of a straight drop; the last swing low broke BEFORE that
 gap existed, so there is no fresh MSS at the entry. The bot seems to enter the first gap of a displacement leg, with the
 trend, without waiting for a new structure break.
+
+## Scale-in (found 2026-12-03 from the arrows)
+Several trades show TWO entry arrows of the same colour and ONE exit arrow of the other colour:
+- 24.11 13:15 short ~26,282: 26,255 at 13:16, then UP to 26,304 at 13:22 (a second sell = the add), back to 26,256 at 13:22,
+  then 26,350 by 13:25. Two sells ~26,282 / ~26,300, one buy ~26,256 -> both in profit.
+- 01.12 12:52-13:10 long ~27,306: price dips to 27,304 at 13:07 (the add), then 27,370 at 13:10 -> one exit.
+- 25.11 13:22 short: 1 red first, then several arrows (adds?).
+If the bot adds when price goes against the first entry and exits everything on the bounce, that explains the
+100% win rate: wins are small and frequent, and the risk sits in the day the bounce does not come (averaging down).
