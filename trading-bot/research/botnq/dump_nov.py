@@ -1,4 +1,4 @@
-"""Dump NQ 1-minute bars of the BOT NQ ground-truth days (Nov 2026) for 04:00-16:00 New York into botnq/nov_1m.csv,
+"""Dump NQ 1-minute bars of the BOT NQ ground-truth days (Nov 2026) for the whole 18:00-17:00 New York session into botnq/nov_1m.csv,
 so the cloud side can match the author's arrows minute by minute. Columns: date, ny, il (Israel time = NY + 7 in Nov),
 o, h, l, c, v. Raw NQ.v.0 prices (the same contract TradingView's NQ1! shows in Nov).
 
@@ -12,10 +12,10 @@ S = load(); out = ["date,ny,il,o,h,l,c,v"]
 for s in S:
     d = s["d"]
     if not (d.year == 2026 and d.month in (10, 11, 12) and (d.month > 10 or d.day >= 19)): continue
-    for j in range(600, 1320):                                   # minute index from 18:00 NY: 600 = 04:00, 1319 = 15:59
+    for j in range(0, 1380):                                     # the whole session 18:00 -> 17:00 NY (for 1H / 4H gaps)
         ny = (18 * 60 + j) % 1440; il = (ny + 7 * 60) % 1440
         out.append(f"{d.date()},{ny // 60:02d}:{ny % 60:02d},{il // 60:02d}:{il % 60:02d},"
                    f"{s['o'][j]:.2f},{s['h'][j]:.2f},{s['l'][j]:.2f},{s['c'][j]:.2f},{int(s['v'][j])}")
-f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nov_1m.csv")
+f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nov_full_1m.csv")
 open(f, "w").write("\n".join(out) + "\n")
-print(f"{len(out) - 1} bars, {len(out) // 720} days -> {f}")
+print(f"{len(out) - 1} bars, {len(out) // 1380} days -> {f}")

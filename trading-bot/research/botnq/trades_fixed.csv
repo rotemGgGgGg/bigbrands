@@ -11,3 +11,11 @@ date,side,t0,t1,epx,tf,fix,arrows
 2026-11-20,short,16:57,16:57,26442,2,,1 red + 2 blue
 2026-11-20,short,17:18,17:20,26148,2,,1 red + 1 blue
 2026-11-23,long,15:55,15:55,25870,1,,2 blue + 2 red
+2026-11-24,long,13:15,13:22,26282,2,user: 1 blue? read as 2 red + 1 blue -> long (story said 2 shorts: check),2 red + 1 blue
+2026-11-24,short,17:22,17:25,26222,2,,?
+2026-11-25,short,13:22,13:23,25625,2,"red first, then 1 blue and many red - adds?",1 red first + many
+2026-11-25,long,19:07,19:08,25464,2,,?
+2026-11-30,short,14:03,14:05,26943,2,,?
+2026-11-30,long,18:17,18:18,27094,2,,?
+2026-12-01,long,17:50,17:54,27385,2,user: likely the 17:54 candle; first trade 12:52-13:10 (2 blue adds + 1 red) has no price yet,?
+2026-12-02,long,13:47,13:48,27343,2,,?
