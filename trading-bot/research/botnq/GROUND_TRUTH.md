@@ -94,3 +94,9 @@ Caveat: entry minutes were read from story charts; the arrows sit on moves, so b
 Also NOT the trigger: a fresh raid of PDH/PDL, Asia or London high/low in the last 30 min (0 of 21).
 16.11 top-down: at 07:06 NY price sat at the top of an open bullish 4H/1H gap (27,203-27,689, from 09.11); the lesson
 would look for a LONG there. The bot shorted the break of the 05:00-06:50 range instead (continuation, bearish week).
+
+## Exits from 1-second bars (seconds_1s.csv, 2026-12-03)
+From the first second price touched his entry: +10 / +15 / +20 points were reached in 21 of 21 trades within 10 min
+(median 47 / 63 / 74 seconds = "out in the same or the next bar"). Adverse move before +20: median 9 points, but
+24, 27, 41 and 54 points in four trades -> to keep every trade a winner the stop must sit >= ~55 points away (or he adds).
+Shape: target ~10-20, stop ~55+ -> needs a win rate above ~75% just to break even; one stopped day = 3-5 winning days.
