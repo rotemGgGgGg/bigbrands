@@ -5,14 +5,16 @@ Prints the price first; downloads only with --yes. Writes botnq/recent_1m.csv in
     python botnq\\fetch_recent.py              (price only)
     python botnq\\fetch_recent.py --yes        then:  git add botnq\\recent_1m.csv  &  git commit -m "recent bars"  &  git push
 """
-import os, sys, io, csv, datetime as dt
+import os, sys, io, csv, json, datetime as dt
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "multi"))
 import databento_nq as DB                                   # reuses its key handling and retries (key from DATABENTO_API_KEY)
 
-START, END = "2026-11-27", (dt.date.today() + dt.timedelta(days=1)).isoformat()
-Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m", start=START, end=END)
+START = "2026-11-27"
 
 if __name__ == "__main__":
+    rng = json.loads(DB.call("metadata.get_dataset_range", {"dataset": "GLBX.MDP3"}, timeout=60))
+    END = rng.get("end") or rng.get("end_date")                     # the latest minute Databento has (not "today")
+    Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m", start=START, end=END)
     c = float(DB.call("metadata.get_cost", Q, timeout=120))
     print(f"NQ 1-minute {START} -> {END}: ${c:.2f}")
     if "--yes" not in sys.argv: sys.exit("price only - run again with --yes to download")
