@@ -84,3 +84,13 @@ Several trades show TWO entry arrows of the same colour and ONE exit arrow of th
 - 25.11 13:22 short: 1 red first, then several arrows (adds?).
 If the bot adds when price goes against the first entry and exits everything on the bounce, that explains the
 100% win rate: wins are small and frequent, and the risk sits in the day the bounce does not come (averaging down).
+
+## FINGERPRINT (2026-12-03): he enters ON the breakout minute of the recent range
+21 trades (05:47-12:25 NY). The entry minute itself breaks the prior-30-minute high (long) / low (short):
+13 of 21. A random minute of 05:30-12:30 NY on the same days does that on a random side 10.6% of the time ->
+binomial p = 2e-8. Prior-60-minute range: 12 of 21 vs 7.5% -> p = 5e-9. Most of the rest broke it 5-13 minutes before.
+Exception: 20.11 09:57 short sold the day's high (no break).
+Caveat: entry minutes were read from story charts; the arrows sit on moves, so breakout minutes may be over-represented.
+Also NOT the trigger: a fresh raid of PDH/PDL, Asia or London high/low in the last 30 min (0 of 21).
+16.11 top-down: at 07:06 NY price sat at the top of an open bullish 4H/1H gap (27,203-27,689, from 09.11); the lesson
+would look for a LONG there. The bot shorted the break of the 05:00-06:50 range instead (continuation, bearish week).
