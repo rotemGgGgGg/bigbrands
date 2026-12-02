@@ -1,2 +1,2 @@
 date,side,entry_from_il,entry_to_il,exit_from_il,exit_to_il,approx_pts,tf,source,note
-2026-11-16,short,14:06,14:08,14:10,14:12,50,2m,story "1 trade win" + user's chart,entry near 27690; 14:06 IL = 07:06 NY (pre-market)
+2026-11-16,short,14:06,14:08,14:10,14:12,50,2m,story "1 trade win" + user's chart,"DATA: fast drop 13:56-14:05 (27,789 -> 27,662) leaves a 1m bearish FVG 27,682.50-27,693.75 (candle1 14:03, candle3 14:05); 14:06 trades up into it (high 27,687.25) = short fill ~27,682.5; low 27,645.00 at 14:08, 27,633.75 at 14:11 -> +37.5 to +48.75 pts. Stop if 'above candle #1' = 27,713.50 (31 pts). 14:06 IL = 07:06 NY."
