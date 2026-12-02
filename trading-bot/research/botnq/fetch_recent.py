@@ -12,8 +12,11 @@ import databento_nq as DB                                   # reuses its key han
 START = "2026-11-27"
 
 if __name__ == "__main__":
-    rng = json.loads(DB.call("metadata.get_dataset_range", {"dataset": "GLBX.MDP3"}, timeout=60))
-    END = rng.get("end") or rng.get("end_date")                     # the latest minute Databento has (not "today")
+    try:                                                            # the latest minute Databento has (not "today")
+        rng = json.loads(DB.call("metadata.get_dataset_range", {"dataset": "GLBX.MDP3"}, timeout=60))
+        END = rng.get("end") or rng.get("end_date")
+    except (SystemExit, ValueError):
+        END = dt.date.today().isoformat()                           # fallback: up to today 00:00 UTC (yesterday's session)
     Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m", start=START, end=END)
     c = float(DB.call("metadata.get_cost", Q, timeout=120))
     print(f"NQ 1-minute {START} -> {END}: ${c:.2f}")
