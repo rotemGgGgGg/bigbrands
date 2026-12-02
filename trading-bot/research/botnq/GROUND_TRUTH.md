@@ -45,3 +45,19 @@ Sum ~ $7,557 in 19 days, 0 red days.
 ## Still needed from the user
 - Each day's chart zoomed so the arrow minutes and prices can be read.
 - Links to the author's YouTube videos that explain the method.
+
+## Stories matched to dates (by Net Liq / Total P&L and by price on the chart vs our 1-minute data)
+| story | date | what the chart shows (Israel time; NY = Israel - 7) |
+|---|---|---|
+| "1 trade, win", Total P/L 246 | Mon 2026-11-16 | red arrow over ~27,700 then blue under ~27,650 around 15:00-15:20 (day high 27,710.75 at 15:16) |
+| "2/2, 1 long 1 short" | Tue 2026-11-17 | blue under ~27,370 then red at the high ~27,430 (day high 27,432.25 at 15:07 = 08:07 NY); later red ~27,300 near 16:30 then lower |
+| "3/3, 2 short 1 long", Total 394 | Wed 2026-11-18 | |
+| "2/2, 1 long 1 short", last 26,799 | Thu 2026-11-19 | |
+| "3/3, 1 long 2 short", Total 640 | Fri 2026-11-20 | red arrow AT the high 26,504.25 = 17:00 Israel = 10:00 NY (same minute as the "BOT NY" alert) |
+| +3,647.78, vertical 1-min candle 15:56-16:00 | Mon 2026-11-23 | 25,925 -> 26,648 in minutes (our data agrees) |
+Arrow pairs look like entry + exit: long = blue below then red above, short = red above then blue below. To confirm.
+
+## MMXM detector (mmxm.py, first draft) vs the matched days
+- 2026-11-20: it finds the sweep AT 17:00 Israel (the 26,504 high) and an MSS at 17:15 - the same place the author's red arrow sits.
+  But his arrow is at the high itself, before any MSS -> either the arrows mark something else, or the bot enters earlier.
+- Other days: no clean match yet. Needs the exact arrow minutes (zoomed screenshots).
