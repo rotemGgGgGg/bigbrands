@@ -102,3 +102,59 @@ if __name__ == "__main__":
     X = load(); T = pd.read_csv(os.path.join(H, "trades_fixed.csv")); days = sorted(T.date.unique()); Xd = day_frames(X, days)
     S = {d: signals(X, d, P0) for d in days}; h, n, p = score(S, T, Xd)
     print(f"P0 {P0}\n  hits {h}/{len(T)} | signals {n} on {len(days)} days ({n / len(days):.1f}/day) | extras {n - h} | p {p:.3f}")
+
+
+def signals_pb(X, day, P):
+    """Loop #3: break, then the FIRST 1m (or P['tf']) FVG that forms after it within P['form'] min; limit at its
+    near edge ('near') or middle ('mid'); filled within P['wait'] min of the gap's 3rd bar."""
+    d0 = pd.Timestamp(day); out = []; tf = P.get("tf", 1)
+    hi = X.h.rolling(P["N"]).max().shift(1); lo = X.l.rolling(P["N"]).min().shift(1)
+    for a, b in P["windows"]:
+        W = X[(X.index >= d0 + pd.Timedelta(minutes=a)) & (X.index < d0 + pd.Timedelta(minutes=b))]
+        prev = {1: False, -1: False}; busy = W.index[0] if len(W) else None; taken = 0; k = 0
+        for t, r in W.iterrows():
+            for s in (1, -1):
+                br = (r.h > hi.get(t)) if s == 1 else (r.l < lo.get(t)); fresh = br and not prev[s]; prev[s] = br
+                if not fresh or t < busy: continue
+                if P["bias_tf"] and bias_at(X, t, P["bias_tf"]) != s: continue
+                k += 1
+                if (P["pick"] and k != P["pick"]) or taken >= P["max_win"]: continue
+                Y = X[(X.index > t - pd.Timedelta(minutes=3 * tf)) & (X.index <= t + pd.Timedelta(minutes=P["form"]))]
+                if tf > 1: Y = agg(Y, f"{tf}min")
+                hh, ll, ix = Y.h.values, Y.l.values, Y.index
+                g = None
+                for m in range(2, len(Y)):
+                    if ix[m] < t - pd.Timedelta(minutes=tf): continue
+                    if s == 1 and ll[m] > hh[m - 2]: g = (ix[m] + pd.Timedelta(minutes=tf - 1), hh[m - 2], ll[m]); break
+                    if s == -1 and hh[m] < ll[m - 2]: g = (ix[m] + pd.Timedelta(minutes=tf - 1), hh[m], ll[m - 2]); break
+                if g is None: continue
+                e = (g[2] if s == 1 else g[1]) if P["edge"] == "near" else (g[1] + g[2]) / 2
+                F = X[(X.index > g[0]) & (X.index <= g[0] + pd.Timedelta(minutes=P["wait"]))]
+                f = F[F.l <= e] if s == 1 else F[F.h >= e]
+                if not len(f): continue
+                t2 = f.index[0]; out.append(((t2.hour + 7) * 60 + t2.minute, float(e), s)); taken += 1; busy = t2
+    return out
+
+
+def signals_gap(X, day, P):
+    """Loop #4: every fresh 1m FVG (gap >= P['G'] pts) whose first touch comes within P['W'] min -> entry at its near
+    edge, the gap's direction. Filters: bias (P['bias_tf']), a fresh P['N']-min range break the same way in the last
+    P['K'] min (P['K'] = 0 -> no break filter)."""
+    d0 = pd.Timestamp(day); out = []
+    hi = X.h.rolling(P["N"]).max().shift(1); lo = X.l.rolling(P["N"]).min().shift(1)
+    for a, b in P["windows"]:
+        W = X[(X.index >= d0 + pd.Timedelta(minutes=a - 3)) & (X.index < d0 + pd.Timedelta(minutes=b))]
+        h, l, ix = W.h.values, W.l.values, W.index; ub = (W.h > hi.reindex(ix)).values; db = (W.l < lo.reindex(ix)).values
+        for m in range(2, len(W)):
+            for s in (1, -1):
+                if s == 1 and l[m] - h[m - 2] >= P["G"]: e = l[m]
+                elif s == -1 and l[m - 2] - h[m] >= P["G"]: e = h[m]
+                else: continue
+                if P["K"]:
+                    br = ub if s == 1 else db
+                    if not br[max(0, m - P["K"]):m + 1].any(): continue
+                if P["bias_tf"] and bias_at(X, ix[m], P["bias_tf"]) != s: continue
+                F = W.iloc[m + 1:m + 1 + P["W"]]
+                f = F[F.l <= e] if s == 1 else F[F.h >= e]
+                if len(f): t2 = f.index[0]; out.append(((t2.hour + 7) * 60 + t2.minute, float(e), s))
+    return out

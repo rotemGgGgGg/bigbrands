@@ -17,10 +17,19 @@ within 12 pts of his price - with about 2 signals a day. Scorer: bot_rule.score 
    21 pts above the low, inside the 1m gap 27,682.5-27,693.75). The 'fvg' mode found 0 because it only looked for a gap
    at the fresh-break minute; the gap forms 1-2 minutes later.
 
+3. Pullback after a break (signals_pb: first 1m/2m gap formed after a fresh break, limit near edge / mid, 24 variants):
+   ceiling 3/21 at 16-29 signals/day. Worse than firing at the break. (16.11 shows why: he used the SECOND gap of the leg.)
+4. Retrace into the newest 1m gap (signals_gap: every fresh gap, first touch within W, filters: fresh 30-min break in the
+   last 15 min, 1H bias): ceiling 6/21 at 33-126 signals/day; best p 0.03 (G3 W10 K15, 48/day). Not a rule.
+
+## Reading of 1-4
+No entry mechanism tried reaches more than 8 of his 21 (time +-3 min AND price +-12 pts), even with no selection at all.
+Either his entries come from something not yet modelled, or the read prices/minutes carry errors larger than the
+tolerance. Next: separate the two - score on time + side only (price ignored) to see the ceiling without price error.
+
 ## Queue (next first)
-3. Entry = pullback after a break: after a fresh break in the bias direction, wait for the first 1m FVG that forms
-   in the next 1-5 min, limit at its near edge / mid, fill within 10 min. Ceiling first (no pick limit), then selection.
-4. Same on 2-minute bars (most of his story charts are 2m) - gaps and swings on 2m.
+4b. Time-only scoring (right side, +-3 min) for the break / gap / pullback mechanisms; if ceilings jump, the price
+    reads are the problem -> re-read prices from 1s data at his minutes.
 5. Time anchors: a trade forced near 07:00 NY and 10:00 NY (his 'BOT NY' alerts at 10:00 / 10:05): which setup is
    active at those minutes on each day.
 6. SMT with ES on the same days (needs ES 1m dump from the PC: dump_nov.py with EDGE_SYMBOL=ES).
