@@ -27,9 +27,14 @@ No entry mechanism tried reaches more than 8 of his 21 (time +-3 min AND price +
 Either his entries come from something not yet modelled, or the read prices/minutes carry errors larger than the
 tolerance. Next: separate the two - score on time + side only (price ignored) to see the ceiling without price error.
 
+4b. Time-only diagnosis (side + minute only, price ignored - a diagnostic, NOT the hit definition): 'some minute
+    breaks the 30/60-min range his way within +-3 min of his entry' = 19/21 (1H bias: 14/21). With the price
+    condition the same mechanism reaches 8/21 -> he enters around break minutes but at prices 12+ pts away from the
+    break bar's close (pullbacks inside the move). The selection problem is the real one: ~136 break minutes a day.
+
 ## Queue (next first)
-4b. Time-only scoring (right side, +-3 min) for the break / gap / pullback mechanisms; if ceilings jump, the price
-    reads are the problem -> re-read prices from 1s data at his minutes.
+4c. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
+    same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
 5. Time anchors: a trade forced near 07:00 NY and 10:00 NY (his 'BOT NY' alerts at 10:00 / 10:05): which setup is
    active at those minutes on each day.
 6. SMT with ES on the same days (needs ES 1m dump from the PC: dump_nov.py with EDGE_SYMBOL=ES).
