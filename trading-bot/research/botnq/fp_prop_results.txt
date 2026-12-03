@@ -1,0 +1,24 @@
+BOT NQ style on Lucid Pro 25K funded - every start day = one account, 120 days max. Rules: {'mll': 1000.0, 'lock': 100.0, 'dll': 600.0, 'cons': 0.4, 'min_days': 5, 'green': 150.0, 'min_green': 3, 'min_req': 500.0, 'first_cap': 1000.0, 'cap': 1000.0, 'buffer': 1100.0, 'split': 0.9, 'fee': 100.0, 'horizon': 120}
+
+Top 10 on 2020-23 starts (chosen here):
+ N  tp  sl  add  nadd  mnq part  accounts  p_payout  p_blown  avg_out     net
+15  15  90   20     3    2   IS      1033      0.41     0.92  1137.35 1037.35
+15  20  90   20     3    2   IS      1033      0.34     0.97   820.25  720.25
+15  15  90   30     2    2   IS      1033      0.43     0.81   797.69  697.69
+30  15  60   15     2    2   IS      1033      0.29     0.96   658.88  558.88
+15  15  60   15     2    2   IS      1033      0.28     0.96   630.24  530.24
+30  15  90   20     3    2   IS      1033      0.34     0.99   581.69  481.69
+30  15  90   30     2    2   IS      1033      0.35     0.89   486.86  386.86
+15  15  60   20     1    2   IS      1033      0.32     0.87   485.18  385.18
+30  20  90   20     3    2   IS      1033      0.30     0.99   459.98  359.98
+15  15  90   20     3    4   IS      1033      0.21     1.00   434.86  334.86
+
+The chosen variant on 2024-26 starts (judged once):
+ N  tp  sl  add  nadd  mnq part  accounts  p_payout  p_blown  avg_out    net
+15  15  90   20     3    2  OOS       742      0.24     0.89   360.03 260.03
+
+For comparison - no scale-in, best 3 on 2024-26:
+ N  tp  sl  add  nadd  mnq part  accounts  p_payout  p_blown  avg_out    net
+30  15  60   99     0    6  OOS       742      0.22     0.97   627.66 527.66
+30  15  60   99     0    4  OOS       742      0.20     0.96   468.31 368.31
+30  15  30   99     0    6  OOS       742      0.14     0.99   238.79 138.79
