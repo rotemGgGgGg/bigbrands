@@ -61,6 +61,10 @@ tolerance. Next: separate the two - score on time + side only (price ignored) to
    N60 day 8/21 @9.2 | N60 day+wk+ES 6/21 @6.5. Every cut removes his trades almost as fast as the others.
    With pick=1/2 per window (~1.6-1.9/day): 2/21. The selection problem is unchanged; only the ceiling moved up.
 
+10. MMXM stage 1 as the selector (loop_10_htf.py): break came after price traded into an unfilled opposite 15m/1H/4H
+    FVG in the last 3/6/12 h. his vs others: 15m 91% vs 89% | 1H 64% vs 69% | 4H 55% vs 55%. HTF-gap reactions
+    are present before almost every break on these days, so they do not pick his. With day&week: precision 13-15%.
+
 ## Queue (next first)
 4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
