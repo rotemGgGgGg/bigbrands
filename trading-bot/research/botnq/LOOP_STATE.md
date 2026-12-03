@@ -65,6 +65,11 @@ tolerance. Next: separate the two - score on time + side only (price ignored) to
     FVG in the last 3/6/12 h. his vs others: 15m 91% vs 89% | 1H 64% vs 69% | 4H 55% vs 55%. HTF-gap reactions
     are present before almost every break on these days, so they do not pick his. With day&week: precision 13-15%.
 
+User fact (03.12): one bot alert = one trade; there are no alerts he skips. -> the bot is mechanical; the 'he picks by
+eye' explanation is dropped. Stories may still be winners-only (100% shown).
+11. Winners-only sample? (loop_11_winners.py, 2m break set, TP before SL on 1m): matched signals win 89-100%, extras win
+    62-75%. Keeping only winners: 10/21 at 12.7/day. Posting bias alone does not explain the selection.
+
 ## Queue (next first)
 4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
