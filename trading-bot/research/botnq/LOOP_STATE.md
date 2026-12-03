@@ -45,7 +45,16 @@ tolerance. Next: separate the two - score on time + side only (price ignored) to
    Side finding: ES also breaks its own 30-min level within +-2 min on 11/11 of his breaks (vs 78% of the others).
    As a filter on top of day&week: 64 -> 51 breaks, keeps 9/9, precision 14% -> 18%. A small, real cut, not a rule.
 
+7. Where his printed price trades (loop_7_fill.py, 1s bars): all 21 prices trade inside his window +-3 min, so the reads
+   are physically possible. Max adverse in the next 120 s up to 54 pts (19.11 short) -> far stop or scale-in.
+8. Which level is his price? (loop_8_level.py; distance to the nearest level vs every 1m close in +-10 min)
+   1m swing: median pct 0.57, 9/21 within 3 pts | open 1m FVG edge: 0.48, 3/21 | open 5m FVG edge: 0.29, 1/21 |
+   prior 30-min high/low: 0.90, 5/21.
+   -> He does NOT enter at FVG edges (chance level or worse) - the MMXM 'limit at the FVG' entry is not what the bot
+   does. His price hugs the broken 30-min level (already known) and, weaker, a recent 1m swing.
+
 ## Queue (next first)
 4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
-7. Scale-in model from 1s data: first entry, add at +X against, exit at +10..20 from the average.
+9. 2-minute / 3-minute bar versions of the break (his TF column says 2m on several trades).
+10. Scale-in model from 1s data: first entry, add at +X against, exit at +10..20 from the average.
