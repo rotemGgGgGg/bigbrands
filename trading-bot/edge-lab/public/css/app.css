@@ -790,3 +790,24 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .hm-keys { color: #3f3f46; font-size: 11px; letter-spacing: .14em; margin-top: 6px; }
 @media (max-width: 760px) { .hm-bar { flex-wrap: wrap; justify-content: center; border-radius: 22px; } .hm-opt { padding: 10px 14px; } .hm-keys { display: none; } }
 .edge-logo { display: block; object-fit: contain; }
+
+/* ---------------------------------------------------------------- prop hunt */
+.ph-map-wrap { padding: 8px 14px 14px; }
+.ph-map { display: block; width: 100%; height: auto; }
+.ph-grid { stroke: var(--border-soft); }
+.ph-ax { fill: var(--muted); font: 12px var(--mono); }
+.ph-zone { fill: rgba(143, 184, 154, .1); stroke: rgba(143, 184, 154, .35); stroke-dasharray: 4 3; }
+.ph-zone-t { fill: var(--pos-green); font: 11px var(--mono); }
+.ph-coin { fill: none; stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.ph-coin-t { fill: var(--fg-2); font: 11px var(--mono); }
+.ph-dot circle { stroke: var(--bg); stroke-width: 2; }
+.ph-dot.known circle { fill: var(--warm); } .ph-dot.pass circle { fill: var(--pos-green); } .ph-dot.close circle { fill: var(--fg-2); } .ph-dot.fail circle { fill: var(--accent); }
+.ph-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--fg-2); margin-top: 6px; }
+.ph-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.ph-legend i.known { background: var(--warm); } .ph-legend i.pass { background: var(--pos-green); } .ph-legend i.close { background: var(--fg-2); } .ph-legend i.fail { background: var(--accent); }
+.ph-bar { color: var(--fg-2); font-size: 13px; } .ph-bar p { margin: 0 0 12px; } .ph-bar b { color: var(--fg); font-weight: 500; }
+.ph-eq { background: var(--card-2); border: 1px solid var(--border-soft); border-radius: var(--r); padding: 10px 12px; margin: 0 0 12px; font-size: 12px; color: var(--fg); line-height: 1.7; }
+.ph-name { font-family: var(--sans); font-weight: 500; color: var(--fg); }
+.ph-desc { font-family: var(--sans); color: var(--muted); font-size: 11.5px; white-space: normal; max-width: 340px; margin-top: 2px; }
+.ph-known td { opacity: .75; }
+@media (max-width: 900px) { .ph .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ph .kpi:nth-child(2) { border-right: 0; } }
