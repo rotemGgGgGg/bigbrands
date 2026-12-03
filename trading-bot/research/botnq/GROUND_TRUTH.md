@@ -100,3 +100,11 @@ From the first second price touched his entry: +10 / +15 / +20 points were reach
 (median 47 / 63 / 74 seconds = "out in the same or the next bar"). Adverse move before +20: median 9 points, but
 24, 27, 41 and 54 points in four trades -> to keep every trade a winner the stop must sit >= ~55 points away (or he adds).
 Shape: target ~10-20, stop ~55+ -> needs a win rate above ~75% just to break even; one stopped day = 3-5 winning days.
+
+## MMXM applied trade by trade (mmxm_diag.py, 2026-12-03)
+- 1-minute MSS in his direction before every entry (median 9 min before). Sweep before that MSS: 10 of 21.
+- Entry inside the lesson's gap (the retrace after MSS): 1 of 21. The bot does NOT wait for the retrace; it enters on
+  the next break in the same direction (= the '2nd break' finding).
+- A 1m MSS precedes almost every range break, so it does not tell his breaks from the others (precision 7%).
+- Higher-timeframe MSS direction (the lesson-2 bias): last 1H MSS points his way in 10/11 of his breaks vs 55% of the
+  others; 15m 73% vs 45%; 4H 73% vs 61%. -> the 1H structure is the bias filter.
