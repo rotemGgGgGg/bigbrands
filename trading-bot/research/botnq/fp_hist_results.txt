@@ -1,0 +1,34 @@
+BOT NQ fingerprint bot - NQ, 2011-01-06 -> 2026-11-27, 4087 sessions
+
+N30 trend=on  SL=1xTP:  4810 trades | win 46.5% | avg -0.211 TP | t -14.81
+N30 trend=on  SL=2xTP:  4810 trades | win 61.3% | avg -0.224 TP | t -11.19
+N30 trend=on  SL=4xTP:  4810 trades | win 71.3% | avg -0.215 TP | t -8.02
+N30 trend=off SL=1xTP:  8155 trades | win 45.9% | avg -0.221 TP | t -20.25
+N30 trend=off SL=2xTP:  8155 trades | win 61.3% | avg -0.211 TP | t -13.88
+N30 trend=off SL=4xTP:  8155 trades | win 71.4% | avg -0.177 TP | t -8.84
+N60 trend=on  SL=1xTP:  4345 trades | win 46.4% | avg -0.213 TP | t -14.18
+N60 trend=on  SL=2xTP:  4345 trades | win 61.6% | avg -0.222 TP | t -10.53
+N60 trend=on  SL=4xTP:  4345 trades | win 71.8% | avg -0.219 TP | t -7.70
+N60 trend=off SL=1xTP:  8111 trades | win 45.9% | avg -0.224 TP | t -20.40
+N60 trend=off SL=2xTP:  8111 trades | win 61.5% | avg -0.208 TP | t -13.65
+N60 trend=off SL=4xTP:  8111 trades | win 71.1% | avg -0.195 TP | t -9.65
+
+by year (N30 trend on SL 2xTP):
+  2011:   299 trades | win 63.2% | avg -0.428 TP | t -5.29
+  2012:   289 trades | win 61.6% | avg -0.449 TP | t -5.36
+  2013:   303 trades | win 55.8% | avg -0.412 TP | t -5.36
+  2014:   297 trades | win 51.5% | avg -0.512 TP | t -6.33
+  2015:   291 trades | win 62.5% | avg -0.263 TP | t -3.22
+  2016:   308 trades | win 62.7% | avg -0.183 TP | t -2.43
+  2017:   295 trades | win 60.3% | avg -0.127 TP | t -1.72
+  2018:   311 trades | win 62.1% | avg -0.193 TP | t -2.44
+  2019:   297 trades | win 64.6% | avg -0.045 TP | t -0.59
+  2020:   282 trades | win 62.4% | avg -0.177 TP | t -2.09
+  2021:   310 trades | win 60.3% | avg -0.175 TP | t -2.20
+  2022:   305 trades | win 62.3% | avg -0.197 TP | t -2.37
+  2023:   314 trades | win 64.0% | avg -0.081 TP | t -1.04
+  2024:   305 trades | win 63.6% | avg -0.060 TP | t -0.77
+  2025:   308 trades | win 64.3% | avg -0.046 TP | t -0.59
+  2026:   296 trades | win 58.8% | avg -0.257 TP | t -3.01
+
+placebo (random minute + side, same windows, ~same count, 200 runs): mean -0.169 TP, p(luck >= real) = 0.995
