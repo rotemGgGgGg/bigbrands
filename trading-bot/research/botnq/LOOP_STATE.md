@@ -39,12 +39,13 @@ tolerance. Next: separate the two - score on time + side only (price ignored) to
 5. Time anchors (first fresh break after 06:00 / 06:30 / 07:00 / 05:45 and 09:30 / 10:00 NY; N 15/30; bias none/15m/1H;
    entry close/level): no variant reaches 3/21.
 
+6. SMT with ES (loop_6_smt.py, ES 1m from the PC): at his 11 taken 30-min breaks vs the other breaks.
+   smt_top (NQ swept the 60-min extreme, ES did not) 9% vs 27%; smt_any 27% vs 39% -> his breaks are LESS often SMT
+   setups than the others. SMT is not his selector.
+   Side finding: ES also breaks its own 30-min level within +-2 min on 11/11 of his breaks (vs 78% of the others).
+   As a filter on top of day&week: 64 -> 51 breaks, keeps 9/9, precision 14% -> 18%. A small, real cut, not a rule.
+
 ## Queue (next first)
-6. SMT with ES (lesson: 'one asset is enough'): at his minutes, did ES fail to make the same new high/low (divergence)?
-   Needs ES 1m for the same days from the PC (dump_nov.py with EDGE_SYMBOL=ES + fetch_recent.py --symbol ES).
 4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
-5. Time anchors: a trade forced near 07:00 NY and 10:00 NY (his 'BOT NY' alerts at 10:00 / 10:05): which setup is
-   active at those minutes on each day.
-6. SMT with ES on the same days (needs ES 1m dump from the PC: dump_nov.py with EDGE_SYMBOL=ES).
 7. Scale-in model from 1s data: first entry, add at +X against, exit at +10..20 from the average.
