@@ -7,6 +7,8 @@ within 12 pts of his price - with about 2 signals a day. Scorer: bot_rule.score 
 - Fingerprint (not yet a rule): 13/21 entry minutes break the prior-30-min range in the trade direction (p 2e-8),
   1H MSS direction agrees in 10/11 taken breaks (91% vs 55%), exits +10..+20 within ~1 min in 21/21.
 - As a firing rule, best = 2/21 hits at 3.4 signals/day (loop_grid1, p 0.005) -> nowhere near.
+- Best ceiling: 2m bars, close entry, every fresh 30-min break in his windows: 10/21 at 19.5/day;
+  best trade-off so far 6/21 at 6.5/day (2m N60 + day + week + ES co-break). Target 21/21 at ~2/day.
 
 ## Done
 1. loop_grid1 (162 rules: N 15/30/60 x bias none/15m/1H x pick first/second/all x entry level/close/fvg x 1-2 per window,
@@ -53,8 +55,13 @@ tolerance. Next: separate the two - score on time + side only (price ignored) to
    -> He does NOT enter at FVG edges (chance level or worse) - the MMXM 'limit at the FVG' entry is not what the bot
    does. His price hugs the broken 30-min level (already known) and, weaker, a recent 1m swing.
 
+9. Break rule on 2m / 3m / 5m bars (loop_9_tf.py, loop_9_tf.csv; 96 variants): 2m bars + close entry is the best
+   family. Every fresh 2m break of the prior 30 min inside his windows = 10/21 at 19.5/day (1m ceiling was 8/21).
+   9b filters (loop_9b.py) on that set:  none 10/21 @19.5/day | ES co-break 10/21 @16.2 | day 9/21 @12.6 |
+   N60 day 8/21 @9.2 | N60 day+wk+ES 6/21 @6.5. Every cut removes his trades almost as fast as the others.
+   With pick=1/2 per window (~1.6-1.9/day): 2/21. The selection problem is unchanged; only the ceiling moved up.
+
 ## Queue (next first)
 4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
-9. 2-minute / 3-minute bar versions of the break (his TF column says 2m on several trades).
 10. Scale-in model from 1s data: first entry, add at +X against, exit at +10..20 from the average.
