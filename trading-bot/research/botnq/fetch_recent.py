@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import databento_nq as DB                                   # reuses its key handling and retries (key from DATABENTO_API_KEY)
 
 START = "2026-11-27"
+SYM = sys.argv[sys.argv.index("--symbol") + 1].upper() if "--symbol" in sys.argv else "NQ"
 
 if __name__ == "__main__":
     END = sys.argv[sys.argv.index("--end") + 1] if "--end" in sys.argv else None   # e.g. --end 2026-12-02T21:00
@@ -19,9 +20,9 @@ if __name__ == "__main__":
         END = rng.get("end") or rng.get("end_date")
     except (SystemExit, ValueError):
         END = END or (dt.date.today() - dt.timedelta(days=1)).isoformat()  # fallback: safely inside the available range
-    Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m", start=START, end=END)
+    Q = dict(dataset="GLBX.MDP3", symbols=f"{SYM}.v.0", stype_in="continuous", schema="ohlcv-1m", start=START, end=END)
     c = float(DB.call("metadata.get_cost", Q, timeout=120))
-    print(f"NQ 1-minute {START} -> {END}: ${c:.2f}")
+    print(f"{SYM} 1-minute {START} -> {END}: ${c:.2f}")
     if "--yes" not in sys.argv: sys.exit("price only - run again with --yes to download")
     raw = DB.call("timeseries.get_range", {**Q, "encoding": "csv", "pretty_px": "true", "pretty_ts": "false",
                                            "map_symbols": "false", "compression": "none"})
@@ -32,5 +33,5 @@ if __name__ == "__main__":
         if not (4 <= ny.hour < 16): continue
         out.append(f"{ny.date()},{ny:%H:%M},{il:%H:%M},{float(r['open']):.2f},{float(r['high']):.2f},{float(r['low']):.2f},"
                    f"{float(r['close']):.2f},{int(float(r['volume']))}")
-    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recent_1m.csv")
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recent_1m.csv" if SYM == "NQ" else f"recent_1m_{SYM}.csv")
     open(f, "w").write("\n".join(out) + "\n"); print(f"{len(out) - 1} bars -> {f}")

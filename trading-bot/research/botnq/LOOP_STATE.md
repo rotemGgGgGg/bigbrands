@@ -32,8 +32,17 @@ tolerance. Next: separate the two - score on time + side only (price ignored) to
     condition the same mechanism reaches 8/21 -> he enters around break minutes but at prices 12+ pts away from the
     break bar's close (pullbacks inside the move). The selection problem is the real one: ~136 break minutes a day.
 
+4c. Rank of his entry minute among the ~21 same-side break minutes within +-60 min (17 trades): range, volume,
+    10-min run, minutes since the opposite break, distance past the level -> all typical (median percentile 0.42-0.61).
+    Only 'streak' stands out: his minute is the FIRST minute of a run of breaks (median streak 0) - i.e. a fresh break,
+    already used. Nothing in the 1-minute NQ tape picks his break from the others.
+5. Time anchors (first fresh break after 06:00 / 06:30 / 07:00 / 05:45 and 09:30 / 10:00 NY; N 15/30; bias none/15m/1H;
+   entry close/level): no variant reaches 3/21.
+
 ## Queue (next first)
-4c. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
+6. SMT with ES (lesson: 'one asset is enough'): at his minutes, did ES fail to make the same new high/low (divergence)?
+   Needs ES 1m for the same days from the PC (dump_nov.py with EDGE_SYMBOL=ES + fetch_recent.py --symbol ES).
+4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
 5. Time anchors: a trade forced near 07:00 NY and 10:00 NY (his 'BOT NY' alerts at 10:00 / 10:05): which setup is
    active at those minutes on each day.

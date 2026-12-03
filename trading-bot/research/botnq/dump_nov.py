@@ -16,6 +16,7 @@ for s in S:
         ny = (18 * 60 + j) % 1440; il = (ny + 7 * 60) % 1440
         out.append(f"{d.date()},{ny // 60:02d}:{ny % 60:02d},{il // 60:02d}:{il % 60:02d},"
                    f"{s['o'][j]:.2f},{s['h'][j]:.2f},{s['l'][j]:.2f},{s['c'][j]:.2f},{int(s['v'][j])}")
-f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nov_full_1m.csv")
+from dfr_zones import SYMBOL
+f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nov_full_1m.csv" if SYMBOL == "NQ" else f"nov_full_1m_{SYMBOL}.csv")
 open(f, "w").write("\n".join(out) + "\n")
 print(f"{len(out) - 1} bars, {len(out) // 1380} days -> {f}")
