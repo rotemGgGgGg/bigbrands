@@ -56,3 +56,14 @@ drift. But each cell is small: mean 2025-26 edge +0.7..+1.0 pt of win rate vs ra
 2023-24 edge vs random side +4..+12 pts of win rate -> 2025-26: -2.2..+3.0 pts, every one inside +-1 standard error.
 Absolute 2025-26 win rates 61-79%, all at or under the coin line. The stack learned 2023-24's noise; the small London
 signal does not grow into a usable edge.
+
+## Round 7 (2023-26 only: chosen 2023-24, shown 2025-26)
+- ninety.py: every setup reaches ~85-90% only with a stop 8-12x the target -> one loss erases 9-13 wins; every one is
+  at or under the coin line and the random side on 2025-26 (avg -1..-11 pts a trade). The 90% is the far stop, not edge.
+- friday50.py: no Friday effect. Previous-week 0.5 (W1): Friday = Mon-Thu on every measure. Current-week 0.5 (W0):
+  Friday reaches it less (29-39% vs 50-64%) only because by Friday the week's range is wide (the 0.5 is far);
+  'through after touch' 65% on 2023-24 London does not hold on 2025-26 NY (39%). Sub-splits have 5-28 cases.
+- policy.py (ZERO-edge random entries, the rules only): the 10 best policies of 2023-24 are ALL positive on 2025-26,
+  +$6..+$149 per $81. Common shape: 40-pt target, stop 2-3x, 3 trades a day, no stop after a win, 2-6 MNQ -> more
+  variance per day inside the $600 DLL. Every account dies within 120 days (blown 100%); the money is the 9-24% that
+  get paid first. Mean of all 216 policies on 2025-26: -$6. First result in this hunt that holds out of sample.
