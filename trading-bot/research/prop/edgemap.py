@@ -1,0 +1,75 @@
+"""Edge map - instead of guessing setups, measure where the win rate sits ABOVE the coin line.
+Sample: every 5th minute 09:35-15:30 NY, 2020-26, long and short. Outcome: +TP before -L x TP (1m bars, stop first in a
+shared bar, 120-min time exit counts as a loss if below TP), TP 10 / 20 pts, L 3 / 4 (coin 75% / 80%).
+Features at the minute (all known then, signed so that + means 'stretched AGAINST the trade side', i.e. a reversion trade):
+  vwap_z   (RTH VWAP - price) / RTH sigma, x side          mom30  -(30-min move) / day-range-so-far, x side
+  pos      where price sits in the day's range so far (0 = at the low for a long, 1 = at the high)
+  vol      range so far today / prior day's RTH range        gap    -(RTH open gap) x side / prior range
+  hour     NY hour
+Cut points (quintiles) from 2020-22 only. Every single feature bin and every pair of bins with >= 150 trading days on
+2020-22 is a 'cell'. Cells ranked by 2020-22 edge over coin; the top 25 shown with their 2023-26 result.
+Honesty check: of ALL cells with a positive 2020-22 edge, what share keeps a positive edge on 2023-26? ~50% = noise.
+    python prop\\edgemap.py    (~5-10 min)  -> prop\\edgemap_results.txt, prop\\edgemap_cells.csv
+"""
+import os, sys, itertools, numpy as np, pandas as pd
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "dfr"))
+J = lambda hh, mm: (hh * 60 + mm - 18 * 60) % 1440
+TPS, LS, HOLD, COST = (10, 20), (3, 4), 120, 0.5
+F = ["vwap_z", "mom30", "pos", "vol", "gap", "hour"]
+
+
+def samples(S):
+    rows = []
+    for i in range(1, len(S)):
+        s, p = S[i], S[i - 1]
+        if s["d"].year < 2020: continue
+        h, l, c, o, v = s["h"], s["l"], s["c"], s["o"], np.maximum(s["v"], 1); a = J(9, 30)
+        pr = p["h"][a:J(16, 0)].max() - p["l"][a:J(16, 0)].min(); gap = o[a] - p["c"][J(16, 0) - 1]
+        tp_ = (h + l + c) / 3; cv = np.cumsum(tp_[a:] * v[a:]) / np.cumsum(v[a:]); sd = np.sqrt(np.maximum(np.cumsum(v[a:] * tp_[a:] ** 2) / np.cumsum(v[a:]) - cv ** 2, 1e-9))
+        for k in range(J(9, 35), J(15, 30), 5):
+            hi, lo = h[a:k + 1].max(), l[a:k + 1].min(); rg = max(hi - lo, 1.0); e = c[k]; b = min(k + 1 + HOLD, 1380)
+            for sdn in (1, -1):
+                fav = np.maximum.accumulate((h[k + 1:b] - e) if sdn == 1 else (e - l[k + 1:b]))
+                adv = np.maximum.accumulate((e - l[k + 1:b]) if sdn == 1 else (h[k + 1:b] - e))
+                out = {}
+                for tp in TPS:
+                    ht = fav >= tp; ib = np.argmax(ht) if ht.any() else 10**9
+                    for L in LS:
+                        hs = adv >= L * tp; ia = np.argmax(hs) if hs.any() else 10**9
+                        out[f"w{tp}_{L}"] = ib < ia
+                rows.append(dict(d=i, y=s["d"].year, side=sdn, vwap_z=(cv[k - a] - e) / sd[k - a] * sdn, mom30=-(e - c[k - 30]) / rg * sdn,
+                                 pos=((e - lo) / rg) if sdn == 1 else ((hi - e) / rg), vol=rg / max(pr, 1.0), gap=-gap / max(pr, 1.0) * sdn,
+                                 hour=(k + 18 * 60) // 60 % 24, **out))
+    return pd.DataFrame(rows)
+
+
+if __name__ == "__main__":
+    from dfr_zones import load
+    S = load(); D = samples(S); IS = D.y <= 2022; L_ = [f"Edge map - {len(D):,} samples (minute x side), {D.d.nunique()} sessions 2020-26", ""]
+    B = {}
+    for f in F:
+        if f == "hour": B[f] = D[f].astype(int); continue
+        q = np.quantile(D.loc[IS, f], [0.2, 0.4, 0.6, 0.8]); B[f] = np.searchsorted(q, D[f].values)
+    for f in F: D["b_" + f] = B[f]
+    cells = []
+    for tp in TPS:
+        for L in LS:
+            col = f"w{tp}_{L}"; coin = L / (L + 1)
+            groups = [(f,) for f in F] + list(itertools.combinations(F, 2))
+            for g in groups:
+                G = D.groupby([D.side] + ["b_" + x for x in g])
+                for key, x in G:
+                    xi, xo = x[x.y <= 2022], x[x.y >= 2023]
+                    if xi.d.nunique() < 150 or xo.d.nunique() < 60: continue
+                    cells.append(dict(tp=tp, L=L, cell=" & ".join(f"{a}={b}" for a, b in zip(("side",) + g, key)), days_is=xi.d.nunique(),
+                                      days_oos=xo.d.nunique(), wr_is=xi[col].mean(), wr_oos=xo[col].mean(), coin=coin,
+                                      edge_is=xi[col].mean() - coin, edge_oos=xo[col].mean() - coin))
+    C = pd.DataFrame(cells); C.to_csv(os.path.join(H, "edgemap_cells.csv"), index=False)
+    pos = C[C.edge_is > 0]
+    L_.append(f"{len(C):,} cells. With a positive 2020-22 edge: {len(pos):,}; of those, positive again on 2023-26: {(pos.edge_oos > 0).mean():.0%}  (50% = noise)")
+    for th in (0.02, 0.04, 0.06):
+        t = C[C.edge_is > th]
+        if len(t): L_.append(f"  edge 2020-22 > {th:.0%}: {len(t):4d} cells -> 2023-26 still > 0 in {(t.edge_oos > 0).mean():.0%}, mean 2023-26 edge {t.edge_oos.mean():+.1%}")
+    L_ += ["", "Top 25 cells by 2020-22 edge (side 1 = long, -1 = short; bins 0..4 = quintiles of 2020-22; hour = NY):",
+           C.sort_values("edge_is", ascending=False).head(25).to_string(index=False, float_format=lambda x: f"{x:.3f}")]
+    open(os.path.join(H, "edgemap_results.txt"), "w").write("\n".join(L_) + "\n"); print("\n".join(L_))
