@@ -169,3 +169,11 @@ Best way to trade each (chosen on 2023-24 starts, judged on 2025 starts; net = a
   Daily  $216  best -$26 | -$121 - the buffer plus the price kill it.
 With no market edge, Pro / Flex / Direct pay on average - but lottery-shaped: 72-91% of accounts bought never pay.
 2025 has ~80 start days x 3 seeds - noisy. Small size + big target + one trade a day is the common shape.
+
+## Round 23 - hybrid.py: signal side on signal days (kill-zone wall / Asia fib + AVP), coin flip on the rest
+Base 4 MNQ +80/-160, 1 trade a day. Net per account bought (2023-24 | 2025):
+  Pro  coin +79 | +129 ($2.59 per $1) | hyb_big +22 | +23 | ctrl_big (opposite side) -0 | +22 | hyb_own +32 | +26 | sig_only -22 | -74
+  Flex coin +56 | +84  ($2.23 per $1) | hyb_big +8 | -3   | ctrl_big -12 | -11              | hyb_own +20 | +25 | sig_only +16 | -54
+  hyb_big beats 45-70% of 20 random-side placebo runs (bar: 95% in both periods) -> the signal side adds nothing.
+Every version with signal days is worse than plain coin at 09:31: the signal TIMING (03:00-12:00 entries) hurts the
++80 target more than the side helps. Keep the plain 09:31 coin trade for the prop structure.
