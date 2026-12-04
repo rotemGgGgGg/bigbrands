@@ -287,3 +287,12 @@ B limit + exit at that close if beyond: chosen B 0.10 S +0.40 -> 2025-26 +0.06 (
 C trade the break at that close: negative in both periods (-0.08..-0.20 | -0.34..-0.50) - a close beyond the zone is
 NOT a break; those trades still reverse often enough. mu target +0.42 | +0.13; half-off +0.43 | +0.12 (both below base).
 Verdict: nothing beats the base rule. Keep: limit at the far edge, stop 0.4 S, target 1.5x, no close filter.
+
+## Round 36 - avp_engine.py: breadth, execution, filters, QT FVG (NQ + ES, 2019-26; choose 2023-24, judge 2025-26)
+Breadth (avg R 2023-24 | 2025-26): NQ all zones 10:00 +0.33 (168) | +0.18 (150); NQ all zones 11-13 +0.17 | +0.19;
+NQ L1 10:00 +0.45 | +0.19; 10-11 windows fail 2025-26; 13-15:30 ~0. ES: negative everywhere -> NQ-only. 2019-22 ~0 / negative.
+Execution: deep entry, break-even, 10/20-min exits - none better in both periods.
+Filters: best 2023-24 gains are inside the permutation null (95th pct) on both boards -> could be luck; none adopted.
+QT FVG: helped 2023-24 (NQ all, gap present +0.30 vs +0.15) but reversed 2025-26 (-0.01 vs +0.07; QT rule -0.07) -> no.
+Candidate book v1: NQ, all AVP zones, windows 10:00 and 11-13 (~110 trades a year, ~+30 R a year in 2023-26) - the two
+windows were picked after seeing 2025-26, so the clean number is still NQ L1 10:00 (+46 R over 2023-26).

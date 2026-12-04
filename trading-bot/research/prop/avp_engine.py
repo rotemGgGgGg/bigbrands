@@ -185,6 +185,17 @@ if __name__ == "__main__":
         for col, val in (("fvg_any", 1), ("fvg_any", 0), ("fvg_qt", 1), ("fvg_qt", 0)):
             g = G_[G_[col] == val]
             say(f"   {title:9} {col}={val} | {cell(st(g[g.year.between(2023, 2024)].R_base))} | {cell(st(g[g.year.between(2025, 2026)].R_base))}")
+    say("\n== BOOK - equity in R, trades in date order (several windows may trade the same day)")
+    for name, sel in (("NQ L1 10:00 (clean)", (D.sym == "NQ") & (D.zones == "L1") & (D.window == "10:00")),
+                      ("v1: NQ all 10:00 + all 11-13", (D.sym == "NQ") & (D.zones == "all") & D.window.isin(["10:00", "11-13"]))):
+        B = D[sel & (D.year >= 2023)].sort_values(["date", "window"]); r = B.R_base.values
+        if len(r) < 10: continue
+        eq = np.cumsum(r); dd = (eq - np.maximum.accumulate(eq)).min(); streak = mx = 0
+        for x in r: streak = streak + 1 if x < 0 else 0; mx = max(mx, streak)
+        yrs = B.groupby("year").R_base.agg(["count", "sum"]); mon = B.assign(m=B.date.str[:7]).groupby("m").R_base.sum()
+        say(f"   {name:30} {len(r)} trades, total {eq[-1]:+.1f} R, max drawdown {dd:.1f} R, longest losing streak {mx}, "
+            f"worst month {mon.min():+.1f} R, months up {np.mean(mon > 0):.0%}")
+        say("      by year: " + "  ".join(f"{y}: {int(c)} tr {v:+.1f} R" for y, (c, v) in yrs.iterrows()))
     say("\nRead: a group adds breadth if it is positive in 2023-24 AND 2025-26. A filter counts only if it beats the base on")
     say("2025-26 AND the permutation says 'NOT luck'. avp_engine_trades.csv has every trade + every feature for Excel.")
     open(os.path.join(H, "avp_engine_results.txt"), "w").write("\n".join(OUT) + "\n")
