@@ -3,12 +3,12 @@
            (20 MNQ = $40/pt): +31.25 pts before -25 pts -> passed, else lost the $81.
   FUNDED : max loss $1,000 EOD trailing (stops trailing at +$100), DLL $600 (on), consistency 40% (best day <= 40% of the
            cycle's profit), >= 3 trading days and >= $250 profit per cycle; withdraw what is above the buffer
-           (>= $500 request, first <= $1,000, later no cap), 90% to you. The account keeps trading after each payout.
+           (>= $500 request, first <= $1,000, later <= $1,500; confirmed by Lucid support 06.12.2026), 90% to you. The account keeps trading after each payout.
 Value of one $81 purchase = P(eval) x E[all payouts until the funded account dies or the horizon ends] - $81."""
 import numpy as np
 
 RULES = dict(fee=81.0, ev_tgt=1250.0, ev_mll=1000.0, ev_micros=20, mll=1000.0, lock=100.0, dll=600.0, cons=0.40,
-              min_days=3, min_cycle=250.0, buffer=1100.0, min_req=500.0, first_cap=1000.0, split=0.90, horizon=120)
+              min_days=3, min_cycle=250.0, buffer=1100.0, min_req=500.0, first_cap=1000.0, cap=1500.0, split=0.90, horizon=120)
 USD = 2.0                                                          # $ per point per MNQ
 
 
@@ -29,6 +29,6 @@ def funded(days, start, R=RULES):
         prof = sum(cyc)
         if len(cyc) >= R["min_days"] and prof >= R["min_cycle"] and max(cyc) <= R["cons"] * prof:
             req = bal - R["buffer"]
-            if npay == 0: req = min(req, R["first_cap"])
+            req = min(req, R["first_cap"] if npay == 0 else R.get("cap", 1e9))
             if req >= R["min_req"]: paid += req * R["split"]; bal -= req; npay += 1; cyc = []
     return paid, npay, False
