@@ -251,3 +251,15 @@ Two real signals, neither tradeable as built: (1) the real AVP zones beat zones 
 other side at the same entry in almost every limit variant (edge +0.2..+0.5 R in all three periods), yet both sides lose
 with these stops - price tends to pierce the zone first. Next: wider stops (beyond the next zone / 0.5-1 S), entry after
 the pierce.
+
+## Round 32 - avp_event.py: do AVP zones show reversals? (13,184 first touches 2011-26 vs zones moved 0.3-0.7 S)
+Difference = % reversal-first (X both ways, X = 0.1/0.2/0.4 S) at real zones minus moved zones:
+  all zones, touch   2011-18 ~0 | 2019-22 ~-0.5% | 2023-24 +1.1..+2.8% | 2025-26 +0.1..+2.3%
+  all zones, pierce  2011-18 ~0 | 2019-22 -1.3..-2.2% | 2023-24 +2.1..+2.6% | 2025-26 +2.3..+3.7%   (n ~800-1300 a period)
+  09:45-10:05 touch  negative in every period (-2..-10%): at 10:00 the first touch tends to CONTINUE through the zone
+  09:45-10:05 pierce 2011-18 -1..+3% | 2019-22 -1..+1% | 2023-24 +2.6..+5.7% | 2025-26 +2..+10%
+  L1, 09:45-10:05 pierce  +3.4/+4.9/+4.2 | -0.4/-1.1/+7.4 | +16.9/+14.0/+13.7 | +4.5/+1.2/+11.2  (n 38-273, small)
+Verdict: the user's read is partly right. AVP zones show a reversal tendency in 2023-26 (+2-4% vs moved zones, after
+the zone is PIERCED, not at the first touch), strongest around 10:00 NY; nothing in 2011-22. The 10:00 pattern is
+"pierce first, then reverse". A symmetric +-X trade from the far edge at p ~53-58% is worth ~0.06-0.16 X per trade
+before costs. Next: forward (paper) test of 'L1/all zones pierced 09:45-10:05 -> fade from the far edge, +-0.4 S'.

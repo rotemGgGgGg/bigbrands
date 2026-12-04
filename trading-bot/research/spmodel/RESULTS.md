@@ -54,3 +54,14 @@ Truth sits between the two 1-minute columns. Nowhere near 69-74% win rate with t
 - Win rate 50-58% (conservative) to 54-63% (optimistic); his window 57-63%. Not his 70-75%; better than his 46.78%.
 - Caveat: a random walk has no minute-level mean reversion; real NQ does, and that helps any pullback-limit entry.
   Next control: real prices with the fib / value-area levels moved (is it ACE's levels or any pullback?).
+
+## sp_levels.py - is it ACE's levels? (real Databento, real volume)
+B (02:00-09:30), conservative | optimistic avg R:
+  real        2011-19 +0.03/+0.18 | 2020-22 -0.04/+0.10 | 2023-24 -0.00/+0.12 | 2025-26 +0.12/+0.19
+  va_coin     +0.04/+0.18 | -0.03/+0.11 | +0.01/+0.14 | +0.12/+0.22      (value area picks the level at random - same)
+  va_swapped  +0.04/+0.18 | -0.00/+0.15 | -0.02/+0.11 | +0.10/+0.23      (mapping reversed - same)
+  fib+0.08    +0.05/+0.21 | -0.01/+0.14 | +0.05/+0.18 | +0.20/+0.31      (deeper entry - BETTER in every period)
+  fib+0.15    +0.04/+0.25 | -0.02/+0.15 | +0.03/+0.22 | +0.23/+0.34
+A (00:00-06:00): real is no better than any variant.
+Verdict: the value area adds nothing and 0.5/0.588 are not special - the edge over a random walk is a generic deep
+pullback after the London sweep (deeper = better). The YouTuber's "volume profile magic" is not where it comes from.
