@@ -56,6 +56,10 @@ class Acct:
     def __getitem__(self, i): p, w = self.T[i, self.s[i]]; return [(p, w)]
 
 
+LAST = [0, 0]                                                          # (funded start, last day alive) of the last account
+def _end(ev, i): LAST[1] = i; return ev
+
+
 def funded_timed(days, start, A):
     """accounts.run_funded, but -> list of (day index, $ paid). Checked against run_funded below."""
     bal = peak = 0.0; floor = -accounts.MLL; npay = 0; cyc = []; ev = []
@@ -64,18 +68,18 @@ def funded_timed(days, start, A):
         for pnl, w in days[i]:
             if bal + d + w <= floor: dead = True; break
             d += pnl
-        if dead: return ev
+        if dead: return _end(ev, i)
         bal += d
         if days[i]: cyc.append(d)
         peak = max(peak, bal); floor = min(peak - accounts.MLL, accounts.LOCK)
-        if bal <= floor: return ev
+        if bal <= floor: return _end(ev, i)
         cp = sum(cyc); req = 0.0
         ok = cp >= A["cycle"] and len(cyc) >= A["min_days"] and (A["cons"] is None or (cp > 0 and max(cyc) <= A["cons"] * cp))
         if ok: req = min(bal - A["buffer"], A["cap1"] if npay == 0 else A["cap"])
         if req >= A["min_req"]:
             ev.append((i, req * accounts.SPLIT)); bal -= req; npay += 1; cyc = []
-            if npay >= A["maxpay"]: return ev
-    return ev
+            if npay >= A["maxpay"]: return _end(ev, i)
+    return _end(ev, i)
 
 
 def one_account(T, i0, rng, A=PRO, ev_days=60):
@@ -86,7 +90,7 @@ def one_account(T, i0, rng, A=PRO, ev_days=60):
         f0 = run_eval(Cut(T, acc.s), i0, A)
     else: f0 = run_eval(acc, i0, A)
     if f0 is None: return False, []
-    return True, funded_timed(acc, f0, A)
+    LAST[0] = f0; return True, funded_timed(acc, f0, A)
 
 
 def study(T, starts, months, rng, A=PRO, ev_days=60, n=NACC):
@@ -190,17 +194,24 @@ if __name__ == "__main__":
     srt = np.sort(p)[::-1]; tot = srt.sum()
     say(f"   top 5% of accounts bring {srt[:len(srt) // 20].sum() / tot:4.0%} of all money; top 10% bring {srt[:len(srt) // 10].sum() / tot:4.0%}")
 
-    say("\n9. BUDGET - buy N evals a week for 26 weeks from a random real start, own coins, 2,000 runs")
+    say("\n9. BUDGET - buy N evals a week for 26 weeks from a random real start, own coins. Lucid cap: 5 funded accounts at once")
+    say("   (no new eval bought while 5 funded are alive; an eval that passes while 5 are alive is wasted)")
     pool = [i for i in S23 if i + 130 + 60 + accounts.HZ <= N]
-    say(f"   {'N/week':>6} {'spent':>7} | {'P(down) 1m':>10} {'2m':>5} {'3m':>5} {'6m':>5} {'12m':>5} | {'cash needed (median / 90%)':>27} | {'final 10% / median / 90%':>26}")
+    say(f"   {'N/week':>6} {'max $':>7} | {'P(down) 1m':>10} {'2m':>5} {'3m':>5} {'6m':>5} {'12m':>5} | {'cash needed (median / 90%)':>27} | {'final 10% / median / 90%':>26}")
     for nw in (1, 3, 5, 10):
         res = []
         for _ in range(2000 if nw <= 3 else 600):
-            i0 = int(rng.choice(pool)); flow = np.zeros(N + 400)
+            i0 = int(rng.choice(pool)); flow = np.zeros(N + 400); live = []      # (funded start, end) of activated accounts
             for w in range(26):
                 for _ in range(nw):
-                    day = i0 + 5 * w; flow[day] -= PRO["price"]
+                    day = i0 + 5 * w
+                    if sum(a <= day < e for a, e in live) >= 5: continue
+                    flow[day] -= PRO["price"]
                     f, ev = one_account(T, day, rng)
+                    if not f: continue
+                    f0, end = LAST
+                    if sum(a <= f0 < e for a, e in live) >= 5: continue
+                    live.append((f0, end + 1))
                     for di, amt in ev: flow[di] += amt
             cum = np.cumsum(flow[i0:]); at = lambda m: cum[min(len(cum) - 1, 21 * m)]
             res.append((at(1), at(2), at(3), at(6), at(12), -cum.min(), cum[-1]))

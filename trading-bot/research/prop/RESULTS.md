@@ -177,3 +177,9 @@ Base 4 MNQ +80/-160, 1 trade a day. Net per account bought (2023-24 | 2025):
   hyb_big beats 45-70% of 20 random-side placebo runs (bar: 95% in both periods) -> the signal side adds nothing.
 Every version with signal days is worse than plain coin at 09:31: the signal TIMING (03:00-12:00 entries) hurts the
 +80 target more than the side helps. Keep the plain 09:31 coin trade for the prop structure.
+
+## Lucid support answers, 04.12.2026 (Pro 25K)
+No rule bans bots / random entries (payouts can be denied for breaking the T&C) | max 5 active funded accounts per
+household | no minimum days between payouts | no monthly or activation fee | 90% split | after a payout the MLL locks at
+start + $100 | live after the 5th payout. -> lucid.py min_days 3 -> 1 (accounts.py already used 1); audit.py budget test
+now caps 5 funded accounts at once.
