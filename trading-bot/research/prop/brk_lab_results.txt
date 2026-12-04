@@ -1,0 +1,21 @@
+Breakout lab - NQ 2023-26, 18598 fresh 2-min breaks, chosen on 2023-24, judged on 2025-26 (pts per trade after cost)
+
+exit     ingredients              23-24 n    avg | 25-26 n    win    avg     t random avg  1 loss = wins
+run20    squeeze+volume+first          98  +1.92 |     101  54.5%  -2.46 -1.00      -0.30  2.1
+run20    volume+es+first              460  +1.42 |     453  60.0%  -2.27 -1.80      -1.60  2.1
+run20    trend+volume+es              415  +1.36 |     411  57.4%  -1.59 -1.30      -0.97  2.1
+run20    squeeze+es                  1028  +1.31 |    1230  55.9%  +0.03 +0.05      -0.34  2.1
+run20    volume+es                   1471  +1.14 |    1494  58.0%  -0.98 -1.57      -0.95  2.1
+run20    squeeze+volume+es            283  +0.95 |     299  50.8%  -1.57 -1.26      -0.59  2.1
+run20    squeeze+es+clean             632  +0.83 |     718  55.6%  -0.24 -0.31      -0.46  2.1
+scalp10  trend+squeeze+es             323  +0.79 |     340  57.4%  +0.31 +0.58      -0.46  2.2
+run20    trend+volume                 539  +0.75 |     509  55.6%  -2.33 -2.11      -0.89  2.1
+run20    trend+es+first               210  +0.70 |     207  57.0%  -2.01 -1.17      -0.78  2.1
+scalp15  squeeze+es                  1028  +0.69 |    1230  55.5%  +0.32 +0.79      -0.25  2.1
+run20    squeeze+es+first             122  +0.65 |     154  50.6%  -1.58 -0.95      -0.49  2.1
+scalp10  squeeze+es                  1028  +0.64 |    1230  57.6%  +0.39 +1.37      -0.50  2.2
+run20    volume+first                 604  +0.63 |     565  60.0%  -2.36 -2.07      -1.17  2.1
+run20    trend+es                    1984  +0.61 |    2029  60.8%  +0.27 +0.51      -0.46  2.1
+
+Of the top 15 on 2023-24, positive on 2025-26: 5/15
+All 164 combos with n >= 60 on 2023-24: share positive on 2025-26 among those positive on 2023-24: 32% (50% = noise)

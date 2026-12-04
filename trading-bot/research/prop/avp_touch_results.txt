@@ -1,0 +1,28 @@
+AVP touch-and-run - NQ, AVP zones on real futures volume, 2023-26
+
+run = trade in the direction of the D-point move (user's rule); fade = the other way | win = target before stop
+
+--- D = 40 pts: 1364 trades (1.6 a day on days with one)
+  T10 2023-24: n  684 | run win 66.1% avg  -5.48 pts | fade win 73.8% avg  -1.44 | random side 70.0% | coin 80% | 1 loss = 4.3 wins
+  T10 2025-26: n  679 | run win 59.2% avg -10.28 pts | fade win 68.9% avg  -5.51 | random side 64.1% | coin 80% | 1 loss = 4.3 wins
+  T15 2023-24: n  684 | run win 59.9% avg  -5.39 pts | fade win 66.4% avg  -1.01 | random side 63.2% | coin 73% | 1 loss = 2.8 wins
+  T15 2025-26: n  679 | run win 53.9% avg  -9.98 pts | fade win 62.7% avg  -5.15 | random side 58.3% | coin 73% | 1 loss = 2.8 wins
+  T20 2023-24: n  684 | run win 55.0% avg  -5.09 pts | fade win 60.8% avg  -0.88 | random side 57.9% | coin 67% | 1 loss = 2.1 wins
+  T20 2025-26: n  679 | run win 48.9% avg -10.06 pts | fade win 57.6% avg  -4.93 | random side 53.2% | coin 67% | 1 loss = 2.1 wins
+
+--- D = 59 pts: 1346 trades (1.6 a day on days with one)
+  T10 2023-24: n  672 | run win 76.5% avg  -2.84 pts | fade win 77.1% avg  -3.45 | random side 76.8% | coin 86% | 1 loss = 6.3 wins
+  T10 2025-26: n  674 | run win 72.0% avg  -8.30 pts | fade win 78.3% avg  -4.14 | random side 75.1% | coin 86% | 1 loss = 6.3 wins
+  T15 2023-24: n  672 | run win 69.8% avg  -2.35 pts | fade win 70.2% avg  -4.04 | random side 70.0% | coin 80% | 1 loss = 4.1 wins
+  T15 2025-26: n  674 | run win 65.3% avg  -8.70 pts | fade win 72.4% avg  -4.02 | random side 68.8% | coin 80% | 1 loss = 4.1 wins
+  T20 2023-24: n  672 | run win 64.4% avg  -2.16 pts | fade win 64.4% avg  -4.49 | random side 64.4% | coin 75% | 1 loss = 3.1 wins
+  T20 2025-26: n  674 | run win 59.9% avg  -9.12 pts | fade win 67.4% avg  -3.98 | random side 63.6% | coin 75% | 1 loss = 3.1 wins
+
+--- D = 80 pts: 1319 trades (1.6 a day on days with one)
+  T10 2023-24: n  651 | run win 80.5% avg  -2.92 pts | fade win 83.3% avg  -1.85 | random side 81.9% | coin 89% | 1 loss = 8.5 wins
+  T10 2025-26: n  667 | run win 77.8% avg  -8.07 pts | fade win 81.9% avg  -4.39 | random side 79.8% | coin 89% | 1 loss = 8.5 wins
+  T15 2023-24: n  651 | run win 75.9% avg  -1.67 pts | fade win 78.3% avg  -1.13 | random side 77.1% | coin 84% | 1 loss = 5.6 wins
+  T15 2025-26: n  667 | run win 74.1% avg  -6.72 pts | fade win 76.6% avg  -4.19 | random side 75.3% | coin 84% | 1 loss = 5.6 wins
+  T20 2023-24: n  651 | run win 71.9% avg  -0.92 pts | fade win 72.4% avg  -1.70 | random side 72.1% | coin 80% | 1 loss = 4.1 wins
+  T20 2025-26: n  667 | run win 69.6% avg  -6.46 pts | fade win 72.3% avg  -3.86 | random side 70.9% | coin 80% | 1 loss = 4.1 wins
+
