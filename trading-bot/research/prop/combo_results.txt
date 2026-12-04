@@ -1,0 +1,18 @@
+Combo: squeeze+ES entries x prop policy - NQ 2023-26. Signals: 2023-24 1028, 2025-26 1230 (714 days with one)
+Eval pass (first signal, 20 MNQ +31.25/-25): 2023-24 48% vs coin-flip side 49% | 2025-26 41% vs 44%
+
+$ per $81 (after the $81)            signal side       | same minutes, coin-flip side | random fixed-time entries
+policy                               23-24   25-26 |   23-24   25-26          |   23-24   25-26
+6 MNQ, +40 / -40, 3/day                +394     +61 |    +125     +49          |    +157      +8
+6 MNQ, +40 / -40, 4/day                +369     +46 |     +54      -4          |    +110      -1
+6 MNQ, +40 / -40, 2/day                +294    +106 |     +81     +91          |     +56      -0
+4 MNQ, +60 / -60, 4/day                +260      -0 |    +125     +67          |     +78     -63
+4 MNQ, +60 / -60, 3/day                +244      -6 |     +83     +21          |    +216     +86
+6 MNQ, +60 / -60, 2/day                +242      -4 |     +38     +92          |    +134     +24
+4 MNQ, +40 / -40, 3/day                +234     +72 |     +67     +40          |     +96     +17
+6 MNQ, +60 / -90, 2/day                +224     -47 |     +37     +93          |    +104     -16
+6 MNQ, +60 / -60, 3/day                +221      -5 |     +50     +21          |    +142    +125
+4 MNQ, +40 / -40, 2/day                +217     +73 |     +46    +181          |     +23     +10
+
+All 36 policies, mean 2025-26: signal +3 | coin-flip side +37 | random entries +35
+The signal matters only if 'signal side' beats both placebos on 2025-26.
