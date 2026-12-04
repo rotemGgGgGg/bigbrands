@@ -95,3 +95,12 @@ coin-flip side +$37, random fixed-time entries +$35. The squeeze+ES direction ad
 no better than the coin-flip side (44%). The 2023-24 numbers were fitted noise.
 What keeps showing up in every study: with ZERO-edge entries, a big-target policy on Lucid's rules averages about
 +$35..+$90 per $81 on 2025-26 - the account structure, not the market.
+
+## Round 12 - ideas2.py (user ideas)
+A) Nearest AVP zone at 01:00 Israel (18:00 NY) and 01:00 NY, bounce / break, VWAP-slope and Alligator filters, 6 exits:
+   nothing positive in both halves; every 2025-26 row negative (-0.03..-26 pts). Bounce+VWAP at 01:00 NY looked good on
+   2023-24 (+3..+5 pts, n 61) and flipped on 2025-26.
+B) 09:30 magnet: the nearest of the last 10 sessions' 09:30 candles, trade toward it (target = the level):
+   1-min open as the level: no edge. 5-min candle MIDDLE as the level: above the random side in all 5 stop sizes in BOTH
+   halves, positive on 2025-26 (+0.26..+3.33 pts) but slightly negative on 2023-24 (-0.36..-1.44). Weak lead, kept.
+   e.g. stop 2x: win 65.3% / 64.1%, -0.84 / +3.33 pts (random -1.03 / -1.73); stop 5x: 73.3% / 78.5%, -1.44 / +1.92.
