@@ -1,0 +1,29 @@
+Asia wick ladder / reversed / sweep + value area - NQ 2023-26 (chosen on 2023-24, judged on 2025-26; pts per trade after cost)
+
+=== A wick ladder: 156 variants, positive on 2023-24 37, of those positive on 2025-26 24% (noise = 50%)
+variant                                                        win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rnd 25-26 n 25-26
+Asia 18:00, zone 0.5-0.9, D 20, stop 60, target mid                74.2%     34.8%  0.9 wins     +5.58     -9.86     -3.81      66
+Asia 18:00, zone 0.6-0.9, D 10, stop 60, target mid                65.5%     44.7%  0.8 wins     +4.36     +4.58     +1.27      94
+Asia 18:00, zone 0.6-0.9, D 10, stop 40, target mid                63.8%     37.2%  0.5 wins     +3.91     +3.92     +1.02      94
+Asia 18:00, zone 0.5-0.9, D 20, stop 40, target mid                71.0%     28.8%  0.6 wins     +3.75     -4.36     -2.56      66
+Asia 18:00, zone 0.5-0.9, D 20, stop run, target mid               61.3%     19.7%  0.3 wins     +3.71     -6.80     -5.53      66
+Asia 18:00, zone 0.0-1.0, D 30, stop run, target mid               60.9%     37.4%  0.5 wins     +3.37     -2.23     -2.63      91
+
+=== B reversed: 156 variants, positive on 2023-24 98, of those positive on 2025-26 70% (noise = 50%)
+variant                                                        win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rnd 25-26 n 25-26
+Asia 18:00, zone 0.5-0.9, D 30, stop 40, target 40                 64.0%     57.8%  1.0 wins     +7.01     +4.64     -1.39      45
+Asia 18:00, zone 0.5-0.9, D 30, stop 60, target 40                 60.0%     46.7%  0.7 wins     +6.90     +3.11     -4.70      45
+Asia 18:00, zone 0.5-0.9, D 30, stop extreme, target 40            64.0%     53.3%  1.1 wins     +5.71     +0.99     -3.63      45
+Asia 18:00, zone 0.5-0.9, D 30, stop 40, target 20                 48.0%     40.0%  0.5 wins     +4.83     +3.09     -0.71      45
+Asia 18:00, zone 0.5-0.9, D 30, stop run, target 40                64.0%     57.8%  1.3 wins     +4.46     +0.61     -3.74      45
+Asia 20:00, zone 0.5-0.9, D 10, stop 40, target 40                 60.0%     58.1%  1.0 wins     +4.23     +4.02     -0.50      93
+
+=== C sweep + VA: 24 variants, positive on 2023-24 5, of those positive on 2025-26 0% (noise = 50%)
+variant                                                        win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rnd 25-26 n 25-26
+Asia 18:00, 15-min candles, stop 40, target mid                    51.6%     34.9%  0.5 wins     +1.56     -4.69     -1.57     229
+Asia 20:00, 15-min candles, stop extreme, target 40                25.9%     24.8%  0.4 wins     +0.82     -2.97     -3.70     238
+Asia 18:00, 15-min candles, stop extreme, target mid               25.3%     16.9%  0.2 wins     +0.67     -1.37     -2.38     213
+Asia 20:00, 15-min candles, stop extreme, target 20                35.5%     37.4%  0.7 wins     +0.23     -1.32     -3.24     238
+Asia 20:00, 15-min candles, stop extreme, target mid               29.7%     19.9%  0.2 wins     +0.14     -2.26     -2.70     231
+Asia 18:00, 5-min candles, stop extreme, target mid                20.2%     15.1%  0.1 wins     -0.20     -1.13     -2.32     251
+
