@@ -156,3 +156,7 @@ As described: 48% of the 2023-24 positives hold (noise) and the best rows equal 
 REVERSED (fade the two confirming candles): 77% of the 2023-24 positives hold. Best in the prop shape: two closes back
 beyond the POC, stop 25, target 10: win 78.3% / 82.0%, one loss = 2.7 wins, +2.20 / +4.05 pts (random side +1.17);
 ~25 trades a year. Lead to validate (2020-22, ES, neighbours).
+
+## Round 21 - avp_learn.py (AVP touch -> reject: VAH / POC limit, or break: retest long; london / NY / asia windows)
+reject_va: 0% of the 2023-24 positives hold (e.g. NY D75 +12.75 -> -17.62). reject_poc: 0% (london D50 +21.9 -> -4.6).
+break_top: 23%. break_fib: none positive on 2023-24. All dead; win rates 13-78%, mostly R:R-shaped, not prop-shaped.

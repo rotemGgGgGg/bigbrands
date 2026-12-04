@@ -68,6 +68,8 @@ export const STRATS = [
     rules: ["04:00-05:30 Israel: 04:22 -> 04:45 move = manipulation; trade the other way at the 04:45+ value area high / low."], tests: "No variant positive on 2023-24, with or against the move.", file: "prop/manip.py" },
   { id: "poc", name: "POC touch + two closes (as described)", status: "dead", loss: 4.3, win: { a: 82.6, b: 86.0 }, avg: { a: 3.30, b: 3.42 },
     rules: ["The same, trading WITH the two confirming candles."], tests: "Equal to its random side (+3.51): the time window pays, not the signal. 48% of positives hold.", file: "prop/poc.py" },
+  { id: "avplearn", name: "AVP learn (reject -> VAH/POC, break -> retest)", status: "dead", loss: 1.0, win: { a: 64.3, b: 44.3 }, avg: { a: 21.94, b: -4.59 },
+    rules: ["Touch an AVP zone; a D-pt drop -> short at the swing VAH or POC; a 5-min close through -> long on the retest."], tests: "0-23% of the positive variants hold, every path and window.", file: "prop/avp_learn.py" },
   { id: "hunt", name: "12 time / level setups", status: "dead", loss: 3, win: {}, avg: {}, rules: ["ORB, prior day high/low, Asia / overnight high-low fades, VWAP pullback, gap fill, opening-drive pullback, failed break."],
     tests: "All at the coin line; RDM with prop exits too (66.0% vs 66.7%).", file: "prop/hunt.py, prop/hunt2.py, prop/rework.py" },
 ];
