@@ -88,3 +88,10 @@ line, 2025-26 worse (bigger NQ swings vs fixed points). The fade side does a bit
 Breakout lab (18,598 fresh 2-min breaks, 6 ingredients, 4 exits, 164 combos): of the top 15 on 2023-24, 5 positive on
 2025-26; of all positive 2023-24 combos, 32% stay positive (noise = 50%). Only lead worth a note: squeeze + ES co-break
 is positive in both halves with every exit (scalp10 +0.64 -> +0.39, t 1.37; vs random -0.50) - small, not significant.
+
+## Round 11 - combo.py: squeeze+ES entries x the prop policy (36 policies)
+2023-24 looked great (signal side +$217..+$394 per $81) - 2025-26: signal +$3 on average, the SAME minutes with a
+coin-flip side +$37, random fixed-time entries +$35. The squeeze+ES direction adds nothing; its eval pass (41%) is
+no better than the coin-flip side (44%). The 2023-24 numbers were fitted noise.
+What keeps showing up in every study: with ZERO-edge entries, a big-target policy on Lucid's rules averages about
++$35..+$90 per $81 on 2025-26 - the account structure, not the market.
