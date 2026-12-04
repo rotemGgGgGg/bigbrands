@@ -272,3 +272,10 @@ Neighbours on 2025-26: L1 0.4 S x1.0 +0.16, x2.0 +0.06; 0.6 S +0.01..+0.10; all 
 stops lose everywhere (too tight). Stop now ~22 pts (S ~55), target ~33 pts, ~33 trades a year.
 Verdict: the first idea to pass every pre-set gate honestly (chosen on old data, positive on unseen 2025-26, beats moved
 zones, neighbours positive). Evidence is still thin (t 1.2 on 66 trades) and the effect is recent (2023+). -> paper trade.
+
+## Round 34 - avp_pierce2.py: stop inside the next AVP zone (user idea from 27 Jul 2026), 39 fixed variants, 2023-26 only
+Chosen on 2023-24: stop 2 pts inside the next zone's near edge, cap 1 S (else 0.4 S), target 2x -> 2023-24 +0.51 R ->
+2025-26 +0.09 R (36% win), WORSE than the current rule (0.4 S, 1.5x: +0.19 R). Same stop with 1.5x: +0.43 / +0.21 R
+(= current rule in R, but the stop is ~34 pts instead of ~22, so +9.8 vs +5.8 pts a trade at the same contract count).
+Skipping trades whose next zone is far makes everything worse. Verdict: the structural stop does not improve the edge per
+unit of risk; keep stop 0.4 S, target 1.5x.
