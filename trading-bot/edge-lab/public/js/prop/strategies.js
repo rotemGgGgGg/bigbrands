@@ -73,3 +73,15 @@ export const STRATS = [
   { id: "hunt", name: "12 time / level setups", status: "dead", loss: 3, win: {}, avg: {}, rules: ["ORB, prior day high/low, Asia / overnight high-low fades, VWAP pullback, gap fill, opening-drive pullback, failed break."],
     tests: "All at the coin line; RDM with prop exits too (66.0% vs 66.7%).", file: "prop/hunt.py, prop/hunt2.py, prop/rework.py" },
 ];
+
+// Lucid 25K accounts, zero-edge entries (prop/accounts.py). net = average paid per account bought minus its price.
+export const ACCOUNTS = [
+  { name: "Pro", price: 81.2, rules: "One-trade eval OK · payout needs $26,600 (+$1,600) · best day ≤ 40% · $250 a cycle · first ≤ $1,000, then ≤ $1,500",
+    best: "4 MNQ · +80 / −160 pts · 1 trade a day", netA: 130, netB: 215, funded: 35, payout: 13, paid: 297, back: 3.65 },
+  { name: "Flex", price: 67.9, rules: "Eval best day ≤ 40% · no buffer · 5 days ≥ $100 · withdraw 50% of profit, ≤ $1,000",
+    best: "4 MNQ · +80 / −160 pts · 1 trade a day", netA: 90, netB: 145, funded: 29, payout: 9, paid: 213, back: 3.14 },
+  { name: "Direct", price: 230.3, rules: "No eval · goal $1,500 then $1,250 · best day ≤ 20% · 5 days · ≤ $1,000 a payout",
+    best: "4 MNQ · +40 / −40 pts · 1 trade a day", netA: 123, netB: 195, funded: 100, payout: 28, paid: 426, back: 1.85 },
+  { name: "Daily", price: 215.6, rules: "Eval best day ≤ 50% · payout needs $26,600 · withdraw all above the buffer, any day",
+    best: "20 MNQ · +20 / −80 pts · 1 trade a day", netA: -26, netB: -121, funded: 28, payout: 5, paid: 94, back: 0.44 },
+];

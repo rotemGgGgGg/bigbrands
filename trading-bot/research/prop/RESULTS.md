@@ -160,3 +160,12 @@ beyond the POC, stop 25, target 10: win 78.3% / 82.0%, one loss = 2.7 wins, +2.2
 ## Round 21 - avp_learn.py (AVP touch -> reject: VAH / POC limit, or break: retest long; london / NY / asia windows)
 reject_va: 0% of the 2023-24 positives hold (e.g. NY D75 +12.75 -> -17.62). reject_poc: 0% (london D50 +21.9 -> -4.6).
 break_top: 23%. break_fib: none positive on 2023-24. All dead; win rates 13-78%, mostly R:R-shaped, not prop-shaped.
+
+## Round 22 - accounts.py: the four Lucid 25K accounts, zero-edge entries (rules confirmed by Lucid support)
+Best way to trade each (chosen on 2023-24 starts, judged on 2025 starts; net = average paid per account bought - price):
+  Pro    $81   4 MNQ, +80/-160 pts, 1 a day: 2023-24 +$130 | 2025 +$215, funded 35%, payout 13%, $3.65 back per $1
+  Flex   $68   4 MNQ, +80/-160 pts, 1 a day: +$90 | +$145, funded 29%, payout 9%, $3.14 per $1
+  Direct $230  4 MNQ, +40/-40 pts, 1 a day (no eval): +$123 | +$195, payout 28%, $1.85 per $1
+  Daily  $216  best -$26 | -$121 - the buffer plus the price kill it.
+With no market edge, Pro / Flex / Direct pay on average - but lottery-shaped: 72-91% of accounts bought never pay.
+2025 has ~80 start days x 3 seeds - noisy. Small size + big target + one trade a day is the common shape.

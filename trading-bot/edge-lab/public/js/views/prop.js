@@ -1,6 +1,6 @@
 // Prop Hunt: the search for a prop-firm strategy. Every strategy tried, alive or dead, from js/prop/strategies.js
 // (source: trading-bot/research/prop/RESULTS.md). Numbers: a = 2023-24, b = 2025-26, c = 2020-22 (never seen).
-import { GOAL, STRATS } from "../prop/strategies.js";
+import { GOAL, STRATS, ACCOUNTS } from "../prop/strategies.js";
 import { esc } from "../util.js";
 import { state } from "../state.js";
 
@@ -50,6 +50,14 @@ export default async function prop(main) {
       <div class="kpi"><div class="kpi-label">Weak / dead</div><div class="kpi-value">${weak} / ${dead}</div><div class="kpi-sub">kept on record so we never redo them</div></div>
       <div class="kpi"><div class="kpi-label">Best lead</div><div class="kpi-value">${pct(leads[0].win.b)}</div><div class="kpi-sub">${esc(leads[0].name)} · loss = ${leads[0].loss} wins</div></div>
     </div>
+
+    <div class="section-title fade-in d2" style="margin-top:26px">Which Lucid 25K account <span class="caption">zero-edge entries on real NQ paths · chosen on 2023–24, judged on 2025</span></div>
+    <div class="ph-accs fade-in d2">${ACCOUNTS.map((a, j) => `<div class="card ph-acc ${a.back >= 1 ? "" : "bad"}">
+      <div class="card-head"><span class="card-title">${esc(a.name)}</span><span class="caption mono">$${a.price.toFixed(0)}</span>${j === 0 ? `<span class="pill live">Best</span>` : a.back < 1 ? `<span class="pill dead">Loses</span>` : ""}</div>
+      <div class="card-body"><div class="ph-back"><b class="${a.back >= 1 ? "pos-g" : "neg"}">$${a.back.toFixed(2)}</b><span>back per $1 (2025)</span></div>
+        <div class="ph-mini mono"><span>funded <b>${a.funded}%</b></span><span>payout <b>${a.payout}%</b></span><span>net <b class="${cls(a.netB)}">${a.netB > 0 ? "+" : "−"}$${Math.abs(a.netB)}</b></span></div>
+        <p class="ph-desc" style="max-width:none">${esc(a.best)}</p><p class="ph-desc" style="max-width:none;color:var(--muted)">${esc(a.rules)}</p></div></div>`).join("")}</div>
+    <p class="caption" style="margin-top:8px">With no market edge the account rules alone pay on average - but like a lottery: 72–91% of accounts bought never pay out. One small trade a day with a big target is the common shape.</p>
     <div class="section-title fade-in d2" style="margin-top:26px">Leads <span class="caption">the frozen rules, as tested</span></div>
     <div class="grid ph-leads">${leads.map(lead).join("")}</div>
     <div class="grid g-21" style="margin-top:16px">
