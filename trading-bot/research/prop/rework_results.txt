@@ -1,0 +1,40 @@
+All Edge Lab entries, prop exits - 2020-26, chosen on 2020-22 starts, judged on 2023-26. Rules: {'fee': 81.0, 'ev_tgt': 1250.0, 'ev_mll': 1000.0, 'ev_micros': 20, 'mll': 1000.0, 'lock': 100.0, 'dll': 600.0, 'cons': 0.4, 'min_days': 3, 'min_cycle': 250.0, 'buffer': 1100.0, 'min_req': 500.0, 'first_cap': 1000.0, 'split': 0.9, 'horizon': 120}
+
+Top 8 on 2020-22 ($ per $81 eval bought):
+    setup  tp  L  mnq mode part  p_payout  avg_paid  p_eval  usd_per_81
+ gap_fill  20  4    6 real   IS      0.32    566.67    0.48      193.02
+orb_break  20  3    4 real   IS      0.37    612.68    0.43      179.53
+orb_break  20  2    4 real   IS      0.37    597.09    0.43      172.90
+ gap_fill  30  2   10 real   IS      0.22    506.71    0.48      164.02
+orb_break  20  2    6 real   IS      0.33    571.49    0.43      162.01
+ gap_fill  30  3    4 real   IS      0.30    470.11    0.48      146.32
+ gap_fill  20  4    4 real   IS      0.29    469.98    0.48      146.26
+ gap_fill  30  2    6 real   IS      0.25    466.40    0.48      144.53
+
+The same 8 on 2023-26 (judged once) next to their random-entry placebo:
+  gap_fill        TP20 L4  6 MNQ: payout  22% | paid    293 $ | eval  41% | $ per 81    +40 | random    +33
+  orb_break       TP20 L3  4 MNQ: payout  15% | paid    201 $ | eval  36% | $ per 81     -8 | random    +40
+  orb_break       TP20 L2  4 MNQ: payout  15% | paid    153 $ | eval  36% | $ per 81    -25 | random    -65
+  gap_fill        TP30 L2 10 MNQ: payout  15% | paid    143 $ | eval  41% | $ per 81    -22 | random    -33
+  orb_break       TP20 L2  6 MNQ: payout  18% | paid    241 $ | eval  36% | $ per 81     +7 | random    -19
+  gap_fill        TP30 L3  4 MNQ: payout  13% | paid    154 $ | eval  41% | $ per 81    -17 | random    +72
+  gap_fill        TP20 L4  4 MNQ: payout  21% | paid    190 $ | eval  41% | $ per 81     -3 | random   +115
+  gap_fill        TP30 L2  6 MNQ: payout  17% | paid    284 $ | eval  41% | $ per 81    +36 | random    +82
+
+Raw edge, best 10 on 2023-26 (win rate vs coin line):
+        setup  tp  L part    n    wr  coin  wr_rand   edge  avg_pts      t  p_eval
+vwap_pullback  20  2  OOS  654 0.677 0.667    0.644  0.011    0.205  0.188   0.448
+vwap_pullback  30  2  OOS  654 0.668 0.667    0.648  0.002    0.999  0.625   0.448
+vwap_pullback  20  3  OOS  654 0.746 0.750    0.732 -0.004    0.026  0.020   0.448
+     bot_fade  12  2  OOS 1223 0.662 0.667    0.654 -0.004   -0.506 -1.048   0.451
+     gap_fill  20  2  OOS  595 0.662 0.667    0.670 -0.004   -0.637 -0.549   0.412
+          rdm  20  2  OOS  480 0.660 0.667    0.637 -0.006   -0.684 -0.532   0.448
+     bot_fade  12  3  OOS 1223 0.743 0.750    0.731 -0.007   -0.245 -0.421   0.451
+     gap_fill  20  3  OOS  595 0.743 0.750    0.749 -0.007   -0.872 -0.611   0.412
+          rdm  20  3  OOS  480 0.742 0.750    0.720 -0.008   -0.457 -0.293   0.448
+          rdm  30  2  OOS  480 0.658 0.667    0.637 -0.008   -0.297 -0.158   0.448
+
+avp skipped: [Errno 2] No such file or directory: 'C:\\Users\\User/edge-data\\duka/USATECHIDXUSD.npz'
+avpeq skipped: [Errno 2] No such file or directory: 'C:\\Users\\User/edge-data\\avp_eq_data.pkl'
+sp_A skipped: [Errno 2] No such file or directory: 'C:\\Users\\User/edge-data\\sp_trades_A.csv'
+sp_B skipped: [Errno 2] No such file or directory: 'C:\\Users\\User/edge-data\\sp_trades_B.csv'
