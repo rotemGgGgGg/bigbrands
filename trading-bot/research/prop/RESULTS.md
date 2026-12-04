@@ -206,3 +206,12 @@ B. 10 rules x follow/fade: right 46-54% everywhere; of the 10 above 50% on 2023-
    $1.95 (CI -71..+256), overnight fade $0.99 vs coin $1.68. A fixed rule puts every account on the same side, so its
    CI is huge (the 2023-24 "$4.08" is in-sample luck). No 09:31 direction predictor found.
 Note: telling 52% from 50% needs ~2,400 trades (~10 years of 09:31 trades) - a 2023-26 window cannot see such an edge.
+
+## Round 26 - volscale.py: target = a x V (median 09:31-10:31 range, last 20 days), stop 2x, stop ~$640
+V by year: 2011-17 16-26 pts | 2018-19 ~45 | 2020-21 ~94 | 2022 163 | 2023-24 108-116 | 2025 154 | 2026 216.
+a chosen on 2023-24: 0.7 ($1.52). Judged ($ back per $1, fixed 80 vs scaled): 2011-14 0.11 vs 0.58 | 2015-18 0.60 vs
+0.97 | 2019-22 1.33 vs 1.21 | 2023-24 1.33 vs 1.38 | 2025 1.51 vs 1.29.
+Verdict: scaling the target does NOT rescue the quiet years. The structure pays only when NQ is volatile (V >~ 45 pts,
+2019 onward); in quiet years a small target makes the fixed cost per trade too large and the edge is gone.
+It is a volatility-regime bet. Today's regime is the most volatile on record (V 216 in 2026). Practical guard: stop
+buying evals if V falls below ~50 (a rule set after seeing the data - treat it as a guard, not as tested).
