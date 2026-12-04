@@ -1,0 +1,26 @@
+Kill-zone wall - validation of the frozen rule (12:00, nearest same-weekday lunch level, fade first touch, +20 / -100)
+
+1. NQ 2023-26 (original)                     n  230 | win 80.4% | 1 loss =  5.2 wins | avg  +3.86 pts (NQ-equiv) t +1.69 | random side  -0.73
+   NQ 2023-24                                n  134 | win 77.6% | 1 loss =  5.2 wins | avg  +2.60 pts (NQ-equiv) t +0.87 | random side  +0.34
+   NQ 2025-26                                n   96 | win 84.4% | 1 loss =  5.2 wins | avg  +5.62 pts (NQ-equiv) t +1.59 | random side  -2.22
+2. NQ 2020-22 (never seen)                   n  162 | win 72.8% | 1 loss =  5.2 wins | avg  +1.92 pts (NQ-equiv) t +0.71 | random side  +0.75
+   NQ 2020                                   n   60 | win 73.3% | 1 loss =  5.2 wins | avg  +5.23 pts (NQ-equiv) t +1.47 | random side  +2.12
+   NQ 2021                                   n   47 | win 66.0% | 1 loss =  5.2 wins | avg  -3.00 pts (NQ-equiv) t -0.55 | random side  -0.64
+   NQ 2022                                   n   55 | win 78.2% | 1 loss =  5.2 wins | avg  +2.52 pts (NQ-equiv) t +0.49 | random side  +0.44
+3. ES 2023-26 (points x 0.20)                n  217 | win 74.7% | 1 loss =  5.2 wins | avg  -5.49 pts (NQ-equiv) t -1.88 | random side  -3.77
+   ES 2020-22 (points x 0.20)                n  159 | win 76.1% | 1 loss =  5.2 wins | avg  -2.00 pts (NQ-equiv) t -0.66 | random side  -4.13
+
+4. Neighbours (NQ 2023-26):
+   target 15                                 n  230 | win 85.2% | 1 loss =  6.9 wins | avg  +2.88 pts (NQ-equiv) t +1.43 | random side  -0.93
+   target 25                                 n  230 | win 76.5% | 1 loss =  4.1 wins | avg  +5.05 pts (NQ-equiv) t +2.02 | random side  +0.24
+   stop 80                                   n  230 | win 78.3% | 1 loss =  4.1 wins | avg  +2.28 pts (NQ-equiv) t +1.01 | random side  -1.03
+   stop 120                                  n  230 | win 80.9% | 1 loss =  6.2 wins | avg  +3.65 pts (NQ-equiv) t +1.52 | random side  -0.95
+   box 11:45-12:45                           n  252 | win 80.2% | 1 loss =  5.2 wins | avg  +3.62 pts (NQ-equiv) t +1.62 | random side  +0.77
+   box 12:00-13:00                           n  238 | win 80.3% | 1 loss =  5.2 wins | avg  +3.90 pts (NQ-equiv) t +1.75 | random side  +0.90
+   check at 12:15                            n  227 | win 76.2% | 1 loss =  5.2 wins | avg  -0.16 pts (NQ-equiv) t -0.06 | random side  -2.17
+   3 weeks                                   n  196 | win 80.1% | 1 loss =  5.2 wins | avg  +2.94 pts (NQ-equiv) t +1.14 | random side  -1.18
+   5 weeks                                   n  253 | win 80.6% | 1 loss =  5.2 wins | avg  +3.58 pts (NQ-equiv) t +1.62 | random side  -1.16
+
+5. Placebo levels (each level moved 20-60 pts at random, 30 runs, NQ 2023-26): mean +0.18 pts, 10%-90% -2.61 .. +2.83 | real +3.86 | placebo >= real in 0% of runs
+
+Pass = positive on 2020-22 AND on ES, neighbours mostly positive, placebo >= real in < 10% of runs.
