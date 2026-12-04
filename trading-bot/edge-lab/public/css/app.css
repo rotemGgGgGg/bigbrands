@@ -811,3 +811,16 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .ph-desc { font-family: var(--sans); color: var(--muted); font-size: 11.5px; white-space: normal; max-width: 340px; margin-top: 2px; }
 .ph-known td { opacity: .75; }
 @media (max-width: 900px) { .ph .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ph .kpi:nth-child(2) { border-right: 0; } }
+.ph-leads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ph-rank { font: 600 12px var(--mono); color: var(--pos-green); }
+.ph-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ph-nums > div { background: var(--card-2); border: 1px solid var(--border-soft); border-radius: var(--r); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.ph-nums i { font-style: normal; font-size: 11px; color: var(--muted); }
+.ph-nums b { font: 400 20px var(--mono); letter-spacing: -.02em; }
+.ph-nums span { font: 12px var(--mono); }
+.ph-rules { margin: 0 0 10px; padding-left: 18px; color: var(--fg-2); font-size: 13px; line-height: 1.6; }
+.ph-tests { margin: 0 0 6px; font-size: 12.5px; color: var(--fg-2); }
+.ph-lab { fill: var(--fg); font: 11px var(--sans); }
+.ph-dot.lead circle { fill: var(--pos-green); } .ph-dot.weak circle { fill: var(--fg-2); } .ph-dot.dead circle { fill: var(--accent); } .ph-dot.info circle { fill: var(--warm); }
+.ph-legend i.lead { background: var(--pos-green); } .ph-legend i.weak { background: var(--fg-2); } .ph-legend i.dead { background: var(--accent); }
+@media (max-width: 900px) { .ph-leads { grid-template-columns: 1fr; } }
