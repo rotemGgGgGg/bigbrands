@@ -63,10 +63,8 @@ def trade(p, tp, sl):
     return last - COST, -float(adv[-1])
 
 
-if __name__ == "__main__":
-    from dfr_zones import load, SYMBOL
-    S = load(); yr = np.array([s["d"].year for s in S]); keep = [i for i in range(len(S)) if yr[i] >= 2020]
-    B = bias_1h(S); E = setups(S, B); E.update(more_setups(S))
+def evaluate(S, E, prefix, title):
+    yr = np.array([s["d"].year for s in S]); keep = [i for i in range(len(S)) if yr[i] >= 2020]
     rng = np.random.default_rng(3); rows = []; cards = []
     ev_tp, ev_sl = RULES["ev_tgt"] / (RULES["ev_micros"] * USD), RULES["ev_mll"] / (RULES["ev_micros"] * USD)
     for name, ev in E.items():
@@ -108,9 +106,9 @@ if __name__ == "__main__":
                         pe = float(pe.iloc[0]) if len(pe) else np.nan
                         biz.append(dict(setup=name, tp=c.tp, L=c.L, mnq=n, mode=mode, part=pt, p_payout=np.mean(paid > 0),
                                         avg_paid=paid.mean(), p_eval=pe, usd_per_81=pe * paid.mean() - RULES["fee"]))
-    Bz = pd.DataFrame(biz); D.to_csv(os.path.join(H, "hunt2_edge.csv"), index=False); Bz.to_csv(os.path.join(H, "hunt2_business.csv"), index=False)
+    Bz = pd.DataFrame(biz); D.to_csv(os.path.join(H, prefix + "_edge.csv"), index=False); Bz.to_csv(os.path.join(H, prefix + "_business.csv"), index=False)
     k = ["setup", "tp", "L", "mnq"]; R_ = Bz[Bz["mode"] == "real"]; IS = R_[R_.part == "IS"].sort_values("usd_per_81", ascending=False)
-    L_ = [f"Prop Hunt round 2 - {SYMBOL} 2020-26, chosen on 2020-22 starts, judged on 2023-26. Rules: {RULES}", "",
+    L_ = [f"{title} - 2020-26, chosen on 2020-22 starts, judged on 2023-26. Rules: {RULES}", "",
           "Top 8 on 2020-22 ($ per $81 eval bought):", IS.head(8).to_string(index=False, float_format=lambda x: f"{x:.2f}"), "",
           "The same 8 on 2023-26 (judged once) next to their random-entry placebo:"]
     for _, c in IS.head(8).iterrows():
@@ -120,4 +118,10 @@ if __name__ == "__main__":
                   f"$ per 81 {a.usd_per_81:+6.0f} | random {b.usd_per_81:+6.0f}")
     O = D[D.part == "OOS"].sort_values("edge", ascending=False)
     L_ += ["", "Raw edge, best 10 on 2023-26 (win rate vs coin line):", O.head(10).to_string(index=False, float_format=lambda x: f"{x:.3f}")]
-    open(os.path.join(H, "hunt2_results.txt"), "w").write("\n".join(L_) + "\n"); print("\n".join(L_))
+    open(os.path.join(H, prefix + "_results.txt"), "w").write("\n".join(L_) + "\n"); print("\n".join(L_))
+
+
+if __name__ == "__main__":
+    from dfr_zones import load
+    S = load(); B = bias_1h(S); E = setups(S, B); E.update(more_setups(S))
+    evaluate(S, E, "hunt2", "Prop Hunt round 2")
