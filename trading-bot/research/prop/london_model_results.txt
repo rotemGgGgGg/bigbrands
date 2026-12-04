@@ -1,0 +1,30 @@
+London model NQ london - 1010 sessions 2023-26
+
+TP 3% of prior range, L3, top 1% score (14 cells): 2023-24  170 days | win 78.8% | coin 75% | random side 70.9% | edge vs random +7.9% (+-3.1%)
+TP 3% of prior range, L3, top 1% score (14 cells): 2025-26  134 days | win 74.6% | coin 75% | random side 73.1% | edge vs random +1.5% (+-3.8%)
+TP 3% of prior range, L3, top 2% score (14 cells): 2023-24  215 days | win 79.5% | coin 75% | random side 72.6% | edge vs random +7.0% (+-2.8%)
+TP 3% of prior range, L3, top 2% score (14 cells): 2025-26  167 days | win 71.3% | coin 75% | random side 73.4% | edge vs random -2.1% (+-3.5%)
+TP 3% of prior range, L3, top 5% score (14 cells): 2023-24  453 days | win 79.0% | coin 75% | random side 74.8% | edge vs random +4.2% (+-1.9%)
+TP 3% of prior range, L3, top 5% score (14 cells): 2025-26  383 days | win 73.9% | coin 75% | random side 75.2% | edge vs random -1.3% (+-2.2%)
+
+TP 3% of prior range, L4, top 1% score (14 cells): 2023-24  168 days | win 87.5% | coin 80% | random side 76.2% | edge vs random +11.3% (+-2.6%)
+TP 3% of prior range, L4, top 1% score (14 cells): 2025-26  137 days | win 78.8% | coin 80% | random side 77.4% | edge vs random +1.5% (+-3.5%)
+TP 3% of prior range, L4, top 2% score (14 cells): 2023-24  240 days | win 84.2% | coin 80% | random side 76.2% | edge vs random +7.9% (+-2.4%)
+TP 3% of prior range, L4, top 2% score (14 cells): 2025-26  182 days | win 74.7% | coin 80% | random side 76.9% | edge vs random -2.2% (+-3.2%)
+TP 3% of prior range, L4, top 5% score (14 cells): 2023-24  434 days | win 82.7% | coin 80% | random side 77.8% | edge vs random +5.0% (+-1.8%)
+TP 3% of prior range, L4, top 5% score (14 cells): 2025-26  405 days | win 75.8% | coin 80% | random side 77.4% | edge vs random -1.6% (+-2.1%)
+
+TP 6% of prior range, L3, top 1% score (58 cells): 2023-24  179 days | win 69.3% | coin 75% | random side 58.9% | edge vs random +10.3% (+-3.4%)
+TP 6% of prior range, L3, top 1% score (58 cells): 2025-26  171 days | win 60.8% | coin 75% | random side 58.8% | edge vs random +2.0% (+-3.7%)
+TP 6% of prior range, L3, top 2% score (58 cells): 2023-24  317 days | win 67.2% | coin 75% | random side 60.6% | edge vs random +6.6% (+-2.6%)
+TP 6% of prior range, L3, top 2% score (58 cells): 2025-26  304 days | win 62.8% | coin 75% | random side 61.8% | edge vs random +1.0% (+-2.8%)
+TP 6% of prior range, L3, top 5% score (58 cells): 2023-24  458 days | win 67.2% | coin 75% | random side 61.6% | edge vs random +5.7% (+-2.2%)
+TP 6% of prior range, L3, top 5% score (58 cells): 2025-26  434 days | win 65.7% | coin 75% | random side 64.9% | edge vs random +0.8% (+-2.3%)
+
+TP 6% of prior range, L4, top 1% score (63 cells): 2023-24  181 days | win 69.6% | coin 80% | random side 58.0% | edge vs random +11.6% (+-3.4%)
+TP 6% of prior range, L4, top 1% score (63 cells): 2025-26  183 days | win 63.9% | coin 80% | random side 60.9% | edge vs random +3.0% (+-3.5%)
+TP 6% of prior range, L4, top 2% score (63 cells): 2023-24  313 days | win 68.7% | coin 80% | random side 59.7% | edge vs random +8.9% (+-2.6%)
+TP 6% of prior range, L4, top 2% score (63 cells): 2025-26  302 days | win 65.2% | coin 80% | random side 62.9% | edge vs random +2.3% (+-2.7%)
+TP 6% of prior range, L4, top 5% score (63 cells): 2023-24  471 days | win 68.6% | coin 80% | random side 63.1% | edge vs random +5.5% (+-2.1%)
+TP 6% of prior range, L4, top 5% score (63 cells): 2025-26  452 days | win 65.3% | coin 80% | random side 65.5% | edge vs random -0.2% (+-2.2%)
+
