@@ -145,3 +145,7 @@ B reversed (trade WITH the move out of the wick zone): 70% stay positive (noise 
 shape: best Asia 18:00, zone 0.5-0.9, D 30, stop 40, target 40: win 64.0% / 57.8%, one loss = 1 win, +7.01 / +4.64 pts
 (random -1.39), ~45 trades a year.
 C sweep + close + value area: 0% of the 2023-24 positives hold - dead.
+
+## Round 19 - manip.py (04:00-05:30 Israel: 04:22->04:45 'manipulation', value area from 04:45)
+Against the manipulation and with it, 40 variants: not one positive on 2023-24; every 2025-26 row negative except one
+(+0.16). Win rates 44-85% all bought with the stop (e.g. +5/-40: 81% win, one loss = 9 wins, -2.50 pts). Dead.

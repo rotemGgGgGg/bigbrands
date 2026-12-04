@@ -60,6 +60,8 @@ export const STRATS = [
     rules: ["The same wick zone, fading the 20-pt drop."], tests: "24% of the positive variants held (noise 50%).", file: "prop/asia_wick.py" },
   { id: "sweepva", name: "Asia sweep + close + value area", status: "dead", loss: 0.5, win: { a: 51.6, b: 34.9 }, avg: { a: 1.56, b: -4.69 },
     rules: ["Sweep of the Asia low/high, close back beyond the sweep candle, limit at the value-area low/high of that move."], tests: "0% of the positive variants held.", file: "prop/asia_wick.py" },
+  { id: "manip", name: "Night manipulation -> value area", status: "dead", loss: 4.3, win: { a: 62.5, b: 70.9 }, avg: { a: -0.08, b: -2.56 },
+    rules: ["04:00-05:30 Israel: 04:22 -> 04:45 move = manipulation; trade the other way at the 04:45+ value area high / low."], tests: "No variant positive on 2023-24, with or against the move.", file: "prop/manip.py" },
   { id: "hunt", name: "12 time / level setups", status: "dead", loss: 3, win: {}, avg: {}, rules: ["ORB, prior day high/low, Asia / overnight high-low fades, VWAP pullback, gap fill, opening-drive pullback, failed break."],
     tests: "All at the coin line; RDM with prop exits too (66.0% vs 66.7%).", file: "prop/hunt.py, prop/hunt2.py, prop/rework.py" },
 ];
