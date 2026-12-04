@@ -28,3 +28,10 @@ conditions (edgemap.py) and look for any cell above the coin line that holds out
 TP 10/20 x L 3/4. Only 185 cells (7%) are above the coin line on 2020-22 at all; of those, 26% stay above on 2023-26
 (below the 50% of pure noise). Best 2020-22 cell: +4.7 pts -> -0.3 on 2023-26. The 18 cells > +2 pts: mean 2023-26
 edge -0.5 pts. On these conditions, NQ's 'target before stop' odds are the coin's, everywhere.
+
+## Round 4 - every Edge Lab entry with prop exits (rework.py)
+RDM (2,000 signals) + the 12 setups, TP 5-30 x L 2-5 x 2-10 MNQ. AVP, AVP-eq, SP skipped: their data files are not on the
+PC (duka/USATECHIDXUSD.npz, avp_eq_data.pkl, sp_trades_A/B.csv).
+RDM with prop exits on 2023-26: TP20 L2 66.0% vs coin 66.7%, TP20 L3 74.2% vs 75% - just under the line. Its edge
+lives in the hold to 15:55; a small fixed target cuts it off. Business sim: same picture as round 2 (placebo matches).
+Four rounds: ~25 entries and 2,672 condition cells - 'small target, far stop' on NQ intraday sits at the coin line.
