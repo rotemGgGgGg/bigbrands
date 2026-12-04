@@ -149,3 +149,10 @@ C sweep + close + value area: 0% of the 2023-24 positives hold - dead.
 ## Round 19 - manip.py (04:00-05:30 Israel: 04:22->04:45 'manipulation', value area from 04:45)
 Against the manipulation and with it, 40 variants: not one positive on 2023-24; every 2025-26 row negative except one
 (+0.16). Win rates 44-85% all bought with the stop (e.g. +5/-40: 81% win, one loss = 9 wins, -2.50 pts). Dead.
+
+## Round 20 - poc.py (POC 07:00-10:00 Israel, first touch, two confirming 5-min closes)
+As described: 48% of the 2023-24 positives hold (noise) and the best rows equal their random side (+10/-40: win 82.6 /
+86.0%, +3.30 / +3.42 pts, random side +3.51) - the direction adds nothing. Dead.
+REVERSED (fade the two confirming candles): 77% of the 2023-24 positives hold. Best in the prop shape: two closes back
+beyond the POC, stop 25, target 10: win 78.3% / 82.0%, one loss = 2.7 wins, +2.20 / +4.05 pts (random side +1.17);
+~25 trades a year. Lead to validate (2020-22, ES, neighbours).
