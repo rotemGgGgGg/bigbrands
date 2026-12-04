@@ -109,3 +109,11 @@ B) 09:30 magnet: the nearest of the last 10 sessions' 09:30 candles, trade towar
 Only cell positive in both halves and above its controls: WALL at 12:00, same weekday, +20 / -100 (one loss = 5.2 wins):
 win 77.6% (2023-24) / 83.9% (2025-26), +2.60 / +5.17 pts; random side on 2025-26 -2.92; the 4-random-days control with
 the same exit +4.46 / -1.32. One cell of 40 - a lead to re-test, not a finding. Everything else ~0 or negative.
+
+## Round 14 - kz_validate.py (the frozen kill-zone wall, +20 / -100)
+NQ 2023-26 +3.86 pts, win 80.4%, t 1.69 (n 230) | NQ 2020-22 (never seen) +1.92, win 72.8% (2020 +5.2, 2021 -3.0,
+2022 +2.5) | ES 2023-26 -5.49, ES 2020-22 -2.00 (worse than its random side) | neighbours 8 of 9 positive (+2.3..+5.1),
+check at 12:15 ~0 | placebo levels (moved 20-60 pts, 30 runs): mean +0.18, none reached the real +3.86.
+Verdict: the levels matter on NQ (placebo) and it holds in unseen NQ years and around its parameters, but it does not
+carry to ES and is not significant (t < 2). Promising, not proven. Next: Pine indicator (pine/kz_wall.pine) + paper
+trading. Sizing note: -100 pts must stay under the $600 DLL -> at most 3 MNQ (2 MNQ = +$80 / -$400).

@@ -1,0 +1,71 @@
+//@version=5
+// Kill-zone wall (prop/killzone.py, validated in prop/kz_validate.py) - NQ, 1-5 min chart.
+// Levels: high / low / middle of the NY-lunch kill zone (12:00-12:45 New York) on the SAME weekday in each of the last
+// 4 weeks. At 12:00 NY: the level nearest to price, 5-80 pts away. First touch until 16:00 -> FADE it, +20 / -100.
+// Research status: positive on NQ 2023-26 (+3.9 pts/trade, 80% win) and 2020-22 (+1.9), robust to its neighbours,
+// placebo levels do not reproduce it; FAILS on ES. Not proven (t ~1.7). Paper-trade it before any money.
+indicator("KZ Wall", overlay = true, max_lines_count = 100, max_labels_count = 100)
+tp     = input.float(20,  "Target (pts)")
+sl     = input.float(100, "Stop (pts)")
+dmin   = input.float(5,   "Min distance at 12:00 (pts)")
+dmax   = input.float(80,  "Max distance at 12:00 (pts)")
+weeks  = input.int(4,     "Weeks back (same weekday)", minval = 1, maxval = 8)
+showLv = input.bool(true, "Show today's candidate levels")
+
+tz     = "America/New_York"
+inKZ   = not na(time(timeframe.period, "1200-1245", tz))
+inTrd  = not na(time(timeframe.period, "1200-1600", tz))
+dow    = dayofweek(time, tz)
+newDay = ta.change(time("D", "", tz)) != 0
+
+var float kzH = na
+var float kzL = na
+var hist_dow = array.new_int()
+var hist_h   = array.new_float()
+var hist_l   = array.new_float()
+if inKZ
+    kzH := na(kzH) ? high : math.max(kzH, high)
+    kzL := na(kzL) ? low  : math.min(kzL, low)
+if not inKZ and inKZ[1] and not na(kzH)                      // kill zone just ended: store today's box
+    array.unshift(hist_dow, dow), array.unshift(hist_h, kzH), array.unshift(hist_l, kzL)
+    if array.size(hist_dow) > 60
+        array.pop(hist_dow), array.pop(hist_h), array.pop(hist_l)
+    kzH := na, kzL := na
+
+var float lvl  = na
+var int   side = 0                                           // trade side: +1 long, -1 short
+var bool  armed = false
+var bool  done  = false
+var float ent = na
+if newDay
+    lvl := na, side := 0, armed := false, done := false, ent := na
+start = inTrd and not inTrd[1]                                // first bar at/after 12:00 NY
+if start and not done
+    px = close[1]
+    best = float(na)
+    found = 0
+    for j = 0 to array.size(hist_dow) - 1
+        if found >= weeks
+            break
+        if array.get(hist_dow, j) == dow
+            found += 1
+            hh = array.get(hist_h, j)
+            ll = array.get(hist_l, j)
+            for v in array.from(hh, ll, (hh + ll) / 2)
+                if showLv
+                    line.new(bar_index, v, bar_index + 20, v, color = color.new(color.yellow, 60), style = line.style_dotted)
+                if na(best) or math.abs(v - px) < math.abs(best - px)
+                    best := v
+    if found >= weeks and not na(best) and math.abs(best - px) >= dmin and math.abs(best - px) <= dmax
+        lvl := best, armed := true
+        side := best > px ? -1 : 1                           // price goes UP to a level above -> short there (fade)
+        line.new(bar_index, lvl, bar_index + 48, lvl, color = color.yellow, width = 2)
+
+touch = armed and inTrd and not done and ((side == -1 and high >= lvl) or (side == 1 and low <= lvl))
+if touch
+    done := true, armed := false, ent := lvl
+    label.new(bar_index, lvl, side == 1 ? "LONG fade" : "SHORT fade", style = side == 1 ? label.style_label_up : label.style_label_down,
+              color = side == 1 ? color.teal : color.red, textcolor = color.white, size = size.small)
+    line.new(bar_index, lvl + side * tp, bar_index + 30, lvl + side * tp, color = color.teal)
+    line.new(bar_index, lvl - side * sl, bar_index + 30, lvl - side * sl, color = color.red)
+alertcondition(touch, "KZ Wall entry", "KZ Wall: fade the kill-zone level now")
