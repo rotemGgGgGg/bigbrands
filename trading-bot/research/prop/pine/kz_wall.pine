@@ -40,7 +40,7 @@ var float ent = na
 if newDay
     lvl := na, side := 0, armed := false, done := false, ent := na
 start = inTrd and not inTrd[1]                                // first bar at/after 12:00 NY
-if start and not done
+if start and not done and array.size(hist_dow) > 0
     px = close[1]
     best = float(na)
     found = 0
