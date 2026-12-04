@@ -25,6 +25,17 @@ def minutes():
     return m
 
 
+def walk(m, seed):
+    """placebo: every day's 1-minute closes replaced by a random walk with that day's 1-minute volatility (4 sub-steps a
+    minute for honest highs / lows), real volume kept - the same engine on prices with no structure at all"""
+    rng = np.random.default_rng(seed); day = m.index.normalize(); out = []
+    for d, g in m.groupby(day):
+        sd = np.nanstd(np.diff(g.c.values)) / 2.0 or 0.25; n = len(g)
+        x = g.c.values[0] + np.cumsum(rng.normal(0, sd, (n, 4)).ravel()).reshape(n, 4); o = np.r_[g.c.values[0], x[:-1, 3]]
+        out.append(pd.DataFrame({"o": o, "h": np.maximum(x.max(1), o), "l": np.minimum(x.min(1), o), "c": x[:, 3], "v": g.v.values}, index=g.index))
+    return pd.concat(out)
+
+
 def bars5(m, mode):
     vol = m.v if mode == "VOL" else pd.Series(1.0, index=m.index)
     d = pd.DataFrame({"o": m.o, "h": m.h, "l": m.l, "c": m.c, "v": vol})
@@ -63,13 +74,16 @@ if __name__ == "__main__":
             "B London 02:00-09:30": v.Params(check=False, ldn_start=120, ldn_end=570, ldn_min_bars=75)}
     periods = [("2011-19", "2011-01-01", "2020-01-01"), ("2020-22", "2020-01-01", "2023-01-01"), ("2023-24", "2023-01-01", "2025-01-01"),
                ("2025-26", "2025-01-01", "2027-01-01"), ("his window Nov25-Oct26", "2025-11-01", "2026-11-01")]
-    for mode in ("VOL", "TPO"):
-        b = bars5(m, mode); say(f"\n######## value area from {'REAL VOLUME' if mode == 'VOL' else 'TIME AT PRICE (old proxy)'} - 5-min bars {len(b):,}")
+    mw = walk(m, 7)
+    for mode in ("VOL", "TPO", "WALK"):
+        mm = mw if mode == "WALK" else m
+        b = bars5(mm, "VOL" if mode == "WALK" else mode)
+        say(f"\n######## {dict(VOL='REAL PRICES, value area from REAL VOLUME', TPO='REAL PRICES, value area from TIME AT PRICE (old proxy)', WALK='PLACEBO: random-walk prices (real daily volatility + volume)')[mode]} - 5-min bars {len(b):,}")
         for name, p in cfgs.items():
             res = v.run(b, p); tr = pd.DataFrame(res.trades)
             if tr.empty: say(f"   {name}: no trades"); continue
             tr["entry_time"] = pd.to_datetime(tr.entry_time, utc=True).dt.tz_convert(NY)
-            tr["r1"] = resolve(tr, m); tr["r1o"] = resolve(tr, m, True); tr.to_csv(DATA + f"sp_vol_trades_{name[0]}_{mode}.csv", index=False)
+            tr["r1"] = resolve(tr, mm); tr["r1o"] = resolve(tr, mm, True); tr.to_csv(DATA + f"sp_vol_trades_{name[0]}_{mode}.csv", index=False)
             say(f"\n   {name}  ({len(tr)} trades)  1-min re-resolved: conservative (stop only in the fill minute) | optimistic (target too)")
             for lab, a, z in periods:
                 x = tr[(tr.entry_time >= pd.Timestamp(a, tz=NY)) & (tr.entry_time < pd.Timestamp(z, tz=NY))]
@@ -79,5 +93,5 @@ if __name__ == "__main__":
                     x = tr[(tr.scenario == sc) & (tr.entry_time >= pd.Timestamp('2020-01-01', tz=NY))]
                     say(f"      S{int(sc)} 2020-26              {stats(x.r1.values):52} | {stats(x.r1o.values)}")
     say("\nThe YouTuber's TradingView strategy shows win 46.78%, PF 1.60 (his chart); his manual sheet claims 70-75%.")
-    say("The truth sits between the conservative and optimistic columns.\nRead: VOL vs TPO = what real volume changes. A real edge: 1-min avg R > 0 with t >= 2 in 2023-24 AND 2025-26, and not negative 2011-19.")
+    say("The engine is judged against the PLACEBO block: real VOL must beat WALK clearly, period by period.\nThe truth sits between the conservative and optimistic columns.\nRead: VOL vs TPO = what real volume changes. A real edge: 1-min avg R > 0 with t >= 2 in 2023-24 AND 2025-26, and not negative 2011-19.")
     open(os.path.join(H, "sp_vol_results.txt"), "w").write("\n".join(OUT) + "\n")
