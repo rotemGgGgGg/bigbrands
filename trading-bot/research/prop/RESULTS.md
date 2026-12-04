@@ -183,3 +183,15 @@ No rule bans bots / random entries (payouts can be denied for breaking the T&C) 
 household | no minimum days between payouts | no monthly or activation fee | 90% split | after a payout the MLL locks at
 start + $100 | live after the 5th payout. -> lucid.py min_days 3 -> 1 (accounts.py already used 1); audit.py budget test
 now caps 5 funded accounts at once.
+
+## Round 24 - audit.py (every account its own coin, block-bootstrap CI, 9 tests) - the honest number
+Baseline Pro 4 MNQ +80/-160 09:31, 2023-25 starts: net +$37 per account, 90% CI [+22, +51], $1.45 back per $1
+(NOT 2.6-3.65: the earlier runs shared one coin across accounts and picked the best of the grid). 92.7% never pay.
+By start year: 2023 +40 | 2024 +5 | 2025 +58 | 2019-22 +21 | 2015-18 -33 | 2011-14 -74 (NQ moved far less then: an
+80-pt target is a different trade). Random walk with each day's average volatility: +10 / -0 / +2 -> the rules alone
+are ~break-even; the money comes from the high volatility right after the open (09:31 +34, 10:30 +31, 12:00 0,
+03:00 -15). Neighbours: a plateau around +80/-120..-160 at 3-4 MNQ. Costs: holds to 1.5 pts + 2 pts stop slip, dies at 3.
+Every rule variant stays positive (+18..+42). Budget (5-funded cap): 5 evals a week for 6 months -> median +$3,186,
+10% worst -$3,836, P(down) after 6 months 39% / 12 months 28%, cash needed median $2,677 (90%: $5,597).
+Verdict: a small, real-looking edge that depends on NQ's opening volatility; it would have lost in 2011-18.
+Next: scale target / stop to the recent opening volatility so it does not depend on the regime.
