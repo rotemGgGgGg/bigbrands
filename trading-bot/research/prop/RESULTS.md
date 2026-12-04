@@ -74,3 +74,9 @@ Top 5 of 192 (all 60-80 pt targets, stop 1-1.5x, 3-6 trades a day, 4-6 MNQ): 202
 Bankroll, best policy, 20 evals ($1,620): median net -$720, 10%-90% -$1,620 .. +$7,863, P(net < 0) 69%.
 -> positive expected value, but a lottery: most runs lose, a few win big. Robust to the assumed payout rules
 (buffer 0/600/1,100, min request 250, first cap 500, no DLL, 5 days: +$60..+$71).
+
+## Round 9 - Alligator fade (alligator.py, user idea, 5-min crosses from 09:00 NY)
+User's rule (any cross, first of the day, fade, +10 / -100): 87.3% (2023-24) / 87.6% (2025-26) win vs coin 91%;
+-1.51 / -2.70 pts a trade; one loss = 10.6 wins. Every pair, 1 or 3 a day, fade or with the move, 5 exits: at or under
+the coin line, averages -6..+2 pts, no row positive in both halves by more than noise (best: teeth-jaw 3/day with the
+move +20/-60: +0.16 then +2.14). The Alligator cross carries no edge here.
