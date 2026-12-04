@@ -123,3 +123,11 @@ trading. Sizing note: -100 pts must stay under the $600 DLL -> at most 3 MNQ (2 
 The book of all cells positive on 2023-24 -> 2025-26: 1.2 trades a day, win 79.7%, -2.67 pts a trade, WORSE than
 placebo levels (-1.76); with 2 MNQ only 5 of 23 months reach +$250 with 3 green days. Spreading to more kill zones
 adds trades but no edge. Longest losing streak of the lunch wall 2020-26: 3 (= -301 pts, -$1,206 with 2 MNQ).
+
+## Round 16 - VWAP x 369 (vwap369.py) and Asia fib + value area (asia_fib.py), user ideas
+VWAP x 369: 80 variants, of the 21 positive on 2023-24 only 19% positive on 2025-26; 369 candles beat non-369 candles
+in 54% of variants (coin). Nothing.
+Asia fib: of the 17 variants positive on 2023-24, 71% stay positive on 2025-26 (noise 50%) - every survivor has the
+AVP filter. The value area adds nothing (helps in 8% of matched variants) -> enter at the fib edge.
+Best: Asia 18:00, no VA, AVP 5 days, +20/-60: win 70.7% / 82.9%, +2.48 / +6.52 pts (random side -1.27), one loss = 3.1 wins.
+Next: af_validate.py (frozen rule on 2020-22, ES, neighbours, placebo AVP zones, without AVP).
