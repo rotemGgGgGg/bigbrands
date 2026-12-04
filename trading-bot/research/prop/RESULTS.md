@@ -22,3 +22,9 @@ Placebo - same days / windows / size, random minute and side: +$318 mean (range 
 - One-trade eval passes 36-48% of the time, the coin rate for +31.25 / -25 pts (44%): no setup improves the eval.
 Reading: 12 simple time / level setups on NQ intraday are at the coin line. Next: stop guessing setups; map the
 conditions (edgemap.py) and look for any cell above the coin line that holds out of sample.
+
+## Round 3 - edge map (edgemap.py, 253,470 samples, 1,785 sessions 2020-26)
+2,672 condition cells (side x 1-2 of: VWAP z, 30-min momentum, position in day range, vol vs yesterday, gap, hour),
+TP 10/20 x L 3/4. Only 185 cells (7%) are above the coin line on 2020-22 at all; of those, 26% stay above on 2023-26
+(below the 50% of pure noise). Best 2020-22 cell: +4.7 pts -> -0.3 on 2023-26. The 18 cells > +2 pts: mean 2023-26
+edge -0.5 pts. On these conditions, NQ's 'target before stop' odds are the coin's, everywhere.
