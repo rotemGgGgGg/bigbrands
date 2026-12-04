@@ -117,3 +117,9 @@ check at 12:15 ~0 | placebo levels (moved 20-60 pts, 30 runs): mean +0.18, none 
 Verdict: the levels matter on NQ (placebo) and it holds in unseen NQ years and around its parameters, but it does not
 carry to ES and is not significant (t < 2). Promising, not proven. Next: Pine indicator (pine/kz_wall.pine) + paper
 trading. Sizing note: -100 pts must stay under the $600 DLL -> at most 3 MNQ (2 MNQ = +$80 / -$400).
+
+## Round 15 - kill-zone wall on every kill zone (kz_multi.py)
+5 level sources x 4 check times x 2 exits. Only lunch levels at 12:00 hold in both halves (+20/-100: +3.94 / +6.79).
+The book of all cells positive on 2023-24 -> 2025-26: 1.2 trades a day, win 79.7%, -2.67 pts a trade, WORSE than
+placebo levels (-1.76); with 2 MNQ only 5 of 23 months reach +$250 with 3 green days. Spreading to more kill zones
+adds trades but no edge. Longest losing streak of the lunch wall 2020-26: 3 (= -301 pts, -$1,206 with 2 MNQ).
