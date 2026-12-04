@@ -195,3 +195,5 @@ Every rule variant stays positive (+18..+42). Budget (5-funded cap): 5 evals a w
 10% worst -$3,836, P(down) after 6 months 39% / 12 months 28%, cash needed median $2,677 (90%: $5,597).
 Verdict: a small, real-looking edge that depends on NQ's opening volatility; it would have lost in 2011-18.
 Next: scale target / stop to the recent opening volatility so it does not depend on the regime.
+Lucid answers 2: no eval time limit (sim cuts at 60 days -> slightly conservative) | 40% consistency per payout cycle,
+resets after each payout (= sim) | copy trading not banned (but independent coins per account are better: same EV, less risk).
