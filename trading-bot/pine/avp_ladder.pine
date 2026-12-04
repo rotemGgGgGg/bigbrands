@@ -1,0 +1,132 @@
+//@version=6
+// AVP - clean. Private: for your own chart only.
+indicator("AVP · μ ± kλσ̄", overlay = true, max_boxes_count = 300, max_labels_count = 300)
+
+// ---------------------------------------------------------------- settings
+grp      = "AVP"
+days     = input.int(3, "Days to show", minval = 1, maxval = 30, group = grp)
+transp   = input.int(90, "Fill transparency %", minval = 0, maxval = 100, group = grp, tooltip = "90 = 10% colour. 0 = solid.")
+cUp      = input.color(#E74747, "Upper zones  L⁺", group = grp)
+cDn      = input.color(#8FB89A, "Lower zones  L⁻", group = grp)
+cBlue    = input.color(#5A8CFF, "Blue zone  B", group = grp)
+showLbl  = input.bool(true, "Equation labels", group = grp)
+showEq   = input.bool(true, "Equation panel", group = grp)
+fullDay  = input.bool(false, "Draw to session end (17:00)", group = grp, tooltip = "Off = today's zones stop a few bars after the current bar.")
+extBars  = input.int(2, "Bars past the current bar", minval = 0, maxval = 500, group = grp, tooltip = "Counted in the chart's timeframe: 2 on 1m = 2 minutes, 2 on 15m = 30 minutes.")
+
+// ---------------------------------------------------------------- model constants (hidden on the chart as ε, λ, n)
+// Calibrated to the OpenMarket AVP Zones chart of NQ1! on 4 Dec 2026: same ladder centre (μ 27,497), its step was 78 pts
+// against our old 146.5 (λ 1.10 -> 0.59), its blue zone 60 pts tall (ε 0.0015 -> 0.0011).
+EPS = input.float(0.0011, "ε  blue half-height (share of price)", step = 0.0001, group = "Model")
+LAM = input.float(0.59, "λ  ladder step (x mean σ)", step = 0.01, group = "Model")
+cSrc = input.string("17:00 close", "Blue zone centre", options = ["17:00 close", "16:00 close", "16:15 close"], group = "Model")
+const int    N   = 3             // n
+const float  HH  = 0.10          // zone half-height in σ̄ units
+const string TZ  = "America/New_York"
+
+// ---------------------------------------------------------------- session 18:00 -> 17:00 NY; μ and σ from 18:00 -> 16:00
+hr      = hour(time, TZ)
+newSess = hr == 18 and hour(time[1], TZ) != 18
+inVW    = hr < 16 or hr >= 18
+tp      = hlc3
+
+var float sv   = 0.0
+var float spv  = 0.0
+var float sp2v = 0.0
+var float sp   = 0.0
+var float sp2  = 0.0
+var int   nb   = 0
+var float M    = na
+var float S    = na
+var float C    = na
+var float c16  = na
+var float c1615 = na
+var array<float> hist = array.new_float()
+var array<box>   bxs  = array.new<box>()
+var array<label> lbs  = array.new<label>()
+var int          tEnd = na                                    // today's session end (17:00)
+
+f_right(int right) =>                                           // move today's 7 zones (and labels) to x = right
+    nB = array.size(bxs)
+    if nB >= 7
+        for i = nB - 7 to nB - 1
+            box.set_right(array.get(bxs, i), right)
+    nL = array.size(lbs)
+    if showLbl and nL >= 7
+        for i = nL - 7 to nL - 1
+            label.set_x(array.get(lbs, i), right)
+
+f_lbl(int k, int side) =>
+    k == 0 ? "B = C(1 ± ε)" : "L" + (k == 1 ? "₁" : k == 2 ? "₂" : "₃") + (side > 0 ? "⁺ = μ + " : "⁻ = μ − ") + str.tostring(k) + "λσ̄"
+
+f_zone(float lo, float hi, color col, string txt, int t0, int t1) =>
+    array.push(bxs, box.new(t0, hi, t1, lo, xloc = xloc.bar_time, border_width = 0, border_color = color(na), bgcolor = color.new(col, transp)))
+    if showLbl
+        array.push(lbs, label.new(t1, (lo + hi) / 2, txt, xloc = xloc.bar_time, style = label.style_label_left, color = color(na),
+             textcolor = color.new(col, 15), size = size.small, text_font_family = font.family_monospace))
+
+if newSess
+    if not na(tEnd)
+        f_right(tEnd)                                           // yesterday's zones: full session
+    if nb > 0
+        float mu = na
+        float sg = na
+        if sv > 0
+            mu := spv / sv
+            sg := math.sqrt(math.max(sp2v / sv - mu * mu, 0))
+        else                                                   // no volume on this symbol: time-weighted
+            mu := sp / nb
+            sg := math.sqrt(math.max(sp2 / nb - mu * mu, 0))
+        array.push(hist, sg)
+        M := mu
+        C := cSrc == "16:00 close" and not na(c16) ? c16 : cSrc == "16:15 close" and not na(c1615) ? c1615 : close[1]
+        if array.size(hist) >= N
+            float s = 0.0
+            for i = array.size(hist) - N to array.size(hist) - 1
+                s += array.get(hist, i)
+            S := LAM * s / N
+    sv   := 0.0
+    spv  := 0.0
+    sp2v := 0.0
+    sp   := 0.0
+    sp2  := 0.0
+    nb   := 0
+
+    if not na(S) and not na(M) and not na(C)
+        t0 = time
+        t1 = time + 23 * 3600000
+        tEnd := t1
+        f_zone(C * (1 - EPS), C * (1 + EPS), cBlue, f_lbl(0, 0), t0, t1)
+        for k = 1 to 3
+            f_zone(M + k * S - HH * S, M + k * S + HH * S, cUp, f_lbl(k, 1), t0, t1)
+            f_zone(M - k * S - HH * S, M - k * S + HH * S, cDn, f_lbl(k, -1), t0, t1)
+        while array.size(bxs) > days * 7
+            box.delete(array.shift(bxs))
+        while array.size(lbs) > days * 7
+            label.delete(array.shift(lbs))
+
+// today's zones stop extBars bars after the current bar (never past 17:00)
+if not fullDay and not na(tEnd) and time < tEnd
+    f_right(int(math.min(tEnd, time + extBars * timeframe.in_seconds() * 1000)))
+
+mn = minute(time, TZ)
+if hr == 15 and mn + timeframe.multiplier >= 60
+    c16 := close
+if hr == 16 and mn < 15 and mn + timeframe.multiplier >= 15
+    c1615 := close
+if inVW
+    v = nz(volume)
+    sv   += v
+    spv  += tp * v
+    sp2v += tp * tp * v
+    sp   += tp
+    sp2  += tp * tp
+    nb   += 1
+
+// ---------------------------------------------------------------- equation panel
+var table eq = table.new(position.top_right, 1, 4, bgcolor = color.new(color.black, 40), frame_color = color(na), frame_width = 0, border_width = 0)
+if showEq and barstate.islast
+    rows = array.from("B  = Cₜ₋₁ · (1 ± ε)", "Lₖ = μₜ₋₁ ± k·λ·σ̄ₜ", "μ  = Σ pᵢvᵢ / Σ vᵢ", "σ̄ₜ = ⟨σ⟩ₙ")
+    for i = 0 to 3
+        table.cell(eq, 0, i, array.get(rows, i), text_color = color.new(color.white, 20), text_size = size.small,
+             text_font_family = font.family_monospace, text_halign = text.align_left)
