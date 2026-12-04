@@ -138,3 +138,10 @@ ES 2023-26 +1.09, ES 2020-22 -0.76 | neighbours 10 of 10 positive (+0.5..+5.5) |
 in 10% | without the AVP filter -0.73 (n 921). Longest losing streak 3-4.
 Verdict: the strongest lead so far - robust to its parameters, the AVP filter carries it, positive on unseen NQ years
 (weakly). Realistic expectation ~71-76% win and +2..+4 pts a trade, not the 83% of 2025-26. About 44 trades a year.
+
+## Round 18 - asia_wick.py (user ideas: wick ladder, reversed, sweep + close + value area)
+A wick ladder (fade the Asia-extreme candle's wick): 24% of the 2023-24 positives stay positive - dead.
+B reversed (trade WITH the move out of the wick zone): 70% stay positive (noise 50%) - a real signal, but not the prop
+shape: best Asia 18:00, zone 0.5-0.9, D 30, stop 40, target 40: win 64.0% / 57.8%, one loss = 1 win, +7.01 / +4.64 pts
+(random -1.39), ~45 trades a year.
+C sweep + close + value area: 0% of the 2023-24 positives hold - dead.
