@@ -44,3 +44,10 @@ One NQ london survivor to re-check: short, price stretched above VWAP (z bin 3),
 84.9% (2020-22) / 83.4% (2023-26) vs coin 80%, 402 days - one of 3,080 cells, so luck is likely.
 Fix (5b): target = 3% / 6% of the prior day's RTH range (fair per market) and edge measured against the same
 samples traded with a random side (fair when slow sessions time out).
+
+## Round 5b - edge map, 2023-26 data only (find 2023-24, check 2025-26), targets scaled, edge vs random side
+Share of positive 2023-24 cells still positive on 2025-26 (noise = 50%):
+NQ rth 46% | ES rth 52% | ES asia 49% | ES london 54% | NQ asia 56% (>4% cells 59%) | NQ london 58% (>2%: 66%, >4%: 74%, >6%: 77%)
+NQ london is the first place with more than noise, on both sides (long cells 66%, short 62%) - not just the bull-market
+drift. But each cell is small: mean 2025-26 edge +0.7..+1.0 pt of win rate vs random. Next: stack the cells
+(london_model.py) and see if the stack gets large enough to matter.
