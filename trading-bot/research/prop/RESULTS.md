@@ -80,3 +80,11 @@ User's rule (any cross, first of the day, fade, +10 / -100): 87.3% (2023-24) / 8
 -1.51 / -2.70 pts a trade; one loss = 10.6 wins. Every pair, 1 or 3 a day, fade or with the move, 5 exits: at or under
 the coin line, averages -6..+2 pts, no row positive in both halves by more than noise (best: teeth-jaw 3/day with the
 move +20/-60: +0.16 then +2.14). The Alligator cross carries no edge here.
+
+## Round 10 - AVP touch-and-run (avp_touch.py) and the breakout lab (brk_lab.py)
+AVP, user's rule (D 59, +15, stop at the touch high = one loss 4.1 wins): win 69.8% (2023-24) / 65.3% (2025-26) vs
+coin 80%; -2.35 / -8.70 pts a trade (1,346 trades). Every D (40/59/80) x target (10/15/20): run AND fade under the coin
+line, 2025-26 worse (bigger NQ swings vs fixed points). The fade side does a bit better than the run side, still < coin.
+Breakout lab (18,598 fresh 2-min breaks, 6 ingredients, 4 exits, 164 combos): of the top 15 on 2023-24, 5 positive on
+2025-26; of all positive 2023-24 combos, 32% stay positive (noise = 50%). Only lead worth a note: squeeze + ES co-break
+is positive in both halves with every exit (scalp10 +0.64 -> +0.39, t 1.37; vs random -0.50) - small, not significant.
