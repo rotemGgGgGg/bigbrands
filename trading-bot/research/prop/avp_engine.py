@@ -6,7 +6,8 @@ GROUPS (breadth): symbol (NQ, ES if present) x zones (L1 / all) x window (10:00 
   - one trade per group per day (the first).
 EXECUTION columns per trade: R_base | R_deep (limit 0.1 S beyond the far edge) | R_t10 / R_t20 (out after 10 / 20 min) |
   R_be (stop to entry after +0.5 R).
-FEATURES (all known at the fill): trend5 / trend1 (5-day / 1-day move in the trade's direction, in S) | gap (open vs
+FEATURES (all known at the fill): fvg_any / fvg_qt (a live same-direction 1-min FVG overlapping the AVP zone; qt = it
+  also passes the QT quarter rule) | trend5 / trend1 (5-day / 1-day move in the trade's direction, in S) | gap (open vs
   yesterday's close, trade direction, S) | run (09:30 open -> entry, trade direction, S) | pierce_bar (fill-minute range, S)
   | approach (15-min move into the touch, S) | open_mu (09:30 open vs ladder centre, trade direction, S) | vol (S / its
   20-day median) | or15 (09:30-09:45 range, S) | dow | d_pdhl (entry to yesterday's RTH high/low, S) | d_onhl (to the
@@ -23,7 +24,33 @@ from avp10 import zones, J
 R0, R16, EXITMAX, COST = J(9, 30), J(16, 0), J(15, 55), 0.5
 SETS = {"L1": ["L1+", "L1-"], "all": ["L1+", "L1-", "L2+", "L2-", "L3+", "L3-", "B"]}
 WINS = {"10:00": (J(9, 45), J(10, 5)), "10-11": (J(10, 5), J(11, 0)), "11-13": (J(11, 0), J(13, 0)), "13-15:30": (J(13, 0), J(15, 30))}
-FEATS = ["trend5", "trend1", "gap", "run", "pierce_bar", "approach", "open_mu", "vol", "or15", "dow", "d_pdhl", "d_onhl", "d_vwap", "d_round", "tmin"]
+FEATS = ["fvg_any", "fvg_qt", "trend5", "trend1", "gap", "run", "pierce_bar", "approach", "open_mu", "vol", "or15", "dow", "d_pdhl", "d_onhl", "d_vwap", "d_round", "tmin"]
+BIN = ("fvg_any", "fvg_qt")
+# QT FVG (pine qt_fvg_1m / dfr/avp_open_qt.py): 1-min 3-bar FVG, bullish low[k] > high[k-2], bearish high[k] < low[k-2];
+# live = not inverted (bullish: a close below its bottom) and < 6 h old; QT rule = born in the live quarter or its pair
+# (quarter = floor((t - 18:00) / 5.625 min) mod 4 + 1; pairs 1<->3, 2<->4).
+QTR = (np.floor(np.arange(1380) / 5.625) % 4 + 1).astype(int); QPI = {1: 3, 2: 4, 3: 1, 4: 2}
+
+
+def gaps(s):
+    h, l, c = s["h"].astype(float), s["l"].astype(float), s["c"].astype(float); out = {}
+    for d in (1, -1):
+        k = np.flatnonzero(l[2:] > h[:-2]) + 2 if d == 1 else np.flatnonzero(h[2:] < l[:-2]) + 2
+        lo = h[k - 2] if d == 1 else h[k]; hi = l[k] if d == 1 else l[k - 2]; inv = np.full(len(k), 10 ** 6)
+        for n, (kk, a, b) in enumerate(zip(k, lo, hi)):
+            x = np.flatnonzero(c[kk + 1:] < a) if d == 1 else np.flatnonzero(c[kk + 1:] > b)
+            if len(x): inv[n] = kk + 1 + int(x[0])
+        out[d] = (k, lo, hi, inv)
+    return out
+
+
+def fvg_flags(G, d, zlo, zhi, j):
+    """(any, qt): a live same-direction gap born before minute j, < 6 h old, overlapping the zone [zlo, zhi]"""
+    k, lo, hi, inv = G[d]; m = (k < j) & (k >= j - 360) & (inv >= j) & (lo <= zhi) & (hi >= zlo)
+    if not m.any(): return 0, 0
+    q = QTR[min(j, 1379)]; return 1, int(np.isin(QTR[k[m]], (q, QPI[q])).any())
+
+
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 
@@ -76,7 +103,7 @@ def build(sym):
     Svals = np.array(Svals)
     for i in range(6, N):
         if S[i]["d"].year < 2019: continue
-        s = S[i]; Z, Sd = zones(s)
+        s = S[i]; Z, Sd = zones(s); G = gaps(s)
         for (zs, names), (wn, win) in itertools.product(SETS.items(), WINS.items()):
             st = setup(s, Z, names, win)
             if not st: continue
@@ -88,7 +115,7 @@ def build(sym):
             for j in range(k, min(k + 30, EXITMAX)):
                 if (s["l"][j] <= de) if side == 1 else (s["h"][j] >= de): kd = j; break
             r["R_deep"] = sim(s, kd, de, side, sl, tp, min(kd + 90, EXITMAX)) if kd is not None else np.nan
-            f = features(S, i, Z, Sd, k, far, side, m); f["vol"] = Sd / np.median(Svals[max(i - 20, 0):i]) if i > 0 else np.nan; r.update(f); rows.append(r)
+            f = features(S, i, Z, Sd, k, far, side, m); f["fvg_any"], f["fvg_qt"] = fvg_flags(G, side, Z[zn][0], Z[zn][1], k); f["vol"] = Sd / np.median(Svals[max(i - 20, 0):i]) if i > 0 else np.nan; r.update(f); rows.append(r)
     return pd.DataFrame(rows)
 
 
@@ -102,7 +129,8 @@ def cell(d): return f"{d['n']:4d} {d['win']:4.0%} {d['R']:+.2f}R (t{d['t']:+4.1f
 
 
 def rules(D, feat):
-    """4 tercile rules from 2023-24 -> list of (name, mask function)"""
+    """4 tercile rules from 2023-24 -> list of (name, mask function); yes / no for the FVG flags"""
+    if feat in BIN: return [(f"{feat} = 1", lambda x: x == 1), (f"{feat} = 0", lambda x: x == 0)]
     q = D.loc[D.year.between(2023, 2024), feat].dropna().quantile([1 / 3, 2 / 3]).values
     return [(f"{feat} <= {q[0]:.2f}", lambda x: x <= q[0]), (f"{feat} >= {q[1]:.2f}", lambda x: x >= q[1]),
             (f"{feat} > {q[0]:.2f}", lambda x: x > q[0]), (f"{feat} < {q[1]:.2f}", lambda x: x < q[1])]
@@ -152,6 +180,11 @@ if __name__ == "__main__":
     rng = np.random.default_rng(5)
     board(M, "NQ L1 10:00 (main)", rng)
     board(D[(D.sym == "NQ") & (D.zones == "L1")], "NQ L1, all windows pooled", rng)
+    say("\n== QT FVG (NQ L1 10:00 and NQ all windows) - 2023-24 | 2025-26")
+    for title, G_ in (("L1 10:00", M), ("NQ all", D[D.sym == "NQ"])):
+        for col, val in (("fvg_any", 1), ("fvg_any", 0), ("fvg_qt", 1), ("fvg_qt", 0)):
+            g = G_[G_[col] == val]
+            say(f"   {title:9} {col}={val} | {cell(st(g[g.year.between(2023, 2024)].R_base))} | {cell(st(g[g.year.between(2025, 2026)].R_base))}")
     say("\nRead: a group adds breadth if it is positive in 2023-24 AND 2025-26. A filter counts only if it beats the base on")
     say("2025-26 AND the permutation says 'NOT luck'. avp_engine_trades.csv has every trade + every feature for Excel.")
     open(os.path.join(H, "avp_engine_results.txt"), "w").write("\n".join(OUT) + "\n")
