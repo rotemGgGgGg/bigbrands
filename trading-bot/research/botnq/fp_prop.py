@@ -30,6 +30,8 @@ def day_trades(S, B, i, P):
                 if fr and hit is None and B[i, (k + 1) // 60 - 1] == sd and np.sign(c[k] - so) == sd and np.sign(c[k] - c5) == sd: hit = (k, sd)
             if hit: break
         if not hit: continue
+        if P.get("rng") is not None:                         # placebo: same day and window, random minute and side
+            k = int(P["rng"].integers(ja + 1, jb)); hit = (k, int(P["rng"].choice([-1, 1])))
         k, sd = hit; e0 = c[k]; fills = [e0]; res = None; worst = 0.0
         for m in range(k + 1, min(k + 61, 1380)):
             adv = (e0 - l[m]) if sd == 1 else (h[m] - e0)
@@ -81,9 +83,18 @@ if __name__ == "__main__":
     keys = ["N", "tp", "sl", "add", "nadd", "mnq"]
     L.append(f"BOT NQ style on Lucid Pro 25K funded - every start day = one account, {R['horizon']} days max. Rules: {R}")
     L.append("\nTop 10 on 2020-23 starts (chosen here):"); L.append(IS.head(10).to_string(index=False, float_format=lambda x: f'{x:.2f}'))
-    b = IS.iloc[0]; o = D[(D.part == "OOS")]; o = o[(o[keys] == b[keys]).all(1)]
+    b = IS.iloc[0]; o = D[(D.part == "OOS")]; o = o[(o[keys] == b[keys]).all(axis=1)]
     L.append("\nThe chosen variant on 2024-26 starts (judged once):"); L.append(o.to_string(index=False, float_format=lambda x: f'{x:.2f}'))
     nb = D[(D.part == "OOS") & (D.nadd == 0)].sort_values("net", ascending=False).head(3)
     L.append("\nFor comparison - no scale-in, best 3 on 2024-26:"); L.append(nb.to_string(index=False, float_format=lambda x: f'{x:.2f}'))
+    # placebo: the chosen variant with random entry minute + side (same days / windows / count), 30 runs on 2024-26 starts
+    st = [i for i in range(len(S)) if 2024 <= yrs[i] and i + 10 < len(S)]; nets = []
+    for sd in range(30):
+        Q = dict({k: b[k] for k in keys}, N=int(b["N"]), rng=np.random.default_rng(sd))
+        days = [day_trades(S, B, i, Q) if i >= 5 and yrs[i] >= 2020 else [] for i in range(len(S))]
+        g = np.array([account(days, i)[0] for i in st]); nets.append(g.mean() - R["fee"])
+    real = float(o.net.iloc[0]) if len(o) else float("nan")
+    L.append(f"\nPlacebo (chosen variant, random minute + side, 30 runs, 2024-26 starts): net per account mean {np.mean(nets):.0f} $, "
+             f"range {np.min(nets):.0f}..{np.max(nets):.0f} $ | real {real:.0f} $ | random >= real in {np.mean(np.array(nets) >= real):.0%} of runs")
     D.to_csv(os.path.join(H, "fp_prop_grid.csv"), index=False)
     open(os.path.join(H, "fp_prop_results.txt"), "w").write("\n".join(L) + "\n"); print("\n".join(L))
