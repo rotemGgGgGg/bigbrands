@@ -96,11 +96,13 @@ if __name__ == "__main__":
     say(f"A1 reproduce: avp_pierce {len(ref)} trades, engine {len(mine)}, identical {same} -> {'OK' if same == len(ref) == len(mine) else 'MISMATCH'}")
     rng = np.random.default_rng(1); bad = {}; tested = 0
     for _, r in T.sample(min(60, len(T)), random_state=1).iterrows():
-        s = S[int(r.i)]; Z, Sd = zones(s); k = int(r.k)
-        f0 = E.features(S, int(r.i), Z, Sd, k, r.far, int(r.sd), int(r.m)); G0 = E.fvg_flags(E.gaps(s), int(r.sd), *Z[r.zone], k)
+        s0 = S[int(r.i)]; Z, Sd = zones(s0); k = int(r.k)
+        s = dict(s0); s.update({key: s0[key].astype(float) for key in "ohlcv"})          # same precision on both sides
+        S1 = list(S); S1[int(r.i)] = s
+        f0 = E.features(S1, int(r.i), Z, Sd, k, r.far, int(r.sd), int(r.m)); G0 = E.fvg_flags(E.gaps(s), int(r.sd), *Z[r.zone], k)
         t = dict(s)
         for key in "ohlcv":
-            a = s[key].astype(float).copy(); a[k:] = rng.uniform(a.min() * 0.9, a.max() * 1.1, len(a) - k); t[key] = a
+            a = s[key].copy(); a[k:] = rng.uniform(a.min() * 0.9, a.max() * 1.1, len(a) - k); t[key] = a
         S2 = list(S); S2[int(r.i)] = t
         f1 = E.features(S2, int(r.i), Z, Sd, k, r.far, int(r.sd), int(r.m)); G1 = E.fvg_flags(E.gaps(t), int(r.sd), *Z[r.zone], k)
         tested += 1
