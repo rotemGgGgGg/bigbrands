@@ -296,3 +296,13 @@ Filters: best 2023-24 gains are inside the permutation null (95th pct) on both b
 QT FVG: helped 2023-24 (NQ all, gap present +0.30 vs +0.15) but reversed 2025-26 (-0.01 vs +0.07; QT rule -0.07) -> no.
 Candidate book v1: NQ, all AVP zones, windows 10:00 and 11-13 (~110 trades a year, ~+30 R a year in 2023-26) - the two
 windows were picked after seeing 2025-26, so the clean number is still NQ L1 10:00 (+46 R over 2023-26).
+
+## Round 37 - avp_engine2.py: self-checks pass; what the trade looks like (NQ, 2023-26)
+A1 reproduce OK (140/140) | A2 look-ahead OK (2 leaky features fixed first) | A3 random walk: -0.08 R (clean), -0.07 R (v1)
+vs real +0.33 / +0.23 | A4 moved zones: real beats 20/20 for both books | A5 same rule at 13:45 / 14:45: ~0 (10:00 is special).
+Books 2023-26: clean NQ L1 10:00 140 trades +0.33 R (t 3.1) +45.6 R, max DD -5.7 R, streak 4, 63% months up;
+v1 NQ all zones 10:00 + 11-13: 540 trades +0.23 R (t 4.2) +122 R, max DD -9.6 R, streak 6, 77% months up, ~138 trades/yr.
+Costs 1.5 pts: still +0.26 / +0.16 R. MFE: 61% reach 1 R, 54% reach 1.5 R, only 14% reach 2 R -> 1.5x target is right.
+Outcomes are FAST: median 3 min to a win, 2 min to a loss -> 1-minute ordering matters (fill minute is stop-only);
+a second-level check on the days we have is the last execution test. Monte Carlo (iid) v1: P(losing year) 2%, at 1% risk
+median +34% a year, worst-5% drawdown -15%. Caveats: v1's windows were picked after seeing 2025-26; nothing before 2023.
