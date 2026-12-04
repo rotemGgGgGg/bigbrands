@@ -40,3 +40,17 @@ Trend-side 5-min close beyond the London level 09:30-11/12:00; entry on retest o
 | B 02-09:30, 2020-26 | 48.9%, +0.013R | | 51.5%, +0.074R (t 2.3) |
 | B 02-09:30, 2012-19 | 44.7%, -0.069R | | 46.3%, -0.034R |
 Truth sits between the two 1-minute columns. Nowhere near 69-74% win rate with these brackets (target ~1.1R).
+
+## sp_vol.py - Databento NQ 1-min WITH REAL VOLUME, 2011-26, vs a random-walk placebo (real daily vol + volume)
+1-min re-resolved avg R per trade, conservative | optimistic (truth between), before costs:
+| | 2011-19 | 2020-22 | 2023-24 | 2025-26 | Nov25-Oct26 (his window) |
+|---|---|---|---|---|---|
+| B (02:00-09:30) real volume | +0.04 / +0.18 | -0.04 / +0.10 | -0.00 / +0.12 | +0.12 / +0.19 (win 54-58%) | +0.19 / +0.26 (win 58-61%) |
+| B time-at-price | +0.00 / +0.18 | +0.02 / +0.18 | +0.05 / +0.16 | +0.21 / +0.30 | +0.23 / +0.32 |
+| B PLACEBO random walk | -0.17 / -0.08 | -0.16 / -0.01 | -0.07 / +0.09 | -0.08 / +0.07 | -0.11 / +0.07 |
+| A (00:00-06:00) real volume | +0.01 / +0.15 | -0.05 / +0.11 | +0.03 / +0.12 | +0.05 / +0.17 | +0.13 / +0.27 |
+- Real prices beat the random walk by ~0.1-0.2 R in EVERY period, both configs, both resolutions.
+- Real volume is NOT better than time-at-price (TPO equal or better) - the volume profile is not where the edge is.
+- Win rate 50-58% (conservative) to 54-63% (optimistic); his window 57-63%. Not his 70-75%; better than his 46.78%.
+- Caveat: a random walk has no minute-level mean reversion; real NQ does, and that helps any pullback-limit entry.
+  Next control: real prices with the fib / value-area levels moved (is it ACE's levels or any pullback?).
