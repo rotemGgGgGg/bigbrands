@@ -220,3 +220,10 @@ buying evals if V falls below ~50 (a rule set after seeing the data - treat it a
 Lucid Pro 25K $105 | $135 (price $81 -> pays) | Tradeify Builder 25K $88-97 | $88-118 | Tradeify Rapid EOD 25K $69-70 | $75-90.
 Other ways (3 MNQ, +100/-200, 5 MNQ +80/-120) give the same picture. Tradeify is worth buying only below ~$85 (Builder)
 or ~$65 (Rapid EOD), and only with a written yes on bots + copier (support did not answer it).
+
+## Round 28 - firms.py with Tradeify site prices ($69 for 25K with code DEC), worth per eval (2023-24 | 2025)
+4 MNQ +80/-160: Lucid Pro $105 | $135 (price $81) | Tradeify Select Flex, eval consistency 50%: $99 | $123 (price $69)
+| Select Flex 30%: $70 | $72 | Select Daily: $32-66 (the $600 cap + $500 DLL kill it) | Rapid EOD $68-84 | Builder $88-103.
+-> Tradeify Select 25K FLEX with 50% eval consistency is as good per $ as Lucid Pro (~1.4-1.8x) - IF the Flex funded
+rules hold (assumed: no buffer, 50% of profit per payout, min $250, every 5 days) and $69 is the price with 50% chosen.
+Neighbouring cells move +-20$, so differences under ~$20 are noise. Daily path and 30% consistency: do not buy.
