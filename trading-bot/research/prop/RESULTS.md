@@ -215,3 +215,8 @@ Verdict: scaling the target does NOT rescue the quiet years. The structure pays 
 2019 onward); in quiet years a small target makes the fixed cost per trade too large and the edge is gone.
 It is a volatility-regime bet. Today's regime is the most volatile on record (V 216 in 2026). Practical guard: stop
 buying evals if V falls below ~50 (a rule set after seeing the data - treat it as a guard, not as tested).
+
+## Round 27 - firms.py: break-even eval price ("worth" = avg $ paid per eval bought), 4 MNQ +80/-160 (2023-24 | 2025)
+Lucid Pro 25K $105 | $135 (price $81 -> pays) | Tradeify Builder 25K $88-97 | $88-118 | Tradeify Rapid EOD 25K $69-70 | $75-90.
+Other ways (3 MNQ, +100/-200, 5 MNQ +80/-120) give the same picture. Tradeify is worth buying only below ~$85 (Builder)
+or ~$65 (Rapid EOD), and only with a written yes on bots + copier (support did not answer it).
