@@ -22,3 +22,5 @@ For comparison - no scale-in, best 3 on 2024-26:
 30  15  60   99     0    6  OOS       742      0.22     0.97   627.66 527.66
 30  15  60   99     0    4  OOS       742      0.20     0.96   468.31 368.31
 30  15  30   99     0    6  OOS       742      0.14     0.99   238.79 138.79
+
+Placebo (chosen variant, random minute + side, 30 runs, 2024-26 starts): net per account mean 318 $, range -87..864 $ | real 260 $ | random >= real in 40% of runs
