@@ -1,0 +1,15 @@
+90% strategies - NQ, chosen on 2023-24, shown on 2025-26 (pts per trade after cost)
+
+setup           target  stop win 25-26 1 loss = wins  coin random  avg pts  trades
+bot_break           5p   40p     84.1%           9.0   89%  85.4%    -2.48  604
+failed_break        5p   40p     85.2%           9.0   89%  85.9%    -2.15  979
+orb_break          12p  120p     86.7%          10.5   91%  86.5%    -4.24  489
+vwap_pullback       8p   80p     87.6%          10.7   91%  86.7%    -3.33  331
+orb_fade            8p   80p     86.3%          10.7   91%  85.6%    -4.12  489
+bot_fade            5p   50p     89.6%          11.2   91%  88.2%    -0.96  604
+gap_fill            5p   50p     85.4%          11.2   91%  87.0%    -3.37  308
+rdm                 5p   50p     78.7%          11.2   91%  76.2%    -7.03  239
+onhl_fade           8p   96p     89.1%          12.9   92%  89.1%    -3.43  477
+pdhl_fade           8p   96p     81.9%          12.9   92%  84.4%   -11.13  243
+
+Read: 'win' above 'coin' and 'random' = a real edge; at or under = the 90% comes from the far stop alone.

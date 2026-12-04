@@ -1,0 +1,42 @@
+Friday 50% - NQ, 201 Fridays-ish, 2023-26 (Fri vs Mon-Thu)
+
+=== london 03:00 | W0 (current week so far)
+  Fri     2023-24: n  103 | reach 0.5 38.8% | to-0.5 trade win: k1 30%(coin 50%) k2 36%(coin 67%) k3 37%(coin 75%) k5 37%(coin 83%) | after touch: reject 35% through 65%
+  Fri     2025-26: n   98 | reach 0.5 30.6% | to-0.5 trade win: k1 26%(coin 50%) k2 29%(coin 67%) k3 30%(coin 75%) k5 30%(coin 83%) | after touch: reject 37% through 53%
+  Mon-Thu 2023-24: n  414 | reach 0.5 63.5% | to-0.5 trade win: k1 40%(coin 50%) k2 51%(coin 67%) k3 57%(coin 75%) k5 61%(coin 83%) | after touch: reject 48% through 50%
+  Mon-Thu 2025-26: n  395 | reach 0.5 58.5% | to-0.5 trade win: k1 38%(coin 50%) k2 48%(coin 67%) k3 54%(coin 75%) k5 56%(coin 83%) | after touch: reject 51% through 49%
+    Fri, price above the 0.5, not touched before: n  28 | reject 32% through 68%
+    Fri, price above the 0.5, touched before the check: n   8 | reject 50% through 50%
+    Fri, price below the 0.5, not touched before: n  26 | reject 27% through 62%
+    Fri, price below the 0.5, touched before the check: n   8 | reject 62% through 38%
+
+=== london 03:00 | W1 (previous week)
+  Fri     2023-24: n  103 | reach 0.5 27.2% | to-0.5 trade win: k1 20%(coin 50%) k2 25%(coin 67%) k3 27%(coin 75%) k5 27%(coin 83%) | after touch: reject 39% through 57%
+  Fri     2025-26: n   98 | reach 0.5 29.6% | to-0.5 trade win: k1 22%(coin 50%) k2 24%(coin 67%) k3 27%(coin 75%) k5 29%(coin 83%) | after touch: reject 52% through 41%
+  Mon-Thu 2023-24: n  414 | reach 0.5 28.7% | to-0.5 trade win: k1 23%(coin 50%) k2 25%(coin 67%) k3 27%(coin 75%) k5 28%(coin 83%) | after touch: reject 46% through 48%
+  Mon-Thu 2025-26: n  395 | reach 0.5 27.1% | to-0.5 trade win: k1 22%(coin 50%) k2 25%(coin 67%) k3 26%(coin 75%) k5 26%(coin 83%) | after touch: reject 51% through 44%
+    Fri, price above the 0.5, not touched before: n  23 | reject 35% through 57%
+    Fri, price above the 0.5, touched before the check: n   6 | reject 50% through 50%
+    Fri, price below the 0.5, not touched before: n  20 | reject 55% through 45%
+    Fri, price below the 0.5, touched before the check: n   8 | reject 50% through 38%
+
+=== ny 09:30 | W0 (current week so far)
+  Fri     2023-24: n  103 | reach 0.5 33.0% | to-0.5 trade win: k1 26%(coin 50%) k2 31%(coin 67%) k3 33%(coin 75%) k5 33%(coin 83%) | after touch: reject 35% through 65%
+  Fri     2025-26: n   98 | reach 0.5 28.6% | to-0.5 trade win: k1 26%(coin 50%) k2 27%(coin 67%) k3 27%(coin 75%) k5 28%(coin 83%) | after touch: reject 46% through 39%
+  Mon-Thu 2023-24: n  414 | reach 0.5 55.1% | to-0.5 trade win: k1 38%(coin 50%) k2 45%(coin 67%) k3 49%(coin 75%) k5 51%(coin 83%) | after touch: reject 47% through 50%
+  Mon-Thu 2025-26: n  395 | reach 0.5 50.1% | to-0.5 trade win: k1 37%(coin 50%) k2 44%(coin 67%) k3 46%(coin 75%) k5 49%(coin 83%) | after touch: reject 45% through 54%
+    Fri, price above the 0.5, not touched before: n  16 | reject 25% through 75%
+    Fri, price above the 0.5, touched before the check: n  16 | reject 50% through 50%
+    Fri, price below the 0.5, not touched before: n  14 | reject 29% through 50%
+    Fri, price below the 0.5, touched before the check: n  16 | reject 56% through 38%
+
+=== ny 09:30 | W1 (previous week)
+  Fri     2023-24: n  103 | reach 0.5 24.3% | to-0.5 trade win: k1 18%(coin 50%) k2 21%(coin 67%) k3 22%(coin 75%) k5 23%(coin 83%) | after touch: reject 36% through 56%
+  Fri     2025-26: n   98 | reach 0.5 23.5% | to-0.5 trade win: k1 19%(coin 50%) k2 19%(coin 67%) k3 19%(coin 75%) k5 22%(coin 83%) | after touch: reject 52% through 35%
+  Mon-Thu 2023-24: n  414 | reach 0.5 24.4% | to-0.5 trade win: k1 18%(coin 50%) k2 22%(coin 67%) k3 22%(coin 75%) k5 24%(coin 83%) | after touch: reject 41% through 52%
+  Mon-Thu 2025-26: n  395 | reach 0.5 22.5% | to-0.5 trade win: k1 18%(coin 50%) k2 20%(coin 67%) k3 22%(coin 75%) k5 22%(coin 83%) | after touch: reject 55% through 37%
+    Fri, price above the 0.5, not touched before: n  15 | reject 33% through 53%
+    Fri, price above the 0.5, touched before the check: n   5 | reject 80% through 20%
+    Fri, price below the 0.5, not touched before: n  13 | reject 54% through 46%
+    Fri, price below the 0.5, touched before the check: n  15 | reject 33% through 47%
+

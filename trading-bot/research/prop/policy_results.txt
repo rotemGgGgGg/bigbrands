@@ -1,0 +1,17 @@
+Prop policy with ZERO-edge entries - NQ 2023-26. Eval pass rate (one 20-MNQ trade): 2023-24 46%, 2025-26 42%
+Rules: {'fee': 81.0, 'ev_tgt': 1250.0, 'ev_mll': 1000.0, 'ev_micros': 20, 'mll': 1000.0, 'lock': 100.0, 'dll': 600.0, 'cons': 0.4, 'min_days': 3, 'min_cycle': 250.0, 'buffer': 1100.0, 'min_req': 500.0, 'first_cap': 1000.0, 'split': 0.9, 'horizon': 120}
+
+Top 10 policies on 2023-24 and the same policy on 2025-26 ($ back per $81 spent, after the $81):
+   6 MNQ, target 40, stop  80 (1 loss = 2 wins), 3/day, stop on win no : 2023-24   +192 $ | 2025-26   +149 $ (payout 11%, blown 100%)
+   2 MNQ, target 40, stop 120 (1 loss = 3 wins), 3/day, stop on win no : 2023-24   +186 $ | 2025-26    +42 $ (payout 22%, blown 100%)
+   6 MNQ, target 40, stop 120 (1 loss = 3 wins), 3/day, stop on win no : 2023-24   +177 $ | 2025-26    +58 $ (payout 9%, blown 100%)
+   4 MNQ, target 40, stop  80 (1 loss = 2 wins), 3/day, stop on win no : 2023-24   +177 $ | 2025-26   +119 $ (payout 18%, blown 100%)
+   4 MNQ, target 40, stop 120 (1 loss = 3 wins), 3/day, stop on win no : 2023-24   +176 $ | 2025-26   +126 $ (payout 18%, blown 100%)
+  10 MNQ, target 40, stop  40 (1 loss = 1 wins), 3/day, stop on win no : 2023-24   +162 $ | 2025-26    +75 $ (payout 9%, blown 99%)
+   6 MNQ, target 40, stop  40 (1 loss = 1 wins), 3/day, stop on win no : 2023-24   +144 $ | 2025-26     +6 $ (payout 9%, blown 100%)
+   6 MNQ, target 20, stop  60 (1 loss = 3 wins), 3/day, stop on win yes: 2023-24   +143 $ | 2025-26    +53 $ (payout 18%, blown 100%)
+   2 MNQ, target 40, stop  80 (1 loss = 2 wins), 3/day, stop on win no : 2023-24   +137 $ | 2025-26    +66 $ (payout 24%, blown 100%)
+  10 MNQ, target 20, stop  40 (1 loss = 2 wins), 3/day, stop on win yes: 2023-24   +133 $ | 2025-26    +37 $ (payout 19%, blown 100%)
+
+All 216 policies on 2025-26: mean -6 $, best +170, worst -81
+If the 2023-24 winners stay positive on 2025-26, the rules themselves pay - with no market edge.
