@@ -51,3 +51,8 @@ NQ rth 46% | ES rth 52% | ES asia 49% | ES london 54% | NQ asia 56% (>4% cells 5
 NQ london is the first place with more than noise, on both sides (long cells 66%, short 62%) - not just the bull-market
 drift. But each cell is small: mean 2025-26 edge +0.7..+1.0 pt of win rate vs random. Next: stack the cells
 (london_model.py) and see if the stack gets large enough to matter.
+
+## Round 6 - London model (stacked 2023-24 cells, one trade a day)
+2023-24 edge vs random side +4..+12 pts of win rate -> 2025-26: -2.2..+3.0 pts, every one inside +-1 standard error.
+Absolute 2025-26 win rates 61-79%, all at or under the coin line. The stack learned 2023-24's noise; the small London
+signal does not grow into a usable edge.
