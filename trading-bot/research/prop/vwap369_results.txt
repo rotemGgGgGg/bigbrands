@@ -1,0 +1,10 @@
+VWAP x 369 candle - NQ 2023-26 (chosen on 2023-24, judged on 2025-26; pts per trade after cost)
+
+variant                                              win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 non-369 25-26 rnd 25-26
+10:00-11:30 IL, 1m, body with, limit, +20/-60            62.5%     71.3%  3.1 wins     +0.07     +0.43         -3.10     +0.07
+10:00-11:30 IL, 5m, body with, close, +10/-20            71.0%     60.9%  2.2 wins     +1.00     -2.15         +0.35     -0.90
+10:00-11:30 NY, 1m, body with, limit, +10/-40            81.3%     78.6%  4.3 wins     +0.32     -1.21         -3.00     -3.11
+10:00-11:30 NY, 5m, body fade, close, +20/-60            74.9%     73.8%  3.1 wins     +0.75     -1.07         +0.38     -1.21
+
+All 80 variants: positive on 2023-24 21, of those positive again on 2025-26: 19% (noise = 50%)
+369 vs non-369 on 2025-26 (all variants): 369 beats its control in 54% of variants (noise = 50%)
