@@ -140,8 +140,10 @@ if __name__ == "__main__":
 
     say("\n0. SANITY - is the coin trade really zero-edge? ($ per trade, 4 MNQ; cost alone = -$4)")
     I = np.array(S23)
-    for nm, x in (("long", T[I, 0, 0]), ("short", T[I, 1, 0]), ("coin (avg of both)", T[I].mean(1)[:, 0])):
+    for nm, x in (("long", T[I, 0, 0]), ("short", T[I, 1, 0]), ("coin (both sides)", T[I, :, 0].ravel())):
         say(f"   {nm:20} mean {x.mean():+7.2f} $  t {x.mean() / (x.std(ddof=1) / np.sqrt(len(x))):+5.2f}  win {np.mean(x > 0):5.1%}")
+    hv = np.array([np.nanstd(np.diff(S[i]["c"][BASE["t0"] - 1:BASE["t0"] + HOLD])) * np.sqrt(HOLD) for i in S23])
+    say(f"   typical 1-hour move after 09:31: {np.median(hv):.0f} pts (target 80 / stop 160) - the structure lives on this number")
 
     say("\n1. BASELINE 2023-26 starts")
     base = study(T, S23, mo[S23], rng); say(row("Pro, own coin per account", base))
