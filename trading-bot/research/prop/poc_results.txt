@@ -1,0 +1,24 @@
+POC touch + two confirming 5-min closes - NQ 2023-26 (chosen on 2023-24, judged on 2025-26; pts per trade after cost)
+
+=== as described: 56 variants, positive on 2023-24 23, of those positive on 2025-26 48% (noise = 50%)
+variant                                                            win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rnd 25-26 n 25-26
+until 12:00 IL, closes beyond POC, stop 40, target 10                  82.6%     86.0%  4.3 wins     +3.30     +3.42     +3.51      50
+until 12:00 IL, closes beyond POC, stop 25, target 10                  78.3%     68.0%  2.7 wins     +2.68     -1.70     +1.17      50
+until 12:00 IL, stop 40, target 10                                     81.8%     85.7%  4.3 wins     +2.50     +3.18     +3.71      56
+until 14:00 IL, closes beyond POC, stop 40, target 10                  80.9%     83.9%  4.3 wins     +2.37     +2.29     +2.37      56
+until 14:00 IL, stop 40, target 10                                     81.7%     83.9%  4.3 wins     +2.25     +2.18     +2.66      62
+until 14:00 IL, closes beyond POC, stop 25, target 10                  76.6%     67.9%  2.7 wins     +2.08     -1.75     +0.82      56
+until 14:00 IL, stop 25, target 10                                     76.7%     69.4%  2.7 wins     +1.94     -1.23     +1.09      62
+until 12:00 IL, stop 25, target 10                                     76.4%     69.6%  2.7 wins     +1.89     -1.12     +1.44      56
+
+=== REVERSED: 56 variants, positive on 2023-24 26, of those positive on 2025-26 77% (noise = 50%)
+variant                                                            win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rnd 25-26 n 25-26
+REVERSED, until 14:00 IL, closes beyond POC, stop structure, target 1R     55.3%     35.7%  1.0 wins     +2.76    -13.24     -0.50      56
+REVERSED, until 14:00 IL, closes beyond POC, stop 15, target 10        72.3%     69.6%  1.6 wins     +2.67     +2.07     -0.02      56
+REVERSED, until 12:00 IL, closes beyond POC, stop 15, target 10        71.7%     72.0%  1.6 wins     +2.52     +2.68     +0.34      50
+REVERSED, until 12:00 IL, closes beyond POC, stop structure, target 1R     54.3%     34.0%  1.0 wins     +2.35    -14.79     -0.50      50
+REVERSED, until 14:00 IL, closes beyond POC, stop 25, target 10        78.7%     80.4%  2.7 wins     +2.35     +3.38     +0.82      56
+REVERSED, until 12:00 IL, stop structure, target 1R                    56.4%     35.7%  1.0 wins     +2.34    -11.82     -0.50      56
+REVERSED, until 12:00 IL, stop 15, target 10                           70.9%     69.6%  1.6 wins     +2.30     +2.07     +0.21      56
+REVERSED, until 12:00 IL, closes beyond POC, stop 25, target 10        78.3%     82.0%  2.7 wins     +2.20     +4.05     +1.17      50
+
