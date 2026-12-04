@@ -263,3 +263,12 @@ Verdict: the user's read is partly right. AVP zones show a reversal tendency in 
 the zone is PIERCED, not at the first touch), strongest around 10:00 NY; nothing in 2011-22. The 10:00 pattern is
 "pierce first, then reverse". A symmetric +-X trade from the far edge at p ~53-58% is worth ~0.06-0.16 X per trade
 before costs. Next: forward (paper) test of 'L1/all zones pierced 09:45-10:05 -> fade from the far edge, +-0.4 S'.
+
+## Round 33 - avp_pierce.py: AVP pierce & reverse at 10:00 as a real trade (18 fixed variants, every trade counted, 0.5 pt cost)
+CHOSEN on 2011-24: L1 only, stop 0.4 S, target 1.5 x stop (2011-24: 461 trades, +0.04 R).
+JUDGED on 2025-26: 66 trades, win 48%, +0.19 R (t 1.2), +5.8 pts a trade, +12.3 R; moved zones -0.14 R (real beats 20/20).
+By period: 2011-18 -0.07 R | 2019-22 +0.03 | 2023-24 +0.45 (t 3.1) | 2025-26 +0.19.
+Neighbours on 2025-26: L1 0.4 S x1.0 +0.16, x2.0 +0.06; 0.6 S +0.01..+0.10; all zones 0.4-0.6 S +0.06..+0.18; 0.2 S
+stops lose everywhere (too tight). Stop now ~22 pts (S ~55), target ~33 pts, ~33 trades a year.
+Verdict: the first idea to pass every pre-set gate honestly (chosen on old data, positive on unseen 2025-26, beats moved
+zones, neighbours positive). Evidence is still thin (t 1.2 on 66 trades) and the effect is recent (2023+). -> paper trade.
