@@ -67,3 +67,10 @@ signal does not grow into a usable edge.
   +$6..+$149 per $81. Common shape: 40-pt target, stop 2-3x, 3 trades a day, no stop after a win, 2-6 MNQ -> more
   variance per day inside the $600 DLL. Every account dies within 120 days (blown 100%); the money is the 9-24% that
   get paid first. Mean of all 216 policies on 2025-26: -$6. First result in this hunt that holds out of sample.
+
+## Round 8 - policy2.py (zero-edge entries, rules only, 2025-26 judged with 20 coin-flip seeds)
+Top 5 of 192 (all 60-80 pt targets, stop 1-1.5x, 3-6 trades a day, 4-6 MNQ): 2023-24 +$259..+$316 per $81 ->
+2025-26 mean +$63..+$91, positive in 50-80% of seeds (10%-90% of seeds: about -$60 .. +$300).
+Bankroll, best policy, 20 evals ($1,620): median net -$720, 10%-90% -$1,620 .. +$7,863, P(net < 0) 69%.
+-> positive expected value, but a lottery: most runs lose, a few win big. Robust to the assumed payout rules
+(buffer 0/600/1,100, min request 250, first cap 500, no DLL, 5 days: +$60..+$71).
