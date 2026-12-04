@@ -279,3 +279,11 @@ Chosen on 2023-24: stop 2 pts inside the next zone's near edge, cap 1 S (else 0.
 (= current rule in R, but the stop is ~34 pts instead of ~22, so +9.8 vs +5.8 pts a trade at the same contract count).
 Skipping trades whose next zone is far makes everything worse. Verdict: the structural stop does not improve the edge per
 unit of risk; keep stop 0.4 S, target 1.5x.
+
+## Round 35 - avp_pierce3.py: candle-close invalidation (user idea, 29 Jul 2026) and targets, 2023-26 only
+Base (limit at far edge, 0.4 S, 1.5x): 2023-24 +0.45 R | 2025-26 +0.19 R.
+A wait for the pierce minute's close (skip if it closes beyond): best on 2023-24 +0.15..+0.27 -> 2025-26 -0.25..+0.02.
+B limit + exit at that close if beyond: chosen B 0.10 S +0.40 -> 2025-26 +0.06 (worse than base).
+C trade the break at that close: negative in both periods (-0.08..-0.20 | -0.34..-0.50) - a close beyond the zone is
+NOT a break; those trades still reverse often enough. mu target +0.42 | +0.13; half-off +0.43 | +0.12 (both below base).
+Verdict: nothing beats the base rule. Keep: limit at the far edge, stop 0.4 S, target 1.5x, no close filter.
