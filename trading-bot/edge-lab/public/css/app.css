@@ -840,3 +840,8 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .avp-row b { text-align: right; font-weight: 500; }
 .avp-bar { display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .06); overflow: hidden; }
 .avp-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #4fd1a5, #8fb89a); }
+.avp-ctl { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: end; margin-bottom: 18px; font-size: 13px; color: var(--fg-2); }
+.avp-ctl label { display: grid; gap: 6px; min-width: 0; }
+.avp-ctl b { color: var(--fg); font-weight: 600; margin-left: 6px; }
+.avp-ctl input[type=range] { width: 260px; max-width: 100%; accent-color: #e74747; }
+.avp-ctl input[type=number], .avp-ctl select { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); border-radius: 8px; color: var(--fg); padding: 8px 10px; font: inherit; font-size: 15px; }

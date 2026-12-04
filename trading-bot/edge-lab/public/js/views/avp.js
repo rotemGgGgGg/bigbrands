@@ -22,7 +22,7 @@ function mc(trades, nYear, runs = 2000, horizon = 252) {
     ends.push(eq); dds.push(dd);
   }
   const band = (x) => paths.map((a, i) => [i, q(a, x)]);
-  return { ends, dds, bands: { p5: band(0.05), p25: band(0.25), p50: band(0.5), p75: band(0.75), p95: band(0.95) } };
+  return { ends, dds, paths, bands: { p5: band(0.05), p25: band(0.25), p50: band(0.5), p75: band(0.75), p95: band(0.95) } };
 }
 
 const ok = (b) => `<span class="${b ? "pos-g" : "neg"}">${b ? "✓" : "✗"}</span>`;
@@ -74,6 +74,17 @@ export default async function avp(main) {
       <div class="al-card"><div class="al-scroll"><table class="al-table"><thead><tr><th>RISK A TRADE</th><th>TYPICAL YEAR</th><th>BAD YEAR (5%)</th><th>DEEP DRAWDOWN (5%)</th></tr></thead><tbody>
         ${[["0.005", "0.5%"], ["0.01", "1%"], ["0.02", "2%"]].map(([k2, l]) => { const x = V.mc.risk[k2]; return `<tr><td>${l}</td><td>${sg(x.median, 0)}%</td><td class="${x.p5 < 0 ? "neg" : ""}">${sg(x.p5, 0)}%</td><td class="neg">${num(x.dd5, 0)}%</td></tr>`; }).join("")}</tbody></table></div>
         <p class="al-note">Bootstrap of the real ${V.n} trades of v1, ${num(V.trades_yr, 0)} a year, compounding. Clean version: typical year ${sg(C.mc.risk["0.01"].median, 0)}% at 1%, losing year ${num(C.mc.p_losing, 0)}%.</p></div>
+    </section>
+
+    <section class="al-sec">
+      ${pill("PLAY WITH RISK")}<h2>Your account, your risk.</h2>
+      <div class="al-card avp-play">
+        <div class="avp-ctl"><label>Risk a trade <b id="avp-rv">1.00%</b><input id="avp-risk" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+          <label>Account $<input id="avp-acct" type="number" min="1000" step="1000" value="50000"></label>
+          <label>Book <select id="avp-book"><option value="v1">v1 · all zones 10:00 + 11-13</option><option value="clean">clean · L1 10:00</option></select></label></div>
+        <div id="avp-out"></div>
+        <p class="al-note">Same 2,000 simulated years, compounding: every trade wins or loses (its R) × your risk of the account. 1R = account × risk; MNQ = 1R ÷ (stop × $2).</p>
+      </div>
     </section>
 
     <section class="al-sec">
@@ -132,6 +143,24 @@ export default async function avp(main) {
         <p class="al-note">Only 2023–2026. Before 2023 the effect was ~0; ES has no edge. Data ${esc(A.generated)} · research/prop/avp_engine2.py.</p></div>
     </section>
   </div>`;
+
+  const sims = { v1: sim, clean: mc(C.trades, C.mc.n_year) }, books = { v1: V, clean: C };
+  const play = () => {
+    const risk = +main.querySelector("#avp-risk").value / 100, acct = Math.max(1000, +main.querySelector("#avp-acct").value || 50000), key = main.querySelector("#avp-book").value;
+    main.querySelector("#avp-rv").textContent = `${(risk * 100).toFixed(2)}%`;
+    const paths = sims[key].paths, runs = paths[0].length, ends = [], dds = [];
+    for (let r = 0; r < runs; r++) {
+      let eq = 1, pk = 1, dd = 0;
+      for (let d = 1; d < paths.length; d++) { const inc = paths[d][r] - paths[d - 1][r]; if (inc) { eq *= 1 + inc * risk; pk = Math.max(pk, eq); dd = Math.min(dd, eq / pk - 1); } }
+      ends.push(eq - 1); dds.push(dd);
+    }
+    const oneR = acct * risk, mnq = oneR / (stop * 2), pc = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(0)}%`;
+    main.querySelector("#avp-out").innerHTML = kpis([[pc(q(ends, 0.5)), `typical year · ${usd(q(ends, 0.5) * acct)}`], [pc(q(ends, 0.05)), `bad year (5%) · ${usd(q(ends, 0.05) * acct)}`],
+      [pc(q(dds, 0.05)), `deep drawdown (5%) · ${usd(q(dds, 0.05) * acct)}`], [`${(100 * ends.filter((v) => v > 0).length / ends.length).toFixed(0)}%`, "years that end up"]], "al-kpis4")
+      + `<p class="al-note">1R = ${usd(oneR)} → ${mnq >= 1 ? `${Math.floor(mnq)} MNQ` : "less than 1 MNQ"} a trade at today's ${num(stop, 0)}-pt stop${mnq >= 10 ? ` (= ${(mnq / 10).toFixed(1)} NQ)` : ""}. Best 5%: ${pc(q(ends, 0.95))}.</p>`;
+  };
+  for (const id of ["#avp-risk", "#avp-acct", "#avp-book"]) main.querySelector(id).addEventListener("input", play);
+  play();
 
   const cv = main.querySelector(".al-surface"); const stopAnim = V.months && cv ? surface(cv, V.months) : null;
   state.context = `AVP Pierce page: v1 ${V.n} trades ${sg(V.R, 2)}R avg, ${V.R_yr}R/yr, max DD ${V.maxdd}R; clean ${C.n} trades ${sg(C.R, 2)}R.`;
