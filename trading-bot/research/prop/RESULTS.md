@@ -227,3 +227,17 @@ or ~$65 (Rapid EOD), and only with a written yes on bots + copier (support did n
 -> Tradeify Select 25K FLEX with 50% eval consistency is as good per $ as Lucid Pro (~1.4-1.8x) - IF the Flex funded
 rules hold (assumed: no buffer, 50% of profit per payout, min $250, every 5 days) and $69 is the price with 50% chosen.
 Neighbouring cells move +-20$, so differences under ~$20 are noise. Daily path and 30% consistency: do not buy.
+
+## Round 29 - rdm_prop.py: RDM as the bot's daily trade in Lucid Pro
+Port check (0.5 ATR stop, hold to 15:55): 2012-19 +0.100 R (t 2.8) | 2020-22 +0.068 | 2023-24 +0.084 | 2025-26 +0.137
+(high vol +0.13 / +0.13 / +0.08 / +0.17) - matches rdm.py; real but thin, t < 2 in each recent window.
+$ back per $1 (2023-24 | 2025 | 2019-22): coin 1.39 | 1.57 | 1.26 ; rdm_shape (RDM side, +80/-160) 2.10 | 2.57 | 0.64 ;
+rdm_own 1.33 | 1.59 | 0.86 ; rdm_own_hv 1.14 | 2.31 | 1.19 ; rdm_only 0.95 | 1.39 | 0.24.
+Placebo (rdm_own exit, coin side on RDM days): rdm_own beats 100% of 20 runs in both 2023-24 and 2025 -> the RDM SIDE
+is real. But no RDM way beats the plain coin in all three periods (rdm_shape loses in 2019-22, the CI is wide because
+every account takes the same side). Verdict: RDM does not reliably improve the prop structure.
+
+## Round 30 - scalp_lab.py: 5 scalp families, 51 variants (edge = signal side vs both sides at the same entry)
+0 variants with edge t >= 1.5 on 2023-24; 23 with edge > 0 on 2023-24, 13 keep it on 2025-26 (57%; noise 50%).
+F1 drive pullback D1.5 P0.3 is strong on 2025-26 (t 2.3-3.0) but negative on 2023-24 and 2019-22 -> regime luck.
+F3 ignition M3 is positive on 2019-22 (+0.05..+0.13) but ~0 on 2023-26. Verdict: no scalp edge.
