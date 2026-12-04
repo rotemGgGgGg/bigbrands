@@ -131,3 +131,10 @@ Asia fib: of the 17 variants positive on 2023-24, 71% stay positive on 2025-26 (
 AVP filter. The value area adds nothing (helps in 8% of matched variants) -> enter at the fib edge.
 Best: Asia 18:00, no VA, AVP 5 days, +20/-60: win 70.7% / 82.9%, +2.48 / +6.52 pts (random side -1.27), one loss = 3.1 wins.
 Next: af_validate.py (frozen rule on 2020-22, ES, neighbours, placebo AVP zones, without AVP).
+
+## Round 17 - af_validate.py (Asia fib + AVP, frozen: Asia 18:00, 0.665 / 0.335, AVP within 5, +20/-60)
+NQ 2023-26 +4.38 pts, win 76.4%, t 2.01 (n 174) | NQ 2020-22 +1.71, win 71.3% (2020 -1.3, 2021 -1.1, 2022 +8.5) |
+ES 2023-26 +1.09, ES 2020-22 -0.76 | neighbours 10 of 10 positive (+0.5..+5.5) | placebo AVP zones mean +2.14, >= real
+in 10% | without the AVP filter -0.73 (n 921). Longest losing streak 3-4.
+Verdict: the strongest lead so far - robust to its parameters, the AVP filter carries it, positive on unseen NQ years
+(weakly). Realistic expectation ~71-76% win and +2..+4 pts a trade, not the 83% of 2025-26. About 44 trades a year.
