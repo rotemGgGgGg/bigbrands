@@ -17,6 +17,8 @@ from sp_vol import minutes, bars5, resolve, stats, NY
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 LEV0, CHOOSE0 = dict(v.LEVELS), v.choose_level
+import builtins
+v.abs = lambda x: max(builtins.abs(x), 1e-9)          # a zero-risk setup (tiny leg) must not crash the engine; dropped below
 
 
 def variant(name, rng=None):
@@ -46,6 +48,7 @@ if __name__ == "__main__":
             for k in runs:
                 variant(nm, np.random.default_rng(70 + k)); res = v.run(b, p); tr = pd.DataFrame(res.trades)
                 if tr.empty: continue
+                tr = tr[(tr.stop - tr.entry).abs() >= 1.0].copy()     # drop setups with < 1 pt of risk
                 tr["entry_time"] = pd.to_datetime(tr.entry_time, utc=True).dt.tz_convert(NY); tr["r1"] = resolve(tr, m); tr["r1o"] = resolve(tr, m, True); trs.append(tr)
             variant("real")
             if not trs: say(f"   {nm:11} no trades"); continue
