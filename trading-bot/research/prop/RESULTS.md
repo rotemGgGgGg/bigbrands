@@ -241,3 +241,13 @@ every account takes the same side). Verdict: RDM does not reliably improve the p
 0 variants with edge t >= 1.5 on 2023-24; 23 with edge > 0 on 2023-24, 13 keep it on 2025-26 (57%; noise 50%).
 F1 drive pullback D1.5 P0.3 is strong on 2025-26 (t 2.3-3.0) but negative on 2023-24 and 2019-22 -> regime luck.
 F3 ignition M3 is positive on 2019-22 (+0.05..+0.13) but ~0 on 2023-26. Verdict: no scalp edge.
+
+## Round 31 - avp10.py: AVP ladder zone touch x 10:00 NY reversal (768 variants, user idea)
+None passes. Persistence: 145 variants with avg R > 0 on 2023-24, only 31 stay > 0 on 2025-26 (21% - worse than noise:
+the 2023-24 winners turned into 2025-26 losers). Best 2023-24 (L1, 09:45-10:05, limit at far/mid edge, 20-pt stop):
++0.15..+0.29 R -> 2025-26 -0.19..-0.44 R.
+Two real signals, neither tradeable as built: (1) the real AVP zones beat zones moved 0.3-0.7 S in 90-100% of 20 runs
+(the levels are special vs random levels) but their own avg R over 2023-26 is still -0.01..-0.08; (2) the fade beats the
+other side at the same entry in almost every limit variant (edge +0.2..+0.5 R in all three periods), yet both sides lose
+with these stops - price tends to pierce the zone first. Next: wider stops (beyond the next zone / 0.5-1 S), entry after
+the pierce.
