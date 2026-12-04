@@ -40,6 +40,7 @@ const httpApi = {
   strategies: () => req("GET", "/api/strategies"),
   creative: () => req("GET", "/api/creative"),
   algo: () => req("GET", "/api/algo"),
+  avp: () => req("GET", "/api/avp"),
   strategy: (id) => req("GET", `/api/strategies/${encodeURIComponent(id)}`),
   sp: () => req("GET", "/api/sp"),
   montecarlo: (body) => req("POST", "/api/montecarlo", body),

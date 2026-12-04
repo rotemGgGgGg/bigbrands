@@ -17,15 +17,16 @@ import settings from "./views/settings.js";
 import learn from "./views/learn.js";
 import theories from "./views/theories.js";
 import algo from "./views/algo.js";
+import avp from "./views/avp.js";
 import home from "./views/home.js";
 import prop from "./views/prop.js";
 // Creative Lab is local only and loaded on demand, so the static (published) build can leave it out entirely.
 const creative = (...a) => import("./views/creative.js").then((m) => m.default(...a));
 
 const LOCAL = document.documentElement.dataset.static !== "1";          // Theory Board is local only for now
-const VIEWS = { welcome, research, home, algo, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn, prop, ...(LOCAL ? { theories, creative } : {}) };
+const VIEWS = { welcome, research, home, algo, avp, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn, prop, ...(LOCAL ? { theories, creative } : {}) };
 const NAV = [
-  ["algo", "The Algo", "gauge"], ["prop", "Prop Hunt", "shield"], ["overview", "Overview", "overview"], ["strategies", "Strategies", "strategies"], ["experiments", "Experiments", "flask"],
+  ["algo", "The Algo", "gauge"], ["avp", "AVP Pierce", "pin"], ["prop", "Prop Hunt", "shield"], ["overview", "Overview", "overview"], ["strategies", "Strategies", "strategies"], ["experiments", "Experiments", "flask"],
   ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"], ["learn", "Learn", "book"],
   ...(LOCAL ? [["theories", "Theory Board", "flask"], ["creative", "Creative Lab", "sparkle"]] : []),
 ];

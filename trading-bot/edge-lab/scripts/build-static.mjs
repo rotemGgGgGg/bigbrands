@@ -17,7 +17,7 @@ fs.mkdirSync(path.join(OUT, "js", "engine"), { recursive: true });
 for (const f of ["stats.mjs", "enrich.mjs", "montecarlo.mjs", "portfolio.mjs"]) fs.copyFileSync(path.join(ROOT, "server", "lib", f), path.join(OUT, "js", "engine", f));
 fs.mkdirSync(path.join(OUT, "data"), { recursive: true });
 for (const f of ["data.json", "trades.json"]) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
-for (const f of ["algo.json", "book.json"]) if (fs.existsSync(path.join(LAB, f))) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
+for (const f of ["algo.json", "book.json", "avp.json"]) if (fs.existsSync(path.join(LAB, f))) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
 
 let commits = [];
 try {

@@ -223,3 +223,6 @@ export default async function algo(main) {
   state.context = bs ? `The Algo: book RDM + Gotobi, Sharpe ${bs.all.sharpe}, ${bs.all.years_pos}/${bs.all.years} years, corr ${B.corr}.` : "The Algo page.";
   return () => stop?.();
 }
+
+// shared with the AVP Pierce page (views/avp.js)
+export { surface, lineChart, hist, fan, heat, kpis, logo, pill };

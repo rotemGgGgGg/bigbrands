@@ -289,6 +289,10 @@ route("GET", "/api/algo", (req, res) => {
   try { b = JSON.parse(fs.readFileSync(path.join(LAB, "book.json"), "utf8")); } catch { /* not built yet */ }
   send(res, 200, b ? { ...a, book: b } : a);
 });
+// AVP Pierce: research/lab/avp.json from research/prop/avp_engine2.py ({} until the first run).
+route("GET", "/api/avp", (req, res) => {
+  try { send(res, 200, JSON.parse(fs.readFileSync(path.join(LAB, "avp.json"), "utf8"))); } catch { send(res, 200, {}); }
+});
 // Creative Lab (local only): results of research/creative/crazy_lab.py ({} until the first run).
 route("GET", "/api/creative", (req, res) => {
   const f = process.env.CREATIVE_RESULTS || path.join(RESEARCH, "creative", "crazy_results.json");

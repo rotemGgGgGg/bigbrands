@@ -93,6 +93,8 @@ if __name__ == "__main__":
     ref = {i: r for i, r, _ in AP.run(S, [i for i in range(1, N) if yr[i] >= 2023], "L1", 0.4, 1.5)}
     mine = book(T, [("L1", "10:00")]).set_index("i")["R0.5"].to_dict()
     same = sum(1 for i in ref if i in mine and abs(ref[i] - mine[i]) < 1e-9)
+    CK = {}
+    CK["A1"] = dict(ref=len(ref), engine=len(mine), same=same, ok=same == len(ref) == len(mine))
     say(f"A1 reproduce: avp_pierce {len(ref)} trades, engine {len(mine)}, identical {same} -> {'OK' if same == len(ref) == len(mine) else 'MISMATCH'}")
     rng = np.random.default_rng(1); bad = {}; tested = 0
     for _, r in T.sample(min(60, len(T)), random_state=1).iterrows():
@@ -109,18 +111,22 @@ if __name__ == "__main__":
         for key in f0:
             if not (np.isclose(f0[key], f1[key], rtol=1e-6, atol=1e-6) or (np.isnan(f0[key]) and np.isnan(f1[key]))): bad[key] = bad.get(key, 0) + 1
         if G0 != G1: bad["fvg"] = bad.get("fvg", 0) + 1
+    CK["A2"] = dict(tested=tested, ok=not bad, leaks=bad)
     say(f"A2 look-ahead: {tested} trades, future prices replaced -> " + ("OK, no feature changed" if not bad else "LEAK in " + ", ".join(f"{k} ({v})" for k, v in bad.items())))
     W = trades(walk(S, 7), WINS, ("L1", "all"))
+    CK["A3"] = {name: dict(walk=(st(book(W, legs)["R0.5"]) or {}).get("R"), real=st(book(T, legs)["R0.5"])["R"]) for name, legs in BOOKS.items()}
     for name, legs in BOOKS.items():
         say(f"A3 random walk, {name:22}: {cell(st(book(W, legs)['R0.5']))}   (real: {cell(st(book(T, legs)['R0.5']))})")
     for name, legs in BOOKS.items():
         real = st(book(T, legs)["R0.5"])["R"]
         pl = np.array([(st(book(trades(S, WINS, ("L1", "all"), shift=np.random.default_rng(500 + r)), legs)["R0.5"]) or {"R": np.nan})["R"] for r in range(20)])
+        CK.setdefault("A4", {})[name] = dict(real=real, moved=float(np.nanmean(pl)), p95=float(np.nanpercentile(pl, 95)), beats=float(np.mean(real > pl)))
         say(f"A4 moved zones, {name:22}: real {real:+.2f}R vs moved mean {np.nanmean(pl):+.2f}R, 95th pct {np.nanpercentile(pl, 95):+.2f}R -> real beats {np.mean(real > pl):.0%}")
     for wn, win in (("13:45-14:05", (J(13, 45), J(14, 5))), ("14:45-15:05", (J(14, 45), J(15, 5)))):
         Tt = trades(S, {"x": win}, ("L1", "all"))
         for zs in ("L1", "all"):
             g = Tt[Tt.zones == zs] if len(Tt) else Tt
+            d5 = st(g["R0.5"]) if len(g) else None; CK.setdefault("A5", []).append(dict(window=wn, zones=zs, n=d5["n"] if d5 else 0, R=d5["R"] if d5 else None))
             say(f"A5 same rule at {wn}, {zs:3}: {cell(st(g['R0.5']) if len(g) else None)}")
 
     say("\n######## PART B - INFORMATION")
@@ -155,6 +161,35 @@ if __name__ == "__main__":
         for x in B["R0.5"].values: streak = streak + 1 if x < 0 else 0; mx = max(mx, streak)
         say(f"B6 {name}: total {eq[-1]:+.1f} R, max drawdown {(eq - np.maximum.accumulate(eq)).min():.1f} R, longest losing streak {mx}, months up {np.mean(mon > 0):.0%}")
         say("   " + " ".join(f"{m[2:]}:{v:+.0f}" for m, v in mon.items()))
+    import json, datetime
+    def bk(name, legs, bid):
+        B = book(T, legs); r = B["R0.5"].values; d = st(r); eq = np.cumsum(r); yrs = (pd.to_datetime(B.date).max() - pd.to_datetime(B.date).min()).days / 365.25
+        streak = mx = 0
+        for x in r: streak = streak + 1 if x < 0 else 0; mx = max(mx, streak)
+        mon = B.assign(y=B.date.str[:4], mo=B.date.str[5:7].astype(int)).groupby(["y", "mo"])["R0.5"].sum()
+        months = {y: [round(float(mon.get((y, m), 0.0)), 2) for m in range(1, 13)] for y in sorted(set(B.date.str[:4]))}
+        ys = [dict(year=int(y), n=int(len(g)), R=round(float(g["R0.5"].sum()), 2), win=round(float((g["R0.5"] > 0).mean() * 100), 1), avg=round(float(g["R0.5"].mean()), 3)) for y, g in B.groupby("year")]
+        brk = {c: {str(v): dict(n=int(len(g)), R=round(float(g["R0.5"].mean()), 3)) for v, g in B.groupby(c)} for c in ("side", "zone", "dow")}
+        rng2 = np.random.default_rng(9); n1 = int(len(r) / yrs); sims = rng2.choice(r, (5000, n1)); tot = sims.sum(1); risk = {}
+        for rk in (0.005, 0.01, 0.02):
+            e2 = np.cumprod(1 + sims * rk, axis=1); dd2 = (e2 / np.maximum.accumulate(e2, axis=1) - 1).min(1)
+            risk[str(rk)] = dict(median=round(float(np.median(e2[:, -1]) - 1) * 100, 1), p5=round(float(np.percentile(e2[:, -1], 5) - 1) * 100, 1), dd5=round(float(np.percentile(dd2, 5)) * 100, 1))
+        stopped = B[B.mae >= 1.0]
+        return dict(id=bid, name=name, n=d["n"], win=round(d["win"] * 100, 1), R=round(d["R"], 3), t=round(d["t"], 2), tot=round(float(eq[-1]), 1),
+                    maxdd=round(float((eq - np.maximum.accumulate(eq)).min()), 1), streak=mx, months_up=round(float(np.mean(mon > 0)) * 100, 0),
+                    trades_yr=round(len(r) / yrs, 1), R_yr=round(float(eq[-1]) / yrs, 1), costs={str(c): round(float(B[f"R{c}"].mean()), 3) for c in (0.5, 1.0, 1.5)},
+                    reach={str(x): round(float(np.mean(B.mfe >= x)) * 100, 0) for x in (0.5, 1.0, 1.5, 2.0, 3.0)}, stopped=round(len(stopped) / len(B) * 100, 0),
+                    stopped_half=round(float(np.mean(stopped.mfe >= 0.5)) * 100, 0), min_win=float(B[B["R0.5"] > 0].mins.median()), min_loss=float(B[B["R0.5"] < 0].mins.median()),
+                    breakdown=brk, years=ys, months=months, curve=[[dt, round(float(v), 2)] for dt, v in zip(B.date, eq)], trades=[round(float(x), 3) for x in r],
+                    mc=dict(n_year=n1, p_losing=round(float(np.mean(tot < 0)) * 100, 1), median=round(float(np.median(tot)), 1), p5=round(float(np.percentile(tot, 5)), 1),
+                            p95=round(float(np.percentile(tot, 95)), 1), risk=risk))
+    groups = [dict(zones=zs, window=wn, n=d["n"], win=round(d["win"] * 100, 1), R=round(d["R"], 3), t=round(d["t"], 2), tot=round(d["tot"], 1))
+              for (zs, wn), g in T.groupby(["zones", "window"]) if (d := st(g["R0.5"]))]
+    J_ = dict(generated=datetime.date.today().isoformat(), stop_pts=round(float(now), 1), years="2023-2026",
+              books=[bk(n, l, b) for (n, l), b in zip(BOOKS.items(), ("clean", "v1"))], checks=CK, groups=groups)
+    lab = os.path.join(H, "..", "lab"); os.makedirs(lab, exist_ok=True)
+    json.dump(J_, open(os.path.join(lab, "avp.json"), "w"), default=float)
+    say(f"Edge Lab data -> research/lab/avp.json (AVP Pierce page)")
     T.drop(columns=["i", "k", "sd", "m"]).to_csv(os.path.join(H, "avp_engine2_trades.csv"), index=False)
     say("\nTrust the engine only if A1 = OK, A2 = OK, A3 <= 0, A4 real beats >= 90%. B shows what the trade looks like.")
     open(os.path.join(H, "avp_engine2_results.txt"), "w").write("\n".join(OUT) + "\n")
