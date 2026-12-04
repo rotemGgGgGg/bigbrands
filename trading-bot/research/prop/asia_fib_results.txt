@@ -1,0 +1,18 @@
+Asia fib + value area - NQ 2023-26 (chosen on 2023-24, judged on 2025-26; pts per trade after cost)
+
+variant                                                        win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rnd 25-26 n 25-26
+Asia 18:00, VA, AVP 5 days, +20/-60                                71.3%     80.7%  3.1 wins     +2.74     +5.19     -2.33      88
+Asia 18:00, no VA, AVP 5 days, +20/-60                             70.7%     82.9%  3.1 wins     +2.48     +6.52     -1.27      82
+Asia 20:00, VA, AVP 5 days, +20/-60                                66.7%     74.4%  3.1 wins     +1.29     -0.51     -1.64      82
+Asia 20:00, no VA, AVP 5 days, +20/-60                             66.0%     74.7%  3.1 wins     +1.13     +0.75     -1.50      83
+Asia 20:00, VA, AVP 1 day, +10/-40                                 80.0%     81.0%  4.3 wins     +1.05     +0.04     -3.32     105
+Asia 20:00, no VA, AVP 5 days, target 0.5 / stop beyond Asia       73.4%     62.7%  2.2 wins     +1.02     -3.63     -2.28      83
+Asia 20:00, VA, AVP 1 day, +20/-60                                 70.0%     73.3%  3.1 wins     +0.82     +2.12     -2.07     105
+Asia 20:00, no VA, AVP 1 day, target 0.5 / stop beyond Asia        73.2%     74.3%  2.3 wins     +0.69     +3.98     -1.63     101
+Asia 18:00, VA, AVP 5 days, +20/-100                               72.3%     86.4%  5.2 wins     +0.69     +9.07     -1.26      88
+Asia 20:00, no VA, AVP 1 day, +20/-60                              69.1%     75.2%  3.1 wins     +0.47     +3.41     -1.24     101
+Asia 20:00, VA, AVP 5 days, +20/-100                               66.7%     76.8%  5.2 wins     +0.47     -0.45     -0.92      82
+Asia 20:00, VA, AVP 5 days, target 0.5 / stop beyond Asia          68.8%     61.0%  2.2 wins     +0.44     -4.55     -4.61      82
+
+48 variants; positive on 2023-24: 17, of those positive on 2025-26: 71% (noise = 50%)
+VA vs no-VA on 2025-26: the value area helps in 8% of matched variants
