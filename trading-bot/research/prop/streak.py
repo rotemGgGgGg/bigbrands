@@ -4,7 +4,8 @@ P(win) per trade with no edge ~ stop / (stop + target); you need N wins in a row
 Simulated on real NQ 2023-26 paths with ZERO-edge entries (09:31 NY, coin-flip side, 20 seeds), Lucid Pro 25K:
 eval = one trade 20 MNQ +31.25 / -25; funded = one trade a day, target T$ / stop S$ (1 NQ = $20 a point), DLL off
 (+$14 on the fee), payout after N winning days if the cycle made >= $250 (consistency 40% holds with equal days).
-Two payout rules, because the real one decides everything: 'no buffer' (withdraw the profit, min $250) and
+Three payout rules, because the real one decides everything: 'user' (from the dashboard: balance $25,600 -> withdraw $250,
+i.e. $350 stays above the start, min $250, first <= $1,000), 'no buffer' (withdraw the profit, min $250) and
 'buffer' ($1,100 must stay, min request $500). The account keeps trading after each payout until it dies (max 250 days).
     python prop\\streak.py     (~5-10 min)  -> prop\\streak_results.txt
 """
@@ -23,9 +24,10 @@ if __name__ == "__main__":
     rng = np.random.default_rng(0); pe = np.mean([one(S[i], T0, int(rng.choice([-1, 1])), 31.25, 25)[0] > 0 for i in idx for _ in range(3)])
     L_ = [f"Streak plan - NQ 2023-26, zero-edge entries, one trade a day. One-trade eval passes {pe:.0%}.", "",
           f"{'target / stop ($, 1 NQ = $20/pt)':34} {'P(win) per trade':>16} {'rule':>10} {'N days':>6} | {'P(1st payout)':>13} {'avg paid':>9} {'$ back per $95':>15}"]
-    for (T, Sd), rule, N in itertools.product(PLANS, ("no buffer", "buffer"), (3, 4, 5)):
+    for (T, Sd), rule, N in itertools.product(PLANS, ("user", "no buffer", "buffer"), (3, 4, 5)):
         R = dict(RULES, dll=1e9, fee=RULES["fee"] + 14, min_days=N, min_cycle=250.0, horizon=250,
-                 buffer=0.0 if rule == "no buffer" else 1100.0, min_req=250.0 if rule == "no buffer" else 500.0, first_cap=1e9 if rule == "no buffer" else 1000.0)
+                 buffer={"user": 350.0, "no buffer": 0.0, "buffer": 1100.0}[rule], min_req={"user": 250.0, "no buffer": 250.0, "buffer": 500.0}[rule],
+                 first_cap={"user": 1000.0, "no buffer": 1e9, "buffer": 1000.0}[rule])
         tp, sl = T / 20.0, Sd / 20.0; pw, pay, paid = [], [], []
         for seed in range(20):
             r2 = np.random.default_rng(seed + 1); days = [[] for _ in S]
