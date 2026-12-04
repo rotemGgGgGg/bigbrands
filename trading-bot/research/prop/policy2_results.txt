@@ -1,0 +1,19 @@
+Prop policy round 2 - NQ, random entries, eval pass IS 46% / OOS 42%
+
+Top 5 of 192 on 2023-24 (3 seeds), then 2025-26 with 20 seeds ($ per $81 after the $81):
+  4 MNQ, target 80, stop 120, 3/day: 2023-24  +316 | 2025-26 mean   +66, seeds 10%-90%:   -11 ..  +156, positive in 70% of seeds
+  4 MNQ, target 80, stop 120, 4/day: 2023-24  +303 | 2025-26 mean   +83, seeds 10%-90%:   -64 ..  +233, positive in 65% of seeds
+  4 MNQ, target 80, stop 80, 3/day: 2023-24  +276 | 2025-26 mean   +63, seeds 10%-90%:   -52 ..  +182, positive in 60% of seeds
+  6 MNQ, target 80, stop 80, 3/day: 2023-24  +276 | 2025-26 mean   +91, seeds 10%-90%:   -34 ..  +227, positive in 80% of seeds
+  6 MNQ, target 60, stop 60, 6/day: 2023-24  +259 | 2025-26 mean   +71, seeds 10%-90%:   -63 ..  +305, positive in 50% of seeds
+
+Bankroll - best policy, buy 20 evals ($1,620) on 2025-26: net median -720 $, 10%-90% -1620 .. +7863 $, P(net < 0) 69%, P(net < -$800) 45%
+
+Rule check (best policy, 2025-26, 20 seeds):
+  as assumed      :   +66 $ per $81
+  buffer 0        :   +71 $ per $81
+  buffer 600      :   +69 $ per $81
+  min request 250 :   +66 $ per $81
+  first cap 500   :   +60 $ per $81
+  no DLL          :   +67 $ per $81
+  min 5 days      :   +67 $ per $81
