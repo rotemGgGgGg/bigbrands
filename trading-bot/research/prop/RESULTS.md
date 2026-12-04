@@ -12,3 +12,13 @@ BOT NQ style, chosen on 2020-23, judged on 2024-26: payout in 24% of accounts, b
 Placebo - same days / windows / size, random minute and side: +$318 mean (range -87..864), random >= real in 40%.
 -> the money comes from the account structure (loss capped at the fee, one payout before the blow-up), not from the
    setup. Not counted yet: the evaluation (pass rate x price) - needs the eval rules.
+
+## Round 2 (04.12.2026, hunt2.py, 2020-26 real points, chosen on 2020-22, judged on 2023-26)
+12 setups x target 5-30 x loss 2-5 wins x 2-10 MNQ, Lucid business sim (one-trade eval, repeated payouts).
+- Raw edge on 2023-26: best vwap_pullback TP20 L2 +1.1 pts over coin, t 0.19 - noise. Nothing else above the line.
+  The two new high-win-rate setups (VWAP 2-sigma fade, failed-break fade) are not in the top 10.
+- $ per $81: the top 8 from 2020-22 (+$145..+$193) fall to -$25..+$40 on 2023-26, and the random-entry placebo of the
+  same configs lands at -$45..+$143. Nothing beats random.
+- One-trade eval passes 36-48% of the time, the coin rate for +31.25 / -25 pts (44%): no setup improves the eval.
+Reading: 12 simple time / level setups on NQ intraday are at the coin line. Next: stop guessing setups; map the
+conditions (edgemap.py) and look for any cell above the coin line that holds out of sample.
