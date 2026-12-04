@@ -1,0 +1,49 @@
+Kill zone (NY lunch 12:00-12:45) levels, same weekday x 4 weeks - NQ 2023-26
+
+strategy                                             win 23-24 win 25-26  1 loss = avg 23-24 avg 25-26 rand 25-26
+magnet 09:30, same weekday, stop 1x                      51.1%     44.9%   ~1 wins     -0.19     +0.07      -2.72
+magnet 09:30, same weekday, stop 2x                      65.3%     62.5%   ~2 wins     +0.57     -0.65      -6.35
+magnet 09:30, same weekday, stop 3x                      69.5%     66.9%   ~3 wins     -1.01     -4.85      -7.68
+magnet 09:30, same weekday, stop 4x                      70.5%     69.1%   ~4 wins     -1.91     -7.62     -10.22
+magnet 09:30, same weekday, stop 5x                      71.6%     72.1%   ~5 wins     -1.18     -7.82     -11.35
+wall 09:30, same weekday, +10/-20                        58.3%     48.7%  2.2 wins     -3.02     -5.90     -10.81
+wall 09:30, same weekday, +10/-40                        73.5%     69.0%  4.3 wins     -3.75     -5.99      -8.95
+wall 09:30, same weekday, +20/-40                        64.9%     59.3%  2.1 wins     -1.39     -4.92      -6.91
+wall 09:30, same weekday, +20/-60                        68.9%     72.6%  3.1 wins     -4.96     -2.45      -2.22
+wall 09:30, same weekday, +20/-100                       72.8%     84.1%  5.2 wins     -9.19     +0.38      +2.38
+  (326 magnet days, 264 wall touches)
+magnet 09:30, 4 random days, stop 1x                     48.8%     44.1%   ~1 wins     -0.47     -2.64      -2.07
+magnet 09:30, 4 random days, stop 2x                     63.2%     60.5%   ~2 wins     -0.59     -0.37      -1.11
+magnet 09:30, 4 random days, stop 3x                     69.4%     69.5%   ~3 wins     -2.98     +4.63      +1.57
+magnet 09:30, 4 random days, stop 4x                     71.8%     74.0%   ~4 wins     -4.58     +4.27      +0.99
+magnet 09:30, 4 random days, stop 5x                     72.7%     76.8%   ~5 wins     -5.01     +3.31      -0.10
+wall 09:30, 4 random days, +10/-20                       61.7%     54.0%  2.2 wins     -1.98     -4.30      -9.40
+wall 09:30, 4 random days, +10/-40                       85.8%     70.7%  4.3 wins     +2.59     -5.17      -8.90
+wall 09:30, 4 random days, +20/-40                       72.2%     64.7%  2.1 wins     +3.17     -1.70      -5.80
+wall 09:30, 4 random days, +20/-60                       78.4%     72.7%  3.1 wins     +3.29     -2.37      -4.50
+wall 09:30, 4 random days, +20/-100                      82.1%     82.0%  5.2 wins     +2.03     -2.10      -3.81
+  (386 magnet days, 312 wall touches)
+
+magnet 12:00, same weekday, stop 1x                      51.4%     50.0%   ~1 wins     +1.06     -0.23      -0.88
+magnet 12:00, same weekday, stop 2x                      61.3%     64.8%   ~2 wins     +1.71     +0.02      +0.02
+magnet 12:00, same weekday, stop 3x                      65.2%     68.9%   ~3 wins     +0.95     -0.76      +0.50
+magnet 12:00, same weekday, stop 4x                      65.7%     72.1%   ~4 wins     +0.56     -0.26      +1.48
+magnet 12:00, same weekday, stop 5x                      67.4%     73.0%   ~5 wins     +1.09     -0.34      +1.39
+wall 12:00, same weekday, +10/-20                        67.9%     61.3%  2.2 wins     +0.07     -2.11      -3.89
+wall 12:00, same weekday, +10/-40                        82.1%     75.3%  4.3 wins     +1.04     -2.87      -4.58
+wall 12:00, same weekday, +20/-40                        68.7%     67.7%  2.1 wins     +1.51     -0.05      -4.85
+wall 12:00, same weekday, +20/-60                        73.1%     75.3%  3.1 wins     +1.06     -0.16      -3.37
+wall 12:00, same weekday, +20/-100                       77.6%     83.9%  5.2 wins     +2.60     +5.17      -2.92
+  (303 magnet days, 227 wall touches)
+magnet 12:00, 4 random days, stop 1x                     56.0%     49.1%   ~1 wins     +3.41     -0.60      -0.87
+magnet 12:00, 4 random days, stop 2x                     66.2%     62.9%   ~2 wins     +3.53     +0.57      -1.08
+magnet 12:00, 4 random days, stop 3x                     69.1%     67.1%   ~3 wins     +1.98     -0.35      -1.25
+magnet 12:00, 4 random days, stop 4x                     70.0%     71.3%   ~4 wins     +1.47     +0.27      -0.89
+magnet 12:00, 4 random days, stop 5x                     71.0%     71.3%   ~5 wins     +2.55     -1.31      -2.35
+wall 12:00, 4 random days, +10/-20                       68.7%     58.8%  2.2 wins     +0.04     -2.85      -2.74
+wall 12:00, 4 random days, +10/-40                       81.3%     73.5%  4.3 wins     +0.47     -3.74      -3.00
+wall 12:00, 4 random days, +20/-40                       67.3%     64.7%  2.1 wins     +0.35     -1.54      -1.11
+wall 12:00, 4 random days, +20/-60                       74.0%     75.0%  3.1 wins     +0.57     +0.09      -0.51
+wall 12:00, 4 random days, +20/-100                      80.0%     78.7%  5.2 wins     +4.46     -1.32      -1.52
+  (374 magnet days, 286 wall touches)
+
