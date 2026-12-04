@@ -104,3 +104,8 @@ B) 09:30 magnet: the nearest of the last 10 sessions' 09:30 candles, trade towar
    1-min open as the level: no edge. 5-min candle MIDDLE as the level: above the random side in all 5 stop sizes in BOTH
    halves, positive on 2025-26 (+0.26..+3.33 pts) but slightly negative on 2023-24 (-0.36..-1.44). Weak lead, kept.
    e.g. stop 2x: win 65.3% / 64.1%, -0.84 / +3.33 pts (random -1.03 / -1.73); stop 5x: 73.3% / 78.5%, -1.44 / +1.92.
+
+## Round 13 - kill zone levels (killzone.py, NY lunch 12:00-12:45, same weekday x 4 weeks)
+Only cell positive in both halves and above its controls: WALL at 12:00, same weekday, +20 / -100 (one loss = 5.2 wins):
+win 77.6% (2023-24) / 83.9% (2025-26), +2.60 / +5.17 pts; random side on 2025-26 -2.92; the 4-random-days control with
+the same exit +4.46 / -1.32. One cell of 40 - a lead to re-test, not a finding. Everything else ~0 or negative.
