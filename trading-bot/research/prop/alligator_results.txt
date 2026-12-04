@@ -1,0 +1,100 @@
+Alligator fade - NQ 5-min, from 09:00 NY (16:00 Israel), 2023-26
+
+win = target before stop (time exit after 120 min counts by its sign) | 1 loss = wins it erases after 0.5 pt cost a side
+
+--- cross: any, first (932 signals, 1.0/day on days with one)
+  T10/S100 2023-24: n  474 | fade win 87.3% avg  -1.51 pts | with-the-move win 88.8% avg  +0.60 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n  458 | fade win 87.6% avg  -2.70 pts | with-the-move win 90.4% avg  -0.18 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n  474 | fade win 83.5% avg  +0.26 pts | with-the-move win 83.1% avg  -0.32 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n  458 | fade win 80.6% avg  -2.16 pts | with-the-move win 83.4% avg  -0.46 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n  474 | fade win 74.5% avg  -0.48 pts | with-the-move win 74.3% avg  -0.73 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n  458 | fade win 72.9% avg  -1.33 pts | with-the-move win 73.8% avg  -0.98 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n  474 | fade win 75.9% avg  -2.96 pts | with-the-move win 81.0% avg  +2.12 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n  458 | fade win 80.6% avg  -2.29 pts | with-the-move win 81.7% avg  -0.66 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n  474 | fade win 72.2% avg  -1.18 pts | with-the-move win 75.1% avg  +0.47 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n  458 | fade win 74.0% avg  -1.23 pts | with-the-move win 71.6% avg  -2.78 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: lips-teeth, first (909 signals, 1.0/day on days with one)
+  T10/S100 2023-24: n  460 | fade win 87.0% avg  -1.57 pts | with-the-move win 87.8% avg  -0.31 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n  449 | fade win 87.8% avg  -2.78 pts | with-the-move win 90.2% avg  -0.19 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n  460 | fade win 82.8% avg  -0.17 pts | with-the-move win 82.6% avg  -0.49 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n  449 | fade win 80.8% avg  -1.99 pts | with-the-move win 83.1% avg  -0.66 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n  460 | fade win 74.3% avg  -0.58 pts | with-the-move win 72.8% avg  -1.25 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n  449 | fade win 71.0% avg  -2.08 pts | with-the-move win 72.2% avg  -1.64 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n  460 | fade win 76.5% avg  -2.09 pts | with-the-move win 80.0% avg  +1.24 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n  449 | fade win 79.5% avg  -3.61 pts | with-the-move win 82.6% avg  +0.62 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n  460 | fade win 72.8% avg  -0.74 pts | with-the-move win 75.0% avg  +0.59 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n  449 | fade win 72.6% avg  -2.20 pts | with-the-move win 72.4% avg  -2.14 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: teeth-jaw, first (819 signals, 1.0/day on days with one)
+  T10/S100 2023-24: n  420 | fade win 86.2% avg  -2.99 pts | with-the-move win 89.3% avg  +0.66 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n  399 | fade win 89.7% avg  +0.16 pts | with-the-move win 89.2% avg  -1.07 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n  420 | fade win 81.9% avg  -0.98 pts | with-the-move win 84.3% avg  +0.60 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n  399 | fade win 81.5% avg  -1.36 pts | with-the-move win 84.0% avg  +0.18 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n  420 | fade win 73.1% avg  -1.08 pts | with-the-move win 77.4% avg  +0.67 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n  399 | fade win 69.9% avg  -2.38 pts | with-the-move win 73.2% avg  -1.08 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n  420 | fade win 72.9% avg  -5.72 pts | with-the-move win 81.2% avg  +2.21 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n  399 | fade win 82.2% avg  +2.21 pts | with-the-move win 81.7% avg  -0.24 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n  420 | fade win 70.0% avg  -2.31 pts | with-the-move win 75.5% avg  +1.20 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n  399 | fade win 74.7% avg  +0.15 pts | with-the-move win 75.9% avg  +0.89 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: lips-jaw, first (831 signals, 1.0/day on days with one)
+  T10/S100 2023-24: n  420 | fade win 85.7% avg  -2.53 pts | with-the-move win 89.3% avg  +0.35 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n  411 | fade win 89.8% avg  -0.41 pts | with-the-move win 87.8% avg  -2.43 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n  420 | fade win 80.0% avg  -1.83 pts | with-the-move win 84.3% avg  +0.60 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n  411 | fade win 81.8% avg  -1.12 pts | with-the-move win 81.8% avg  -1.19 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n  420 | fade win 71.4% avg  -1.65 pts | with-the-move win 76.2% avg  +0.11 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n  411 | fade win 74.0% avg  -0.84 pts | with-the-move win 73.7% avg  -0.89 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n  420 | fade win 71.4% avg  -6.31 pts | with-the-move win 79.5% avg  +0.00 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n  411 | fade win 80.3% avg  -1.93 pts | with-the-move win 80.0% avg  -2.45 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n  420 | fade win 67.1% avg  -4.44 pts | with-the-move win 75.7% avg  +1.24 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n  411 | fade win 73.5% avg  -1.25 pts | with-the-move win 73.2% avg  -1.36 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: any, 3/day (2676 signals, 2.9/day on days with one)
+  T10/S100 2023-24: n 1356 | fade win 86.4% avg  -2.21 pts | with-the-move win 88.9% avg  +0.38 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n 1320 | fade win 88.9% avg  -1.29 pts | with-the-move win 90.1% avg  -0.25 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n 1356 | fade win 81.9% avg  -0.76 pts | with-the-move win 83.8% avg  +0.28 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n 1320 | fade win 81.1% avg  -1.69 pts | with-the-move win 83.2% avg  -0.42 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n 1356 | fade win 73.8% avg  -0.75 pts | with-the-move win 75.1% avg  -0.31 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n 1320 | fade win 70.9% avg  -2.07 pts | with-the-move win 73.2% avg  -1.14 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n 1356 | fade win 74.6% avg  -3.88 pts | with-the-move win 79.6% avg  +0.70 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n 1320 | fade win 80.6% avg  -1.54 pts | with-the-move win 82.3% avg  +0.15 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n 1356 | fade win 70.9% avg  -1.84 pts | with-the-move win 74.7% avg  +0.55 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n 1320 | fade win 73.7% avg  -1.15 pts | with-the-move win 74.1% avg  -0.77 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: lips-teeth, 3/day (2110 signals, 2.3/day on days with one)
+  T10/S100 2023-24: n 1065 | fade win 87.3% avg  -0.64 pts | with-the-move win 86.7% avg  -0.43 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n 1045 | fade win 89.2% avg  -1.02 pts | with-the-move win 91.0% avg  +1.10 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n 1065 | fade win 82.9% avg  -0.03 pts | with-the-move win 82.3% avg  -0.20 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n 1045 | fade win 82.4% avg  -0.94 pts | with-the-move win 83.6% avg  -0.17 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n 1065 | fade win 75.3% avg  -0.23 pts | with-the-move win 73.3% avg  -0.94 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n 1045 | fade win 72.1% avg  -1.62 pts | with-the-move win 73.4% avg  -1.09 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n 1065 | fade win 77.0% avg  -0.43 pts | with-the-move win 76.7% avg  -0.42 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n 1045 | fade win 80.3% avg  -1.84 pts | with-the-move win 81.8% avg  +0.54 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n 1065 | fade win 72.9% avg  -0.32 pts | with-the-move win 73.0% avg  -0.13 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n 1045 | fade win 73.9% avg  -0.87 pts | with-the-move win 73.9% avg  -0.78 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: teeth-jaw, 3/day (1596 signals, 1.9/day on days with one)
+  T10/S100 2023-24: n  827 | fade win 88.1% avg  -0.49 pts | with-the-move win 88.5% avg  -0.06 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n  769 | fade win 89.7% avg  +0.56 pts | with-the-move win 90.6% avg  +0.61 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n  827 | fade win 83.8% avg  +0.23 pts | with-the-move win 83.7% avg  +0.13 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n  769 | fade win 82.1% avg  -0.91 pts | with-the-move win 84.8% avg  +0.62 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n  827 | fade win 76.5% avg  +0.26 pts | with-the-move win 76.1% avg  +0.09 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n  769 | fade win 71.3% avg  -1.85 pts | with-the-move win 73.3% avg  -1.07 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n  827 | fade win 75.2% avg  -2.38 pts | with-the-move win 79.0% avg  +1.08 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n  769 | fade win 81.4% avg  +1.29 pts | with-the-move win 82.3% avg  +1.04 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n  827 | fade win 72.3% avg  -0.45 pts | with-the-move win 73.5% avg  +0.16 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n  769 | fade win 73.6% avg  -0.64 pts | with-the-move win 77.2% avg  +2.14 | coin 75% | 1 loss = 3.1 wins
+
+--- cross: lips-jaw, 3/day (1549 signals, 1.9/day on days with one)
+  T10/S100 2023-24: n  797 | fade win 86.2% avg  -1.65 pts | with-the-move win 88.6% avg  +1.06 | coin 91% | 1 loss = 10.6 wins
+  T10/S100 2025-26: n  752 | fade win 89.4% avg  -0.53 pts | with-the-move win 87.9% avg  -1.59 | coin 91% | 1 loss = 10.6 wins
+  T10/S 50 2023-24: n  797 | fade win 80.3% avg  -1.51 pts | with-the-move win 83.7% avg  +0.43 | coin 83% | 1 loss = 5.3 wins
+  T10/S 50 2025-26: n  752 | fade win 81.5% avg  -1.23 pts | with-the-move win 81.8% avg  -1.05 | coin 83% | 1 loss = 5.3 wins
+  T10/S 30 2023-24: n  797 | fade win 72.3% avg  -1.38 pts | with-the-move win 75.2% avg  -0.25 | coin 75% | 1 loss = 3.2 wins
+  T10/S 30 2025-26: n  752 | fade win 72.7% avg  -1.33 pts | with-the-move win 73.0% avg  -1.15 | coin 75% | 1 loss = 3.2 wins
+  T20/S100 2023-24: n  797 | fade win 74.3% avg  -3.19 pts | with-the-move win 78.2% avg  +0.72 | coin 83% | 1 loss = 5.2 wins
+  T20/S100 2025-26: n  752 | fade win 79.9% avg  -1.64 pts | with-the-move win 80.1% avg  -1.41 | coin 83% | 1 loss = 5.2 wins
+  T20/S 60 2023-24: n  797 | fade win 69.6% avg  -2.61 pts | with-the-move win 74.2% avg  +0.80 | coin 75% | 1 loss = 3.1 wins
+  T20/S 60 2025-26: n  752 | fade win 73.4% avg  -0.97 pts | with-the-move win 74.1% avg  -0.54 | coin 75% | 1 loss = 3.1 wins
+
