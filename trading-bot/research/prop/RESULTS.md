@@ -197,3 +197,12 @@ Verdict: a small, real-looking edge that depends on NQ's opening volatility; it 
 Next: scale target / stop to the recent opening volatility so it does not depend on the regime.
 Lucid answers 2: no eval time limit (sim cuts at 60 days -> slightly conservative) | 40% consistency per payout cycle,
 resets after each payout (= sim) | copy trading not banned (but independent coins per account are better: same EV, less risk).
+
+## Round 25 - side0931.py: value of a direction edge, and 20 side predictors at 09:31
+A. Better side forced on p of days (2023-25 starts): 50% $1.52 | 52% $1.95 | 55% $3.03 | 58% $4.13 | 60% $5.50 | 65% $9.60
+   back per $1 -> every point of direction accuracy is worth ~+20% in this structure.
+B. 10 rules x follow/fade: right 46-54% everywhere; of the 10 above 50% on 2023-24, 5 stay above on 2025-26 (= noise);
+   none passes (best 2025-26 p 0.12). Top 3 by 2023-24 as accounts on 2025: prev_day follow $0.71, prev_vwap follow
+   $1.95 (CI -71..+256), overnight fade $0.99 vs coin $1.68. A fixed rule puts every account on the same side, so its
+   CI is huge (the 2023-24 "$4.08" is in-sample luck). No 09:31 direction predictor found.
+Note: telling 52% from 50% needs ~2,400 trades (~10 years of 09:31 trades) - a 2023-26 window cannot see such an edge.
