@@ -35,3 +35,12 @@ PC (duka/USATECHIDXUSD.npz, avp_eq_data.pkl, sp_trades_A/B.csv).
 RDM with prop exits on 2023-26: TP20 L2 66.0% vs coin 66.7%, TP20 L3 74.2% vs 75% - just under the line. Its edge
 lives in the hold to 15:55; a small fixed target cuts it off. Business sim: same picture as round 2 (placebo matches).
 Four rounds: ~25 entries and 2,672 condition cells - 'small target, far stop' on NQ intraday sits at the coin line.
+
+## Round 5a - edge map on more markets / sessions (fixed 10/20-pt targets)
+NQ asia: 1 positive cell of 2,688. NQ london: 123 of 3,080 positive on 2020-22, 37% stay positive (noise is 50%).
+ES rth / asia / london: 0 positive cells - but INVALID: 10 pts on ES (~1/5 of NQ's moves) mostly times out at 120 min
+and every timeout counted as a loss; the same bias pushes NQ asia below the line. YM / RTY: no data on the PC.
+One NQ london survivor to re-check: short, price stretched above VWAP (z bin 3), 09:00-09:25 NY, TP10 L4:
+84.9% (2020-22) / 83.4% (2023-26) vs coin 80%, 402 days - one of 3,080 cells, so luck is likely.
+Fix (5b): target = 3% / 6% of the prior day's RTH range (fair per market) and edge measured against the same
+samples traded with a random side (fair when slow sessions time out).

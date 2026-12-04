@@ -6,6 +6,7 @@ Features at the minute (all known then, signed so that + means 'stretched AGAINS
   pos      where price sits in the day's range so far (0 = at the low for a long, 1 = at the high)
   vol      range so far today / prior day's RTH range        gap    -(RTH open gap) x side / prior range
   hour     NY hour
+Edge = win rate minus the same samples traded with a random side (fair even when slow sessions time out).
 Cut points (quintiles) from 2020-22 only. Every single feature bin and every pair of bins with >= 150 trading days on
 2020-22 is a 'cell'. Cells ranked by 2020-22 edge over coin; the top 25 shown with their 2023-26 result.
 Honesty check: of ALL cells with a positive 2020-22 edge, what share keeps a positive edge on 2023-26? ~50% = noise.
@@ -14,7 +15,7 @@ Honesty check: of ALL cells with a positive 2020-22 edge, what share keeps a pos
 import os, sys, itertools, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "dfr"))
 J = lambda hh, mm: (hh * 60 + mm - 18 * 60) % 1440
-TPS, LS, HOLD, COST = (10, 20), (3, 4), 120, 0.5
+TPS, LS, HOLD, COST = (0.03, 0.06), (3, 4), 120, 0.5     # TP = share of the prior day's RTH range (NQ ~10-25 pts, ES ~2-5)
 F = ["vwap_z", "mom30", "pos", "vol", "gap", "hour"]
 WIN = os.environ.get("EM_WINDOW", "rth")                      # rth 09:35-15:30 | asia 19:05-02:00 | london 02:05-09:25 (NY)
 SPAN = {"rth": ((9, 30), (9, 35), (15, 30)), "asia": ((18, 0), (19, 5), (2, 0)), "london": ((2, 0), (2, 5), (9, 25))}[WIN]
@@ -30,18 +31,20 @@ def samples(S):
         tp_ = (h + l + c) / 3; cv = np.cumsum(tp_[a:] * v[a:]) / np.cumsum(v[a:]); sd = np.sqrt(np.maximum(np.cumsum(v[a:] * tp_[a:] ** 2) / np.cumsum(v[a:]) - cv ** 2, 1e-9))
         for k in range(max(J(*SPAN[1]), 31), J(*SPAN[2]), 5):
             hi, lo = h[a:k + 1].max(), l[a:k + 1].min(); rg = max(hi - lo, 1.0); e = c[k]; b = min(k + 1 + HOLD, 1380)
+            res = {}
             for sdn in (1, -1):
                 fav = np.maximum.accumulate((h[k + 1:b] - e) if sdn == 1 else (e - l[k + 1:b]))
-                adv = np.maximum.accumulate((e - l[k + 1:b]) if sdn == 1 else (h[k + 1:b] - e))
-                out = {}
-                for tp in TPS:
-                    ht = fav >= tp; ib = np.argmax(ht) if ht.any() else 10**9
+                adv = np.maximum.accumulate((e - l[k + 1:b]) if sdn == 1 else (h[k + 1:b] - e)); out = {}
+                for tf in TPS:
+                    tp = tf * max(pr, 1.0); ht = fav >= tp; ib = np.argmax(ht) if ht.any() else 10**9
                     for L in LS:
                         hs = adv >= L * tp; ia = np.argmax(hs) if hs.any() else 10**9
-                        out[f"w{tp}_{L}"] = ib < ia
+                        out[f"w{tf}_{L}"] = ib < ia
+                res[sdn] = out
+            for sdn in (1, -1):
                 rows.append(dict(d=i, y=s["d"].year, side=sdn, vwap_z=(cv[k - a] - e) / sd[k - a] * sdn, mom30=-(e - c[k - 30]) / rg * sdn,
                                  pos=((e - lo) / rg) if sdn == 1 else ((hi - e) / rg), vol=rg / max(pr, 1.0), gap=-gap / max(pr, 1.0) * sdn,
-                                 hour=(k + 18 * 60) // 60 % 24, **out))
+                                 hour=(k + 18 * 60) // 60 % 24, **res[sdn], **{"o" + x[1:]: v_ for x, v_ in res[-sdn].items()}))
     return pd.DataFrame(rows)
 
 
@@ -66,10 +69,11 @@ if __name__ == "__main__":
                     if xi.d.nunique() < 150 or xo.d.nunique() < 60: continue
                     cells.append(dict(tp=tp, L=L, cell=" & ".join(f"{a}={b}" for a, b in zip(("side",) + g, key)), days_is=xi.d.nunique(),
                                       days_oos=xo.d.nunique(), wr_is=xi[col].mean(), wr_oos=xo[col].mean(), coin=coin,
-                                      edge_is=xi[col].mean() - coin, edge_oos=xo[col].mean() - coin))
-    C = pd.DataFrame(cells); C.to_csv(os.path.join(H, f"edgemap_cells{tag}.csv"), index=False)
+                                      rnd_is=(xi[col].mean() + xi["o" + col[1:]].mean()) / 2, rnd_oos=(xo[col].mean() + xo["o" + col[1:]].mean()) / 2))
+    C = pd.DataFrame(cells); C["edge_is"] = C.wr_is - C.rnd_is; C["edge_oos"] = C.wr_oos - C.rnd_oos   # vs the same minutes, random side
+    C["coin_oos"] = C.wr_oos - C.coin; C.to_csv(os.path.join(H, f"edgemap_cells{tag}.csv"), index=False)
     pos = C[C.edge_is > 0]
-    L_.append(f"{len(C):,} cells. With a positive 2020-22 edge: {len(pos):,}; of those, positive again on 2023-26: {(pos.edge_oos > 0).mean():.0%}  (50% = noise)")
+    L_.append(f"{len(C):,} cells. With a positive 2020-22 edge: {len(pos):,}; of those, positive again on 2023-26: {(pos.edge_oos > 0).mean():.0%}  (50% = noise) [edge = win rate minus the same minutes with a random side]")
     for th in (0.02, 0.04, 0.06):
         t = C[C.edge_is > th]
         if len(t): L_.append(f"  edge 2020-22 > {th:.0%}: {len(t):4d} cells -> 2023-26 still > 0 in {(t.edge_oos > 0).mean():.0%}, mean 2023-26 edge {t.edge_oos.mean():+.1%}")
