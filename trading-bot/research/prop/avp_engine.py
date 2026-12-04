@@ -6,9 +6,9 @@ GROUPS (breadth): symbol (NQ, ES if present) x zones (L1 / all) x window (10:00 
   - one trade per group per day (the first).
 EXECUTION columns per trade: R_base | R_deep (limit 0.1 S beyond the far edge) | R_t10 / R_t20 (out after 10 / 20 min) |
   R_be (stop to entry after +0.5 R).
-FEATURES (all known at the fill): fvg_any / fvg_qt (a live same-direction 1-min FVG overlapping the AVP zone; qt = it
+FEATURES (all known before the fill minute - checked by avp_engine2.py's look-ahead test): fvg_any / fvg_qt (a live same-direction 1-min FVG overlapping the AVP zone; qt = it
   also passes the QT quarter rule) | trend5 / trend1 (5-day / 1-day move in the trade's direction, in S) | gap (open vs
-  yesterday's close, trade direction, S) | run (09:30 open -> entry, trade direction, S) | pierce_bar (fill-minute range, S)
+  yesterday's close, trade direction, S) | run (09:30 open -> entry, trade direction, S) | pierce_bar (range of the minute before the fill, S)
   | approach (15-min move into the touch, S) | open_mu (09:30 open vs ladder centre, trade direction, S) | vol (S / its
   20-day median) | or15 (09:30-09:45 range, S) | dow | d_pdhl (entry to yesterday's RTH high/low, S) | d_onhl (to the
   overnight high/low, S) | d_vwap (to today's VWAP, trade direction, S) | d_round (to the nearest 100, pts) | tmin.
@@ -85,10 +85,10 @@ def features(S, i, Z, Sd, k, far, side, m):
     s, p = S[i], S[i - 1]; h, l, c, o, v = s["h"], s["l"], s["c"], s["o"], s["v"]; o0 = float(o[R0])
     M = (Z["L1+"][0] + Z["L1+"][1]) / 2 - Sd
     c5 = float(S[i - 5]["c"][R16 - 1]) if i >= 5 else np.nan; pc = float(p["c"][R16 - 1]); pc2 = float(S[i - 2]["c"][R16 - 1]) if i >= 2 else np.nan
-    tp_ = (h + l + c) / 3; vv = v[R0:k + 1]; vw = float((tp_[R0:k + 1] * vv).sum() / vv.sum()) if vv.sum() > 0 else float(tp_[R0:k + 1].mean())
+    tp_ = (h + l + c) / 3; kk = max(k, R0 + 1); vv = v[R0:kk]; vw = float((tp_[R0:kk] * vv).sum() / vv.sum()) if vv.sum() > 0 else float(tp_[R0:kk].mean())
     ph, pl = float(p["h"][R0:R16].max()), float(p["l"][R0:R16].min()); oh, ol = float(h[:R0].max()), float(l[:R0].min())
     return dict(trend5=(o0 - c5) * side / Sd, trend1=(pc - pc2) * side / Sd, gap=(o0 - pc) * side / Sd, run=(far - o0) * side / Sd,
-                pierce_bar=float(h[k] - l[k]) / Sd, approach=float(c[m - 1] - c[max(m - 16, 0)]) * -side / Sd, open_mu=(o0 - M) * side / Sd,
+                pierce_bar=float(h[k - 1] - l[k - 1]) / Sd, approach=float(c[m - 1] - c[max(m - 16, 0)]) * -side / Sd, open_mu=(o0 - M) * side / Sd,
                 or15=float(h[R0:J(9, 45)].max() - l[R0:J(9, 45)].min()) / Sd, dow=s["d"].weekday(),
                 d_pdhl=min(abs(far - ph), abs(far - pl)) / Sd, d_onhl=min(abs(far - oh), abs(far - ol)) / Sd, d_vwap=(vw - far) * side / Sd,
                 d_round=min(far % 100, 100 - far % 100), tmin=k - R0)
