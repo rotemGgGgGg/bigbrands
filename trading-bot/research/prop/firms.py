@@ -81,7 +81,7 @@ if __name__ == "__main__":
     WAYS = {"4 MNQ +80/-160": BASE, "3 MNQ +80/-160": dict(BASE, mnq=3), "4 MNQ +100/-200": dict(BASE, tp=100), "5 MNQ +80/-120": dict(BASE, mnq=5, L=1.5), "3 MNQ +40/-80 (fits $500 DLL)": dict(BASE, mnq=3, tp=40)}
     say("Prop firms, zero-edge coin trade at 09:31 NY, own coin per account, 20 accounts per start day.")
     say("'worth' = average $ paid to you per evaluation bought = the highest price at which buying it breaks even.\n")
-    say(f"{"plan":36} {"way":30} | {'2023-24 worth':>13} {'funded':>7} {'payout':>7} | {'2025 worth':>10} {'funded':>7} {'payout':>7}")
+    say(f"{'plan':36} {'way':30} | {'2023-24 worth':>13} {'funded':>7} {'payout':>7} | {'2025 worth':>10} {'funded':>7} {'payout':>7}")
     for wn, P in WAYS.items():
         T = table(S, P)
         for pn, R in PLANS.items():
