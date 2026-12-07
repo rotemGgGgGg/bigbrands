@@ -346,3 +346,13 @@ Rejected: wider band (1.25/1.5), long only, 1-2 entries a day, earlier last entr
 2025-26 or over 2011-26), late 15:30 leg (negative in every period, Gao et al. does not hold on NQ futures here).
 Verdict: the rule is already near its best; switch to the paper's entry (band AND VWAP). Further gains must come from
 other markets (portfolio), not from more rules.
+
+## Round 42 - portfolio.py: The Algo v2 = noise band NQ + RDM NQ (risk parity, 10% vol target, rules fixed in advance)
+Legs alone (Sharpe 2011-22 | 2023-24 | 2025-26): NB-NQ +1.00 | +1.97 | +0.66; RDM-NQ +0.71 | +0.77 | +1.70;
+NB-ES +0.14 | +1.11 | +0.14; RDM-ES +0.41 | +0.28 | +1.10; AVP-NQ -1.04 | +2.56 | +1.68. No RTY / YM data.
+Correlations: NB-NQ/RDM-NQ 0.41, NB-NQ/NB-ES 0.70, RDM-NQ/RDM-ES 0.63, AVP ~0 with everything.
+Forward selection: RDM-NQ JOINS (2011-24 1.14 -> 1.16, 2025-26 0.66 -> 1.39). NB-ES, RDM-ES, AVP-NQ rejected (all hurt
+2011-24; AVP lifts 2023-26 to 2.2-2.8 but its 2011-22 is -1.04).
+Chosen NB-NQ + RDM-NQ: 15 of 16 years up (worst 2019 -2.1%); 2011-22 +11.8 %/yr Sharpe 1.05 maxDD -12.3%; 2023-26 +21.8 %/yr
+Sharpe 1.55 maxDD -14.5%. Block Monte Carlo from 2023-26 days: median +21.6%, bad 5% year -1.7% - optimistic: the long-run
+(2011-22) rate at the same vol is ~+12 %/yr. Note: vol-scaled NB-NQ is weaker in 2025-26 (0.66) than at 1x (1.04).
