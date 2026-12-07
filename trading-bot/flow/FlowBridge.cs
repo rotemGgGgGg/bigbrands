@@ -47,6 +47,9 @@ namespace NinjaTrader.NinjaScript.Indicators
         [NinjaScriptProperty, Range(0, 5000000), Display(Name = "Max trades kept for new clients", Order = 3, GroupName = "FlowBridge")]
         public int MaxBacklog { get; set; }
 
+        [NinjaScriptProperty, Display(Name = "NinjaTrader time zone (Windows id)", Order = 4, GroupName = "FlowBridge", Description = "Same as Tools > Options > General > Time zone. Eastern Standard Time = New York, Israel Standard Time = Israel, UTC = UTC.")]
+        public string TimeZoneId { get; set; }
+
         protected override void OnStateChange()
         {
             if (State == State.SetDefaults)
@@ -56,7 +59,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                 Calculate = Calculate.OnEachTick;
                 IsOverlay = true;
                 IsSuspendedWhileInactive = false;
-                Port = 8765; FlushMs = 50; MaxBacklog = 1500000;
+                Port = 8765; FlushMs = 50; MaxBacklog = 1500000; TimeZoneId = "Eastern Standard Time";
             }
             else if (State == State.DataLoaded)
             {
@@ -76,7 +79,15 @@ namespace NinjaTrader.NinjaScript.Indicators
 
         protected override void OnBarUpdate() { }
 
-        private static long Ms(DateTime t) { return (long)(t.ToUniversalTime() - Epoch).TotalMilliseconds; }
+        // NinjaTrader stamps ticks in ITS time zone (Tools > Options > General > Time zone), not the PC's, so convert from
+        // that zone (setting "NinjaTrader time zone"; default New York) instead of ToUniversalTime().
+        private TimeZoneInfo ntTz;
+        private long Ms(DateTime t)
+        {
+            if (ntTz == null) { try { ntTz = TimeZoneInfo.FindSystemTimeZoneById(TimeZoneId); } catch { ntTz = TimeZoneInfo.Local; } }
+            if (t.Kind == DateTimeKind.Utc) return (long)(t - Epoch).TotalMilliseconds;
+            return (long)(TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(t, DateTimeKind.Unspecified), ntTz) - Epoch).TotalMilliseconds;
+        }
 
         protected override void OnMarketData(MarketDataEventArgs e)
         {
