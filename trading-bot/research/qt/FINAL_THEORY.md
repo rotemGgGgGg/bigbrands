@@ -27,3 +27,16 @@ Costs $2.50 per MNQ round trip. Every rule chosen on 2020–23 and checked on 20
 | Noise-Area + Afternoon momentum | $38,860 | −$3,476 | 1.47 | 7/7 | 68 % / 87 % | +$1,380 / +$786 |
 | + Rebound leg | $47,724 | −$4,071 | 1.59 | 7/7 | 65 % / 70 % | +$1,075 / +$895 |
 Rebound is uncorrelated with the other two (0.03) — better Sharpe, but its no-stop morning swings lower the prop pass rate.
+
+## ICT Quarterly Theory spec (user, 4 videos) - ictq.py, NQ + ES 2011-26, run as the spec's own section 11 protocol
+H-02 (>= 1 inter-day SMT a week beyond the TWO): real 60-66 % of weeks vs 98 % with ES from random days -> DEAD (and
+correlated markets diverge LESS often than unrelated ones; the 'must happen' claim is false).
+Baseline (5-min close SMT vs the previous sequence, trade the strong market, structural stop, 3R): 90-min sequences
+2012-22 -0.167 R (t -13, 16,277 signals) | 2023-24 -0.111 | 2025-26 -0.016; 180-min -0.151 | -0.183 | -0.041.
+Spec 8.1: 'HTF DOL swept' cells beat 'unswept' cells in most periods (Tal's gate has the right sign) but stay <= 0 except
+2025-26 (+0.04..+0.12, t <= 1.6). Filters: none positive on 2023-24. Final books: 90-min (target exists + compass A)
+2025-26 -0.024 R (liquidity target), beats 60 % of random-ES nulls; 180-min (HTF swept + door) 2025-26 +0.43 / +0.48 R on
+56 trades, t 1.0 / 1.9, 2023-24 -0.34 / +0.17 -> NOT ALIVE in both. PSP candle: too few (56-119 a period), negative 2023-24.
+H-01 (2 closes below 1 -> expansion): candle 3 moves AGAINST the call in 2012-22 (t -3.7), ~0 after -> DEAD.
+Verdict: the framework as specified has no tradable edge on NQ/ES 1-min data; the only consistent piece is the sign of
+G-01 (signals after the higher-timeframe level is taken lose less).
