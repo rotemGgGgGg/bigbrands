@@ -6,8 +6,12 @@
 //   sigma(slot)  = average of |close / open(09:30) − 1| at that half-hour, over the previous N full sessions
 //   Upper band   = max(open 09:30, prior 16:00 close) × (1 + sigma)
 //   Lower band   = min(open 09:30, prior 16:00 close) × (1 − sigma)
-//   At each half-hour close 10:00 … 15:30: close > Upper → long, close < Lower → short (reverse if needed);
-//   long exits when close < Lower, short exits when close > Upper. Everything flat at 16:00.
+//   FINAL RULE (research/prop round 41-43, default): at each half-hour close 10:00 … 15:30
+//     long  when close > Upper AND close > RTH VWAP;  short when close < Lower AND close < RTH VWAP
+//     long exits when close falls back below Upper; short exits when close rises back above Lower. Flat at 16:00.
+//   Backtest NQ 2011-26 (1-min data, 0.5 pt cost): 13/16 years up, Sharpe ~1 at 1x; passes walk-forward, 2x costs,
+//   1-minute-late and random-side checks. Paper candidate for The Algo V3 (with RDM + Gotobi).
+//   "Paper 2024" rule (old): enter beyond the band, exit only on the opposite band (kept as an option).
 strategy("Noise-Area Momentum [NQ]", shorttitle = "NoiseArea", overlay = true,
      process_orders_on_close = true, pyramiding = 0,
      default_qty_type = strategy.fixed, default_qty_value = 1,
@@ -17,7 +21,8 @@ strategy("Noise-Area Momentum [NQ]", shorttitle = "NoiseArea", overlay = true,
 
 lookback  = input.int(14, "Noise lookback (sessions)", minval = 5, maxval = 60)
 every     = input.int(30, "Decide every (minutes)", options = [30, 60])
-useVwap   = input.bool(false, "Also exit on VWAP cross (variant, weaker out-of-sample)")
+mode      = input.string("Final (band + VWAP)", "Rule", options = ["Final (band + VWAP)", "Paper 2024 (band only)"])
+useVwap   = input.bool(false, "Paper rule only: also exit on VWAP cross")
 longOnly  = input.bool(false, "Long only (variant, weaker out-of-sample)")
 qty       = input.int(1, "Contracts", minval = 1)
 showBands = input.bool(true, "Show bands")
@@ -75,15 +80,17 @@ isMark = slot >= 0 and slot <= 11 and ((slot + 1) * 30) % every == 0
 pos = strategy.position_size > 0 ? 1 : strategy.position_size < 0 ? -1 : 0
 
 if isMark and not na(ub)
+    bool fin = mode == "Final (band + VWAP)"
     int want = pos
-    if pos == 1 and close < (useVwap ? math.max(ub, vwapRth) : lb)
+    if pos == 1 and close < (fin ? ub : useVwap ? math.max(ub, vwapRth) : lb)
         want := 0
-    if pos == -1 and close > (useVwap ? math.min(lb, vwapRth) : ub)
+    if pos == -1 and close > (fin ? lb : useVwap ? math.min(lb, vwapRth) : ub)
         want := 0
-    if close > ub
-        want := 1
-    else if close < lb and not longOnly
-        want := -1
+    if want == 0 or not fin
+        if close > ub and (not fin or close > vwapRth)
+            want := 1
+        else if close < lb and not longOnly and (not fin or close < vwapRth)
+            want := -1
     if want != pos
         if want == 1
             strategy.entry("Long", strategy.long, qty = qty, comment = "NA long", alert_message = "NA LONG")
@@ -112,7 +119,7 @@ if not isRTH and strategy.position_size != 0
 // ---------- visuals
 plot(showBands and isRTH ? ub : na, "Upper band", color.new(color.teal, 0), 2, plot.style_linebr)
 plot(showBands and isRTH ? lb : na, "Lower band", color.new(color.red, 0), 2, plot.style_linebr)
-plot(showBands and isRTH and useVwap ? vwapRth : na, "VWAP (RTH)", color.new(color.orange, 30), 1, plot.style_linebr)
+plot(showBands and isRTH and (useVwap or mode == "Final (band + VWAP)") ? vwapRth : na, "VWAP (RTH)", color.new(color.orange, 30), 1, plot.style_linebr)
 bgcolor(isRTH and matrix.rows(hist) < lookback ? color.new(color.gray, 90) : na, title = "Warming up")
 
 var table t = table.new(position.top_right, 2, 5, border_width = 1)
