@@ -356,3 +356,9 @@ Forward selection: RDM-NQ JOINS (2011-24 1.14 -> 1.16, 2025-26 0.66 -> 1.39). NB
 Chosen NB-NQ + RDM-NQ: 15 of 16 years up (worst 2019 -2.1%); 2011-22 +11.8 %/yr Sharpe 1.05 maxDD -12.3%; 2023-26 +21.8 %/yr
 Sharpe 1.55 maxDD -14.5%. Block Monte Carlo from 2023-26 days: median +21.6%, bad 5% year -1.7% - optimistic: the long-run
 (2011-22) rate at the same vol is ~+12 %/yr. Note: vol-scaled NB-NQ is weaker in 2025-26 (0.66) than at 1x (1.04).
+
+## Round 43 - algo_checks.py: The Algo v2 (NB-NQ + RDM-NQ) passes every pre-set backtest check
+Base Sharpe 2011-26 1.19 (2011-22 1.05 | 2023-24 1.78 | 2025-26 1.39). C1 walk-forward (settings re-chosen each year from
+the past only): 1.29 - the fixed rule is not an overfit. C2 costs x2: 0.88 (x3: 0.58; old years hurt most - cheaper NQ in
+points then). C3 every entry/exit 1 minute late: 0.99. C4 bootstrap 5th pct 0.83; without 2018: 1.10. ALL PASS ->
+paper trade The Algo v2. lab/algo2.json (R units, 1R = 0.63% of the account a day) feeds the Lovable page.
