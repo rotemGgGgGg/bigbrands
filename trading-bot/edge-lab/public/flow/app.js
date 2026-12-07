@@ -18,7 +18,7 @@ const DEF = {
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
-  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22,
+  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   tools: structuredClone(TOOLDEF),
 };
 const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (!v) return structuredClone(d); if (Array.isArray(d)) return v; const o = { ...structuredClone(d), ...v }; o.tools = {}; for (const t in TOOLDEF) o.tools[t] = { ...TOOLDEF[t], ...((v.tools || {})[t] || {}) }; return o; } catch { return structuredClone(d); } };
@@ -347,7 +347,7 @@ function simPos(d) {
 }
 const usd = (v) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v));
 const SIMTXT = { stop: "Stopped", target: "Target hit", open: "Open", end: "Closed at box end", wait: "Not filled" };
-const simLine = (d, c) => { const m = simPos(d); if (!m) return ""; if (m.tE == null) return "<br>Status <b>Not filled</b>"; const pl = (m.px - d.e) * d.side; return `<br>Status <b>${SIMTXT[m.res]}</b> · ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} pts · ${usd(pl * c.n * (S.exec === "NQ" ? 20 : 2))}`; };
+const simLine = (d, c) => { const m = S.posSim ? simPos(d) : null; if (!m) return ""; if (m.tE == null) return "<br>Status <b>Not filled</b>"; const pl = (m.px - d.e) * d.side; return `<br>Status <b>${SIMTXT[m.res]}</b> · ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} pts · ${usd(pl * c.n * (S.exec === "NQ" ? 20 : 2))}`; };
 const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = S.exec === "NQ" ? 20 : 2, n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew }; };
 const stOf = (d) => ({ ...(S.tools[d.type] || {}), ...(d.s || {}) });
 function stroke(s) { ctx.strokeStyle = rgba(s.color); ctx.lineWidth = s.width || 1; ctx.setLineDash((DASH[s.dash] || []).map((v) => v * Math.max(1, (s.width || 1) * 0.8))); ctx.lineCap = s.dash === "dot" ? "round" : "butt"; }
@@ -389,12 +389,12 @@ function drawShape(G, d, sel, creating) {
     const ax = x(iOf(d.t1)), bx = x(iOf(d.t2)), ye = y(d.e), ys = y(d.sl), yt = y(d.tp), L = Math.min(ax, bx), Wd = Math.abs(bx - ax), c = posCalc(d), a = S.posAlpha / 100;
     ctx.fillStyle = rgba(withA(S.tpColor, a)); ctx.fillRect(L, Math.min(ye, yt), Wd, Math.abs(yt - ye)); ctx.fillStyle = rgba(withA(S.slColor, a)); ctx.fillRect(L, Math.min(ye, ys), Wd, Math.abs(ys - ye));
     ctx.strokeStyle = "rgba(149,152,161,.9)"; line(L, Math.round(ye) + 0.5, L + Wd, Math.round(ye) + 0.5);
-    const sm = simPos(d);
+    const sm = S.posSim ? simPos(d) : null;
     if (sm && sm.tE != null) {                                   // the traded part: entry -> exit, darker, plus the path line
       const xE = Math.max(L, x(iOf(sm.tE))), xX = Math.min(L + Wd, Math.max(xE + 2, x(iOf(sm.tX)))), yx = y(sm.px), win = (sm.px - d.e) * d.side >= 0;
-      ctx.fillStyle = rgba(withA(win ? S.tpColor : S.slColor, Math.min(0.85, a * 2.6))); ctx.fillRect(xE, Math.min(ye, yx), xX - xE, Math.abs(yx - ye));
-      ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(220,222,228,.95)"; ctx.beginPath(); ctx.moveTo(xE, ye); ctx.lineTo(xX, yx); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(xE, ye, 3, 0, 7); ctx.fill(); if (sm.res !== "open") { ctx.beginPath(); ctx.arc(xX, yx, 3, 0, 7); ctx.fill(); }
+      ctx.fillStyle = rgba(withA(win ? S.tpColor : S.slColor, S.posFill / 100)); ctx.fillRect(xE, Math.min(ye, yx), xX - xE, Math.abs(yx - ye));
+      if (S.posPath) { ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = rgba(S.posPathColor); ctx.beginPath(); ctx.moveTo(xE, ye); ctx.lineTo(xX, yx); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = rgba(S.posPathColor); ctx.beginPath(); ctx.arc(xE, ye, 3, 0, 7); ctx.fill(); if (sm.res !== "open") { ctx.beginPath(); ctx.arc(xX, yx, 3, 0, 7); ctx.fill(); } }
     }
     ctx.font = `600 11.5px ${FONTF}`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
     const tag = (txt, yy, col) => { const w = ctx.measureText(txt).width + 14; ctx.fillStyle = rgba(col); rr(L + Wd / 2 - w / 2, yy - 10, w, 20, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(txt, L + Wd / 2, yy); };
@@ -653,7 +653,7 @@ const TABS = [
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["INTERFACE (glass)", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Interface text", "color", "uiText"], ["Accent", "color", "accent"]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
-  ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
+  ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
 ];
 function dialog({ title, tabs, obj, small, onOk, onCancel, onLive, foot = "" }) {
