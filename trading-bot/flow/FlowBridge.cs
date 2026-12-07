@@ -61,11 +61,10 @@ namespace NinjaTrader.NinjaScript.Indicators
             else if (State == State.DataLoaded)
             {
                 running = true;
-                listener = new TcpListener(IPAddress.Loopback, Port);
-                listener.Start();
+                // NinjaTrader often builds the new instance (chart reload, Playback date change) BEFORE it terminates the
+                // old one, so the port can still be taken for a moment: keep trying to bind in the background.
                 acceptThread = new Thread(AcceptLoop) { IsBackground = true, Name = "FlowBridgeAccept" }; acceptThread.Start();
                 flushThread = new Thread(FlushLoop) { IsBackground = true, Name = "FlowBridgeFlush" }; flushThread.Start();
-                Print("FlowBridge: listening on ws://127.0.0.1:" + Port);
             }
             else if (State == State.Terminated)
             {
@@ -104,6 +103,12 @@ namespace NinjaTrader.NinjaScript.Indicators
         // ------------------------------------------------------------------ WebSocket (minimal RFC 6455 server, text frames)
         private void AcceptLoop()
         {
+            int tries = 0;
+            while (running && listener == null)
+            {
+                try { var l = new TcpListener(IPAddress.Loopback, Port); l.Start(); listener = l; Print("FlowBridge: listening on ws://127.0.0.1:" + Port); }
+                catch (Exception ex) { if (tries++ % 20 == 0) Print("FlowBridge: port " + Port + " busy, retrying (" + ex.Message + ")"); Thread.Sleep(500); }
+            }
             while (running)
             {
                 try
