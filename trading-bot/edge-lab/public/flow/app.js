@@ -139,7 +139,7 @@ function profileOf(a, b, rth, grp) {
 document.getElementById("app").innerHTML = `
 <canvas id="cv"></canvas>
 <div class="top glass">
-  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""><span>Edge Lab</span><em>FLOW</em></a>
+  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""><span>Edge Lab</span><em>Flow</em></a>
   <div class="sep"></div><button class="tb sym" id="sym">—</button><div class="sep"></div>
   <div class="seg">${[1, 2, 3, 5, 15, 30, 60, 240].map((m) => `<button class="tb tf" data-tf="${m}">${m < 60 ? m + "m" : m / 60 + "h"}</button>`).join("")}</div>
   <div class="sep"></div><button class="tb" id="indbtn">${ico("ind")}<span>Indicators</span></button>
