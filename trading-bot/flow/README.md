@@ -30,3 +30,13 @@ Mouse: wheel = zoom, drag = scroll back, drag the price axis = stretch, double-c
 everything (saved in the browser); `Video defaults` restores them.
 
 Not built (yet): the liquidity heatmap (Deep DOM / Bookmap), footprint, CVD.
+
+## Speed (live account)
+Measured with a fake bridge (1.2 M trades backlog, 400 trades/s live): trade → parsed in the page p50 1 ms, p95 ≈ 30 ms;
+the chart redraws every frame. What sets the delay:
+- **FlowBridge sends at once.** "Batch window (ms)" = 0 (default since Dec 2026): every trade / book change wakes the
+  sender immediately (no 50 ms timer). An old FlowBridge on a chart keeps its saved value - remove and re-add it, or set 0.
+- **Open Flow from the local Edge Lab** (`http://localhost:3007/flow/`), not the published page: the browser then talks to
+  NinjaTrader with no extra permission prompt.
+- **Orbs** cost a few ms per frame on weak graphics: Settings → Interface → Show orbs off = fastest chart.
+- **The feed itself** (Lucid → Rithmic/Tradovate → NinjaTrader) is the rest; Flow adds nothing on top of what NT shows.

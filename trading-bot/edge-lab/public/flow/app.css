@@ -123,16 +123,6 @@ button { font: inherit; color: inherit; }
 .seg .tb { height: 26px; padding: 0 8px; font-size: 12.5px; } .seg .tb.on { background: var(--acc-soft); color: var(--acc); font-weight: 600; }
 
 /* ---------------------------------------------------------------- glow redesign: orbs behind everything, glass that catches them */
-.orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: var(--orb-op, .55); }
-.orbs i { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
-.orbs .o1 { width: 46vw; height: 46vw; left: -12vw; top: -18vw; background: radial-gradient(circle at 40% 40%, var(--o1), transparent 68%); animation: orb1 34s ease-in-out infinite alternate; }
-.orbs .o2 { width: 40vw; height: 40vw; right: -10vw; bottom: -16vw; background: radial-gradient(circle, var(--o2), transparent 68%); animation: orb2 41s ease-in-out infinite alternate; }
-.orbs .o3 { width: 26vw; height: 26vw; left: 46%; top: 30%; background: radial-gradient(circle, var(--o3), transparent 70%); opacity: .55; animation: orb3 52s ease-in-out infinite alternate; }
-.orbs .o4 { width: 22vw; height: 22vw; right: 18%; top: -10vw; background: radial-gradient(circle, var(--o1), transparent 70%); opacity: .5; animation: orb2 47s ease-in-out infinite alternate-reverse; }
-@keyframes orb1 { to { transform: translate(14vw, 10vh) scale(1.12); } }
-@keyframes orb2 { to { transform: translate(-12vw, -8vh) scale(.9); } }
-@keyframes orb3 { to { transform: translate(-18vw, 14vh) scale(1.25); } }
-body.still .orbs i { animation: none; }
 #cv { z-index: 1; }
 
 /* glass: a lit top edge and a soft accent rim */

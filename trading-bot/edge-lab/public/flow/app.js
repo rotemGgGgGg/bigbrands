@@ -137,7 +137,6 @@ function profileOf(a, b, rth, grp) {
 
 // ------------------------------------------------------------------ shell
 document.getElementById("app").innerHTML = `
-<div class="orbs" id="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <canvas id="cv"></canvas>
 <div class="top glass">
   <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""><span>Edge Lab</span><em>FLOW</em></a>
@@ -172,8 +171,7 @@ function applyUi() {
   r.setProperty("--text", rgba(S.uiText)); r.setProperty("--acc", rgba(S.accent)); r.setProperty("--acc-soft", rgba(withA(S.accent, 0.14))); r.setProperty("--acc-glow", rgba(withA(S.accent, 0.45)));
   r.setProperty("--text-2", rgba(S.uiText2)); r.setProperty("--text-3", rgba(withA(S.uiText2, alphaOf(S.uiText2) * 0.65))); r.setProperty("--edge", rgba(S.uiEdge)); r.setProperty("--edge-2", rgba(withA(S.uiEdge, Math.min(1, alphaOf(S.uiEdge) * 1.7))));
   r.setProperty("--green", rgba(S.longBtn)); r.setProperty("--green-hi", rgba(withA(S.longBtn, 1))); r.setProperty("--purple", rgba(S.shortBtn)); r.setProperty("--purple-hi", rgba(withA(S.shortBtn, 1)));
-  r.setProperty("--o1", rgba(S.orbA)); r.setProperty("--o2", rgba(S.orbB)); r.setProperty("--o3", rgba(S.orbC)); r.setProperty("--orb-op", (S.orbs ? S.orbPower / 100 : 0).toFixed(2));
-  document.body.classList.toggle("still", !S.orbMove); document.body.style.background = "#000";
+  document.body.style.background = "#000";
   FONTF = getComputedStyle(document.body).fontFamily;
 }
 
@@ -209,10 +207,23 @@ const line = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, 
 const mmss = (ms) => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); };
 function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function niceStep(raw) { const m = Math.pow(10, Math.floor(Math.log10(raw || 1))); return [1, 2, 2.5, 5, 10].map((k) => k * m).find((s) => s >= raw) || raw; }
+// Glowing orbs, painted into the chart itself: a small offscreen canvas (1/8 size, so scaling it up blurs it for free)
+// with three soft radial gradients that drift slowly. No CSS blur layers - those cost a full re-composite every frame.
+const orbCv = document.createElement("canvas"), orbCtx = orbCv.getContext("2d");
+function drawOrbs(W, H) {
+  const w = Math.max(40, Math.round(W / 8)), h = Math.max(24, Math.round(H / 8)); if (orbCv.width !== w || orbCv.height !== h) { orbCv.width = w; orbCv.height = h; }
+  const k = S.orbMove ? Date.now() / 1000 : 0, o = orbCtx;
+  o.clearRect(0, 0, w, h);
+  const blob = (cx, cy, r, col) => { const g = o.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, rgba(col)); g.addColorStop(1, rgba(withA(col, 0))); o.fillStyle = g; o.fillRect(0, 0, w, h); };
+  blob(w * (0.12 + 0.08 * Math.sin(k / 17)), h * (0.1 + 0.12 * Math.cos(k / 23)), w * 0.42, S.orbA);
+  blob(w * (0.88 - 0.08 * Math.sin(k / 21)), h * (0.92 - 0.12 * Math.cos(k / 19)), w * 0.38, S.orbB);
+  blob(w * (0.55 + 0.14 * Math.sin(k / 29)), h * (0.45 + 0.15 * Math.sin(k / 31)), w * 0.24, S.orbC);
+  ctx.save(); ctx.globalAlpha = Math.min(1, S.orbPower / 100); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(orbCv, 0, 0, W, H); ctx.restore();
+}
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = rgba(S.bg); ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); if (S.orbs && S.orbPower > 0) drawOrbs(W, H); ctx.fillStyle = rgba(S.bg); ctx.fillRect(0, 0, W, H);
   const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
   const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
   ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;

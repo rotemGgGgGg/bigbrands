@@ -3,7 +3,7 @@
 // Install: NinjaTrader 8 -> New -> NinjaScript Editor -> Indicators -> right-click -> New Indicator -> name it FlowBridge
 //          -> replace everything with this file -> F5 (compile). Then: a 1-minute NQ chart -> Indicators -> FlowBridge.
 //          For history (bubbles / profile of the last days) turn ON "Tick Replay" in the chart's Data Series settings.
-// Protocol (JSON text frames, one array per flush every FlushMs):
+// Protocol (JSON text frames, one array per send; sent the moment data arrives, or batched over FlushMs if > 0):
 //   {"k":"t","ts":<unix ms>,"p":<price>,"s":<size>,"a":1|-1|0,"h":0|1}   trade (a = aggressor: 1 buy at ask, -1 sell at bid)
 //   {"k":"d","sd":"a"|"b","op":0|1|2,"i":<level>,"p":<price>,"s":<size>}  order book (op 0 add, 1 update, 2 remove)
 //   {"k":"i","sym":"NQ 12-26","tick":0.25,"pv":20}                          instrument, sent on connect
@@ -35,13 +35,14 @@ namespace NinjaTrader.NinjaScript.Indicators
         private readonly List<string> backlog = new List<string>();          // trades since the chart loaded (sent to new clients)
         private readonly object backlogLock = new object();
         private volatile bool running;
+        private readonly AutoResetEvent wake = new AutoResetEvent(false);   // set on every new message: send at once, no timer wait
         private static readonly CultureInfo IC = CultureInfo.InvariantCulture;
         private static readonly DateTime Epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
         [NinjaScriptProperty, Range(1024, 65535), Display(Name = "Port", Order = 1, GroupName = "FlowBridge")]
         public int Port { get; set; }
 
-        [NinjaScriptProperty, Range(10, 1000), Display(Name = "Flush every (ms)", Order = 2, GroupName = "FlowBridge")]
+        [NinjaScriptProperty, Range(0, 1000), Display(Name = "Batch window (ms, 0 = send at once)", Order = 2, GroupName = "FlowBridge", Description = "0 = every trade is sent the moment it arrives (lowest delay). A few ms groups bursts into fewer frames.")]
         public int FlushMs { get; set; }
 
         [NinjaScriptProperty, Range(0, 5000000), Display(Name = "Max trades kept for new clients", Order = 3, GroupName = "FlowBridge")]
@@ -59,7 +60,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                 Calculate = Calculate.OnEachTick;
                 IsOverlay = true;
                 IsSuspendedWhileInactive = false;
-                Port = 8765; FlushMs = 50; MaxBacklog = 1500000; TimeZoneId = "Eastern Standard Time";
+                Port = 8765; FlushMs = 0; MaxBacklog = 1500000; TimeZoneId = "Eastern Standard Time";
             }
             else if (State == State.DataLoaded)
             {
@@ -71,7 +72,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             }
             else if (State == State.Terminated)
             {
-                running = false;
+                running = false; wake.Set();
                 try { if (listener != null) listener.Stop(); } catch { }
                 lock (clientLock) { foreach (var c in clients) { try { c.Close(); } catch { } } clients.Clear(); }
             }
@@ -98,9 +99,11 @@ namespace NinjaTrader.NinjaScript.Indicators
             lock (backlogLock)
             {
                 backlog.Add(msg);
-                if (MaxBacklog > 0 && backlog.Count > MaxBacklog) backlog.RemoveRange(0, backlog.Count - MaxBacklog);
+                // trim in one big step (10 % over the cap), not one item per trade: RemoveRange shifts the whole list,
+                // and doing that on every trade once the cap is reached would stall NinjaTrader's data thread
+                if (MaxBacklog > 0 && backlog.Count > MaxBacklog + MaxBacklog / 10) backlog.RemoveRange(0, backlog.Count - MaxBacklog);
             }
-            if (State == State.Realtime) queue.Enqueue(msg);
+            if (State == State.Realtime) { queue.Enqueue(msg); wake.Set(); }
         }
 
         protected override void OnMarketDepth(MarketDepthEventArgs e)
@@ -109,6 +112,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             int op = e.Operation == Operation.Add ? 0 : e.Operation == Operation.Update ? 1 : 2;
             queue.Enqueue(string.Format(IC, "{{\"k\":\"d\",\"sd\":\"{0}\",\"op\":{1},\"i\":{2},\"p\":{3},\"s\":{4}}}",
                 e.MarketDataType == MarketDataType.Ask ? "a" : "b", op, e.Position, e.Price, e.Volume));
+            wake.Set();
         }
 
         // ------------------------------------------------------------------ WebSocket (minimal RFC 6455 server, text frames)
@@ -170,7 +174,8 @@ namespace NinjaTrader.NinjaScript.Indicators
             var sb = new StringBuilder();
             while (running)
             {
-                Thread.Sleep(FlushMs);
+                wake.WaitOne(250);                       // wakes the moment a trade / book change arrives
+                if (FlushMs > 0) Thread.Sleep(FlushMs);  // optional batch window
                 if (queue.IsEmpty) continue;
                 sb.Clear(); sb.Append('['); string m; bool first = true;
                 while (queue.TryDequeue(out m)) { if (!first) sb.Append(','); sb.Append(m); first = false; }
