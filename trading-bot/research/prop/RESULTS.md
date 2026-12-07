@@ -306,3 +306,20 @@ Costs 1.5 pts: still +0.26 / +0.16 R. MFE: 61% reach 1 R, 54% reach 1.5 R, only 
 Outcomes are FAST: median 3 min to a win, 2 min to a loss -> 1-minute ordering matters (fill minute is stop-only);
 a second-level check on the days we have is the last execution test. Monte Carlo (iid) v1: P(losing year) 2%, at 1% risk
 median +34% a year, worst-5% drawdown -15%. Caveats: v1's windows were picked after seeing 2025-26; nothing before 2023.
+
+## Round 38 - avp_proof.py: pass/fail fixed before the run (book v1, NQ) -> NOT PROVEN
+P0 reproduce OK (540/540, +0.226 R). P2 execution PASS: 1 tick through the limit + 1 tick stop slip + 0.5 pt = +0.207 R
+(t 3.8); even 4 ticks through + 2 slip + 1 pt = +0.12 R. P1 FAIL: 2011-22 net -0.127 R (1584 trades, t -4.1), gross
++0.037 R (t 1.2) -> cost does not explain it; days with 2023-26-like relative S: -0.10 R -> volatility regime does not
+explain it. 2018-19 were the only positive years before 2023. P3 FAIL: ladder width (lambda) x0.8 -> +0.003 R, x1.2 ->
++0.03 R; every other parameter (stop, target, half-height, window, pierce, hold) +-20% holds >= +0.135 R.
+Reading: the edge lives only at the exact calibrated ladder and only since 2023 - consistent with 'watched levels' (A4
+moved zones also kill it) but just as consistent with luck. Verdict: no real money; paper trade only.
+
+## Round 39 - noise_band.py: Zarattini noise area (paper) + video 5-min version, NQ 2011-26
+A paper version (30-min checks, VWAP/band trailing stop, flat 15:55, 1x notional, 0.5 pt): 2011-22 +0.028 %/day (t 3.1),
+2023-24 +0.043 % (t 2.5), 2025-26 +0.040 % (t 1.4); +9.4 pts/trade 2025-26; 13 of 16 years up; Sharpe ~1.
+B video (MA + 8-bar breakout + ER > 0.4 + band, stop 2 ACR, trail 3.5 ACR): all 16 variants positive in every period
+(2011-22 t ~4-5). Chosen on 2023-24 SMA 50 / ER 10 / ACR 14: 2025-26 +0.108 R (t 1.4), beats 90% of random-side runs ->
+FAIL by the pre-set gate (t >= 2, >= 95%). Band alone (no MA/breakout/ER) +0.101 R 2025-26: the video's filters add ~0.
+Reading: the gate failed on power (2 years), but this is the first edge in the project positive across 16 years.
