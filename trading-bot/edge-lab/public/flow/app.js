@@ -327,6 +327,27 @@ function drawProfile2(G, r, daily, selected, creating) {
     if (creating) { ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); }
   }
 }
+// Simulated fill, like TradingView: entry = first 1-min bar from t1 that trades through the entry price; then the first
+// bar that touches the stop or the target closes it (stop wins inside the same bar, and in the entry bar only the stop
+// counts - the order inside a bar is unknown). No exit before the box ends: closed at that bar's close, or still open.
+function simPos(d) {
+  const K = D.keys; if (!K.length) return null;
+  const t0 = Math.floor(d.t1 / 60000) * 60000, tEnd = d.t2; let lo = 0, hi = K.length; while (lo < hi) { const m = (lo + hi) >> 1; if (K[m] < t0) lo = m + 1; else hi = m; }
+  let tE = null, last = null;
+  for (let j = lo; j < K.length && K[j] <= tEnd; j++) {
+    const b = D.bars.get(K[j]); if (b.o == null) continue; last = b;
+    const hitS = d.side > 0 ? b.l <= d.sl : b.h >= d.sl, hitT = d.side > 0 ? b.h >= d.tp : b.l <= d.tp;
+    if (tE == null) { if (b.l <= d.e && b.h >= d.e) { tE = b.t; if (hitS) return { tE, tX: b.t, px: d.sl, res: "stop" }; } continue; }
+    if (hitS) return { tE, tX: b.t, px: d.sl, res: "stop" };
+    if (hitT) return { tE, tX: b.t, px: d.tp, res: "target" };
+  }
+  if (tE == null) return { tE: null, res: "wait" };
+  const open = K[K.length - 1] <= tEnd, px = open ? (D.last ?? last.c) : last.c;
+  return { tE, tX: open ? K[K.length - 1] : last.t, px, res: open ? "open" : "end" };
+}
+const usd = (v) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v));
+const SIMTXT = { stop: "Stopped", target: "Target hit", open: "Open", end: "Closed at box end", wait: "Not filled" };
+const simLine = (d, c) => { const m = simPos(d); if (!m) return ""; if (m.tE == null) return "<br>Status <b>Not filled</b>"; const pl = (m.px - d.e) * d.side; return `<br>Status <b>${SIMTXT[m.res]}</b> · ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} pts · ${usd(pl * c.n * (S.exec === "NQ" ? 20 : 2))}`; };
 const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = S.exec === "NQ" ? 20 : 2, n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew }; };
 const stOf = (d) => ({ ...(S.tools[d.type] || {}), ...(d.s || {}) });
 function stroke(s) { ctx.strokeStyle = rgba(s.color); ctx.lineWidth = s.width || 1; ctx.setLineDash((DASH[s.dash] || []).map((v) => v * Math.max(1, (s.width || 1) * 0.8))); ctx.lineCap = s.dash === "dot" ? "round" : "butt"; }
@@ -368,11 +389,19 @@ function drawShape(G, d, sel, creating) {
     const ax = x(iOf(d.t1)), bx = x(iOf(d.t2)), ye = y(d.e), ys = y(d.sl), yt = y(d.tp), L = Math.min(ax, bx), Wd = Math.abs(bx - ax), c = posCalc(d), a = S.posAlpha / 100;
     ctx.fillStyle = rgba(withA(S.tpColor, a)); ctx.fillRect(L, Math.min(ye, yt), Wd, Math.abs(yt - ye)); ctx.fillStyle = rgba(withA(S.slColor, a)); ctx.fillRect(L, Math.min(ye, ys), Wd, Math.abs(ys - ye));
     ctx.strokeStyle = "rgba(149,152,161,.9)"; line(L, Math.round(ye) + 0.5, L + Wd, Math.round(ye) + 0.5);
+    const sm = simPos(d);
+    if (sm && sm.tE != null) {                                   // the traded part: entry -> exit, darker, plus the path line
+      const xE = Math.max(L, x(iOf(sm.tE))), xX = Math.min(L + Wd, Math.max(xE + 2, x(iOf(sm.tX)))), yx = y(sm.px), win = (sm.px - d.e) * d.side >= 0;
+      ctx.fillStyle = rgba(withA(win ? S.tpColor : S.slColor, Math.min(0.85, a * 2.6))); ctx.fillRect(xE, Math.min(ye, yx), xX - xE, Math.abs(yx - ye));
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(220,222,228,.95)"; ctx.beginPath(); ctx.moveTo(xE, ye); ctx.lineTo(xX, yx); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(xE, ye, 3, 0, 7); ctx.fill(); if (sm.res !== "open") { ctx.beginPath(); ctx.arc(xX, yx, 3, 0, 7); ctx.fill(); }
+    }
     ctx.font = `600 11.5px ${FONTF}`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
     const tag = (txt, yy, col) => { const w = ctx.measureText(txt).width + 14; ctx.fillStyle = rgba(col); rr(L + Wd / 2 - w / 2, yy - 10, w, 20, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(txt, L + Wd / 2, yy); };
     tag(`Target ${c.rew.toFixed(2)} (${Math.round(c.rew / D.tick)}) · $${Math.round(c.reward)}`, yt + (d.side > 0 ? -14 : 14), S.tpColor);
     tag(`Stop ${c.pts.toFixed(2)} (${Math.round(c.pts / D.tick)}) · $${Math.round(c.risk)}`, ys + (d.side > 0 ? 14 : -14), S.slColor);
-    tag(`${d.side > 0 ? "Long" : "Short"} ${c.n} ${S.exec} · R:R ${c.rr.toFixed(2)}`, ye, "#2a2d36ee");
+    const pl = sm && sm.tE != null ? (sm.px - d.e) * d.side : null, plTxt = pl == null ? "" : ` · ${SIMTXT[sm.res]} ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} (${usd(pl * c.n * (S.exec === "NQ" ? 20 : 2))}, ${c.pts ? (pl / c.pts).toFixed(2) : "0"}R)`;
+    tag(`${d.side > 0 ? "Long" : "Short"} ${c.n} ${S.exec} · R:R ${c.rr.toFixed(2)}${sm && sm.res === "wait" ? " · Not filled" : plTxt}`, ye, pl == null ? "#2a2d36ee" : withA(pl >= 0 ? S.tpColor : S.slColor, 0.93));
     ctx.textAlign = "left"; H(L, ye, true); H(L + Wd, ye); H(L, yt); H(L, ys);
   }
   ctx.setLineDash([]); ctx.lineWidth = 1; ctx.lineCap = "butt";
@@ -402,7 +431,7 @@ function panel() {
     <div class="g2"><button class="bt g" data-act="longc">LONG @ click</button><button class="bt p" data-act="shortc">SHORT @ click</button></div>
     <div class="g2"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button></div>
     <button class="bt of" data-act="clear">Remove positions</button>
-    <div class="res">${c ? `${d.side > 0 ? "LONG" : "SHORT"} · entry <b>${fmtP(d.e)}</b><br>Stop <b>${fmtP(d.sl)}</b> · ${c.pts.toFixed(2)} pts · ${Math.round(c.pts / D.tick)} ticks<br>Target <b>${fmtP(d.tp)}</b> · R:R ${c.rr.toFixed(2)}<br><b>${c.n} ${S.exec}</b> → risk $${Math.round(c.risk)} · reward $${Math.round(c.reward)}` : "No position. LONG / SHORT draws one at the last price; drag its lines on the chart."}</div>
+    <div class="res">${c ? `${d.side > 0 ? "LONG" : "SHORT"} · entry <b>${fmtP(d.e)}</b><br>Stop <b>${fmtP(d.sl)}</b> · ${c.pts.toFixed(2)} pts · ${Math.round(c.pts / D.tick)} ticks<br>Target <b>${fmtP(d.tp)}</b> · R:R ${c.rr.toFixed(2)}<br><b>${c.n} ${S.exec}</b> → risk $${Math.round(c.risk)} · reward $${Math.round(c.reward)}${simLine(d, c)}` : "No position. LONG / SHORT draws one at the last price; drag its lines on the chart."}</div>
     <div class="note">Display only - nothing is sent to a broker.</div>`;
   if (focus) { const f = tp.querySelector(`[data-k="${focus}"]`); if (f) { f.focus(); const v = f.value; f.value = ""; f.value = v; } }
 }
