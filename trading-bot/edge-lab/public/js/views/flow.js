@@ -145,34 +145,34 @@ export default async function flow(main) {
   }
 
   // ------------------------------------------------------------------ drawing
-  const PAD_R = 64, PAD_B = 22;
+  const PAD_R = 64, PAD_B = 22, GAP_R = 6;   // GAP_R = empty bars right of the newest one
   function view() {
-    const W = cv.clientWidth, H = cv.clientHeight, n = Math.max(5, Math.floor((W - PAD_R) / V.barW));
+    const W = cv.clientWidth, H = cv.clientHeight, n = Math.max(5, Math.floor((W - PAD_R) / V.barW) - (V.daily ? Math.ceil(170 / V.barW) : GAP_R));
     const K = D.keys, endIdx = V.follow || V.end == null ? K.length - 1 : Math.min(K.length - 1, V.end);
-    const i0 = Math.max(0, endIdx - n + 1), vis = K.slice(i0, endIdx + 1);
+    const i0 = endIdx - n + 1, s0 = Math.max(0, i0), vis = K.slice(s0, endIdx + 1);   // newest bar at the right edge
     let lo = Infinity, hi = -Infinity; for (const k of vis) { const b = D.bars.get(k); lo = Math.min(lo, b.l); hi = Math.max(hi, b.h); }
     if (!V.autoY && V.yLo != null) { lo = V.yLo; hi = V.yHi; } else if (isFinite(lo)) { const pad = (hi - lo) * 0.08 + D.tick * 4; lo -= pad; hi += pad; }
     if (!isFinite(lo)) { lo = 0; hi = 1; }
     const x = (i) => (i - i0) * V.barW + V.barW / 2, y = (p) => PAD_B / 2 + (H - PAD_B * 1.5) * (1 - (p - lo) / (hi - lo));
     const py = (yy) => lo + (1 - (yy - PAD_B / 2) / (H - PAD_B * 1.5)) * (hi - lo);
-    return { W, H, i0, endIdx, vis, lo, hi, x, y, py, n };
+    return { W, H, i0, s0, endIdx, vis, lo, hi, x, y, py, n };
   }
   function draw() {
     const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
     if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = S.bg; ctx.fillRect(0, 0, W, H);
-    const G = view(); const { x, y, lo, hi, i0, vis } = G;
+    const G = view(); const { x, y, lo, hi, s0, vis } = G;
     ctx.font = "11px ui-monospace, Menlo, monospace"; ctx.textBaseline = "middle";
     // grid + price axis
     const step = (() => { const raw = (hi - lo) / 10, m = Math.pow(10, Math.floor(Math.log10(raw || 1))); return [1, 2, 2.5, 5, 10].map((k) => k * m).find((s) => s >= raw) || raw; })();
     ctx.strokeStyle = S.grid; ctx.fillStyle = "#6b6b73"; ctx.lineWidth = 1;
     for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) { const yy = Math.round(y(p)) + 0.5; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - PAD_R, yy); ctx.stroke(); ctx.fillText(p.toFixed(2), W - PAD_R + 6, yy); }
     // time axis
-    let lastLbl = -1e9; vis.forEach((k, j) => { const xx = x(i0 + j); if (nyMin(k) % 30 === 0 && xx - lastLbl > 60) { ctx.fillStyle = "#6b6b73"; ctx.fillText(hhmm(k), xx - 14, H - 8); lastLbl = xx; ctx.strokeStyle = S.grid; ctx.beginPath(); ctx.moveTo(xx + 0.5, 0); ctx.lineTo(xx + 0.5, H - PAD_B); ctx.stroke(); } });
+    let lastLbl = -1e9; vis.forEach((k, j) => { const xx = x(s0 + j); if (nyMin(k) % 30 === 0 && xx - lastLbl > 60) { ctx.fillStyle = "#6b6b73"; ctx.fillText(hhmm(k), xx - 14, H - 8); lastLbl = xx; ctx.strokeStyle = S.grid; ctx.beginPath(); ctx.moveTo(xx + 0.5, 0); ctx.lineTo(xx + 0.5, H - PAD_B); ctx.stroke(); } });
     // candles
     const bw = Math.max(1, V.barW * 0.7);
     vis.forEach((k, j) => {
-      const b = D.bars.get(k); if (b.o == null) return; const xx = x(i0 + j), up = b.c >= b.o; ctx.strokeStyle = ctx.fillStyle = up ? S.upColor : S.dnColor;
+      const b = D.bars.get(k); if (b.o == null) return; const xx = x(s0 + j), up = b.c >= b.o; ctx.strokeStyle = ctx.fillStyle = up ? S.upColor : S.dnColor;
       ctx.beginPath(); ctx.moveTo(xx + 0.5, y(b.h)); ctx.lineTo(xx + 0.5, y(b.l)); ctx.stroke();
       const t = y(Math.max(b.o, b.c)), bb = y(Math.min(b.o, b.c)); ctx.fillRect(xx - bw / 2, t, bw, Math.max(1, bb - t));
     });
@@ -187,7 +187,7 @@ export default async function flow(main) {
     for (const g of inView) {
       const f = Math.max(0, Math.min(1, (g.s - S.filterMin) / (S.stdDev * sd))), r = (S.minSize + (S.maxSize - S.minSize) * f) * scale;
       const j = vIdx.get(Math.floor(g.ts / 60000) * 60000); if (j == null) continue;
-      const xx = x(i0 + j) - V.barW / 2 + ((g.ts % 60000) / 60000) * V.barW, yy = y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
+      const xx = x(s0 + j) - V.barW / 2 + ((g.ts % 60000) / 60000) * V.barW, yy = y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
       ctx.globalAlpha = (S.minOp + (S.maxOp - S.minOp) * f) / 100; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
       ctx.globalAlpha = Math.min(1, 0.4 + f); ctx.strokeStyle = col; ctx.stroke(); ctx.globalAlpha = 1;
       if (S.showText && r >= 9) { ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(String(Math.round(g.s)), xx, yy); ctx.textAlign = "start"; }
