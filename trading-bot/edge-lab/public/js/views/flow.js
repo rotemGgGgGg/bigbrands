@@ -62,7 +62,7 @@ export default async function flow(main) {
   }
   function print(ts, p, s, a) {                                    // one exchange print
     if (!(p > 0) || !(s > 0)) return;
-    if (D.last != null && Math.abs(p / D.last - 1) > 0.01) { D.odd = (D.odd || 0) + 1; if (D.odd < 50) return; }   // stray print (> 1 % away): skip, unless the market really moved
+    if (D.last != null && Math.abs(p / D.last - 1) > 0.0025) { D.odd = (D.odd || 0) + 1; if (D.odd < 50) return; }   // stray print (> 0.25 % away): skip, unless the market really moved
     D.odd = 0;
     const b = bar(ts); if (b.o == null) b.o = p; b.h = Math.max(b.h, p); b.l = Math.min(b.l, p); b.c = p; b.v += s; b.pv += p * s;
     const t = snap(p), L = b.lv.get(t) || [0, 0]; if (a < 0) L[0] += s; else if (a > 0) L[1] += s; else { L[0] += s / 2; L[1] += s / 2; } b.lv.set(t, L);
