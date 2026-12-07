@@ -336,3 +336,13 @@ losing years 7%, bad 5% maxDD -7.9%. N4 daily correlation with AVP v1 -0.03; bot
 maxDD -5.8% - but AVP is NOT proven (round 38), so only the noise band leg counts as evidence.
 Verdict: the noise band is the project's first robust edge (16 years, survives every pre-set test, thin in 2025-26).
 Next: Pine indicator for paper trading, both legs side by side.
+
+## Round 41 - noise_improve.py: 7 pre-set families + late-day leg (choose 2023-24, judge 2025-26, random-walk cost control)
+Base Sharpe at 1x: 2011-22 +0.90 | 2023-24 +1.72 | 2025-26 +1.03. Adopted by the rules: confirm (entry needs price beyond
+the band AND VWAP - which is the paper's own entry; our base had simplified it) 2011-22 +1.02, 2025-26 +1.04, real gain
++0.10 vs noise 95th +0.03; trail=band (stop on the band only) +0.03 vs +0.02 - cosmetic. Combined 2011-22 +1.00 |
+2023-24 +1.81 | 2025-26 +1.04: the judge years do not move; the gain is consistency over 2011-22.
+Rejected: wider band (1.25/1.5), long only, 1-2 entries a day, earlier last entry, either vol filter (each worse on
+2025-26 or over 2011-26), late 15:30 leg (negative in every period, Gao et al. does not hold on NQ futures here).
+Verdict: the rule is already near its best; switch to the paper's entry (band AND VWAP). Further gains must come from
+other markets (portfolio), not from more rules.
