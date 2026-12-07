@@ -362,3 +362,13 @@ Base Sharpe 2011-26 1.19 (2011-22 1.05 | 2023-24 1.78 | 2025-26 1.39). C1 walk-f
 the past only): 1.29 - the fixed rule is not an overfit. C2 costs x2: 0.88 (x3: 0.58; old years hurt most - cheaper NQ in
 points then). C3 every entry/exit 1 minute late: 0.99. C4 bootstrap 5th pct 0.83; without 2018: 1.10. ALL PASS ->
 paper trade The Algo v2. lab/algo2.json (R units, 1R = 0.63% of the account a day) feeds the Lovable page.
+
+## Round 44 - algo3.py: noise band vs the live Algo (RDM + Gotobi), 2012-26, 10% vol books
+Correlations: NB/RDM 0.42, Gotobi ~0 with both. Sharpe 2012-22 | 2023-24 | 2025-26 | 2012-24 | 2012-26:
+OLD RDM+Gotobi 1.61 | 0.83 | 2.09 | 1.49 | 1.58;  V2 NB+RDM 1.09 | 1.78 | 1.41 | 1.20 | 1.23;
+V3 NB+RDM+Gotobi 1.80 | 1.67 | 1.90 | 1.78 | 1.80.
+Pre-set gate (beat OLD on 2012-24 AND 2025-26): 2012-24 yes (1.78 vs 1.49), 2025-26 no (1.90 vs 2.09) -> NB does NOT join.
+The gate is kept as written (not changed after seeing results). OLD passes all checks: walk-forward 1.54, costs x2 1.42,
+1 min late 1.57, bootstrap 5th pct 1.14, without 2016 1.48. lab/algo3.json = OLD book for the page.
+V3 stays a paper candidate: re-judged on new data only (pre-set: after 6 months of paper, V3 joins if its live Sharpe
+beats OLD's over the same days).
