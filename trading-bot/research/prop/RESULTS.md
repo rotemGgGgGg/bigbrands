@@ -323,3 +323,16 @@ B video (MA + 8-bar breakout + ER > 0.4 + band, stop 2 ACR, trail 3.5 ACR): all 
 (2011-22 t ~4-5). Chosen on 2023-24 SMA 50 / ER 10 / ACR 14: 2025-26 +0.108 R (t 1.4), beats 90% of random-side runs ->
 FAIL by the pre-set gate (t >= 2, >= 95%). Band alone (no MA/breakout/ER) +0.101 R 2025-26: the video's filters add ~0.
 Reading: the gate failed on power (2 years), but this is the first edge in the project positive across 16 years.
+
+## Round 40 - noise_engine.py: noise band (paper rule) on NQ - robustness PASS, sizing, Monte Carlo, with AVP
+N1 (pre-set) PASS: every variant (lookback 11/17, checks 15/60 min, cost 1/2 pts, first check 09:45/10:15) keeps 2023-26
+> 0 and >= half of base (+0.0416 %/day, t 2.6); weakest first 09:45 +0.0246 % (t 1.2). Random side +0.0211 %/day (NQ drift
++ time in market), 95th pct +0.0346 % -> base beats exactly 95%: the DIRECTION is worth ~+0.02 %/day, half of the total.
+2025-26 alone is t 1.1-1.7 in every variant (weaker than 2023-24). Cost 2 pts kills 2011-22 (stops were cheaper in pts then).
+N2 sizing 1% target, cap 2 (pre-chosen): 2011-22 +6.2 %/yr Sharpe 0.84 maxDD -11%; 2023-26 +9.9 % Sharpe 1.38 maxDD -7.4%;
+12 of 16 years up, worst -3.4% (2016); 2018 +25% is the outlier. Median leverage 0.92 = ~1.2 MNQ per $50k.
+2% target, cap 2: 2023-26 +18 %/yr, maxDD -9.8%. N3 block Monte Carlo (1%/2): median year +9.7%, bad 5% year -1.1%,
+losing years 7%, bad 5% maxDD -7.9%. N4 daily correlation with AVP v1 -0.03; both together 2023-26 +27.7 %/yr Sharpe 2.47
+maxDD -5.8% - but AVP is NOT proven (round 38), so only the noise band leg counts as evidence.
+Verdict: the noise band is the project's first robust edge (16 years, survives every pre-set test, thin in 2025-26).
+Next: Pine indicator for paper trading, both legs side by side.
