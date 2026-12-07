@@ -18,14 +18,13 @@ import learn from "./views/learn.js";
 import theories from "./views/theories.js";
 import algo from "./views/algo.js";
 import avp from "./views/avp.js";
-import flow from "./views/flow.js";
 import home from "./views/home.js";
 import prop from "./views/prop.js";
 // Creative Lab is local only and loaded on demand, so the static (published) build can leave it out entirely.
 const creative = (...a) => import("./views/creative.js").then((m) => m.default(...a));
 
 const LOCAL = document.documentElement.dataset.static !== "1";          // Theory Board is local only for now
-const VIEWS = { welcome, research, home, algo, avp, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn, prop, ...(LOCAL ? { theories, creative, flow } : {}) };
+const VIEWS = { welcome, research, home, algo, avp, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn, prop, ...(LOCAL ? { theories, creative, flow: () => { location.href = "/flow/index.html"; } } : {}) };
 const NAV = [
   ["algo", "The Algo", "gauge"], ["avp", "AVP Pierce", "pin"], ...(LOCAL ? [["flow", "Flow", "compare"]] : []), ["prop", "Prop Hunt", "shield"], ["overview", "Overview", "overview"], ["strategies", "Strategies", "strategies"], ["experiments", "Experiments", "flask"],
   ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"], ["learn", "Learn", "book"],
