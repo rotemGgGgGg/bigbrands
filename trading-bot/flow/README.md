@@ -1,0 +1,32 @@
+# Flow - your own order-flow chart (Deepcharts-style) on the Lucid data feed
+
+```
+Lucid (Tradovate login) -> NinjaTrader 8 (in the background) -> FlowBridge indicator -> ws://127.0.0.1:8765
+-> Edge Lab "Flow" page (http://localhost:3007/#flow)
+```
+Display only - no orders. Lucid confirmed (Dec 2026) that a local display app fed by NinjaTrader is allowed.
+
+## One-time setup
+1. NinjaTrader 8 -> Connections -> add Tradovate with the login from the Lucid dashboard -> connect.
+2. New -> NinjaScript Editor -> Indicators (right-click) -> New Indicator -> name `FlowBridge` -> replace all text
+   with `FlowBridge.cs` from this folder -> press F5 (compile). No errors at the bottom = done.
+3. Open an NQ chart, 1 Minute. Data Series settings -> **Tick Replay: ON** (needed for the bubbles / profile of past
+   days) -> Days to load **2** (as in the video).
+4. Chart -> Indicators -> FlowBridge -> OK. The NinjaScript Output window prints `FlowBridge: listening on ws://127.0.0.1:8765`.
+
+## Every day
+Start NinjaTrader (the chart with FlowBridge), then Edge Lab, then open **Flow** in the menu -> it connects by itself.
+`Demo` = random data to try the page without NinjaTrader.
+
+## The page (defaults = the video's Deepcharts settings)
+| Tool | Setting |
+|---|---|
+| Big Trades | aggregate trades (same time + side), filter min 30, max none, std dev 2.5, size 5-10, opacity 10-40 %, circle, text on, green ask / red bid |
+| Volume Profile | button `Profile`, drag across bars. Delta + total volume, tick grouping 1, value area 68 %, POC magenta, outside VA yellow, VA lines teal, valleys (LVN) sensitivity 40 excluding high/low, VWAP yellow dashed |
+| Daily VP | today's RTH profile on the right |
+| Risk | risk $ (default 300), execute on MNQ or NQ, `Set entry` / `Set stop` then click the chart -> contracts, 1R/2R/3R |
+| DOM | 10 levels each side (live only) |
+Mouse: wheel = zoom, drag = scroll back, drag the price axis = stretch, double-click = back to live. `Settings` changes
+everything (saved in the browser); `Video defaults` restores them.
+
+Not built (yet): the liquidity heatmap (Deep DOM / Bookmap), footprint, CVD.

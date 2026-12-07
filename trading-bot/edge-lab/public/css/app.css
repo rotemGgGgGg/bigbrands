@@ -845,3 +845,32 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(239, 75, 75, .
 .avp-ctl b { color: var(--fg); font-weight: 600; margin-left: 6px; }
 .avp-ctl input[type=range] { width: 260px; max-width: 100%; accent-color: #e74747; }
 .avp-ctl input[type=number], .avp-ctl select { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); border-radius: 8px; color: var(--fg); padding: 8px 10px; font: inherit; font-size: 15px; }
+
+/* ---------------------------------------------------------------- Flow (order-flow chart) */
+.fl { display: flex; flex-direction: column; height: 100vh; min-height: 0; }
+.fl-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; }
+.fl-sp { flex: 1; }
+.fl-muted { color: var(--muted); font-size: 12px; }
+.fl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.fl-dot.on { background: #1fd65f; box-shadow: 0 0 0 3px rgba(31, 214, 95, .15); } .fl-dot.demo { background: var(--warm); } .fl-dot.busy { background: var(--warm); animation: pulse 1.2s infinite; } .fl-dot.off { background: var(--accent); }
+.fl-btn { background: #121214; border: 1px solid var(--border); color: var(--fg); border-radius: 7px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+.fl-btn:hover { border-color: var(--border-strong); } .fl-btn.on { border-color: var(--accent); color: #fff; background: var(--accent-soft); }
+.fl-body { flex: 1; display: flex; min-height: 0; }
+#fl-cv { flex: 1; min-width: 0; height: 100%; display: block; cursor: default; }
+.fl-side { width: 220px; border-left: 1px solid var(--border-soft); padding: 10px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.fl-card { background: var(--card); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.fl-card label { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--fg-2); }
+.fl-card input, .fl-card select, .fl-f input { background: #0c0c0e; border: 1px solid var(--border); color: var(--fg); border-radius: 6px; padding: 3px 6px; width: 90px; font: 12px var(--mono); }
+.fl-h { font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.fl-row { display: flex; gap: 6px; align-items: center; }
+.fl-out { color: var(--fg-2); line-height: 1.6; font-family: var(--mono); font-size: 11.5px; } .fl-out b { color: var(--fg); }
+.fl-dom { display: flex; flex-direction: column; gap: 1px; font: 11px var(--mono); }
+.fl-dr { position: relative; display: flex; justify-content: space-between; padding: 1px 4px; } .fl-dr i { position: absolute; right: 0; top: 0; bottom: 0; opacity: .25; } .fl-dr span, .fl-dr b { position: relative; }
+.fl-dsp { height: 1px; background: var(--border); margin: 3px 0; }
+.fl-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); display: grid; place-items: center; z-index: 50; }
+.fl-modal[hidden] { display: none; }
+.fl-dlg { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; width: min(420px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.fl-grp { margin-top: 8px; font-weight: 600; font-size: 12px; } .fl-f { display: flex; justify-content: space-between; align-items: center; color: var(--fg-2); font-size: 12px; }
+.fl-f input[type=color] { width: 48px; padding: 0; height: 22px; } .fl-f input[type=checkbox] { width: auto; }
+@media (max-width: 760px) { .fl-side { display: none; } }
+.fl-mode .dock { display: none; }
