@@ -83,11 +83,20 @@ const SECURITY_HEADERS = {
 };
 const isHttps = (req) => req.headers["x-forwarded-proto"] === "https" || !!req.socket.encrypted;
 
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
+const PUB_DATA = new Set(["avp.json", "grind.json", "journal.json"]);
 function serveStatic(req, res, pathname) {
   const pub = path.join(ROOT, "public");
+  // data/*.json: the research lab's fresh build first (research/lab), then the copies kept in public/data. Hand-written
+  // page data (avp, grind, journal) always comes from public/data, the same files the published page uses.
+  const dm = /^\/data\/([\w.-]+\.json)$/.exec(pathname);
+  if (dm && !PUB_DATA.has(dm[1])) { const lf = path.join(LAB, dm[1]); if (fs.existsSync(lf)) { res.writeHead(200, { "content-type": MIME[".json"], "cache-control": "no-cache" }); return fs.createReadStream(lf).pipe(res); } }
+  // js/engine/*.mjs: the server's maths (server/lib), shared with the browser - the static build copies them there.
+  const em = /^\/js\/engine\/(\w+\.mjs)$/.exec(pathname);
+  if (em && fs.existsSync(path.join(ROOT, "server", "lib", em[1]))) { res.writeHead(200, { "content-type": MIME[".js"], "cache-control": "no-cache" }); return fs.createReadStream(path.join(ROOT, "server", "lib", em[1])).pipe(res); }
   let f = path.normalize(path.join(pub, decodeURIComponent(pathname)));
   if (!f.startsWith(pub)) return fail(res, 403, "Forbidden");
+  if (dm && !fs.existsSync(f)) return fail(res, 404, "Not found");
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(pub, "index.html");
   res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "cache-control": "no-cache" });
   fs.createReadStream(f).pipe(res);
@@ -292,11 +301,6 @@ route("GET", "/api/algo", (req, res) => {
 // AVP Pierce: research/lab/avp.json from research/prop/avp_engine2.py ({} until the first run).
 route("GET", "/api/avp", (req, res) => {
   try { send(res, 200, JSON.parse(fs.readFileSync(path.join(LAB, "avp.json"), "utf8"))); } catch { send(res, 200, {}); }
-});
-// Creative Lab (local only): results of research/creative/crazy_lab.py ({} until the first run).
-route("GET", "/api/creative", (req, res) => {
-  const f = process.env.CREATIVE_RESULTS || path.join(RESEARCH, "creative", "crazy_results.json");
-  try { send(res, 200, JSON.parse(fs.readFileSync(f, "utf8"))); } catch { send(res, 200, {}); }
 });
 
 route("POST", "/api/montecarlo", async (req, res) => {

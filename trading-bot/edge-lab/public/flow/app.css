@@ -121,3 +121,56 @@ button { font: inherit; color: inherit; }
 .brand em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #000; background: var(--acc); border-radius: 4px; padding: 2px 5px; }
 .seg { display: inline-flex; gap: 1px; padding: 2px; border-radius: 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--edge); }
 .seg .tb { height: 26px; padding: 0 8px; font-size: 12.5px; } .seg .tb.on { background: var(--acc-soft); color: var(--acc); font-weight: 600; }
+
+/* ---------------------------------------------------------------- glow redesign: orbs behind everything, glass that catches them */
+.orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: var(--orb-op, .55); }
+.orbs i { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+.orbs .o1 { width: 46vw; height: 46vw; left: -12vw; top: -18vw; background: radial-gradient(circle at 40% 40%, var(--o1), transparent 68%); animation: orb1 34s ease-in-out infinite alternate; }
+.orbs .o2 { width: 40vw; height: 40vw; right: -10vw; bottom: -16vw; background: radial-gradient(circle, var(--o2), transparent 68%); animation: orb2 41s ease-in-out infinite alternate; }
+.orbs .o3 { width: 26vw; height: 26vw; left: 46%; top: 30%; background: radial-gradient(circle, var(--o3), transparent 70%); opacity: .55; animation: orb3 52s ease-in-out infinite alternate; }
+.orbs .o4 { width: 22vw; height: 22vw; right: 18%; top: -10vw; background: radial-gradient(circle, var(--o1), transparent 70%); opacity: .5; animation: orb2 47s ease-in-out infinite alternate-reverse; }
+@keyframes orb1 { to { transform: translate(14vw, 10vh) scale(1.12); } }
+@keyframes orb2 { to { transform: translate(-12vw, -8vh) scale(.9); } }
+@keyframes orb3 { to { transform: translate(-18vw, 14vh) scale(1.25); } }
+body.still .orbs i { animation: none; }
+#cv { z-index: 1; }
+
+/* glass: a lit top edge and a soft accent rim */
+.glass { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.top { border-bottom: 0; background: linear-gradient(180deg, var(--glass-2), var(--glass)); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--acc-glow) 30%, rgba(255, 255, 255, .12) 50%, var(--acc-glow) 70%, transparent); }
+.left { border-right: 0; } .left::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: linear-gradient(180deg, var(--acc-glow), rgba(255, 255, 255, .06) 40%, transparent); }
+.bottom { border-top: 1px solid var(--edge); }
+.brand img { box-shadow: 0 0 14px var(--acc-glow); }
+.brand em { color: #fff; background: linear-gradient(135deg, var(--acc), var(--purple-hi)); box-shadow: 0 0 12px var(--acc-glow); }
+.tool.on { box-shadow: 0 0 0 1px var(--acc-glow), 0 0 16px -2px var(--acc-glow); }
+.seg .tb.on { box-shadow: inset 0 0 0 1px var(--acc-glow), 0 0 14px -4px var(--acc-glow); }
+.dot.on { box-shadow: 0 0 0 3px var(--acc-soft), 0 0 10px var(--acc); }
+
+/* trading panel: a SaaS card - rounded, rim light, its own orb */
+.tp { border-radius: 16px; border: 1px solid var(--edge-2); padding: 10px; gap: 7px; overflow: hidden auto; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px -20px rgba(0, 0, 0, .8), 0 0 40px -18px var(--acc-glow); }
+.tp::before { content: ""; position: absolute; width: 180px; height: 180px; right: -70px; top: -70px; border-radius: 50%; background: radial-gradient(circle, var(--acc-glow), transparent 70%); filter: blur(20px); pointer-events: none; }
+.tp > * { position: relative; }
+.f { border-radius: 9px; background: rgba(255, 255, 255, .035); }
+.f:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.bt { height: 34px; border-radius: 9px; transition: box-shadow .15s, transform .1s; }
+.bt:active { transform: translateY(1px); }
+.bt.g { background: linear-gradient(180deg, var(--green-hi), var(--green)); box-shadow: 0 6px 20px -8px var(--green-hi), inset 0 1px 0 rgba(255, 255, 255, .2); }
+.bt.g:hover { box-shadow: 0 8px 26px -6px var(--green-hi), inset 0 1px 0 rgba(255, 255, 255, .25); background: linear-gradient(180deg, var(--green-hi), var(--green-hi)); }
+.bt.p { background: linear-gradient(180deg, var(--purple-hi), var(--purple)); box-shadow: 0 6px 20px -8px var(--purple-hi), inset 0 1px 0 rgba(255, 255, 255, .2); }
+.bt.p:hover { box-shadow: 0 8px 26px -6px var(--purple-hi), inset 0 1px 0 rgba(255, 255, 255, .25); background: linear-gradient(180deg, var(--purple-hi), var(--purple-hi)); }
+.bt.o { border-radius: 9px; } .bt.of { background: linear-gradient(180deg, #ff8a1f, #e8740c); box-shadow: 0 6px 20px -10px #ff8a1f; }
+.res { padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .03); border: 1px solid var(--edge); }
+
+/* menus, dialogs, popovers: rounder, rim light, accent glow */
+.menu, .cpop { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 20px 50px rgba(0, 0, 0, .6), 0 0 30px -12px var(--acc-glow); }
+.ov { background: rgba(0, 0, 0, .35); backdrop-filter: blur(3px); }
+.dlg { border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 0, 0, .7), 0 0 60px -20px var(--acc-glow); position: relative; overflow: hidden; }
+.dlg::before { content: ""; position: absolute; width: 320px; height: 320px; left: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, var(--acc-glow), transparent 70%); filter: blur(30px); pointer-events: none; opacity: .6; }
+.dlg > * { position: relative; }
+.tab.on { box-shadow: inset 2px 0 0 var(--acc); }
+.btn.w { background: linear-gradient(180deg, #fff, #e6e6ee); box-shadow: 0 6px 20px -8px rgba(255, 255, 255, .5); }
+.dtb { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 12px 34px rgba(0, 0, 0, .5), 0 0 24px -10px var(--acc-glow); }
+.note-row span { color: var(--text-3); font-size: 12px; line-height: 1.5; }
+.chip.on .r { box-shadow: 0 0 8px var(--acc); }
+.on > .sw { box-shadow: 0 0 10px var(--acc-glow); }

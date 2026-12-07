@@ -24,7 +24,7 @@ export default async function historyView(main) {
     let day = "", out = "";
     for (const e of rows.slice(0, 400)) {
       const d = fmt.date(e.at); if (d !== day) { day = d; out += `<div class="tl-day">${d}</div>`; }
-      const href = e.experimentId ? `#experiments/${e.experimentId}` : e.conversationId ? `#research/${e.conversationId}` : null;
+      const href = e.conversationId ? `#research/${e.conversationId}` : null;
       const tag = href ? "a" : "div";
       out += `<${tag} class="tl-item" ${href ? `href="${href}"` : ""}><span class="li-icon">${icon(IC[e.type] || "history", 13)}</span><div class="li-main"><div class="li-title">${esc(e.title)}</div><div class="li-sub">${esc(e.type)}${e.type === "commit" ? ` · ${esc(e.id)}` : ""}${e.costUsd != null ? ` · $${(+e.costUsd).toFixed(3)}` : ""}${e.error ? ` · ${esc(e.error)}` : ""}</div></div><span class="li-right muted">${fmt.time(e.at)}</span></${tag}>`;
     }

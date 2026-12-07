@@ -17,15 +17,15 @@ const PROMPTS = [
 export default async function welcome(main, _params, { refreshHealth }) {
   const name = state.health?.settings?.userName || "Rotem";
   main.innerHTML = `
-    <div class="welcome-screen">
-      <div class="welcome-top"><span class="brand-mark" style="width:26px;height:26px;border-radius:8px;border:1px solid var(--border);display:grid;place-items:center">${logo(14)}</span>
-        <span style="font-weight:500">Edge Lab</span>
-        <div class="right"><a class="btn ghost sm" href="#home">Open workspace ${icon("arrowRight", 13)}</a></div></div>
-      <div class="greeting"><h1>Hello, <em>Mr. ${esc(name)}.</em></h1><p>Your research environment is ready.</p></div>
-      <div id="bar-host" style="width:min(720px,100%)"></div>
-      <div id="offline" style="width:min(720px,100%);margin-top:12px"></div>
+    <div class="welcome-screen liquid-welcome">
+      <div class="welcome-top"><div class="right"><a class="btn primary sm" href="#home">Open workspace ${icon("arrowRight", 13)}</a></div></div>
+      <div class="greeting">
+        <div class="welcome-logo"><a href="#home" aria-label="Open workspace" title="Open workspace">${logo(64)}</a></div>
+        <h1>Hello, <em>Mr. ${esc(name)}.</em></h1>
+        <p>Your research environment is ready.</p>
+      </div>
+      <div id="bar-host" class="welcome-bar-host"></div>
       <div class="chips">${PROMPTS.map(([p, ic]) => `<button class="chip" type="button" data-p="${esc(p)}">${icon(ic, 13)}${esc(p)}</button>`).join("")}</div>
-      <div class="welcome-foot">Runs locally · Claude Code works inside your research folder · <span class="kbd">⌘K</span> focus</div>
     </div>`;
   const screen = $(".welcome-screen", main);
   const bar = chatbar({ onSubmit: (t, a) => go(t, a), autofocus: true });
@@ -33,15 +33,9 @@ export default async function welcome(main, _params, { refreshHealth }) {
   $("#bar-host", main).append(bar.el);
   main.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => go(c.dataset.p)));
 
-  const paintOffline = () => {
-    const a = state.health?.agent;
-    $("#offline", main).innerHTML = a && !a.available ? `<div class="err-box"><b>The research agent is offline.</b> ${esc(a.error || "")} You can still browse the workspace. <a href="#settings">Open Settings</a></div>` : "";
-  };
-  paintOffline(); state.on(paintOffline);
-
   async function go(text, attachment) {
     if (!state.health) await refreshHealth();
-    if (!state.health?.agent?.available) { paintOffline(); toast("The research agent is offline.", "err"); bar.set(text); return; }
+    if (!state.health?.agent?.available) { toast("The research agent is offline. Open Settings in the workspace to connect your computer.", "err"); bar.set(text); return; }
     bar.setBusy(true); bar.clear();
     try {
       const r = await sendMessage(text, { attachment });
@@ -49,5 +43,5 @@ export default async function welcome(main, _params, { refreshHealth }) {
       setTimeout(() => { location.hash = `#research/${r.conversationId}`; }, 380);
     } catch (e) { bar.setBusy(false); bar.set(text); toast(e.message, "err"); }
   }
-  return () => state.listeners.delete(paintOffline);
+  return () => state.chatbars.delete(bar);
 }

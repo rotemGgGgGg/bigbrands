@@ -10,25 +10,28 @@ import overview from "./views/overview.js";
 import strategies from "./views/strategies.js";
 import montecarlo from "./views/montecarlo.js";
 import portfolio from "./views/portfolio.js";
-import experiments from "./views/experiments.js";
 import history from "./views/history.js";
 import graveyard from "./views/graveyard.js";
 import settings from "./views/settings.js";
 import learn from "./views/learn.js";
 import theories from "./views/theories.js";
 import algo from "./views/algo.js";
-import avp from "./views/avp.js";
 import home from "./views/home.js";
+import grind from "./views/grind.js";
+import journal from "./views/journal.js";
 import prop from "./views/prop.js";
-// Creative Lab is local only and loaded on demand, so the static (published) build can leave it out entirely.
-const creative = (...a) => import("./views/creative.js").then((m) => m.default(...a));
+import avp from "./views/avp.js";
+import { applyTheme } from "./theme.js";
+applyTheme();
 
-const LOCAL = document.documentElement.dataset.static !== "1";          // Theory Board is local only for now
-const VIEWS = { welcome, research, home, algo, avp, overview, strategies, montecarlo, portfolio, experiments, history, graveyard, settings, learn, prop, ...(LOCAL ? { theories, creative, flow: () => { location.href = "/flow/index.html"; } } : {}) };
+// Flow (the order-flow chart) is its own full-screen app in flow/; it reads NinjaTrader on this PC (ws://127.0.0.1:8765).
+const flow = () => { location.href = "flow/index.html"; };
+const VIEWS = { welcome, research, home, algo, prop, avp, overview, strategies, montecarlo, portfolio, history, graveyard, settings, learn, theories, grind, journal, flow };
 const NAV = [
-  ["algo", "The Algo", "gauge"], ["avp", "AVP Pierce", "pin"], ...(LOCAL ? [["flow", "Flow", "compare"]] : []), ["prop", "Prop Hunt", "shield"], ["overview", "Overview", "overview"], ["strategies", "Strategies", "strategies"], ["experiments", "Experiments", "flask"],
-  ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"], ["learn", "Learn", "book"],
-  ...(LOCAL ? [["theories", "Theory Board", "flask"], ["creative", "Creative Lab", "sparkle"]] : []),
+  ["overview", "Overview", "overview"], ["algo", "The Algo", "gauge"], ["prop", "Prop Hunt", "shield"], ["strategies", "Strategies", "strategies"],
+  ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"], ["journal", "Journal", "edit"], ["grind", "Grind", "history"],
+  ["learn", "Learn", "book"], ["theories", "Theory Board", "flask"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"],
+  ["avp", "AVP Pierce", "pin"],
 ];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
@@ -39,10 +42,10 @@ function shell() {
   $("#app").innerHTML = `
     <div class="app ${collapsed ? "collapsed" : ""}">
       <aside class="sidebar" aria-label="Main navigation">
-        <div class="brand"><span class="brand-mark">${logo(14)}</span><span class="brand-name">Edge Lab</span>
+        <div class="brand"><a class="brand-mark" href="#welcome" aria-label="Back to welcome" title="Back to welcome">${logo(14)}</a><a class="brand-name" href="#welcome">Edge Lab</a>
           <button class="icon-btn" id="collapse" title="Collapse sidebar ([)" aria-label="Collapse sidebar">${icon("sidebar", 16)}</button></div>
         <nav class="nav">
-          <div id="nav-main"></div>
+          <a class="nav-item flow-btn" href="flow/index.html" title="Flow: the order-flow chart (NinjaTrader on this PC)"><span class="flow-orb" aria-hidden="true"></span>${icon("compare", 16)}<span class="nav-label">Flow</span><span class="nav-label flow-tag">LIVE</span></a>
           <a class="nav-item new" href="#research/new">${icon("plus", 15)}<span class="nav-label">New Research</span><span class="kbd nav-label">⌘K</span></a>
           ${NAV.map(([r, label, ic]) => `<a class="nav-item" data-route="${r}" href="#${r}">${icon(ic, 16)}<span class="nav-label">${label}</span></a>`).join("")}
           <div class="nav-section">Conversations</div>
@@ -101,9 +104,8 @@ async function loadConvNav() {
   try {
     const convs = await api.conversations();
     const cur = location.hash.startsWith("#research/") ? location.hash.split("/")[1] : null;
-    const main = convs.find((c) => c.main), rest = convs.filter((c) => !c.main).slice(0, 8);
-    const item = (c) => `<a class="nav-item ${c.id === cur ? "active" : ""} ${c.pinned ? "pinned" : ""}" href="#research/${c.id}" title="${esc(c.title)}">${icon(state.busyConvs.has(c.id) ? "cpu" : c.pinned ? "pin" : "chat", 15)}<span class="nav-label" style="overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</span></a>`;
-    $("#nav-main").innerHTML = main ? `<a class="nav-item main-chat ${main.id === cur ? "active" : ""}" href="#research/${main.id}" title="Main chat: the important things">${icon(state.busyConvs.has(main.id) ? "cpu" : "pin", 15)}<span class="nav-label">${esc(main.title)}</span><span class="nav-label main-tag">MAIN</span></a>` : "";
+    const main = convs.find((c) => c.main), rest = [...(main ? [main] : []), ...convs.filter((c) => !c.main).slice(0, 8)];
+    const item = (c) => `<a class="nav-item ${c.id === cur ? "active" : ""} ${c.pinned || c.main ? "pinned" : ""}" href="#research/${c.id}" title="${esc(c.title)}">${icon(state.busyConvs.has(c.id) ? "cpu" : c.pinned || c.main ? "pin" : "chat", 15)}<span class="nav-label" style="overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</span></a>`;
     $("#nav-convs").innerHTML = rest.map(item).join("")
       || `<div class="caption nav-label" style="padding:4px 10px">No conversations yet</div>`;
   } catch { /* server restarting */ }
@@ -149,7 +151,7 @@ state.on(paintAgent);
 state.on(() => loadConvNav());
 function loginScreen() {
   document.body.classList.add("welcome"); document.body.classList.remove("booting");
-  $("#app").innerHTML = `<div class="welcome-screen"><div class="greeting"><h1>Edge <em>Lab</em></h1><p>This workspace is protected. Sign in to continue.</p></div>
+  $("#app").innerHTML = `<div class="welcome-screen"><div class="greeting"><div class="welcome-logo">${logo(80)}</div><h1>Edge <em>Lab</em></h1><p>This workspace is protected. Sign in to continue.</p></div>
     <form class="chatbar" id="login" style="width:min(420px,100%);opacity:1;animation:none">
       <label class="sr-only" for="pw">Password</label>
       <input id="pw" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;border:0;outline:0;background:transparent;padding:18px;font-size:15px">

@@ -9,6 +9,6 @@ export default async function learn(main, [start]) {
   const rows = await api.strategies();
   main.innerHTML = `<div class="page wide"><div class="page-head fade-in"><div><h1>Learn</h1><p>The math behind every number in Edge Lab, with examples from your own strategies.</p></div></div><div id="learn-root" class="fade-in d1"></div></div>`;
   const ctl = mountLearn(main.querySelector("#learn-root"), normalise(rows), { start });
-  state.context = "Learn section: quant trading lessons (expectancy, Kelly, t-stat, multiple testing, placebo, out-of-sample, Monte Carlo, streaks, Sharpe).";
+  state.context = "Learn section: quant trading lessons (expectancy, Kelly, t-stat, multiple testing, placebo, out-of-sample, AVP Pierce, Monte Carlo, streaks, Sharpe).";
   return () => ctl;
 }

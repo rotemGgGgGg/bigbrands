@@ -12,7 +12,7 @@ export default async function overview(main) {
   main.innerHTML = `
   <div class="page">
     <div class="page-head fade-in"><div><h1>Overview</h1><p>Research data updated ${esc(o.updated || "—")}</p></div>
-      <div class="actions"><a class="btn sm" href="#strategies">${icon("strategies", 14)} Strategies</a><a class="btn sm primary" href="#experiments/new">${icon("plus", 14)} New experiment</a></div></div>
+      <div class="actions"><a class="btn sm" href="#strategies">${icon("strategies", 14)} Strategies</a><a class="btn sm primary" href="#algo">${icon("gauge", 14)} The Algo</a></div></div>
 
     <div class="kpis fade-in d1" style="--n:5">
       ${kpi("Strategies tested", o.counts.total, "registry entries")}
@@ -38,16 +38,9 @@ export default async function overview(main) {
       </div>
     </div>
 
-    <div class="grid g-21" style="margin-top:16px">
-      <div class="card fade-in d3">
-        <div class="card-head"><span class="card-title">Live strategies</span><span class="card-sub">avg expectancy ${fmt.rr(o.liveExpectancy, 3)}</span></div>
-        <div class="card-body" style="padding-top:6px"><div class="list">${o.live.map(liveRow).join("")}</div></div>
-      </div>
-      <div class="card fade-in d4">
-        <div class="card-head"><span class="card-title">Recent experiments</span><div class="right"><a class="btn ghost sm" href="#experiments">All</a></div></div>
-        <div class="card-body" style="padding-top:6px">${o.recentExperiments.length ? `<div class="list">${o.recentExperiments.map((x) => `<a class="list-item" href="#experiments/${x.id}"><span class="li-icon">${icon("flask", 13)}</span><div class="li-main"><div class="li-title">${esc(x.name)}</div><div class="li-sub">${esc(x.baseName || "New strategy")} · ${fmt.ago(x.createdAt)}</div></div><span class="pill ${x.status}">${x.status}</span></a>`).join("")}</div>`
-          : emptyState(icon("flask"), "No experiments yet", "Duplicate a strategy, change one rule, and let the agent test it.", `<a class="btn sm" href="#experiments/new">${icon("plus", 13)} New experiment</a>`)}</div>
-      </div>
+    <div class="card fade-in d3" style="margin-top:16px">
+      <div class="card-head"><span class="card-title">Live strategies</span><span class="card-sub">avg expectancy ${fmt.rr(o.liveExpectancy, 3)}</span></div>
+      <div class="card-body" style="padding-top:6px"><div class="list">${o.live.map(liveRow).join("")}</div></div>
     </div>
 
     ${o.book ? `<div class="section-title fade-in d4">The book <span class="caption">${esc(o.book.name)} · ${esc(o.book.window)} · from the original research run</span></div>
@@ -74,6 +67,6 @@ function liveRow(s) {
 
 function activity(a) {
   const ic = { commit: "git", experiment: "flask", agent: "cpu", conversation: "chat", settings: "settings", data: "database" }[a.type] || "history";
-  const href = a.experimentId ? `#experiments/${a.experimentId}` : a.conversationId ? `#research/${a.conversationId}` : "#history";
+  const href = a.conversationId ? `#research/${a.conversationId}` : "#history";
   return `<a class="list-item" href="${href}"><span class="li-icon">${icon(ic, 13)}</span><div class="li-main"><div class="li-title">${esc(a.title)}</div><div class="li-sub">${a.type === "commit" ? `commit ${esc(a.id)} · ` : ""}${fmt.ago(a.at)}</div></div></a>`;
 }

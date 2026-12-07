@@ -4,7 +4,9 @@ import { api } from "../api.js";
 import { state } from "../state.js";
 
 const DEST = [
+  ["flow", "Flow", "compare", "the live order-flow chart"],
   ["algo", "The Algo", "gauge", "the book, live numbers"],
+  ["journal", "Journal", "edit", "your trading days"],
   ["strategies", "Strategies", "strategies", "every strategy and its card"],
   ["portfolio", "Portfolio", "layers", "mix the legs"],
   ["montecarlo", "Monte Carlo", "dice", "simulate the future"],
@@ -14,12 +16,12 @@ const DEST = [
 ];
 
 export default async function home(main) {
-  let s = null; try { const A = await api.algo(); s = A.book?.book?.all ? { sh: A.book.book.all.sharpe, yp: `${A.book.book.all.years_pos}/${A.book.book.all.years}`, c: A.book.corr } : null; } catch { /* numbers optional */ }
+  let s = null; try { const r = await fetch("data/algo3.json"), A = r.ok ? await r.json() : null, last = Object.entries(A?.periods || {}).pop(); s = A?.stats ? { sh: A.stats.sharpe, yp: `${A.stats.years_up}/${A.stats.years}`, pk: last?.[0], pv: last?.[1] } : null; } catch { s = null; }
   main.innerHTML = `
   <div class="hm">
     <div class="hm-mark">${logo(88)}</div>
     <h1>Where to?</h1>
-    ${s ? `<div class="hm-line mono"><span><b>${s.sh.toFixed(2)}</b> Sharpe</span><i></i><span><b>${s.yp}</b> years up</span><i></i><span><b>${s.c.toFixed(2)}</b> correlation</span></div>` : ""}
+    ${s ? `<div class="hm-line mono"><span><b>${s.sh == null ? "-" : s.sh.toFixed(2)}</b> Sharpe</span><i></i><span><b>${s.yp}</b> years up</span>${s.pk ? `<i></i><span><b>${s.pv == null ? "-" : s.pv.toFixed(2)}</b> Sharpe ${s.pk.replace("-", "–")}</span>` : ""}</div>` : ""}
     <nav class="hm-bar" role="tablist" aria-label="Choose a page">
       ${DEST.map(([r, l, ic, sub], j) => `<a class="hm-opt${j === 0 ? " on" : ""}" role="tab" href="#${r}" data-sub="${sub}">${icon(ic, 18)}<span>${l}</span></a>`).join("")}
     </nav>

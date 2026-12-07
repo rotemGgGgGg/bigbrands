@@ -11,13 +11,12 @@ const OUT = path.join(ROOT, "dist");
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
-// Creative Lab is local only (not published yet): drop its files from the static build.
-for (const p of ["js/views/creative.js", "js/creative"]) fs.rmSync(path.join(OUT, p), { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "js", "engine"), { recursive: true });
 for (const f of ["stats.mjs", "enrich.mjs", "montecarlo.mjs", "portfolio.mjs"]) fs.copyFileSync(path.join(ROOT, "server", "lib", f), path.join(OUT, "js", "engine", f));
 fs.mkdirSync(path.join(OUT, "data"), { recursive: true });
+// The lab's fresh build wins over the copies in public/data, except the hand-written page data (same rule as the server).
 for (const f of ["data.json", "trades.json"]) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
-for (const f of ["algo.json", "book.json", "avp.json"]) if (fs.existsSync(path.join(LAB, f))) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
+for (const f of ["algo.json", "algo3.json", "book.json"]) if (fs.existsSync(path.join(LAB, f))) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
 
 let commits = [];
 try {

@@ -21,7 +21,7 @@ export default async function strategies(main, [id]) {
   main.innerHTML = `
   <div class="page wide">
     <div class="page-head fade-in"><div><h1>Strategies</h1><p>${all.length} strategies in the registry · ${all.filter((s) => s.hasTrades).length} with full trade data</p></div>
-      <div class="actions"><a class="btn sm" href="#montecarlo">${icon("dice", 14)} Monte Carlo</a><a class="btn sm primary" href="#experiments/new">${icon("plus", 14)} New experiment</a></div></div>
+      <div class="actions"><a class="btn sm" href="#montecarlo">${icon("dice", 14)} Monte Carlo</a></div></div>
     <div class="row fade-in d1" style="margin-bottom:12px;gap:10px">
       <div class="search" style="width:260px"><label class="sr-only" for="sq">Search strategies</label>${icon("search", 14)}<input id="sq" class="input" placeholder="Search name, market, family…  /" value="${esc(ui.q)}"></div>
       <div class="seg" role="group" aria-label="Status filter">${["ALL", "LIVE", "WATCH", "DEAD"].map((s) => `<button data-s="${s}" aria-pressed="${ui.status === s}">${s === "ALL" ? "All" : s[0] + s.slice(1).toLowerCase()}</button>`).join("")}</div>
@@ -88,6 +88,7 @@ async function paintCompare(all) {
 }
 
 async function inspector(main, id) {
+  if (id === "avppierce") { location.hash = "#avp"; return; }
   main.innerHTML = skeleton([40, 120, 320, 220]);
   const s = await api.strategy(id);
   state.context = `Viewing strategy "${s.name}" (id ${s.id}, ${s.status}, ${s.market}).`;
@@ -97,7 +98,7 @@ async function inspector(main, id) {
     <a class="crumb fade-in" href="#strategies">${icon("arrowLeft", 13)} Strategies</a>
     <div class="page-head fade-in"><div><div class="row" style="gap:10px"><h1>${esc(s.name)}</h1><span class="pill ${s.status.toLowerCase()}">${s.status.toLowerCase()}</span></div>
       <p class="mk-line">${marketBadge(s.market, 18)} · ${esc(s.family)}${has ? ` · ${fmt.n(s.n)} trades, ${esc(s.first.slice(0, 4))}–${esc(s.last.slice(0, 4))} · units: ${esc(s.units)}` : ""}</p></div>
-      <div class="actions"><button class="btn sm" id="ask">${icon("chat", 14)} Ask the agent</button>${has ? `<a class="btn sm" href="#montecarlo/${s.id}">${icon("dice", 14)} Monte Carlo</a>` : ""}<a class="btn sm primary" href="#experiments/new?base=${s.id}">${icon("copy", 14)} New variation</a></div></div>
+      <div class="actions"><button class="btn sm" id="ask">${icon("chat", 14)} Ask the agent</button>${has ? `<a class="btn sm" href="#montecarlo/${s.id}">${icon("dice", 14)} Monte Carlo</a>` : ""}</div></div>
     ${has ? `<div class="kpis fade-in d1" style="--n:6">
       ${k("Expectancy", fmt.rr(s.expectancy, 3), `t ${fmt.t(s.t)}`, signCls(s.expectancy))}${k("Win rate", fmt.pct(s.winRate), `payoff ${fmt.n(s.payoff, 2)}`)}
       ${k("2012–19", fmt.rr(s.isAvg, 3), `t ${fmt.t(s.isT)} · ${fmt.n(s.isN)} trades`, signCls(s.isAvg))}${k("2020–26", fmt.rr(s.oosAvg, 3), `t ${fmt.t(s.oosT)} · ${fmt.n(s.oosN)} trades`, signCls(s.oosAvg))}

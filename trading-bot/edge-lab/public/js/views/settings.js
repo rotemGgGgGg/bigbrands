@@ -3,6 +3,7 @@ import { api, bridge, testBridge } from "../api.js";
 import { $, $$, esc, fmt, skeleton, toast } from "../util.js";
 import { icon } from "../icons.js";
 import { state } from "../state.js";
+import { themeEditor } from "../theme.js";
 
 export default async function settings(main, _p, { refreshHealth }) {
   main.innerHTML = skeleton([60, 200, 300]);
@@ -10,7 +11,8 @@ export default async function settings(main, _p, { refreshHealth }) {
   const h = state.health, a = h.agent;
   main.innerHTML = `
   <div class="page" style="max-width:860px">
-    <div class="page-head fade-in"><div><h1>Settings</h1><p>How the research agent connects and what it may do.</p></div></div>
+    <div class="page-head fade-in"><div><h1>Settings</h1><p>Colours, the research agent and what it may do.</p></div></div>
+    <div id="theme-ed" style="margin-bottom:16px"></div>
 
     ${h.bridge ? `<div class="card fade-in d1" style="margin-bottom:16px"><div class="card-head"><span class="card-title">Connect your computer</span><span class="card-sub">${h.bridge.connected ? "connected" : "not connected"}</span></div>
       <div class="card-body"><p class="caption" style="margin:0 0 12px">The agent runs on your computer, on your Claude subscription. Start Edge Lab there (Start Edge Lab.bat), copy the pairing code from its Settings → Access, and paste it here. Nothing is sent anywhere else.</p>
@@ -55,6 +57,7 @@ export default async function settings(main, _p, { refreshHealth }) {
     <div class="card fade-in d4"><div class="card-body"><div class="list">${h.files.map((f) => `<div class="list-item"><span class="li-icon">${icon("database", 13)}</span><div class="li-main"><div class="li-title mono" style="font-size:12px">${esc(f.path)}</div><div class="li-sub">${f.exists ? `modified ${fmt.date(f.modified)} ${fmt.time(f.modified)}` : "missing"}</div></div></div>`).join("")}</div>
       <div class="row" style="margin-top:12px"><button class="btn sm" id="rebuild">${icon("refresh", 13)} Rebuild registry</button><span class="caption">Runs <code>python3 build.py</code> in research/lab. Trade series come from <code>export_trades.py</code>.</span></div></div></div>
   </div>`;
+  themeEditor($("#theme-ed", main));
   $("#br-save", main) && ($("#br-save", main).onclick = async () => {
     bridge.set({ url: $("#br-url", main).value.trim(), code: $("#br-code", main).value.trim() });
     const r = await testBridge(true); $("#br-msg", main).textContent = r.ok ? "Connected" : r.error;

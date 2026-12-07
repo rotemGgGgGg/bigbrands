@@ -6,14 +6,14 @@ import { marketIcons, parseMarket, assetIcon } from "../markets.js";
 
 export default async function graveyard(main) {
   main.innerHTML = skeleton([60, 400]);
-  const [strats, exps] = await Promise.all([api.strategies(), api.experiments()]);
+  const strats = await api.strategies(), exps = [];
   const dead = strats.filter((s) => s.status === "DEAD"), rej = exps.filter((x) => x.status === "rejected");
   const mk = new Map();
   for (const s of dead) for (const a of parseMarket(s.market)) mk.set(a.key, { ...a, n: (mk.get(a.key)?.n || 0) + 1 });
   const chips = [...mk.values()].sort((a, b) => b.n - a.n);
   main.innerHTML = `
   <div class="page wide">
-    <div class="page-head fade-in"><div><h1>Graveyard</h1><p>${dead.length} strategies and ${rej.length} experiments were tested, priced, compared to random, and buried.</p></div>
+    <div class="page-head fade-in"><div><h1>Graveyard</h1><p>${dead.length} strategies were tested, priced, compared to random, and buried.</p></div>
       <div class="actions"><div class="search" style="width:260px"><label class="sr-only" for="gq">Search the graveyard</label>${icon("search", 14)}<input id="gq" class="input" placeholder="Search…"></div></div></div>
     <div class="gy-filter fade-in d1" role="group" aria-label="Filter by market">
       <button class="gy-chip on" data-mk="">All <b>${dead.length + rej.length}</b></button>

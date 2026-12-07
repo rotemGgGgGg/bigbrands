@@ -38,7 +38,6 @@ const httpApi = {
   detect: () => req("POST", "/api/agent/detect"),
   overview: () => req("GET", "/api/overview"),
   strategies: () => req("GET", "/api/strategies"),
-  creative: () => req("GET", "/api/creative"),
   algo: () => req("GET", "/api/algo"),
   avp: () => req("GET", "/api/avp"),
   strategy: (id) => req("GET", `/api/strategies/${encodeURIComponent(id)}`),
@@ -75,7 +74,7 @@ export async function testBridge(force = false) {
 }
 
 const staticMod = STATIC ? import("./api-static.js") : null;
-const NO_BRIDGE = new Set(["session", "login", "logout", "logoutAll"]);
+const NO_BRIDGE = new Set(["session", "login", "logout", "logoutAll", "algo", "avp"]);
 export const api = !STATIC ? httpApi : new Proxy({}, {
   get: (_, k) => (k === "then" ? undefined : async (...a) => {
     if (!NO_BRIDGE.has(k) && target() && (await testBridge()).ok) {
