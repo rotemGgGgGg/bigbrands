@@ -149,7 +149,7 @@ document.getElementById("app").innerHTML = `
 <div class="left glass">
   ${[["cursor", "Cursor"], ["cross", "Crosshair"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
   <div class="ltsep"></div>
-  ${[["trend", "Trend line - Shift = straight"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure - click, move, click"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
+  ${[["trend", "Trend line - Shift = straight"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure - click, move, click (or Shift + click anywhere)"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
   <div class="ltsep"></div>
   <button class="tool tog" id="magbtn" title="Magnet: snap to open / high / low / close (or hold Ctrl)">${ico("magnet", 20)}</button>
   <button class="tool tog" id="hidebtn" title="Hide all drawings">${ico("eye", 20)}</button>
@@ -465,10 +465,10 @@ function hit(G, mx, my) {
   return null;
 }
 function newPos(side, e, t1, t2) { const G = geo(), sl = snapP(e - side * S.stopTicks * D.tick), tp = snapP(e + side * S.rr * Math.abs(e - sl)); snap(); const d = { id: uid(), type: "pos", side, e: snapP(e), sl, tp, t1, t2: t2 ?? t1 + 25 * G.tfms }; DR.push(d); V.sel = d.id; commit(); dirty = true; return d; }
-function straight(e, d) { if ((e.shiftKey || V.shift) && (d.type === "trend" || d.type === "ruler")) d.p2 = d.p1; }
+function straight(e, d) { if ((e.shiftKey || V.shift) && d.type === "trend") d.p2 = d.p1; }
 function finishCreate() {
   const c = V.create; V.create = null; if (!c) return; const d = c.d;
-  if (d.type === "ruler") { V.ruler = d; setTool("cross"); return; }
+  if (d.type === "ruler") { V.ruler = d; if (!c.keepTool) setTool("cross"); return; }
   if (d.type === "vp" && d.t2 < d.t1) [d.t1, d.t2] = [d.t2, d.t1];
   if (d.t1 === d.t2 && d.p1 === d.p2 && d.type !== "vp") { setTool("cross"); return; }
   snap(); DR.push(d); V.sel = d.id; commit(); setTool("cross");
@@ -497,6 +497,7 @@ cv.addEventListener("mousedown", (e) => {
     setTool("cross"); return;
   }
   if (["trend", "rect", "vp", "ruler"].includes(tool)) { const tt = tool === "vp" ? P.tc : P.t; V.create = { d: { id: uid(), type: tool, t1: tt, p1: P.p, t2: tt, p2: P.p, s: {}, ...(tool === "vp" ? { c: 1 } : {}) }, mx, my, dragging: false, down: true }; return; }
+  if (e.shiftKey && (tool === "cross" || tool === "cursor")) { V.create = { d: { id: uid(), type: "ruler", t1: P.t, p1: P.p, t2: P.t, p2: P.p, s: {} }, mx, my, dragging: false, down: true, keepTool: true }; return; }   // TradingView: Shift + click = measure
   const h = hit(G, mx, my);
   if (h) { V.sel = h.d.id; if (e.altKey) { cloneDr(h.d, 0); } if (!h.d.lock) { snap(); V.drag = { kind: "edit", h: e.altKey ? { d: DR[DR.length - 1], part: "body" } : h, orig: structuredClone(e.altKey ? DR[DR.length - 1] : h.d), P0: P, my0: my }; } dirty = true; return; }
   V.sel = null; V.drag = { kind: "pan", mx, my, off: V.off, lo: G.py(G.PY1), hi: G.py(G.PY0) }; dirty = true;
