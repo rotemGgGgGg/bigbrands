@@ -16,14 +16,15 @@ const DEF = {
   bg: "#000000ff", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
   uiGlass: "#0c0c0e80", uiBlur: 16, uiText: "#d9dbe1ff", accent: "#4be05aff",
   bt: true, filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
-  dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, vpGroup: "auto", pocColor: "#ff00ffff", inColor: "#e8913a80", outColor: "#f2d04b59", vaLine: "#4f9aa6ff", vwapColor: "#ffd400ff",
-  valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22a650bf", deltaNeg: "#7a3fd6bf", vpWidth: 70, vpEdge: "#4f9aa680",
+  dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vwapColor: "#ffd400ff",
+  valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabels: false, vpv: 2,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22,
   tools: structuredClone(TOOLDEF),
 };
 const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (!v) return structuredClone(d); if (Array.isArray(d)) return v; const o = { ...structuredClone(d), ...v }; o.tools = {}; for (const t in TOOLDEF) o.tools[t] = { ...TOOLDEF[t], ...((v.tools || {})[t] || {}) }; return o; } catch { return structuredClone(d); } };
 const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 const S = ld(SKEY, DEF); let DR = ld(DKEY, []);
+if (S.vpv !== 2) { for (const k of ["inColor", "outColor", "deltaPos", "deltaNeg", "vpWidth", "vpBox", "vpLabels"]) S[k] = DEF[k]; S.vpv = 2; }
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -190,7 +191,7 @@ const snapP = (p) => Math.round(p / D.tick) * D.tick, fmtP = (p) => (p == null ?
 function pointAt(G, mx, my, e) {
   const fi = G.ix(mx), i = Math.round(fi); let p = G.py(my);
   if ((S.magnet || e?.ctrlKey) && G.A[i]) { const b = G.A[i]; let best = null; for (const v of [b.o, b.h, b.l, b.c]) { const d = Math.abs(G.y(v) - my); if (d < 18 && (!best || d < best[0])) best = [d, v]; } if (best) p = best[1]; }
-  return { t: G.tOf(Math.round(fi * 4) / 4), p: snapP(p) };
+  return { t: G.tOf(Math.round(fi * 4) / 4), p: snapP(p), tb: G.tOf(Math.round(fi + 0.5)) };
 }
 
 // ------------------------------------------------------------------ painting
@@ -220,7 +221,7 @@ function draw() {
   }
   if (S.bt) drawBigs(G);
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
-  if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { ...V.create.d, t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
+  if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
   if (D.last != null && S.lastLine) { const up = A.length ? A[A.length - 1].c >= A[A.length - 1].o : true, yy = Math.round(y(D.last)) + 0.5; ctx.strokeStyle = rgba(up ? S.upLabel : S.dnLabel); ctx.setLineDash([1, 2]); line(PX0, yy, PX1, yy); ctx.setLineDash([]); }
   if (V.mouse && V.mouse.mx >= PX0 && V.mouse.mx <= PX1 && V.mouse.my >= PY0 && V.mouse.my <= PY1 && V.tool !== "cursor") {
@@ -236,7 +237,9 @@ function draw() {
   if (D.last != null && A.length) { const up = A[A.length - 1].c >= A[A.length - 1].o; plab(D.last, up ? S.upLabel : S.dnLabel, "#ffffffff", S.countdown ? mmss(Math.max(0, A[A.length - 1].t + G.tfms - (D.lastTs || Date.now()))) : null); }
   if (!S.hideDr) for (const d of DR) { if (d.type === "pos") { plab(d.tp, S.tpColor); plab(d.sl, S.slColor); } if (d.type === "hline" && stOf(d).axis) plab(d.p, stOf(d).color); }
   const mk = V.create ? V.create.d : DR.find((d) => d.id === V.sel);
-  if (mk && !S.hideDr) { const B = "#2962ffff"; if (mk.p1 != null && mk.type !== "vp") plab(mk.p1, B); if (mk.p2 != null && mk.p2 !== mk.p1 && mk.type !== "vp") plab(mk.p2, B); if (mk.t1 != null) tlab(mk.t1, B); if (mk.t2 != null && mk.t2 !== mk.t1) tlab(mk.t2, B); if (mk.type === "pos") plab(mk.e, "#787b86ff"); }
+  if (mk && !S.hideDr) { const B = "#2962ffff";
+    if (mk.type === "vp") { const a = Math.min(mk.t1, mk.t2), b = Math.max(mk.t1, mk.t2) - G.tfms; tlab(a, B); if (b > a) tlab(b, B); }
+    else { if (mk.p1 != null) plab(mk.p1, B); if (mk.p2 != null && mk.p2 !== mk.p1) plab(mk.p2, B); if (mk.t1 != null) tlab(mk.t1, B); if (mk.t2 != null && mk.t2 !== mk.t1) tlab(mk.t2, B); } if (mk.type === "pos") plab(mk.e, "#787b86ff"); }
   if (V.mouse) {
     const { mx, my } = V.mouse;
     if (my >= PY0 && my <= PY1 && mx >= PX0) { ctx.fillStyle = rgba(S.crossLabel); rr(PX1 + 1, my - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "left"; ctx.fillText(fmtP(G.py(my)), PX1 + 8, my); }
@@ -274,33 +277,35 @@ function drawVwap(G) {
   ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
 }
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
-function drawProfile(G, r, daily, selected, creating) {
-  const tickPx = Math.abs(G.y(0) - G.y(D.tick)), grp = S.vpGroup === "auto" ? Math.max(1, Math.ceil(2.5 / Math.max(0.01, tickPx))) : Math.max(1, +S.vpGroup);
-  const xa = daily ? G.x(G.N - 1) + V.barW : G.x(G.iOf(r.t1) - 0.5), xb = daily ? G.PX1 - 4 : G.x(G.iOf(r.t2) - 0.5);
-  const P = profileOf(r.t1, r.t2 - 1, daily && S.dvpSess === "RTH", grp);
-  if (!daily) {                                                              // the range itself: shaded band + bracket edges
-    ctx.fillStyle = selected ? "rgba(41,98,255,.07)" : "rgba(255,255,255,.015)"; ctx.fillRect(xa, G.PY0, xb - xa, G.PH);
-    const top = P ? G.y((P.lo + P.tot.length) * grp * D.tick) - 6 : G.PY0 + 20, bot = P ? G.y(P.lo * grp * D.tick) + 6 : G.PY1 - 20;
-    ctx.strokeStyle = rgba(selected ? "#2962ffcc" : S.vpEdge); ctx.lineWidth = 1;
-    for (const X of [Math.round(xa) + 0.5, Math.round(xb) - 0.5]) { line(X, top, X, bot); const s = X < (xa + xb) / 2 ? 1 : -1; line(X, top, X + 6 * s, top); line(X, bot, X + 6 * s, bot); }
-    if (selected || creating) for (const [X, st] of [[xa, true], [xb, false]]) { ctx.fillStyle = st && creating ? "#2962ff" : "#000"; ctx.strokeStyle = "#2962ff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, (top + bot) / 2, 4.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1; }
-  }
-  if (!P) return;
-  const wide = daily ? Math.max(60, xb - xa) : Math.max(20, (xb - xa) * S.vpWidth / 100), dw = Math.min(40, wide * 0.18), rh = tickPx * grp, x0 = xa + (daily ? 0 : 2);
-  const rowY = (i) => G.y((P.lo + i + 1) * grp * D.tick) + 0.5;
-  ctx.fillStyle = rgba(withA(S.inColor, alphaOf(S.inColor) * 0.12)); ctx.fillRect(x0 + dw, rowY(P.vah), wide - dw, rowY(P.val - 1) - rowY(P.vah));   // value-area band
+function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
+// Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
+// start candle, delta to the left of it, POC / VAH / VAL / VWAP lines to the end of the range, a thin box from the
+// range's low to its high with corner + edge handles when selected or while drawing. No shading over the range.
+function drawProfile2(G, r, daily, selected, creating) {
+  const T = D.tick, tickPx = Math.abs(G.y(0) - G.y(T));
+  const P = profileOf(r.t1, r.t2 - 1, daily && S.dvpSess === "RTH", 1);
+  const xa = daily ? G.x(G.N - 1) + V.barW * 1.5 : G.x(G.iOf(r.t1)) - V.barW / 2, xb = daily ? G.PX1 - 4 : G.x(G.iOf(r.t2)) - V.barW / 2;
+  const L = Math.min(xa, xb), R = Math.max(xa, xb);
+  if (!P) { if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); } return; }
+  const pAt = (i) => (P.lo + i) * T, top = G.y(pAt(P.tot.length - 1) + T / 2), bot = G.y(pAt(0) - T / 2);
+  if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.lineWidth = 1; ctx.strokeRect(Math.round(L) + 0.5, Math.round(top) + 0.5, Math.round(R - L), Math.round(bot - top)); }
+  const width = daily ? R - L : (R - L) * S.vpWidth / 100, dw = Math.min(70, Math.max(16, width * 0.45)), hRow = Math.max(1, tickPx);
   for (let i = 0; i < P.tot.length; i++) {
-    const yy = rowY(i), hgt = Math.max(1, rh - (rh > 3 ? 1 : 0)), inVA = i >= P.val && i <= P.vah;
-    ctx.fillStyle = rgba(i === P.poc ? S.pocColor : inVA ? S.inColor : S.outColor); ctx.fillRect(x0 + dw, yy, (P.tot[i] / P.max) * (wide - dw), hgt);
-    const w = (Math.abs(P.del[i]) / P.dmax) * dw; ctx.fillStyle = rgba(P.del[i] >= 0 ? S.deltaPos : S.deltaNeg); ctx.fillRect(x0 + dw - w, yy, w, hgt);
+    const yT = G.y(pAt(i) + T / 2), inVA = i >= P.val && i <= P.vah;
+    if (P.tot[i]) { ctx.fillStyle = rgba(inVA ? S.inColor : S.outColor); ctx.fillRect(L, yT, Math.max(1, (P.tot[i] / P.max) * width), hRow); }
+    if (P.del[i] && !daily) { ctx.fillStyle = rgba(P.del[i] > 0 ? S.deltaPos : S.deltaNeg); const w = Math.max(1, (Math.abs(P.del[i]) / P.dmax) * dw); ctx.fillRect(L - w, yT, w, hRow); }
   }
-  const hl = (yy, c, dash, w = wide) => { ctx.strokeStyle = rgba(c); ctx.setLineDash(dash || []); const Y = Math.round(yy) + 0.5; line(x0, Y, x0 + w, Y); ctx.setLineDash([]); };
-  hl(rowY(P.vah), S.vaLine); hl(rowY(P.val - 1), S.vaLine); hl(rowY(P.poc) + rh / 2, S.pocColor);
-  if (P.vwap) hl(G.y(P.vwap), S.vwapColor, [5, 4]);
-  for (const i of P.valleys) hl(rowY(i) + rh / 2, S.valleyColor, [2, 3], wide * 0.85);
-  ctx.font = `10.5px ${FONTF}`; ctx.fillStyle = rgba(S.vaLine); ctx.textBaseline = "bottom";
-  if (wide > 70) { ctx.fillText(`VAH ${fmtP((P.lo + P.vah + 1) * grp * D.tick)}`, x0 + dw + 2, rowY(P.vah) - 1); ctx.textBaseline = "top"; ctx.fillText(`VAL ${fmtP((P.lo + P.val) * grp * D.tick)}`, x0 + dw + 2, rowY(P.val - 1) + 1); }
-  ctx.textBaseline = "middle";
+  const hl = (p, c, dash, x0 = L, x1 = R, w = 1) => { ctx.strokeStyle = rgba(c); ctx.lineWidth = w; ctx.setLineDash(dash || []); const Y = Math.round(G.y(p)) + 0.5; line(x0, Y, x1, Y); ctx.setLineDash([]); ctx.lineWidth = 1; };
+  hl(pAt(P.vah) + T / 2, S.vaLine, [2, 3]); hl(pAt(P.val) - T / 2, S.vaLine, [2, 3]);
+  if (P.vwap) hl(P.vwap, S.vwapColor, [2, 3]);
+  for (const i of P.valleys) hl(pAt(i), S.valleyColor, [1, 3], L, L + width);
+  hl(pAt(P.poc), S.pocColor, null, daily ? L : L - dw, R, 1.5);
+  if (S.vpLabels && !daily) { ctx.font = `10.5px ${FONTF}`; ctx.fillStyle = rgba(S.vaLine); ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillText(`VAH ${fmtP(pAt(P.vah))}`, R - 3, G.y(pAt(P.vah) + T / 2) - 1); ctx.textBaseline = "top"; ctx.fillText(`VAL ${fmtP(pAt(P.val))}`, R - 3, G.y(pAt(P.val) - T / 2) + 1); ctx.fillStyle = rgba(S.pocColor); ctx.textBaseline = "bottom"; ctx.fillText(`POC ${fmtP(pAt(P.poc))}`, R - 3, G.y(pAt(P.poc)) - 2); ctx.textAlign = "left"; ctx.textBaseline = "middle"; }
+  if ((selected || creating) && !daily) {
+    const pts = [[L, top], [R, top], [L, bot], [R, bot], [(L + R) / 2, top], [(L + R) / 2, bot], [L, (top + bot) / 2], [R, (top + bot) / 2]];
+    for (const [px, py] of pts) { ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.beginPath(); ctx.arc(px, py, 3.5, 0, 7); ctx.fill(); ctx.stroke(); }
+    if (creating) { ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); }
+  }
 }
 const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = S.exec === "NQ" ? 20 : 2, n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew }; };
 const stOf = (d) => ({ ...(S.tools[d.type] || {}), ...(d.s || {}) });
@@ -423,7 +428,8 @@ function hit(G, mx, my) {
     if (d.type === "hline") { if (near(my, G.y(d.p))) return { d, part: "body" }; }
     else if (d.type === "vline") { if (near(mx, G.x(G.iOf(d.t1)))) return { d, part: "body" }; }
     else if (d.type === "text") { ctx.font = `${s.bold ? "600 " : ""}${s.fontSize}px ${FONTF}`; const xx = G.x(G.iOf(d.t1)), yy = G.y(d.p1), w = ctx.measureText(s.text || "Text").width; if (mx > xx - 6 && mx < xx + w + 6 && Math.abs(my - yy) < s.fontSize) return { d, part: "body" }; }
-    else if (d.type === "vp") { const ax = G.x(G.iOf(d.t1) - 0.5), bx = G.x(G.iOf(d.t2) - 0.5); if (near(mx, ax)) return { d, part: "a" }; if (near(mx, bx)) return { d, part: "b" }; if (mx > Math.min(ax, bx) && mx < Math.max(ax, bx)) return { d, part: "body" }; }
+    else if (d.type === "vp") { const ax = G.x(G.iOf(d.t1)) - V.barW / 2, bx = G.x(G.iOf(d.t2)) - V.barW / 2, P = profileOf(d.t1, d.t2 - 1, false, 1), top = P ? G.y((P.lo + P.tot.length) * D.tick) : G.PY0, bot = P ? G.y(P.lo * D.tick - D.tick) : G.PY1;
+      if (my > top - 8 && my < bot + 8) { if (near(mx, ax)) return { d, part: "a" }; if (near(mx, bx)) return { d, part: "b" }; if (mx > Math.min(ax, bx) && mx < Math.max(ax, bx)) return { d, part: "body" }; } }
     else if (d.type === "trend" || d.type === "rect") {
       const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), ay = G.y(d.p1), by = G.y(d.p2);
       if (Math.hypot(mx - ax, my - ay) < 8) return { d, part: "a" }; if (Math.hypot(mx - bx, my - by) < 8) return { d, part: "b" };
@@ -444,6 +450,7 @@ function finishCreate() {
   const c = V.create; V.create = null; if (!c) return; const d = c.d;
   if (d.type === "ruler") { V.ruler = d; setTool("cross"); return; }
   if (d.type === "vp" && d.t2 < d.t1) [d.t1, d.t2] = [d.t2, d.t1];
+  if (d.type === "vp" && d.t2 === d.t1) d.t2 = d.t1 + S.tf * 60000;
   if (d.t1 === d.t2 && d.p1 === d.p2) { setTool("cross"); return; }
   snap(); DR.push(d); V.sel = d.id; commit(); setTool("cross");
 }
@@ -460,7 +467,7 @@ cv.addEventListener("wheel", (e) => {
 }, { passive: false });
 cv.addEventListener("mousedown", (e) => {
   closeMenus(); if (e.button !== 0) return; const G = geo(), r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, P = pointAt(G, mx, my, e);
-  if (V.create) { if (!V.create.dragging) { V.create.d.t2 = P.t; V.create.d.p2 = P.p; straight(e, V.create.d); finishCreate(); } return; }   // second click finishes
+  if (V.create) { if (!V.create.dragging) { const c = V.create.d; c.t2 = c.type === "vp" ? (P.tb === c.t1 ? P.tb + G.tfms : P.tb) : P.t; c.p2 = P.p; straight(e, c); finishCreate(); } return; }   // second click finishes
   V.ruler = null;
   if (mx > G.PX1 && mx < G.PX1 + PS && my < G.PY1) { V.drag = { kind: "yscale", my, lo: G.py(G.PY1), hi: G.py(G.PY0) }; return; }
   if (my > G.PY1 && my < G.PY1 + TS) { V.drag = { kind: "xscale", mx, w: V.barW }; return; }
@@ -470,7 +477,7 @@ cv.addEventListener("mousedown", (e) => {
     else { snap(); const d = { id: uid(), type: tool, t1: P.t, p1: P.p, p: P.p, s: {} }; DR.push(d); V.sel = d.id; commit(); if (tool === "text") textEditor(d); }
     setTool("cross"); return;
   }
-  if (["trend", "rect", "vp", "ruler"].includes(tool)) { V.create = { d: { id: uid(), type: tool, t1: P.t, p1: P.p, t2: P.t, p2: P.p, s: {} }, mx, my, dragging: false, down: true }; return; }
+  if (["trend", "rect", "vp", "ruler"].includes(tool)) { const tt = tool === "vp" ? P.tb : P.t; V.create = { d: { id: uid(), type: tool, t1: tt, p1: P.p, t2: tool === "vp" ? tt + G.tfms : tt, p2: P.p, s: {} }, mx, my, dragging: false, down: true }; return; }
   const h = hit(G, mx, my);
   if (h) { V.sel = h.d.id; if (e.altKey) { cloneDr(h.d, 0); } if (!h.d.lock) { snap(); V.drag = { kind: "edit", h: e.altKey ? { d: DR[DR.length - 1], part: "body" } : h, orig: structuredClone(e.altKey ? DR[DR.length - 1] : h.d), P0: P, my0: my }; } dirty = true; return; }
   V.sel = null; V.drag = { kind: "pan", mx, my, off: V.off, lo: G.py(G.PY1), hi: G.py(G.PY0) }; dirty = true;
@@ -478,7 +485,7 @@ cv.addEventListener("mousedown", (e) => {
 window.addEventListener("mousemove", (e) => {
   const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; V.mouse = { mx, my }; dirty = true;
   const G = geo(), P = pointAt(G, mx, my, e), c = V.create, d = V.drag;
-  if (c) { if (c.down && Math.hypot(mx - c.mx, my - c.my) > 4) c.dragging = true; c.d.t2 = P.t; c.d.p2 = P.p; straight(e, c.d); return; }
+  if (c) { if (c.down && Math.hypot(mx - c.mx, my - c.my) > 4) c.dragging = true; c.d.t2 = c.d.type === "vp" ? (P.tb === c.d.t1 ? P.tb + G.tfms : P.tb) : P.t; c.d.p2 = P.p; straight(e, c.d); return; }
   if (!d) { cv.style.cursor = mx > G.PX1 && mx < G.PX1 + PS ? "ns-resize" : my > G.PY1 && my < G.PY1 + TS ? "ew-resize" : V.tool !== "cross" && V.tool !== "cursor" ? "crosshair" : hit(G, mx, my) ? "pointer" : V.tool === "cross" ? "crosshair" : "default"; return; }
   if (d.kind === "pan") { V.off = d.off + (mx - d.mx) / V.barW; if (!V.auto || Math.abs(my - d.my) > 30) { V.auto = false; const dp = (my - d.my) / G.PH * (d.hi - d.lo); V.yLo = d.lo + dp; V.yHi = d.hi + dp; } }
   else if (d.kind === "yscale") { const f = Math.exp((my - d.my) / 150), cc = (d.lo + d.hi) / 2, h = (d.hi - d.lo) / 2 * f; V.auto = false; V.yLo = cc - h; V.yHi = cc + h; }
@@ -489,9 +496,10 @@ window.addEventListener("mousemove", (e) => {
     else if (x.type === "vline") x.t1 = o.t1 + dt;
     else if (x.type === "text") { x.t1 = o.t1 + dt; x.p1 = snapP(o.p1 + dp); }
     else if (x.type === "pos") { if (part === "tp") x.tp = P.p; else if (part === "sl") x.sl = P.p; else if (part === "w") x.t2 = Math.max(o.t1 + G.tfms, P.t); else { x.e = snapP(o.e + dp); x.sl = snapP(o.sl + dp); x.tp = snapP(o.tp + dp); x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; } }
-    else if (part === "a") { x.t1 = P.t; if (x.type !== "vp") x.p1 = (e.shiftKey && x.type === "trend") ? x.p2 : P.p; }
-    else if (part === "b") { x.t2 = P.t; if (x.type !== "vp") x.p2 = (e.shiftKey && x.type === "trend") ? x.p1 : P.p; }
+    else if (part === "a") { x.t1 = x.type === "vp" ? P.tb : P.t; if (x.type !== "vp") x.p1 = (e.shiftKey && x.type === "trend") ? x.p2 : P.p; }
+    else if (part === "b") { x.t2 = x.type === "vp" ? P.tb : P.t; if (x.type !== "vp") x.p2 = (e.shiftKey && x.type === "trend") ? x.p1 : P.p; }
     else if (part === "ab") { x.t1 = P.t; x.p2 = P.p; } else if (part === "ba") { x.t2 = P.t; x.p1 = P.p; }
+    else if (x.type === "vp") { const db = Math.round((P.t - d.P0.t) / G.tfms) * G.tfms; x.t1 = o.t1 + db; x.t2 = o.t2 + db; }
     else { x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; if (o.p1 != null) { x.p1 = snapP(o.p1 + dp); x.p2 = snapP(o.p2 + dp); } }
   }
 });
@@ -593,7 +601,7 @@ const TABS = [
   ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["INTERFACE (glass)", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Interface text", "color", "uiText"], ["Accent", "color", "accent"]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
-  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["ROWS", [["Tick grouping", "select", "vpGroup", [["auto", "Auto (rows ≥ 2.5 px)"], ["1", "1 tick (as in the video)"], ["2", "2 ticks"], ["4", "4 ticks"], ["8", "8 ticks"], ["16", "16 ticks"]]], ["Width of drawn range %", "range", "vpWidth", 10, 100], ["Range edges", "color", "vpEdge"]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
+  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Price labels (VAH / VAL / POC)", "check", "vpLabels"]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
 ];
