@@ -1,22 +1,30 @@
-// Flow - a standalone TradingView-style order-flow chart. Data: NinjaTrader FlowBridge (ws://127.0.0.1:8765, display only)
-// or ?demo=1. Defaults: the user's TradingView look (black, no grid, white/black candles) + the Deepcharts settings from
-// the video (Big Trades 30 / 2.5 / 5-10 / 10-40 %, Volume Profile VA 68 %, POC magenta, VWAP yellow dashed, valleys 40).
-const SKEY = "flow.v2.settings", DKEY = "flow.v2.drawings";
-const DEF = {
-  url: "ws://127.0.0.1:8765", demo: false, tf: 1,
-  showBody: true, bodyUp: "#ffffff", bodyDn: "#000000", showBorder: true, borderUp: "#ffffff", borderDn: "#ffffff", showWick: true, wickUp: "#ffffff", wickDn: "#ffffff",
-  stTitle: true, stValues: true, stChange: true, stVolume: false, stInd: true,
-  lastLine: true, countdown: true, scaleText: "#ffffff", scaleSize: 12, upLabel: "#089981", dnLabel: "#f23645",
-  bg: "#000000", vgrid: false, hgrid: false, gridColor: "#1c1c1f", cross: "#ffffff", mTop: 10, mBot: 8, mRight: 10,
-  bt: true, filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, askColor: "#19e619", bidColor: "#ff1a1a",
-  dvp: false, vwap: false, va: 68, rth: true, pocColor: "#ff00ff", inColor: "#e8913a", outColor: "#f2d04b", vaLine: "#4f9aa6", vwapColor: "#ffd400",
-  valleys: true, sens: 40, valleyColor: "#4fd1e8", deltaPos: "#22a650", deltaNeg: "#7a3fd6", vpWidth: 70, vpOpacity: 45,
-  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981", slColor: "#f23645",
+// Flow - standalone TradingView-style order-flow chart (Deepcharts accents, glass UI). Data: NinjaTrader FlowBridge
+// (ws://127.0.0.1:8765, display only) or ?demo=1. Defaults: the user's TradingView look + the Deepcharts video settings.
+const SKEY = "flow.v3.settings", DKEY = "flow.v3.drawings";
+const TOOLDEF = {
+  trend: { color: "#2962ffff", width: 2, dash: "solid", extL: false, extR: false, arrow: false, info: true, text: "", textColor: "#ffffffff", fontSize: 12 },
+  hline: { color: "#2962ffff", width: 1, dash: "solid", axis: true, text: "", textColor: "#ffffffff", fontSize: 12 },
+  vline: { color: "#2962ffff", width: 1, dash: "solid" },
+  rect: { color: "#2962ffff", width: 1, dash: "solid", border: true, fill: "#2962ff26", mid: false, extR: false, text: "", textColor: "#ffffffff", fontSize: 12 },
+  text: { text: "Text", textColor: "#ffffffff", fontSize: 14, bold: false, bg: "#00000000" },
 };
-const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ? (Array.isArray(d) ? v : { ...d, ...v }) : structuredClone(d); } catch { return structuredClone(d); } };
+const DEF = {
+  url: "ws://127.0.0.1:8765", demo: false, tf: 1, magnet: false, hideDr: false,
+  showBody: true, bodyUp: "#ffffffff", bodyDn: "#000000ff", showBorder: true, borderUp: "#ffffffff", borderDn: "#ffffffff", showWick: true, wickUp: "#ffffffff", wickDn: "#ffffffff",
+  stTitle: true, stValues: true, stChange: true, stVolume: false, stInd: true, legendText: "#d9dbe1ff", legendUp: "#089981ff", legendDn: "#f23645ff",
+  lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
+  bg: "#000000ff", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
+  uiGlass: "#0c0c0e80", uiBlur: 16, uiText: "#d9dbe1ff", accent: "#4be05aff",
+  bt: true, filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
+  dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, vpGroup: "auto", pocColor: "#ff00ffff", inColor: "#e8913a80", outColor: "#f2d04b59", vaLine: "#4f9aa6ff", vwapColor: "#ffd400ff",
+  valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22a650bf", deltaNeg: "#7a3fd6bf", vpWidth: 70, vpEdge: "#4f9aa680",
+  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22,
+  tools: structuredClone(TOOLDEF),
+};
+const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (!v) return structuredClone(d); if (Array.isArray(d)) return v; const o = { ...structuredClone(d), ...v }; o.tools = {}; for (const t in TOOLDEF) o.tools[t] = { ...TOOLDEF[t], ...((v.tools || {})[t] || {}) }; return o; } catch { return structuredClone(d); } };
 const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 const S = ld(SKEY, DEF); let DR = ld(DKEY, []);
-const qs = new URLSearchParams(location.search); if (qs.get("demo") === "1") S.demo = true;
+if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
 const NYS = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
@@ -24,17 +32,36 @@ const nyMin = (ms) => { const [h, m] = NYF.format(ms).split(":").map(Number); re
 const hm = (ms) => NYF.format(ms).replace(/^24/, "00");
 const uid = () => Math.random().toString(36).slice(2, 9);
 const $ = (s, el = document) => el.querySelector(s);
+let FONTF = "sans-serif";
+
+// ------------------------------------------------------------------ colours (#rrggbbaa everywhere)
+const h8 = (h) => (h && h.length === 7 ? h + "ff" : h || "#000000ff");
+const rgba = (h) => { h = h8(h); const n = parseInt(h.slice(1, 7), 16), a = parseInt(h.slice(7, 9), 16) / 255; return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`; };
+const alphaOf = (h) => parseInt(h8(h).slice(7, 9), 16) / 255;
+const withA = (h, a) => h8(h).slice(0, 7) + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
+const DASH = { solid: [], dash: [7, 5], dot: [1, 4], dashdot: [8, 4, 1, 4] };
+const PALETTE = ["#ffffff", "#d1d4dc", "#b2b5be", "#9598a1", "#787b86", "#5d606b", "#434651", "#2a2e39", "#131722", "#000000",
+  "#f23645", "#ff9800", "#ffeb3b", "#4caf50", "#089981", "#00bcd4", "#2962ff", "#673ab7", "#9c27b0", "#e91e63",
+  "#fccbcd", "#ffe0b2", "#fff9c4", "#c8e6c9", "#ace5dc", "#b2ebf2", "#bbd9fb", "#d1c4e9", "#e1bee7", "#f8bbd0",
+  "#f7525f", "#ffb74d", "#fff176", "#81c784", "#42bda8", "#4dd0e1", "#5b9cf6", "#9575cd", "#ba68c8", "#f06292",
+  "#b22833", "#f57c00", "#fbc02d", "#388e3c", "#056656", "#0097a7", "#1848cc", "#512da8", "#7b1fa2", "#c2185b"];
+
+// ------------------------------------------------------------------ icons
 const ICON = {
-  back: '<path d="M15 5l-7 7 7 7"/>', cursor: '<path d="M6 3l12 9-6 1 3 7-2 1-3-7-4 4z"/>', cross: '<path d="M12 3v18M3 12h18"/>',
-  trend: '<path d="M4 19L20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>', hline: '<path d="M3 12h18"/><circle cx="12" cy="12" r="1.6"/>',
-  rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>', vp: '<path d="M4 4v16M4 7h9M4 10h14M4 13h11M4 16h6"/>',
-  long: '<rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1" opacity=".5"/>', short: '<rect x="4" y="4" width="16" height="7" rx="1" opacity=".5"/><rect x="4" y="13" width="16" height="7" rx="1"/>',
+  cursor: '<path d="M6 3l12 9-6 1 3 7-2 1-3-7-4 4z"/>', cross: '<path d="M12 3v18M3 12h18"/>',
+  trend: '<path d="M4 19L20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>', hline: '<path d="M3 12h18"/><circle cx="12" cy="12" r="1.6"/>', vline: '<path d="M12 3v18"/><circle cx="12" cy="12" r="1.6"/>',
+  rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>', vp: '<path d="M4 4v16M4 7h9M4 10h14M4 13h11M4 16h6"/>', text: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+  long: '<rect x="4" y="4" width="16" height="7" rx="1"/><path d="M4 13h16v7H4z" opacity=".45"/>', short: '<path d="M4 4h16v7H4z" opacity=".45"/><rect x="4" y="13" width="16" height="7" rx="1"/>',
   ruler: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>', trash: '<path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  magnet: '<path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6A17 17 0 0 0 2 12s4 7 10 7a9 9 0 0 0 4.4-1.1"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', ind: '<path d="M3 17l5-6 4 4 8-10"/>', candles: '<path d="M7 4v16M17 4v16"/><rect x="5" y="7" width="4" height="8"/><rect x="15" y="9" width="4" height="6"/>',
-  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  clone: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>', reset: '<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  front: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/>',
 };
-const ico = (k) => `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+const ico = (k, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}">${ICON[k] || ""}</svg>`;
 
 // ------------------------------------------------------------------ data
 const D = { tick: 0.25, pv: 20, sym: "—", src: "", bars: new Map(), keys: [], bigs: [], last: null, lastTs: null, agg: null, book: { a: new Map(), b: new Map() }, ver: 0, odd: 0 };
@@ -50,21 +77,22 @@ function print(ts, p, s, a) {
   const b = bar1(ts); if (b.o == null) b.o = p; b.h = Math.max(b.h, p); b.l = Math.min(b.l, p); b.c = p; b.v += s; b.pv += p * s;
   const t = Math.round(p / D.tick), L = b.lv.get(t) || [0, 0]; if (a < 0) L[0] += s; else if (a > 0) L[1] += s; else { L[0] += s / 2; L[1] += s / 2; } b.lv.set(t, L);
   D.last = p; D.lastTs = ts; D.ver++;
-  const g = D.agg;                                                 // Deepcharts 'aggregate trades': same time + same aggressor
+  const g = D.agg;
   if (g && g.ts === ts && g.a === a) { g.s += s; g.pw += p * s; return; }
   flushAgg(); D.agg = { ts, a, s, pw: p * s };
 }
 function flushAgg() { const g = D.agg; D.agg = null; if (g && g.s >= 5) { D.bigs.push({ ts: g.ts, p: g.pw / g.s, s: g.s, a: g.a }); if (D.bigs.length > 300000) D.bigs.splice(0, 60000); } }
+const MON = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 function onMsgs(arr) {
   for (const m of arr) {
     if (m.k === "t") print(m.ts, m.p, m.s, m.a);
     else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
-    else if (m.k === "i") { D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = (m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm) => " " + ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][+mm] + x.slice(-2)); }
+    else if (m.k === "i") { D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = String(m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm, yy) => ` ${MON[+mm]}${yy}`); }
   }
   dirty = true;
 }
 let cache = { ver: -1, tf: 0, A: [] };
-function bars() {                                                  // 1-min bars -> the chart's timeframe
+function bars() {
   if (cache.ver === D.ver && cache.tf === S.tf) return cache.A;
   const A = [], ms = S.tf * 60000; let cur = null;
   for (const k of D.keys) {
@@ -73,223 +101,265 @@ function bars() {                                                  // 1-min bars
   }
   cache = { ver: D.ver, tf: S.tf, A }; return A;
 }
-function profileOf(a, b, rth) {
+const sessStart = (t) => t - (((nyMin(t) - 1080) + 1440) % 1440) * 60000;          // 18:00 NY of the trading day
+const inRth = (t) => { const m = nyMin(t); return m >= 570 && m < 960; };
+// volume profile of 1-min data between a and b. grp = ticks per row. Valleys: smoothed over ~3 % of the rows, at least
+// 'sens' % below the lower of the two peaks around them, at least ~8 % of the rows apart, the deepest maxValleys only.
+function profileOf(a, b, rth, grp) {
   const rows = new Map(); let pv = 0, v = 0;
   for (const k of D.keys) {
-    if (k < a || k > b) continue; if (rth) { const m = nyMin(k); if (m < 570 || m >= 960) continue; }
-    const bb = D.bars.get(k); for (const [t, [x, y]] of bb.lv) { const r = rows.get(t) || [0, 0]; r[0] += x; r[1] += y; rows.set(t, r); } pv += bb.pv; v += bb.v;
+    if (k < a || k > b || (rth && !inRth(k))) continue;
+    const bb = D.bars.get(k); for (const [t, [x, y]] of bb.lv) { const g = Math.floor(t / grp), r = rows.get(g) || [0, 0]; r[0] += x; r[1] += y; rows.set(g, r); } pv += bb.pv; v += bb.v;
   }
   if (!rows.size) return null;
-  const ts = [...rows.keys()].sort((x, y) => x - y), lo = ts[0], hi = ts[ts.length - 1], tot = [], del = [];
-  for (let t = lo; t <= hi; t++) { const r = rows.get(t) || [0, 0]; tot.push(r[0] + r[1]); del.push(r[1] - r[0]); }
+  const ks = [...rows.keys()].sort((x, y) => x - y), lo = ks[0], hi = ks[ks.length - 1], tot = [], del = [];
+  for (let g = lo; g <= hi; g++) { const r = rows.get(g) || [0, 0]; tot.push(r[0] + r[1]); del.push(r[1] - r[0]); }
   const all = tot.reduce((x, y) => x + y, 0); let poc = 0; tot.forEach((x, i) => { if (x > tot[poc]) poc = i; });
   let i0 = poc, i1 = poc, acc = tot[poc];
   while (acc < (S.va / 100) * all && (i0 > 0 || i1 < tot.length - 1)) { const up = i1 < tot.length - 1 ? tot[i1 + 1] : -1, dn = i0 > 0 ? tot[i0 - 1] : -1; if (up >= dn) { i1++; acc += up; } else { i0--; acc += dn; } }
-  const sm = tot.map((_, i) => { let s = 0, n = 0; for (let j = i - 2; j <= i + 2; j++) if (j >= 0 && j < tot.length) { s += tot[j]; n++; } return s / n; });
-  const valleys = [];
-  if (S.valleys) for (let i = 3; i < sm.length - 3; i++) {
-    if (!(sm[i] <= sm[i - 1] && sm[i] <= sm[i + 1])) continue; let L = 0, R = 0; for (let j = i; j >= 0; j--) L = Math.max(L, sm[j]); for (let j = i; j < sm.length; j++) R = Math.max(R, sm[j]);
-    if (sm[i] <= (1 - S.sens / 100) * Math.min(L, R) && (!valleys.length || i - valleys[valleys.length - 1] > 3)) valleys.push(i);
+  const n = tot.length, w = Math.max(2, Math.round(n * 0.03)), gap = Math.max(4, Math.round(n * 0.08));
+  const sm = tot.map((_, i) => { let s = 0, c = 0; for (let j = i - w; j <= i + w; j++) if (j >= 0 && j < n) { s += tot[j]; c++; } return s / c; });
+  let cand = [];
+  if (S.valleys && n > 12) for (let i = gap; i < n - gap; i++) {
+    let isMin = true; for (let j = i - w; j <= i + w; j++) if (j !== i && j >= 0 && j < n && sm[j] < sm[i]) { isMin = false; break; } if (!isMin) continue;
+    let L = 0, R = 0; for (let j = i; j >= 0; j--) L = Math.max(L, sm[j]); for (let j = i; j < n; j++) R = Math.max(R, sm[j]);
+    const ref = Math.min(L, R), depth = ref ? 1 - sm[i] / ref : 0; if (depth >= S.sens / 100) cand.push([depth, i]);
   }
-  return { lo, tot, del, poc, vah: i1, val: i0, max: Math.max(...tot), dmax: Math.max(1, ...del.map(Math.abs)), vwap: v ? pv / v : null, valleys };
+  cand.sort((x, y) => y[0] - x[0]); const valleys = [];
+  for (const [, i] of cand) { if (valleys.every((j) => Math.abs(j - i) >= gap)) valleys.push(i); if (valleys.length >= S.maxValleys) break; }
+  return { lo, grp, tot, del, poc, vah: i1, val: i0, max: Math.max(...tot), dmax: Math.max(1, ...del.map(Math.abs)), vwap: v ? pv / v : null, valleys, all };
 }
 
 // ------------------------------------------------------------------ shell
-document.body.style.background = S.bg;
-$("#app").innerHTML = `
-<div class="app">
-  <div class="top">
-    <a class="tb" href="/#algo" title="Back to Edge Lab">${ico("back")}</a>
-    <button class="tb sym" id="sym">—</button>
-    <div class="sep"></div>
-    ${[1, 2, 3, 5, 15, 30, 60, 240].map((m) => `<button class="tb tf" data-tf="${m}">${m < 60 ? m + "m" : m / 60 + "h"}</button>`).join("")}
-    <div class="sep"></div>
-    <button class="tb" id="indbtn">${ico("ind")}<span>Indicators</span></button>
-    <div class="sp"></div>
-    <span class="conn"><span class="dot" id="dot"></span><span id="conn">connecting…</span></span>
-    <button class="tb" id="setbtn" title="Settings">${ico("gear")}</button>
-    <button class="tb" id="fsbtn" title="Fullscreen">${ico("full")}</button>
-  </div>
-  <div class="left">
-    ${[["cursor", "Cursor (Esc)"], ["cross", "Crosshair"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k)}</button>`).join("")}
-    <div class="ltsep"></div>
-    ${[["trend", "Trend line"], ["hline", "Horizontal line"], ["rect", "Rectangle"], ["vp", "Volume profile (fixed range)"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k)}</button>`).join("")}
-    <div class="ltsep"></div>
-    <button class="tool" id="trash" title="Remove all drawings">${ico("trash")}</button>
-  </div>
-  <div class="chartwrap" id="wrap"><canvas id="cv"></canvas><div class="legend" id="legend"></div><div class="hint" id="hint"></div></div>
-  <aside class="tp" id="tp"></aside>
-  <div class="bottom">
-    <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span>
-    <span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span>
-    <span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span>
-    <div class="sp"></div>
-    <span id="clock"></span>
-    <span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
-  </div>
+document.getElementById("app").innerHTML = `
+<canvas id="cv"></canvas>
+<div class="top glass">
+  <a class="brand" href="/#algo" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""><span>Edge Lab</span><em>FLOW</em></a>
+  <div class="sep"></div><button class="tb sym" id="sym">—</button><div class="sep"></div>
+  <div class="seg">${[1, 2, 3, 5, 15, 30, 60, 240].map((m) => `<button class="tb tf" data-tf="${m}">${m < 60 ? m + "m" : m / 60 + "h"}</button>`).join("")}</div>
+  <div class="sep"></div><button class="tb" id="indbtn">${ico("ind")}<span>Indicators</span></button>
+  <button class="tb" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
+  <div class="sp"></div>
+  <span class="conn"><span class="dot" id="dot"></span><span id="conn">connecting…</span></span>
+  <button class="tb" id="setbtn" title="Settings">${ico("gear")}</button><button class="tb" id="fsbtn" title="Fullscreen">${ico("full")}</button>
+</div>
+<div class="left glass">
+  ${[["cursor", "Cursor"], ["cross", "Crosshair"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
+  <div class="ltsep"></div>
+  ${[["trend", "Trend line - Shift = straight"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure - click, move, click"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
+  <div class="ltsep"></div>
+  <button class="tool tog" id="magbtn" title="Magnet: snap to open / high / low / close (or hold Ctrl)">${ico("magnet", 20)}</button>
+  <button class="tool tog" id="hidebtn" title="Hide all drawings">${ico("eye", 20)}</button>
+  <button class="tool" id="trash" title="Remove all drawings">${ico("trash", 20)}</button>
+</div>
+<div class="legend" id="legend"></div><div class="hint" id="hint"></div>
+<div class="dtb glass" id="dtb" hidden></div>
+<aside class="tp glass" id="tp"></aside>
+<div class="bottom glass">
+  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span>
+  <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
 let dirty = true;
+function applyUi() {
+  const r = document.documentElement.style; r.setProperty("--glass", rgba(S.uiGlass)); r.setProperty("--glass-2", rgba(withA(S.uiGlass, Math.min(0.92, alphaOf(S.uiGlass) + 0.22)))); r.setProperty("--blur", S.uiBlur + "px");
+  r.setProperty("--text", rgba(S.uiText)); r.setProperty("--acc", rgba(S.accent)); r.setProperty("--acc-soft", rgba(withA(S.accent, 0.14))); document.body.style.background = rgba(S.bg);
+  FONTF = getComputedStyle(document.body).fontFamily;
+}
 
 // ------------------------------------------------------------------ view + geometry
-const V = { barW: 8, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, temp: null, tfType: "" };
-const PS = 72, TS = 26;
+const V = { barW: 8, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
+const PS = 74, TS = 26, L0 = 44, T0 = 40, B0 = 30;
 function geo() {
-  const W = cv.clientWidth, H = cv.clientHeight, PW = W - PS, PH = H - TS, A = bars(), N = A.length, tfms = S.tf * 60000;
-  const right = N - 1 + S.mRight - V.off;                                 // fractional bar index at the right edge of the plot
-  const x = (i) => PW - (right - i) * V.barW - V.barW / 2, ix = (px) => right - (PW - px - V.barW / 2) / V.barW;
-  const i0 = Math.max(0, Math.floor(ix(0))), i1 = Math.min(N - 1, Math.ceil(ix(PW)));
+  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 252 : 0, PX0 = L0, PX1 = W - PS - RP, PY0 = T0, PY1 = H - B0 - TS, PW = PX1 - PX0;
+  const A = bars(), N = A.length, tfms = S.tf * 60000, right = N - 1 + S.mRight - V.off;
+  const x = (i) => PX1 - (right - i) * V.barW - V.barW / 2, ix = (px) => right - (PX1 - px - V.barW / 2) / V.barW;
+  const i0 = Math.max(0, Math.floor(ix(PX0))), i1 = Math.min(N - 1, Math.ceil(ix(PX1)));
   let lo = Infinity, hi = -Infinity; for (let i = i0; i <= i1; i++) { lo = Math.min(lo, A[i].l); hi = Math.max(hi, A[i].h); }
   if (!isFinite(lo)) { lo = (D.last ?? 100) - 10; hi = (D.last ?? 100) + 10; }
   if (hi - lo < D.tick * 8) { const c = (hi + lo) / 2; lo = c - D.tick * 4; hi = c + D.tick * 4; }
-  let top = PH * S.mTop / 100, bot = PH * (1 - S.mBot / 100);
-  if (!V.auto) { lo = V.yLo; hi = V.yHi; top = 0; bot = PH; } else { V.yLo = lo - (hi - lo) * S.mBot / (100 - S.mTop - S.mBot); V.yHi = hi + (hi - lo) * S.mTop / (100 - S.mTop - S.mBot); }
+  const PH = PY1 - PY0; let top = PY0 + PH * S.mTop / 100, bot = PY0 + PH * (1 - S.mBot / 100);
+  if (!V.auto) { lo = V.yLo; hi = V.yHi; top = PY0; bot = PY1; }
   const y = (p) => top + (hi - p) / (hi - lo) * (bot - top), py = (yy) => hi - (yy - top) / (bot - top) * (hi - lo);
+  if (V.auto) { V.yLo = py(PY1); V.yHi = py(PY0); }
   const tOf = (i) => { if (!N) return 0; if (i <= 0) return A[0].t + i * tfms; if (i >= N - 1) return A[N - 1].t + (i - (N - 1)) * tfms; const j = Math.floor(i); return A[j].t + (i - j) * tfms; };
   const iOf = (t) => { if (!N) return 0; if (t <= A[0].t) return (t - A[0].t) / tfms; if (t >= A[N - 1].t) return N - 1 + (t - A[N - 1].t) / tfms; let a = 0, b = N - 1; while (b - a > 1) { const m = (a + b) >> 1; if (A[m].t <= t) a = m; else b = m; } return a + Math.min(1, (t - A[a].t) / tfms); };
-  return { W, H, PW, PH, A, N, tfms, x, ix, i0, i1, y, py, tOf, iOf, lo, hi };
+  return { W, H, PX0, PX1, PY0, PY1, PW, PH, RP, A, N, tfms, x, ix, i0, i1, y, py, tOf, iOf };
+}
+const snapP = (p) => Math.round(p / D.tick) * D.tick, fmtP = (p) => (p == null ? "—" : p.toFixed(2));
+function pointAt(G, mx, my, e) {
+  const fi = G.ix(mx), i = Math.round(fi); let p = G.py(my);
+  if ((S.magnet || e?.ctrlKey) && G.A[i]) { const b = G.A[i]; let best = null; for (const v of [b.o, b.h, b.l, b.c]) { const d = Math.abs(G.y(v) - my); if (d < 18 && (!best || d < best[0])) best = [d, v]; } if (best) p = best[1]; }
+  return { t: G.tOf(Math.round(fi * 4) / 4), p: snapP(p) };
 }
 
-// ------------------------------------------------------------------ drawing
-const snapP = (p) => Math.round(p / D.tick) * D.tick;
-const fmtP = (p) => p.toFixed(2);
+// ------------------------------------------------------------------ painting
+const line = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); };
+const mmss = (ms) => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); };
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function niceStep(raw) { const m = Math.pow(10, Math.floor(Math.log10(raw || 1))); return [1, 2, 2.5, 5, 10].map((k) => k * m).find((s) => s >= raw) || raw; }
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = S.bg; ctx.fillRect(0, 0, W, H);
-  const G = geo(), { PW, PH, A, x, y, i0, i1 } = G;
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip();
-  // grid
-  const pstep = niceStep((G.py(0) - G.py(PH)) / Math.max(3, PH / 60));
-  if (S.hgrid) { ctx.strokeStyle = S.gridColor; ctx.lineWidth = 1; for (let p = Math.ceil(G.py(PH) / pstep) * pstep; p <= G.py(0); p += pstep) { const yy = Math.round(y(p)) + 0.5; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(PW, yy); ctx.stroke(); } }
-  const tl = timeLabels(G);
-  if (S.vgrid) { ctx.strokeStyle = S.gridColor; for (const [xx] of tl) { ctx.beginPath(); ctx.moveTo(Math.round(xx) + 0.5, 0); ctx.lineTo(Math.round(xx) + 0.5, PH); ctx.stroke(); } }
-  // session VWAP
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = rgba(S.bg); ctx.fillRect(0, 0, W, H);
+  const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
+  const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
+  ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
+  if (S.hgrid) { ctx.strokeStyle = rgba(S.gridColor); for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = Math.round(y(p)) + 0.5; line(PX0, yy, PX1, yy); } }
+  if (S.vgrid) { ctx.strokeStyle = rgba(S.gridColor); for (const [xx] of tl) { const X = Math.round(xx) + 0.5; line(X, PY0, X, PY1); } }
   if (S.vwap) drawVwap(G);
-  // profiles behind the candles
-  if (S.dvp && A.length) { const last = D.keys[D.keys.length - 1], d0 = last - (((nyMin(last) - 570) + 1440) % 1440) * 60000; drawProfile(G, { t1: d0, t2: last + 60000 }, true); }
-  for (const d of DR) if (d.type === "vp") drawProfile(G, d, false, d.id === V.sel);
-  // candles
-  const bw = Math.max(1, Math.round(V.barW * 0.72)) | 0;
+  if (S.dvp && A.length) { const last = D.keys[D.keys.length - 1]; drawProfile(G, { t1: sessStart(last), t2: last + 60000 }, true); }
+  if (!S.hideDr) for (const d of DR) if (d.type === "vp") drawProfile(G, d, false, d.id === V.sel);
+  const bw = Math.max(1, Math.round(V.barW * 0.72));
   for (let i = i0; i <= i1; i++) {
     const b = A[i], up = b.c >= b.o, xx = Math.round(x(i)) + 0.5;
-    if (S.showWick) { ctx.strokeStyle = up ? S.wickUp : S.wickDn; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xx, y(b.h)); ctx.lineTo(xx, y(b.l)); ctx.stroke(); }
+    if (S.showWick) { ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); line(xx, y(b.h), xx, y(b.l)); }
     const t = Math.round(y(Math.max(b.o, b.c))), bb = Math.round(y(Math.min(b.o, b.c))), h = Math.max(1, bb - t), lx = Math.round(xx - bw / 2);
-    if (S.showBody) { ctx.fillStyle = up ? S.bodyUp : S.bodyDn; ctx.fillRect(lx, t, bw, h); }
-    if (S.showBorder && bw > 2) { ctx.strokeStyle = up ? S.borderUp : S.borderDn; ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
+    if (S.showBody) { ctx.fillStyle = rgba(up ? S.bodyUp : S.bodyDn); ctx.fillRect(lx, t, bw, h); }
+    if (S.showBorder && bw > 2) { ctx.strokeStyle = rgba(up ? S.borderUp : S.borderDn); ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
   }
   if (S.bt) drawBigs(G);
-  for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
-  if (V.temp) drawShape(G, V.temp, true);
+  if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
+  if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { ...V.create.d, t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
-  // last price line
-  if (D.last != null && S.lastLine) { const yy = Math.round(y(D.last)) + 0.5, up = A.length ? A[A.length - 1].c >= A[A.length - 1].o : true; ctx.strokeStyle = up ? S.upLabel : S.dnLabel; ctx.setLineDash([1, 2]); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(PW, yy); ctx.stroke(); ctx.setLineDash([]); }
-  // crosshair
-  if (V.mouse) { const { mx, my } = V.mouse; if (mx < PW && my < PH) { ctx.strokeStyle = S.cross; ctx.globalAlpha = 0.55; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, Math.round(my) + 0.5); ctx.lineTo(PW, Math.round(my) + 0.5); const ci = Math.round(G.ix(mx)), cx = Math.round(x(ci)) + 0.5; ctx.moveTo(cx, 0); ctx.lineTo(cx, PH); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } }
-  ctx.restore();
-  // price scale
-  ctx.font = `${S.scaleSize}px ${getComputedStyle(document.body).fontFamily}`; ctx.textBaseline = "middle"; ctx.fillStyle = S.scaleText; ctx.textAlign = "left";
-  for (let p = Math.ceil(G.py(PH) / pstep) * pstep; p <= G.py(0); p += pstep) { const yy = y(p); if (yy > 8 && yy < PH - 8) ctx.fillText(fmtP(p), PW + 8, yy); }
-  // time scale
-  ctx.textAlign = "center"; for (const [xx, lab] of tl) ctx.fillText(lab, xx, PH + TS / 2);
-  ctx.strokeStyle = "#1c1c1f"; ctx.beginPath(); ctx.moveTo(PW + 0.5, 0); ctx.lineTo(PW + 0.5, PH); ctx.moveTo(0, PH + 0.5); ctx.lineTo(PW, PH + 0.5); ctx.stroke();
-  // labels on the scales
-  if (D.last != null) {
-    const up = A.length ? A[A.length - 1].c >= A[A.length - 1].o : true, yy = y(D.last), cd = S.countdown && A.length, hh = cd ? 30 : 18;
-    if (yy > -20 && yy < PH + 20) { ctx.fillStyle = up ? S.upLabel : S.dnLabel; roundRect(PW + 1, yy - 9, PS - 2, hh, 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.fillText(fmtP(D.last), PW + 8, yy); if (cd) { const rem = Math.max(0, A[A.length - 1].t + G.tfms - (D.lastTs || Date.now())); ctx.fillText(mmss(rem), PW + 8, yy + 13); } }
+  if (D.last != null && S.lastLine) { const up = A.length ? A[A.length - 1].c >= A[A.length - 1].o : true, yy = Math.round(y(D.last)) + 0.5; ctx.strokeStyle = rgba(up ? S.upLabel : S.dnLabel); ctx.setLineDash([1, 2]); line(PX0, yy, PX1, yy); ctx.setLineDash([]); }
+  if (V.mouse && V.mouse.mx >= PX0 && V.mouse.mx <= PX1 && V.mouse.my >= PY0 && V.mouse.my <= PY1 && V.tool !== "cursor") {
+    const { mx, my } = V.mouse, cx = Math.round(x(Math.round(G.ix(mx)))) + 0.5; ctx.strokeStyle = rgba(S.cross); ctx.setLineDash(DASH[S.crossDash] || DASH.dash); line(PX0, Math.round(my) + 0.5, PX1, Math.round(my) + 0.5); line(cx, PY0, cx, PY1); ctx.setLineDash([]);
   }
-  for (const d of DR) if (d.type === "pos") for (const [p, c] of [[d.tp, S.tpColor], [d.sl, S.slColor]]) { const yy = y(p); ctx.fillStyle = c; roundRect(PW + 1, yy - 9, PS - 2, 18, 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.fillText(fmtP(p), PW + 8, yy); }
+  ctx.restore();
+  ctx.strokeStyle = rgba(S.scaleLine); line(PX1 + 0.5, PY0, PX1 + 0.5, PY1); line(PX0, PY1 + 0.5, PX1, PY1 + 0.5);
+  ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
+  for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = y(p); if (yy > PY0 + 8 && yy < PY1 - 8) ctx.fillText(fmtP(p), PX1 + 8, yy); }
+  ctx.textAlign = "center"; for (const [xx, lab] of tl) if (xx > PX0 + 20 && xx < PX1 - 20) ctx.fillText(lab, xx, PY1 + TS / 2);
+  const plab = (p, bg, fg = "#ffffffff", sub) => { const yy = y(p); if (yy < PY0 - 10 || yy > PY1 + 10) return; ctx.fillStyle = rgba(bg); rr(PX1 + 1, yy - 9, PS - 3, sub ? 30 : 18, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "left"; ctx.fillText(fmtP(p), PX1 + 8, yy); if (sub) ctx.fillText(sub, PX1 + 8, yy + 13); };
+  const tlab = (t, bg, fg = "#ffffffff") => { const xx = x(G.iOf(t)); if (xx < PX0 || xx > PX1) return; const lab = `${NYD.format(t)}  ${hm(t)}`; const w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(bg); rr(xx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "center"; ctx.fillText(lab, xx, PY1 + TS / 2); };
+  if (D.last != null && A.length) { const up = A[A.length - 1].c >= A[A.length - 1].o; plab(D.last, up ? S.upLabel : S.dnLabel, "#ffffffff", S.countdown ? mmss(Math.max(0, A[A.length - 1].t + G.tfms - (D.lastTs || Date.now()))) : null); }
+  if (!S.hideDr) for (const d of DR) { if (d.type === "pos") { plab(d.tp, S.tpColor); plab(d.sl, S.slColor); } if (d.type === "hline" && stOf(d).axis) plab(d.p, stOf(d).color); }
+  const mk = V.create ? V.create.d : DR.find((d) => d.id === V.sel);
+  if (mk && !S.hideDr) { const B = "#2962ffff"; if (mk.p1 != null && mk.type !== "vp") plab(mk.p1, B); if (mk.p2 != null && mk.p2 !== mk.p1 && mk.type !== "vp") plab(mk.p2, B); if (mk.t1 != null) tlab(mk.t1, B); if (mk.t2 != null && mk.t2 !== mk.t1) tlab(mk.t2, B); if (mk.type === "pos") plab(mk.e, "#787b86ff"); }
   if (V.mouse) {
     const { mx, my } = V.mouse;
-    if (my < PH) { ctx.fillStyle = "#363a45"; roundRect(PW + 1, my - 9, PS - 2, 18, 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.fillText(fmtP(G.py(my)), PW + 8, my); }
-    if (mx < PW && G.N) { const ci = Math.round(G.ix(mx)), cx = x(ci), t = G.tOf(ci), lab = `${NYD.format(t)}  ${hm(t)}`, w = ctx.measureText(lab).width + 16; ctx.fillStyle = "#363a45"; roundRect(cx - w / 2, PH + 2, w, TS - 4, 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(lab, cx, PH + TS / 2); }
+    if (my >= PY0 && my <= PY1 && mx >= PX0) { ctx.fillStyle = rgba(S.crossLabel); rr(PX1 + 1, my - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "left"; ctx.fillText(fmtP(G.py(my)), PX1 + 8, my); }
+    if (mx >= PX0 && mx <= PX1 && my >= PY0 && G.N) { const ci = Math.round(G.ix(mx)), cx = x(ci), t = G.tOf(ci), lab = `${NYD.format(t)}  ${hm(t)}`, w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(S.crossLabel); rr(cx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "center"; ctx.fillText(lab, cx, PY1 + TS / 2); }
   }
   ctx.textAlign = "left";
-  $("#hint").textContent = G.N ? "" : (status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …");
-  legend(G); panel(); clock(); const sb = $("#sym"); if (sb.textContent !== D.sym) sb.textContent = D.sym;
+  $("#hint").textContent = G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
+  legend(G); panel(); dtb(); clock();
+  const sb = $("#sym"); if (sb.textContent !== D.sym) sb.textContent = D.sym;
 }
-const mmss = (ms) => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); };
-function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-function niceStep(raw) { const m = Math.pow(10, Math.floor(Math.log10(raw || 1))); return [1, 2, 2.5, 5, 10].map((k) => k * m).find((s) => s >= raw) || raw; }
 function timeLabels(G) {
   const out = []; if (!G.N) return out; const minPx = 80, every = [1, 2, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440].find((m) => (m / S.tf) * V.barW >= minPx) || 1440;
   let lastDay = null;
-  for (let i = G.i0; i <= G.i1; i++) { const t = G.A[i].t, m = nyMin(t), day = NYD.format(t); if (m % every === 0 || (lastDay && day !== lastDay)) { const xx = G.x(i); if (!out.length || xx - out[out.length - 1][0] > minPx * 0.8) out.push([xx, m === 0 || (lastDay && day !== lastDay) ? day : hm(t)]); } lastDay = day; }
+  for (let i = G.i0; i <= G.i1; i++) { const t = G.A[i].t, m = nyMin(t), day = NYD.format(t), nd = lastDay && day !== lastDay; if (m % every === 0 || nd) { const xx = G.x(i); if (!out.length || xx - out[out.length - 1][0] > minPx * 0.8) out.push([xx, nd ? day : hm(t)]); } lastDay = day; }
   return out;
 }
 function drawBigs(G) {
-  const { A, N } = G; if (!N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
+  if (!G.N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
   const vis = D.bigs.filter((g) => g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax) && g.ts >= t0 && g.ts < t1);
   const mean = vis.reduce((a, g) => a + g.s, 0) / (vis.length || 1), sd = Math.sqrt(vis.reduce((a, g) => a + (g.s - mean) ** 2, 0) / (vis.length || 1)) || 1, scale = Math.max(1, Math.min(3, V.barW / 5));
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "10px " + getComputedStyle(document.body).fontFamily;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 10px ${FONTF}`;
   for (const g of vis) {
     const f = Math.max(0, Math.min(1, (g.s - S.filterMin) / (S.stdDev * sd))), r = (S.minSize + (S.maxSize - S.minSize) * f) * scale, xx = G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
-    ctx.globalAlpha = (S.minOp + (S.maxOp - S.minOp) * f) / 100; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
-    ctx.globalAlpha = Math.min(1, 0.45 + f); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
-    if (S.showText && r >= 9) { ctx.fillStyle = "#fff"; ctx.fillText(String(Math.round(g.s)), xx, yy); }
+    ctx.fillStyle = rgba(withA(col, (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col))); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.45 + f) * alphaOf(col))); ctx.lineWidth = 1; ctx.stroke();
+    if (S.showText && r >= 9) { ctx.fillStyle = rgba(S.btText); ctx.fillText(String(Math.round(g.s)), xx, yy); }
   }
   ctx.textAlign = "left";
 }
 function drawVwap(G) {
-  let day = null, pv = 0, v = 0, prev = null; ctx.strokeStyle = S.vwapColor; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2; ctx.beginPath();
-  const pts = new Map();
-  for (const k of D.keys) { const m = nyMin(k); if (m < 570 || m >= 960) continue; const d = NYD.format(k); if (d !== day) { day = d; pv = 0; v = 0; prev = null; } const b = D.bars.get(k); pv += b.pv; v += b.v; if (v) pts.set(Math.floor(k / G.tfms) * G.tfms, [pv / v, d]); }
-  let lastD = null;
-  for (let i = G.i0; i <= G.i1; i++) { const e = pts.get(G.A[i].t); if (!e) { prev = null; continue; } const [p, d] = e, xx = G.x(i), yy = G.y(p); if (prev && d === lastD) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); prev = 1; lastD = d; }
+  const pts = new Map(); let ss = null, pv = 0, v = 0;
+  for (const k of D.keys) { if (S.vwapSess === "RTH" && !inRth(k)) continue; const s0 = S.vwapSess === "RTH" ? NYD.format(k) : sessStart(k); if (s0 !== ss) { ss = s0; pv = 0; v = 0; } const b = D.bars.get(k); pv += b.pv; v += b.v; if (v) pts.set(Math.floor(k / G.tfms) * G.tfms, [pv / v, ss]); }
+  ctx.strokeStyle = rgba(S.vwapColor); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); let prev = null;
+  for (let i = G.i0; i <= G.i1; i++) { const e = pts.get(G.A[i].t); if (!e) { prev = null; continue; } const xx = G.x(i), yy = G.y(e[0]); if (prev === e[1]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); prev = e[1]; }
   ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
 }
-function drawProfile(G, r, daily, selected) {
-  const P = profileOf(r.t1, r.t2 - 1, daily && S.rth); if (!P) return;
-  const xa = daily ? G.x(G.N - 1) + V.barW : G.x(G.iOf(r.t1)) - V.barW / 2, xb = daily ? G.PW - 4 : G.x(G.iOf(r.t2)) - V.barW / 2;
-  const wide = daily ? Math.max(60, xb - xa) : Math.max(20, (xb - xa) * S.vpWidth / 100), dw = wide * 0.22, rh = Math.max(1, Math.abs(G.y(0) - G.y(D.tick)));
-  if (selected) { ctx.fillStyle = "rgba(41,98,255,.06)"; ctx.fillRect(xa, 0, xb - xa, G.PH); }
+// profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
+function drawProfile(G, r, daily, selected, creating) {
+  const tickPx = Math.abs(G.y(0) - G.y(D.tick)), grp = S.vpGroup === "auto" ? Math.max(1, Math.ceil(2.5 / Math.max(0.01, tickPx))) : Math.max(1, +S.vpGroup);
+  const xa = daily ? G.x(G.N - 1) + V.barW : G.x(G.iOf(r.t1) - 0.5), xb = daily ? G.PX1 - 4 : G.x(G.iOf(r.t2) - 0.5);
+  const P = profileOf(r.t1, r.t2 - 1, daily && S.dvpSess === "RTH", grp);
+  if (!daily) {                                                              // the range itself: shaded band + bracket edges
+    ctx.fillStyle = selected ? "rgba(41,98,255,.07)" : "rgba(255,255,255,.015)"; ctx.fillRect(xa, G.PY0, xb - xa, G.PH);
+    const top = P ? G.y((P.lo + P.tot.length) * grp * D.tick) - 6 : G.PY0 + 20, bot = P ? G.y(P.lo * grp * D.tick) + 6 : G.PY1 - 20;
+    ctx.strokeStyle = rgba(selected ? "#2962ffcc" : S.vpEdge); ctx.lineWidth = 1;
+    for (const X of [Math.round(xa) + 0.5, Math.round(xb) - 0.5]) { line(X, top, X, bot); const s = X < (xa + xb) / 2 ? 1 : -1; line(X, top, X + 6 * s, top); line(X, bot, X + 6 * s, bot); }
+    if (selected || creating) for (const [X, st] of [[xa, true], [xb, false]]) { ctx.fillStyle = st && creating ? "#2962ff" : "#000"; ctx.strokeStyle = "#2962ff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, (top + bot) / 2, 4.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1; }
+  }
+  if (!P) return;
+  const wide = daily ? Math.max(60, xb - xa) : Math.max(20, (xb - xa) * S.vpWidth / 100), dw = Math.min(40, wide * 0.18), rh = tickPx * grp, x0 = xa + (daily ? 0 : 2);
+  const rowY = (i) => G.y((P.lo + i + 1) * grp * D.tick) + 0.5;
+  ctx.fillStyle = rgba(withA(S.inColor, alphaOf(S.inColor) * 0.12)); ctx.fillRect(x0 + dw, rowY(P.vah), wide - dw, rowY(P.val - 1) - rowY(P.vah));   // value-area band
   for (let i = 0; i < P.tot.length; i++) {
-    const p = (P.lo + i) * D.tick, yy = G.y(p) - rh / 2, inVA = i >= P.val && i <= P.vah;
-    ctx.globalAlpha = i === P.poc ? 0.9 : S.vpOpacity / 100; ctx.fillStyle = i === P.poc ? S.pocColor : inVA ? S.inColor : S.outColor;
-    ctx.fillRect(xa + dw, yy, (P.tot[i] / P.max) * (wide - dw), Math.max(1, rh - 0.5));
-    ctx.globalAlpha = 0.75; ctx.fillStyle = P.del[i] >= 0 ? S.deltaPos : S.deltaNeg; const w = (Math.abs(P.del[i]) / P.dmax) * dw; ctx.fillRect(xa + dw - w, yy, w, Math.max(1, rh - 0.5));
+    const yy = rowY(i), hgt = Math.max(1, rh - (rh > 3 ? 1 : 0)), inVA = i >= P.val && i <= P.vah;
+    ctx.fillStyle = rgba(i === P.poc ? S.pocColor : inVA ? S.inColor : S.outColor); ctx.fillRect(x0 + dw, yy, (P.tot[i] / P.max) * (wide - dw), hgt);
+    const w = (Math.abs(P.del[i]) / P.dmax) * dw; ctx.fillStyle = rgba(P.del[i] >= 0 ? S.deltaPos : S.deltaNeg); ctx.fillRect(x0 + dw - w, yy, w, hgt);
   }
-  ctx.globalAlpha = 1;
-  const hl = (p, c, dash) => { ctx.strokeStyle = c; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(xa, Math.round(G.y(p)) + 0.5); ctx.lineTo(xa + wide, Math.round(G.y(p)) + 0.5); ctx.stroke(); ctx.setLineDash([]); };
-  hl((P.lo + P.vah) * D.tick + D.tick / 2, S.vaLine); hl((P.lo + P.val) * D.tick - D.tick / 2, S.vaLine); hl((P.lo + P.poc) * D.tick, S.pocColor);
-  if (P.vwap) hl(P.vwap, S.vwapColor, [5, 4]);
-  for (const i of P.valleys) hl((P.lo + i) * D.tick, S.valleyColor, [2, 3]);
+  const hl = (yy, c, dash, w = wide) => { ctx.strokeStyle = rgba(c); ctx.setLineDash(dash || []); const Y = Math.round(yy) + 0.5; line(x0, Y, x0 + w, Y); ctx.setLineDash([]); };
+  hl(rowY(P.vah), S.vaLine); hl(rowY(P.val - 1), S.vaLine); hl(rowY(P.poc) + rh / 2, S.pocColor);
+  if (P.vwap) hl(G.y(P.vwap), S.vwapColor, [5, 4]);
+  for (const i of P.valleys) hl(rowY(i) + rh / 2, S.valleyColor, [2, 3], wide * 0.85);
+  ctx.font = `10.5px ${FONTF}`; ctx.fillStyle = rgba(S.vaLine); ctx.textBaseline = "bottom";
+  if (wide > 70) { ctx.fillText(`VAH ${fmtP((P.lo + P.vah + 1) * grp * D.tick)}`, x0 + dw + 2, rowY(P.vah) - 1); ctx.textBaseline = "top"; ctx.fillText(`VAL ${fmtP((P.lo + P.val) * grp * D.tick)}`, x0 + dw + 2, rowY(P.val - 1) + 1); }
+  ctx.textBaseline = "middle";
 }
-const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = S.exec === "NQ" ? 20 : 2, n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, pv, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew }; };
-function drawShape(G, d, sel) {
-  const { x, y, iOf } = G; ctx.lineWidth = 1;
-  const H = (px, py) => { if (!sel) return; ctx.fillStyle = "#000"; ctx.strokeStyle = "#2962ff"; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, 7); ctx.fill(); ctx.stroke(); };
-  if (d.type === "hline") { const yy = Math.round(y(d.p)) + 0.5; ctx.strokeStyle = d.color || "#2962ff"; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(G.PW, yy); ctx.stroke(); H(G.PW / 2, yy); }
-  if (d.type === "trend") { const ax = x(iOf(d.t1)), ay = y(d.p1), bx = x(iOf(d.t2)), by = y(d.p2); ctx.strokeStyle = d.color || "#2962ff"; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); H(ax, ay); H(bx, by); }
-  if (d.type === "rect") { const ax = x(iOf(d.t1)), ay = y(d.p1), bx = x(iOf(d.t2)), by = y(d.p2); ctx.fillStyle = "rgba(41,98,255,.12)"; ctx.fillRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay)); ctx.strokeStyle = d.color || "#2962ff"; ctx.strokeRect(Math.min(ax, bx) + 0.5, Math.min(ay, by) + 0.5, Math.abs(bx - ax), Math.abs(by - ay)); H(ax, ay); H(bx, by); }
-  if (d.type === "vp" && sel) { /* drawn in drawProfile */ }
-  if (d.type === "ruler") {
-    const ax = x(iOf(d.t1)), ay = y(d.p1), bx = x(iOf(d.t2)), by = y(d.p2), up = d.p2 >= d.p1; ctx.fillStyle = up ? "rgba(41,98,255,.15)" : "rgba(242,54,69,.15)"; ctx.fillRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay));
-    const dp = d.p2 - d.p1, bars = Math.round(iOf(d.t2) - iOf(d.t1)), lab = `${dp >= 0 ? "+" : ""}${dp.toFixed(2)} (${(dp / d.p1 * 100).toFixed(2)}%) ${Math.round(dp / D.tick)} ticks · ${bars} bars · $${Math.abs(dp * (S.exec === "NQ" ? 20 : 2)).toFixed(0)} / ${S.exec}`;
-    ctx.font = "12px " + getComputedStyle(document.body).fontFamily; const w = ctx.measureText(lab).width + 14; ctx.fillStyle = up ? "#2962ff" : "#f23645"; roundRect((ax + bx) / 2 - w / 2, (up ? Math.min(ay, by) - 28 : Math.max(ay, by) + 6), w, 22, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(lab, (ax + bx) / 2, (up ? Math.min(ay, by) - 17 : Math.max(ay, by) + 17)); ctx.textAlign = "left";
+const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = S.exec === "NQ" ? 20 : 2, n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew }; };
+const stOf = (d) => ({ ...(S.tools[d.type] || {}), ...(d.s || {}) });
+function stroke(s) { ctx.strokeStyle = rgba(s.color); ctx.lineWidth = s.width || 1; ctx.setLineDash((DASH[s.dash] || []).map((v) => v * Math.max(1, (s.width || 1) * 0.8))); ctx.lineCap = s.dash === "dot" ? "round" : "butt"; }
+function label(txt, xx, yy, s, align = "left", bg) { if (!txt) return; ctx.font = `${s.bold ? "600 " : ""}${s.fontSize || 12}px ${FONTF}`; ctx.textAlign = align; ctx.textBaseline = "middle"; if (bg && alphaOf(bg) > 0) { const w = ctx.measureText(txt).width + 10, X = align === "center" ? xx - w / 2 : align === "right" ? xx - w : xx - 5; ctx.fillStyle = rgba(bg); rr(X, yy - (s.fontSize || 12) * 0.8, w, (s.fontSize || 12) * 1.6, 3); ctx.fill(); } ctx.fillStyle = rgba(s.textColor || "#ffffffff"); ctx.fillText(txt, xx, yy); ctx.textAlign = "left"; }
+function drawShape(G, d, sel, creating) {
+  const { x, y, iOf } = G, s = stOf(d); ctx.lineWidth = 1;
+  const H = (px, py, start) => { if (!sel) return; ctx.setLineDash([]); ctx.lineWidth = 1.5; const big = start && creating; ctx.fillStyle = big ? "#2962ff" : "#000"; ctx.strokeStyle = "#2962ff"; ctx.beginPath(); ctx.arc(px, py, big ? 5 : 4.5, 0, 7); ctx.fill(); ctx.stroke(); if (big) { ctx.beginPath(); ctx.arc(px, py, 10, 0, 7); ctx.strokeStyle = "rgba(41,98,255,.45)"; ctx.stroke(); } ctx.lineWidth = 1; };
+  if (d.type === "hline") { const yy = Math.round(y(d.p)) + 0.5; stroke(s); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); label(s.text, G.PX0 + 8, yy - 10, s); H((G.PX0 + G.PX1) / 2, yy); }
+  else if (d.type === "vline") { const xx = Math.round(x(iOf(d.t1))) + 0.5; stroke(s); line(xx, G.PY0, xx, G.PY1); ctx.setLineDash([]); H(xx, (G.PY0 + G.PY1) / 2); }
+  else if (d.type === "trend") {
+    const ax = x(iOf(d.t1)), ay = y(d.p1), bx = x(iOf(d.t2)), by = y(d.p2), dx = bx - ax, dy = by - ay; let sx = ax, sy = ay, ex = bx, ey = by;
+    if (s.extL && dx) { sx = G.PX0; sy = ay + (G.PX0 - ax) * dy / dx; } if (s.extR && dx) { ex = G.PX1; ey = ay + (G.PX1 - ax) * dy / dx; }
+    stroke(s); line(sx, sy, ex, ey); ctx.setLineDash([]);
+    if (s.arrow) { const a = Math.atan2(by - ay, bx - ax), L = 8 + (s.width || 1) * 2; ctx.fillStyle = rgba(s.color); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - L * Math.cos(a - 0.4), by - L * Math.sin(a - 0.4)); ctx.lineTo(bx - L * Math.cos(a + 0.4), by - L * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); }
+    if (s.info && (sel || creating)) { const dp = d.p2 - d.p1, bars = Math.round(iOf(d.t2) - iOf(d.t1)), ang = Math.round(-Math.atan2(by - ay, bx - ax) * 180 / Math.PI); label(`${dp >= 0 ? "+" : ""}${dp.toFixed(2)} (${Math.round(dp / D.tick)} t) · ${bars} bars · ${ang}°`, bx + 12, by, { fontSize: 11, textColor: "#ffffffff" }, "left", "#2962ffd9"); }
+    if (s.text) label(s.text, (ax + bx) / 2, (ay + by) / 2 - 12, s, "center");
+    H(ax, ay, true); H(bx, by);
   }
-  if (d.type === "pos") {
-    const ax = x(iOf(d.t1)), bx = x(iOf(d.t2)), ye = y(d.e), ys = y(d.sl), yt = y(d.tp), L = Math.min(ax, bx), Wd = Math.abs(bx - ax), c = posCalc(d);
-    ctx.fillStyle = hexA(S.tpColor, 0.22); ctx.fillRect(L, Math.min(ye, yt), Wd, Math.abs(yt - ye)); ctx.fillStyle = hexA(S.slColor, 0.22); ctx.fillRect(L, Math.min(ye, ys), Wd, Math.abs(ys - ye));
-    ctx.strokeStyle = "#9598a1"; ctx.beginPath(); ctx.moveTo(L, Math.round(ye) + 0.5); ctx.lineTo(L + Wd, Math.round(ye) + 0.5); ctx.stroke();
-    ctx.font = "11.5px " + getComputedStyle(document.body).fontFamily; ctx.textBaseline = "middle"; ctx.textAlign = "center";
-    const tag = (txt, yy, col) => { const w = ctx.measureText(txt).width + 12; ctx.fillStyle = col; roundRect(L + Wd / 2 - w / 2, yy - 10, w, 20, 3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(txt, L + Wd / 2, yy); };
-    const sgn = d.side;
-    tag(`Target ${c.rew.toFixed(2)} (${Math.round(c.rew / D.tick)}) · $${Math.round(c.reward)}`, yt + (sgn > 0 ? -14 : 14), S.tpColor);
-    tag(`Stop ${c.pts.toFixed(2)} (${Math.round(c.pts / D.tick)}) · $${Math.round(c.risk)}`, ys + (sgn > 0 ? 14 : -14), S.slColor);
-    tag(`${sgn > 0 ? "Long" : "Short"} ${c.n} ${S.exec} · R:R ${c.rr.toFixed(2)}`, ye + (sgn > 0 ? 14 : -14) * 0 - 0, "#363a45");
-    ctx.textAlign = "left"; H(L, ye); H(L + Wd, ye); H(L, yt); H(L, ys);
+  else if (d.type === "rect") {
+    const ax = x(iOf(d.t1)), ay = y(d.p1), bx0 = x(iOf(d.t2)), bx = s.extR ? G.PX1 : bx0, by = y(d.p2), X = Math.min(ax, bx), Y = Math.min(ay, by), Wd = Math.abs(bx - ax), Hh = Math.abs(by - ay);
+    ctx.fillStyle = rgba(s.fill); ctx.fillRect(X, Y, Wd, Hh);
+    if (s.border) { stroke(s); ctx.strokeRect(Math.round(X) + 0.5, Math.round(Y) + 0.5, Math.round(Wd), Math.round(Hh)); ctx.setLineDash([]); }
+    if (s.mid) { ctx.strokeStyle = rgba(withA(s.color, 0.6)); ctx.setLineDash([4, 4]); line(X, Y + Hh / 2, X + Wd, Y + Hh / 2); ctx.setLineDash([]); }
+    if (s.text) label(s.text, X + 6, Y + (s.fontSize || 12), s);
+    H(ax, ay, true); H(bx0, by); H(ax, by); H(bx0, ay);
   }
+  else if (d.type === "text") { const xx = x(iOf(d.t1)), yy = y(d.p1); label(s.text || "Text", xx, yy, s, "left", s.bg); if (sel) { ctx.font = `${s.bold ? "600 " : ""}${s.fontSize}px ${FONTF}`; const w = ctx.measureText(s.text || "Text").width; ctx.strokeStyle = "#2962ff"; ctx.setLineDash([3, 3]); ctx.strokeRect(xx - 6, yy - s.fontSize * 0.85, w + 12, s.fontSize * 1.7); ctx.setLineDash([]); } }
+  else if (d.type === "ruler") {
+    const ax = x(iOf(d.t1)), ay = y(d.p1), bx = x(iOf(d.t2)), by = y(d.p2), up = d.p2 >= d.p1, c = up ? "41,98,255" : "242,54,69";
+    ctx.fillStyle = `rgba(${c},.16)`; ctx.fillRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay));
+    ctx.strokeStyle = `rgba(${c},.9)`; line((ax + bx) / 2, ay, (ax + bx) / 2, by); line(ax, (ay + by) / 2, bx, (ay + by) / 2);
+    const dp = d.p2 - d.p1, bars = Math.round(iOf(d.t2) - iOf(d.t1)), mins = Math.round(Math.abs(d.t2 - d.t1) / 60000), pvx = S.exec === "NQ" ? 20 : 2;
+    const l1 = `${dp >= 0 ? "+" : ""}${dp.toFixed(2)} (${(dp / d.p1 * 100).toFixed(2)}%)  ${Math.round(dp / D.tick)} ticks`, l2 = `${bars} bars · ${mins >= 60 ? Math.floor(mins / 60) + "h " : ""}${mins % 60}m · $${Math.abs(Math.round(dp * pvx))} / ${S.exec}`;
+    ctx.font = `12px ${FONTF}`; const w = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 18, bx0 = (ax + bx) / 2 - w / 2, by0 = up ? Math.min(ay, by) - 46 : Math.max(ay, by) + 6;
+    ctx.fillStyle = `rgba(${c},.92)`; rr(bx0, by0, w, 40, 6); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(l1, bx0 + w / 2, by0 + 12); ctx.fillText(l2, bx0 + w / 2, by0 + 28); ctx.textAlign = "left";
+    H(ax, ay, true); H(bx, by);
+  }
+  else if (d.type === "pos") {
+    const ax = x(iOf(d.t1)), bx = x(iOf(d.t2)), ye = y(d.e), ys = y(d.sl), yt = y(d.tp), L = Math.min(ax, bx), Wd = Math.abs(bx - ax), c = posCalc(d), a = S.posAlpha / 100;
+    ctx.fillStyle = rgba(withA(S.tpColor, a)); ctx.fillRect(L, Math.min(ye, yt), Wd, Math.abs(yt - ye)); ctx.fillStyle = rgba(withA(S.slColor, a)); ctx.fillRect(L, Math.min(ye, ys), Wd, Math.abs(ys - ye));
+    ctx.strokeStyle = "rgba(149,152,161,.9)"; line(L, Math.round(ye) + 0.5, L + Wd, Math.round(ye) + 0.5);
+    ctx.font = `600 11.5px ${FONTF}`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+    const tag = (txt, yy, col) => { const w = ctx.measureText(txt).width + 14; ctx.fillStyle = rgba(col); rr(L + Wd / 2 - w / 2, yy - 10, w, 20, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(txt, L + Wd / 2, yy); };
+    tag(`Target ${c.rew.toFixed(2)} (${Math.round(c.rew / D.tick)}) · $${Math.round(c.reward)}`, yt + (d.side > 0 ? -14 : 14), S.tpColor);
+    tag(`Stop ${c.pts.toFixed(2)} (${Math.round(c.pts / D.tick)}) · $${Math.round(c.risk)}`, ys + (d.side > 0 ? 14 : -14), S.slColor);
+    tag(`${d.side > 0 ? "Long" : "Short"} ${c.n} ${S.exec} · R:R ${c.rr.toFixed(2)}`, ye, "#2a2d36ee");
+    ctx.textAlign = "left"; H(L, ye, true); H(L + Wd, ye); H(L, yt); H(L, ys);
+  }
+  ctx.setLineDash([]); ctx.lineWidth = 1; ctx.lineCap = "butt";
 }
-const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 
-// ------------------------------------------------------------------ legend, panel, clock
+// ------------------------------------------------------------------ legend, panel, drawing toolbar, clock
 function legend(G) {
-  const el = $("#legend"), i0 = V.mouse && V.mouse.mx < G.PW ? Math.round(G.ix(V.mouse.mx)) : G.N - 1, b = G.A[Math.max(0, Math.min(G.N - 1, i0))];
-  const col = b && b.c >= b.o ? S.upLabel : S.dnLabel, ch = b ? b.c - b.o : 0;
-  const html = (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="color:var(--text-2)">· ${S.tf < 60 ? S.tf : S.tf / 60 + "h"} · ${D.src || "—"}</span><span class="dot ${status}"></span></div>` : "")
-    + (S.stValues && b ? `<div class="ohlc">O<i style="color:${col}">${fmtP(b.o)}</i>H<i style="color:${col}">${fmtP(b.h)}</i>L<i style="color:${col}">${fmtP(b.l)}</i>C<i style="color:${col}">${fmtP(b.c)}</i>${S.stChange ? `<i style="color:${col}">${ch >= 0 ? "+" : ""}${ch.toFixed(2)} (${(ch / b.o * 100).toFixed(2)}%)</i>` : ""}${S.stVolume ? `Vol<i>${Math.round(b.v)}</i>` : ""}</div>` : "")
-    + (S.stInd ? [["bt", `Big Trades ${S.filterMin}`, "bt"], ["dvp", `Volume Profile (D) ${S.va}%`, "vp"], ["vwap", "VWAP (session)", "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind" data-k="${k}">${lab}<button data-eye="${k}" title="Hide">${ico("eye").replace("<svg", '<svg width="14" height="14" fill="none" stroke="currentColor"')}</button><button data-gear="${tab}" title="Settings">${ico("gear").replace("<svg", '<svg width="14" height="14" fill="none" stroke="currentColor"')}</button></div>`).join("") : "");
+  const el = $("#legend"), j = V.mouse && V.mouse.mx < G.PX1 && V.mouse.mx > G.PX0 ? Math.round(G.ix(V.mouse.mx)) : G.N - 1, b = G.A[Math.max(0, Math.min(G.N - 1, j))];
+  const col = rgba(b && b.c >= b.o ? S.legendUp : S.legendDn), ch = b ? b.c - b.o : 0, lt = rgba(S.legendText);
+  const html = `<div style="color:${lt}">` + (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="opacity:.6">· ${S.tf < 60 ? S.tf : S.tf / 60 + "h"} · ${D.src || "—"}</span><span class="dot ${status}"></span></div>` : "")
+    + (S.stValues && b ? `<div class="ohlc">O<i style="color:${col}">${fmtP(b.o)}</i>H<i style="color:${col}">${fmtP(b.h)}</i>L<i style="color:${col}">${fmtP(b.l)}</i>C<i style="color:${col}">${fmtP(b.c)}</i>${S.stChange ? `<i style="color:${col}">${ch >= 0 ? "+" : ""}${ch.toFixed(2)} (${(ch / b.o * 100).toFixed(2)}%)</i>` : ""}${S.stVolume ? `Vol<i style="color:${col}">${Math.round(b.v)}</i>` : ""}</div>` : "")
+    + (S.stInd ? [["bt", `Big Trades · aggregated · ${S.filterMin}`, "bt"], ["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
 }
 function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") || [...DR].reverse().find((d) => d.type === "pos"); }
@@ -297,13 +367,10 @@ let panelKey = "";
 function panel() {
   const tp = $("#tp"); tp.hidden = !S.panel; $("#tpsw").classList.toggle("on", S.panel); if (!S.panel) return;
   const d = selPos(), c = d ? posCalc(d) : null, key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopTicks, S.rr, d && [d.e, d.sl, d.tp, d.side]]);
-  if (key === panelKey && tp.innerHTML) return; panelKey = key;
-  const focus = document.activeElement?.dataset?.k;
-  tp.innerHTML = `
-    <div class="f"><b>${D.sym}</b><span>${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}</span></div>
+  if (key === panelKey && tp.innerHTML) return; panelKey = key; const focus = document.activeElement?.dataset?.k;
+  tp.innerHTML = `<div class="f"><b>${D.sym}</b><span>${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}</span></div>
     <div class="f">Risk $<input data-k="risk" type="number" min="1" step="10" value="${S.risk}"></div>
-    <div class="g2"><div class="f">Exec<select data-k="exec"><option${S.exec === "MNQ" ? " selected" : ""}>MNQ</option><option${S.exec === "NQ" ? " selected" : ""}>NQ</option></select></div>
-      <div class="f">R:R<input data-k="rr" type="number" min="0.5" step="0.5" value="${S.rr}"></div></div>
+    <div class="g2"><div class="f">Exec<select data-k="exec"><option${S.exec === "MNQ" ? " selected" : ""}>MNQ</option><option${S.exec === "NQ" ? " selected" : ""}>NQ</option></select></div><div class="f">R:R<input data-k="rr" type="number" min="0.5" step="0.5" value="${S.rr}"></div></div>
     <div class="f">Stop ticks<input data-k="stopTicks" type="number" min="1" step="1" value="${S.stopTicks}"></div>
     <div class="hdr"><span>BUY</span><span>SELL</span></div>
     <div class="g2"><button class="bt g" data-act="long">LONG</button><button class="bt p" data-act="short">SHORT</button></div>
@@ -314,14 +381,25 @@ function panel() {
     <div class="note">Display only - nothing is sent to a broker.</div>`;
   if (focus) { const f = tp.querySelector(`[data-k="${focus}"]`); if (f) { f.focus(); const v = f.value; f.value = ""; f.value = v; } }
 }
+let dtbKey = "";
+function dtb() {
+  const el = $("#dtb"), d = DR.find((x) => x.id === V.sel);
+  if (!d || S.hideDr || !S.tools[d.type]) { if (!el.hidden) { el.hidden = true; dtbKey = ""; } return; }
+  const s = stOf(d), key = JSON.stringify([d.id, s, d.lock]); el.hidden = false; if (key === dtbKey) return; dtbKey = key;
+  const has = (k) => k in S.tools[d.type];
+  const sw = (k, v, t) => `<button data-c="${k}" title="${t}"><span class="swc" style="width:22px;height:22px;padding:2px;border-radius:5px"><i style="background:${rgba(v)}"></i></span></button>`;
+  el.innerHTML = (has("color") ? sw("color", s.color, "Line colour") : "") + (has("fill") ? sw("fill", s.fill, "Fill") : "") + (has("textColor") ? sw("textColor", s.textColor, "Text colour") : "")
+    + (has("width") ? `<div class="sep"></div><button data-w title="Line width"><span class="lw" style="height:${s.width}px"></span>${s.width}px</button>` : "")
+    + (has("dash") ? `<button data-dash title="Line style">${{ solid: "────", dash: "‒ ‒ ‒", dot: "· · · ·", dashdot: "‒ · ‒" }[s.dash]}</button>` : "")
+    + `<div class="sep"></div><button data-act="settings" title="Settings">${ico("gear")}</button><button data-act="clone" title="Clone">${ico("clone")}</button><button data-act="lock" title="${d.lock ? "Unlock" : "Lock"}">${ico(d.lock ? "lock" : "unlock")}</button><button data-act="del" title="Remove (Delete)">${ico("trash")}</button>`;
+}
 let clockT = 0; function clock() { const now = Date.now(); if (now - clockT < 500) return; clockT = now; $("#clock").textContent = `${NYS.format(D.lastTs || now)} New York`; }
 
 // ------------------------------------------------------------------ feed
-let ws = null, status = "wait", retry = null, demoT = null;
+let ws = null, status = "wait", retry = null;
 function setStatus(s, txt) { status = s; $("#dot").className = "dot " + s; $("#conn").textContent = txt; dirty = true; }
 function connect() {
-  clearTimeout(retry); if (S.demo) return demo();
-  setStatus("wait", "connecting…");
+  clearTimeout(retry); if (S.demo) return demo(); setStatus("wait", "connecting…");
   try { ws = new WebSocket(S.url); } catch { setStatus("off", "bad address"); return; }
   ws.onopen = () => { D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
   ws.onmessage = (e) => { try { onMsgs(JSON.parse(e.data)); } catch { /* bad frame */ } };
@@ -331,182 +409,278 @@ function demo() {
   D.src = "Demo"; D.sym = "NQ DEMO"; setStatus("wait", "demo data (random)");
   let p = 21500, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const gen = (ts) => { const n = 1 + Math.floor(rnd() * 4), dr = (rnd() - 0.5) * 0.6; for (let i = 0; i < n; i++) { const a = rnd() < 0.5 + dr ? 1 : -1; p += a * (rnd() < 0.35 ? D.tick : 0); const big = rnd() < 0.0025; onMsgs([{ k: "t", ts, p, s: big ? 30 + Math.floor(rnd() * rnd() * 220) : 1 + Math.floor(-Math.log(rnd() + 1e-9) * 2.5), a }]); } };
-  const now = Date.now(); for (let ts = now - 400 * 60000; ts < now; ts += 250) gen(ts);
-  demoT = setInterval(() => gen(Date.now()), 120);
+  const now = Date.now(); for (let ts = now - 400 * 60000; ts < now; ts += 250) gen(ts); setInterval(() => gen(Date.now()), 120);
 }
 
-// ------------------------------------------------------------------ interaction
-const wrap = $("#wrap");
-function hit(G, mx, my) {                                          // -> {d, part} topmost drawing under the mouse
-  const near = (a, b) => Math.abs(a - b) < 6;
+// ------------------------------------------------------------------ drawings: history, hit test, create, edit
+const hist = []; const commit = () => sv(DKEY, DR); const snap = () => { hist.push(JSON.stringify(DR)); if (hist.length > 100) hist.shift(); };
+function undo() { if (!hist.length) return; DR = JSON.parse(hist.pop()); V.sel = null; sv(DKEY, DR); dirty = true; }
+const ONE_CLICK = ["hline", "vline", "text", "long", "short"];
+function hit(G, mx, my) {
+  if (S.hideDr) return null; const near = (a, b, r = 6) => Math.abs(a - b) < r;
   for (const d of [...DR].reverse()) {
+    const s = stOf(d);
     if (d.type === "hline") { if (near(my, G.y(d.p))) return { d, part: "body" }; }
-    else if (d.type === "trend" || d.type === "rect" || d.type === "vp") {
-      const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2));
-      if (d.type === "vp") { if (Math.abs(mx - ax) < 6) return { d, part: "a" }; if (Math.abs(mx - bx) < 6) return { d, part: "b" }; if (mx > Math.min(ax, bx) && mx < Math.max(ax, bx) && d.id === V.sel) return { d, part: "body" }; continue; }
-      const ay = G.y(d.p1), by = G.y(d.p2);
-      if (Math.hypot(mx - ax, my - ay) < 7) return { d, part: "a" }; if (Math.hypot(mx - bx, my - by) < 7) return { d, part: "b" };
-      if (d.type === "trend") { const L = Math.hypot(bx - ax, by - ay) || 1, t = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / (L * L); if (t > 0 && t < 1 && Math.abs((by - ay) * mx - (bx - ax) * my + bx * ay - by * ax) / L < 5) return { d, part: "body" }; }
-      else if (mx > Math.min(ax, bx) && mx < Math.max(ax, bx) && my > Math.min(ay, by) && my < Math.max(ay, by)) return { d, part: "body" };
+    else if (d.type === "vline") { if (near(mx, G.x(G.iOf(d.t1)))) return { d, part: "body" }; }
+    else if (d.type === "text") { ctx.font = `${s.bold ? "600 " : ""}${s.fontSize}px ${FONTF}`; const xx = G.x(G.iOf(d.t1)), yy = G.y(d.p1), w = ctx.measureText(s.text || "Text").width; if (mx > xx - 6 && mx < xx + w + 6 && Math.abs(my - yy) < s.fontSize) return { d, part: "body" }; }
+    else if (d.type === "vp") { const ax = G.x(G.iOf(d.t1) - 0.5), bx = G.x(G.iOf(d.t2) - 0.5); if (near(mx, ax)) return { d, part: "a" }; if (near(mx, bx)) return { d, part: "b" }; if (mx > Math.min(ax, bx) && mx < Math.max(ax, bx)) return { d, part: "body" }; }
+    else if (d.type === "trend" || d.type === "rect") {
+      const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), ay = G.y(d.p1), by = G.y(d.p2);
+      if (Math.hypot(mx - ax, my - ay) < 8) return { d, part: "a" }; if (Math.hypot(mx - bx, my - by) < 8) return { d, part: "b" };
+      if (d.type === "rect") { if (Math.hypot(mx - ax, my - by) < 8) return { d, part: "ab" }; if (Math.hypot(mx - bx, my - ay) < 8) return { d, part: "ba" }; const X1 = Math.min(ax, s.extR ? G.PX1 : bx), X2 = Math.max(ax, s.extR ? G.PX1 : bx); if (mx > X1 && mx < X2 && my > Math.min(ay, by) && my < Math.max(ay, by)) return { d, part: "body" }; }
+      else { const L = Math.hypot(bx - ax, by - ay) || 1, t = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / (L * L); if ((t > 0 || s.extL) && (t < 1 || s.extR) && Math.abs((by - ay) * mx - (bx - ax) * my + bx * ay - by * ax) / L < 5) return { d, part: "body" }; }
     } else if (d.type === "pos") {
       const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), L = Math.min(ax, bx), R = Math.max(ax, bx);
       if (mx < L - 6 || mx > R + 6) continue;
-      if (near(my, G.y(d.tp))) return { d, part: "tp" }; if (near(my, G.y(d.sl))) return { d, part: "sl" };
-      if (near(mx, R) && near(my, G.y(d.e))) return { d, part: "w" };
-      const top = Math.min(G.y(d.tp), G.y(d.sl)), bot = Math.max(G.y(d.tp), G.y(d.sl)); if (my > top && my < bot) return { d, part: "body" };
+      if (near(my, G.y(d.tp))) return { d, part: "tp" }; if (near(my, G.y(d.sl))) return { d, part: "sl" }; if (near(mx, R) && near(my, G.y(d.e))) return { d, part: "w" };
+      if (my > Math.min(G.y(d.tp), G.y(d.sl)) && my < Math.max(G.y(d.tp), G.y(d.sl))) return { d, part: "body" };
     }
   }
   return null;
 }
-function newPos(side, e, t1) {
-  const sl = snapP(e - side * S.stopTicks * D.tick), tp = snapP(e + side * S.rr * Math.abs(e - sl)), G = geo();
-  const d = { id: uid(), type: "pos", side, e: snapP(e), sl, tp, t1, t2: t1 + 25 * G.tfms }; DR.push(d); V.sel = d.id; sv(DKEY, DR); dirty = true;
+function newPos(side, e, t1, t2) { const G = geo(), sl = snapP(e - side * S.stopTicks * D.tick), tp = snapP(e + side * S.rr * Math.abs(e - sl)); snap(); const d = { id: uid(), type: "pos", side, e: snapP(e), sl, tp, t1, t2: t2 ?? t1 + 25 * G.tfms }; DR.push(d); V.sel = d.id; commit(); dirty = true; return d; }
+function straight(e, d) { if ((e.shiftKey || V.shift) && (d.type === "trend" || d.type === "ruler")) d.p2 = d.p1; }
+function finishCreate() {
+  const c = V.create; V.create = null; if (!c) return; const d = c.d;
+  if (d.type === "ruler") { V.ruler = d; setTool("cross"); return; }
+  if (d.type === "vp" && d.t2 < d.t1) [d.t1, d.t2] = [d.t2, d.t1];
+  if (d.t1 === d.t2 && d.p1 === d.p2) { setTool("cross"); return; }
+  snap(); DR.push(d); V.sel = d.id; commit(); setTool("cross");
+}
+function textEditor(d) {
+  const G = geo(), inp = document.createElement("input"); inp.className = "txtin"; inp.value = stOf(d).text || ""; inp.style.left = G.x(G.iOf(d.t1)) + "px"; inp.style.top = G.y(d.p1) - 16 + "px"; document.body.append(inp); inp.focus(); inp.select();
+  let closed = false; const done = (ok) => { if (closed) return; closed = true; if (ok) { d.s = { ...(d.s || {}), text: inp.value || "Text" }; commit(); } inp.remove(); dirty = true; };
+  inp.onkeydown = (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") done(false); e.stopPropagation(); }; inp.onblur = () => done(true);
 }
 cv.addEventListener("wheel", (e) => {
   e.preventDefault(); const G = geo(), r = cv.getBoundingClientRect(), mx = e.clientX - r.left;
-  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) < Math.abs(e.deltaY)) {
-    const before = G.ix(mx), f = e.deltaY > 0 ? 0.9 : 1.1; V.barW = Math.max(1.5, Math.min(60, V.barW * f));
-    const G2 = geo(); V.off += (G2.ix(mx) - before) * (mx < G.PW ? 1 : 0); V.off = Math.max(-200, V.off);
-  } else V.off = Math.max(-200, V.off + e.deltaX / V.barW);
-  dirty = true;
+  if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) < Math.abs(e.deltaY)) { const before = G.ix(mx), f = e.deltaY > 0 ? 0.9 : 1.1; V.barW = Math.max(1.5, Math.min(60, V.barW * f)); if (mx < G.PX1) { const G2 = geo(); V.off += G2.ix(mx) - before; } }
+  else V.off += e.deltaX / V.barW;
+  V.off = Math.max(-300, V.off); dirty = true;
 }, { passive: false });
 cv.addEventListener("mousedown", (e) => {
-  if (e.button !== 0) return; V.ruler = null; const G = geo(), r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, t = G.tOf(Math.round(G.ix(mx) * 4) / 4), p = snapP(G.py(my));
-  if (mx > G.PW) { V.drag = { kind: "yscale", my, lo: G.py(G.PH), hi: G.py(0) }; return; }
-  if (my > G.PH) { V.drag = { kind: "xscale", mx, w: V.barW }; return; }
+  closeMenus(); if (e.button !== 0) return; const G = geo(), r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, P = pointAt(G, mx, my, e);
+  if (V.create) { if (!V.create.dragging) { V.create.d.t2 = P.t; V.create.d.p2 = P.p; straight(e, V.create.d); finishCreate(); } return; }   // second click finishes
+  V.ruler = null;
+  if (mx > G.PX1 && mx < G.PX1 + PS && my < G.PY1) { V.drag = { kind: "yscale", my, lo: G.py(G.PY1), hi: G.py(G.PY0) }; return; }
+  if (my > G.PY1 && my < G.PY1 + TS) { V.drag = { kind: "xscale", mx, w: V.barW }; return; }
   const tool = V.tool;
-  if (tool === "hline") { const d = { id: uid(), type: "hline", p }; DR.push(d); V.sel = d.id; sv(DKEY, DR); setTool("cross"); return; }
-  if (tool === "long" || tool === "short") { newPos(tool === "long" ? 1 : -1, p, t); setTool("cross"); return; }
-  if (tool === "trend" || tool === "rect" || tool === "vp" || tool === "ruler") { V.temp = { id: uid(), type: tool, t1: t, p1: p, t2: t, p2: p }; V.drag = { kind: "create" }; return; }
+  if (ONE_CLICK.includes(tool)) {
+    if (tool === "long" || tool === "short") newPos(tool === "long" ? 1 : -1, P.p, P.t);
+    else { snap(); const d = { id: uid(), type: tool, t1: P.t, p1: P.p, p: P.p, s: {} }; DR.push(d); V.sel = d.id; commit(); if (tool === "text") textEditor(d); }
+    setTool("cross"); return;
+  }
+  if (["trend", "rect", "vp", "ruler"].includes(tool)) { V.create = { d: { id: uid(), type: tool, t1: P.t, p1: P.p, t2: P.t, p2: P.p, s: {} }, mx, my, dragging: false, down: true }; return; }
   const h = hit(G, mx, my);
-  if (h) { V.sel = h.d.id; V.drag = { kind: "edit", h, mx, my, orig: structuredClone(h.d), t0: t, p0: G.py(my) }; dirty = true; return; }
-  V.sel = null; V.drag = { kind: "pan", mx, my, off: V.off, lo: G.py(G.PH), hi: G.py(0), moved: false }; dirty = true;
+  if (h) { V.sel = h.d.id; if (e.altKey) { cloneDr(h.d, 0); } if (!h.d.lock) { snap(); V.drag = { kind: "edit", h: e.altKey ? { d: DR[DR.length - 1], part: "body" } : h, orig: structuredClone(e.altKey ? DR[DR.length - 1] : h.d), P0: P, my0: my }; } dirty = true; return; }
+  V.sel = null; V.drag = { kind: "pan", mx, my, off: V.off, lo: G.py(G.PY1), hi: G.py(G.PY0) }; dirty = true;
 });
 window.addEventListener("mousemove", (e) => {
-  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; V.mouse = mx >= 0 && my >= 0 && mx <= r.width && my <= r.height ? { mx, my } : null; dirty = true;
-  const d = V.drag; if (!d) { const G = geo(); cv.style.cursor = mx > G.PW ? "ns-resize" : my > G.PH ? "ew-resize" : V.tool !== "cross" && V.tool !== "cursor" ? "crosshair" : hit(G, mx, my) ? "pointer" : V.tool === "cross" ? "crosshair" : "default"; return; }
-  const G = geo(), t = G.tOf(Math.round(G.ix(mx) * 4) / 4), p = snapP(G.py(my));
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; V.mouse = { mx, my }; dirty = true;
+  const G = geo(), P = pointAt(G, mx, my, e), c = V.create, d = V.drag;
+  if (c) { if (c.down && Math.hypot(mx - c.mx, my - c.my) > 4) c.dragging = true; c.d.t2 = P.t; c.d.p2 = P.p; straight(e, c.d); return; }
+  if (!d) { cv.style.cursor = mx > G.PX1 && mx < G.PX1 + PS ? "ns-resize" : my > G.PY1 && my < G.PY1 + TS ? "ew-resize" : V.tool !== "cross" && V.tool !== "cursor" ? "crosshair" : hit(G, mx, my) ? "pointer" : V.tool === "cross" ? "crosshair" : "default"; return; }
   if (d.kind === "pan") { V.off = d.off + (mx - d.mx) / V.barW; if (!V.auto || Math.abs(my - d.my) > 30) { V.auto = false; const dp = (my - d.my) / G.PH * (d.hi - d.lo); V.yLo = d.lo + dp; V.yHi = d.hi + dp; } }
-  else if (d.kind === "yscale") { const f = Math.exp((my - d.my) / 150), c = (d.lo + d.hi) / 2, h = (d.hi - d.lo) / 2 * f; V.auto = false; V.yLo = c - h; V.yHi = c + h; }
-  else if (d.kind === "xscale") { V.barW = Math.max(1.5, Math.min(60, d.w * Math.exp((mx - d.mx) / 150))); }
-  else if (d.kind === "create") { V.temp.t2 = t; V.temp.p2 = p; }
+  else if (d.kind === "yscale") { const f = Math.exp((my - d.my) / 150), cc = (d.lo + d.hi) / 2, h = (d.hi - d.lo) / 2 * f; V.auto = false; V.yLo = cc - h; V.yHi = cc + h; }
+  else if (d.kind === "xscale") V.barW = Math.max(1.5, Math.min(60, d.w * Math.exp((mx - d.mx) / 150)));
   else if (d.kind === "edit") {
-    const o = d.orig, x = d.h.d, dt = t - d.t0, dp = snapP(G.py(my) - d.p0);
+    const o = d.orig, x = d.h.d, part = d.h.part, dt = P.t - d.P0.t, dp = snapP(G.py(my) - G.py(d.my0));
     if (x.type === "hline") x.p = snapP(o.p + dp);
-    else if (x.type === "pos") { if (d.h.part === "tp") x.tp = p; else if (d.h.part === "sl") x.sl = p; else if (d.h.part === "w") x.t2 = Math.max(o.t1 + G.tfms, t); else { x.e = snapP(o.e + dp); x.sl = snapP(o.sl + dp); x.tp = snapP(o.tp + dp); x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; } }
-    else if (d.h.part === "a") { x.t1 = t; if ("p1" in x) x.p1 = p; } else if (d.h.part === "b") { x.t2 = t; if ("p2" in x) x.p2 = p; }
-    else { x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; if ("p1" in x) { x.p1 = snapP(o.p1 + dp); x.p2 = snapP(o.p2 + dp); } }
+    else if (x.type === "vline") x.t1 = o.t1 + dt;
+    else if (x.type === "text") { x.t1 = o.t1 + dt; x.p1 = snapP(o.p1 + dp); }
+    else if (x.type === "pos") { if (part === "tp") x.tp = P.p; else if (part === "sl") x.sl = P.p; else if (part === "w") x.t2 = Math.max(o.t1 + G.tfms, P.t); else { x.e = snapP(o.e + dp); x.sl = snapP(o.sl + dp); x.tp = snapP(o.tp + dp); x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; } }
+    else if (part === "a") { x.t1 = P.t; if (x.type !== "vp") x.p1 = (e.shiftKey && x.type === "trend") ? x.p2 : P.p; }
+    else if (part === "b") { x.t2 = P.t; if (x.type !== "vp") x.p2 = (e.shiftKey && x.type === "trend") ? x.p1 : P.p; }
+    else if (part === "ab") { x.t1 = P.t; x.p2 = P.p; } else if (part === "ba") { x.t2 = P.t; x.p1 = P.p; }
+    else { x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; if (o.p1 != null) { x.p1 = snapP(o.p1 + dp); x.p2 = snapP(o.p2 + dp); } }
   }
 });
 window.addEventListener("mouseup", () => {
-  const d = V.drag; V.drag = null;
-  if (d?.kind === "create" && V.temp) { const x = V.temp; V.temp = null; if (x.type !== "ruler" && (x.t1 !== x.t2 || x.p1 !== x.p2)) { if (x.t2 < x.t1 && x.type === "vp") [x.t1, x.t2] = [x.t2, x.t1]; DR.push(x); V.sel = x.id; sv(DKEY, DR); } if (x.type === "ruler") { V.ruler = x; } setTool("cross"); }
-  if (d?.kind === "edit") sv(DKEY, DR);
-  dirty = true;
+  const c = V.create; if (c) { c.down = false; if (c.dragging) finishCreate(); return; }
+  if (V.drag?.kind === "edit") { if (JSON.stringify(V.drag.orig) === JSON.stringify(V.drag.h.d)) hist.pop(); commit(); }
+  V.drag = null; dirty = true;
 });
-cv.addEventListener("dblclick", (e) => { const r = cv.getBoundingClientRect(), G = geo(); if (e.clientX - r.left > G.PW || e.clientY - r.top > G.PH) { V.auto = true; } else { V.auto = true; V.off = 0; } dirty = true; });
-cv.addEventListener("mouseleave", () => { if (!V.drag) { V.mouse = null; dirty = true; } });
-cv.addEventListener("contextmenu", (e) => e.preventDefault());
+cv.addEventListener("dblclick", (e) => {
+  const r = cv.getBoundingClientRect(), G = geo(), mx = e.clientX - r.left, my = e.clientY - r.top, h = hit(G, mx, my);
+  if (h) { if (h.d.type === "text") textEditor(h.d); else openDrawSettings(h.d); return; }
+  V.auto = true; if (mx < G.PX1 && my < G.PY1) V.off = 0; dirty = true;
+});
+cv.addEventListener("mouseleave", () => { if (!V.drag && !V.create) { V.mouse = null; dirty = true; } });
+cv.addEventListener("contextmenu", (e) => { e.preventDefault(); if (V.create) { V.create = null; setTool("cross"); return; } const r = cv.getBoundingClientRect(), G = geo(), mx = e.clientX - r.left, my = e.clientY - r.top, h = hit(G, mx, my); if (h) V.sel = h.d.id; ctxMenu(e.clientX, e.clientY, G, mx, my, h?.d); dirty = true; });
 
-// keyboard: type a number (+ h) then Enter to change the timeframe, like TradingView
 let tfBox = null;
 window.addEventListener("keydown", (e) => {
-  if (e.target.closest("input,select,textarea")) return;
-  if (e.key === "Escape") { if (tfBox) { tfBox.remove(); tfBox = null; V.tfType = ""; } else { V.sel = null; V.temp = null; setTool("cross"); } dirty = true; return; }
-  if ((e.key === "Delete" || e.key === "Backspace") && V.sel && !tfBox) { DR = DR.filter((d) => d.id !== V.sel); V.sel = null; sv(DKEY, DR); dirty = true; return; }
+  if (e.key === "Shift") V.shift = true;
+  if (e.target.closest?.("input,select,textarea")) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { undo(); e.preventDefault(); return; }
+  if (e.key === "Escape") { if (tfBox) { tfBox.remove(); tfBox = null; V.tfType = ""; } else { V.sel = null; V.create = null; V.ruler = null; setTool("cross"); closeMenus(); } dirty = true; return; }
+  if ((e.key === "Delete" || (e.key === "Backspace" && !tfBox)) && V.sel) { snap(); DR = DR.filter((d) => d.id !== V.sel); V.sel = null; commit(); dirty = true; return; }
   if (e.altKey && e.key.toLowerCase() === "r") { V.auto = true; V.off = 0; dirty = true; return; }
+  if (e.altKey && e.key.toLowerCase() === "t") { setTool("trend"); return; } if (e.altKey && e.key.toLowerCase() === "h") { setTool("hline"); return; }
   if (/^[0-9]$/.test(e.key) || (tfBox && /^[hmHM]$/.test(e.key))) {
-    V.tfType += e.key.toLowerCase();
-    if (!tfBox) { tfBox = document.createElement("div"); tfBox.className = "tfbox"; wrap.append(tfBox); }
+    V.tfType += e.key.toLowerCase(); if (!tfBox) { tfBox = document.createElement("div"); tfBox.className = "tfbox glass"; document.body.append(tfBox); }
     tfBox.innerHTML = `<small>Change interval</small><div>${V.tfType}</div>`; e.preventDefault(); return;
   }
   if (tfBox && e.key === "Backspace") { V.tfType = V.tfType.slice(0, -1); tfBox.innerHTML = `<small>Change interval</small><div>${V.tfType}</div>`; return; }
   if (tfBox && e.key === "Enter") { const m = /^(\d+)(h|m)?$/.exec(V.tfType); if (m) setTf(+m[1] * (m[2] === "h" ? 60 : 1)); tfBox.remove(); tfBox = null; V.tfType = ""; }
 });
-function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
-function setTool(t) { V.tool = t; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
-document.querySelectorAll(".tf").forEach((b) => (b.onclick = () => setTf(+b.dataset.tf)));
-document.querySelectorAll(".tool[data-tool]").forEach((b) => (b.onclick = () => setTool(V.tool === b.dataset.tool && b.dataset.tool !== "cross" ? "cross" : b.dataset.tool)));
-$("#trash").onclick = () => { DR = []; V.sel = null; sv(DKEY, DR); dirty = true; };
-$("#fsbtn").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
-document.querySelectorAll(".chip[data-tg]").forEach((c) => (c.onclick = () => { S[c.dataset.tg] = !S[c.dataset.tg]; sv(SKEY, S); syncChips(); dirty = true; }));
-function syncChips() { document.querySelectorAll(".chip[data-tg]").forEach((c) => c.classList.toggle("on", !!S[c.dataset.tg])); }
-$("#tpsw").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
-$("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"); if (eye) { S[eye.dataset.eye] = false; sv(SKEY, S); syncChips(); dirty = true; } if (g) openSettings(g.dataset.gear); });
-$("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && (k === "rr")) { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); sv(DKEY, DR); } dirty = true; });
-$("#tp").addEventListener("click", (e) => {
-  const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return; const G = geo(), d = selPos();
-  if ((a === "long" || a === "short") && D.last != null) { newPos(a === "long" ? 1 : -1, D.last, G.N ? G.A[G.N - 1].t - 14 * G.tfms : Date.now()); const n = DR[DR.length - 1]; n.t2 = (G.N ? G.A[G.N - 1].t : Date.now()) + Math.max(2, S.mRight - 2) * G.tfms; sv(DKEY, DR); }
-  if (a === "longc") setTool("long"); if (a === "shortc") setTool("short");
-  if (a === "be" && d) { d.sl = d.e; sv(DKEY, DR); }
-  if (a === "flip" && d) { d.side = -d.side; const s = d.sl; d.sl = d.tp; d.tp = s; sv(DKEY, DR); }
-  if (a === "clear") { DR = DR.filter((x) => x.type !== "pos"); sv(DKEY, DR); }
-  panelKey = ""; dirty = true;
-});
-$("#indbtn").onclick = (e) => {
-  const old = $(".menu"); if (old) { old.remove(); return; }
-  const m = document.createElement("div"); m.className = "menu"; const r = e.currentTarget.getBoundingClientRect(); m.style.left = r.left + "px"; m.style.top = r.bottom + 4 + "px";
-  const items = [["bt", "Big Trades (aggregated, min " + S.filterMin + ")"], ["dvp", "Session Volume Profile (D-VP)"], ["vwap", "VWAP (session)"]];
-  m.innerHTML = items.map(([k, t]) => `<div class="mi" data-k="${k}"><span class="ck">${S[k] ? "✓" : ""}</span>${t}</div>`).join("") + `<div class="mi" data-k="__vp"><span class="ck"></span>Fixed-range Volume Profile → draw with the tool on the left</div>`;
-  document.body.append(m);
-  m.onclick = (ev) => { const k = ev.target.closest(".mi")?.dataset.k; if (!k) return; if (k === "__vp") setTool("vp"); else { S[k] = !S[k]; sv(SKEY, S); syncChips(); } m.remove(); dirty = true; };
-  setTimeout(() => document.addEventListener("mousedown", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("mousedown", off); } }), 0);
-};
-$("#sym").onclick = () => openSettings("conn");
-$("#setbtn").onclick = () => openSettings("symbol");
+window.addEventListener("keyup", (e) => { if (e.key === "Shift") V.shift = false; });
 
-// ------------------------------------------------------------------ settings (TradingView layout)
+// ------------------------------------------------------------------ menus
+function closeMenus() { document.querySelectorAll(".menu,.cpop").forEach((m) => m.remove()); }
+function menu(x, y, items) {
+  closeMenus(); const m = document.createElement("div"); m.className = "menu";
+  m.innerHTML = items.map((it, i) => it === "-" ? `<div class="msep"></div>` : it.h ? `<div class="mh">${it.h}</div>` : `<div class="mi ${it.dis ? "dis" : ""} ${it.red ? "red" : ""}" data-i="${i}">${it.ck !== undefined ? `<span class="ck">${it.ck ? "✓" : ""}</span>` : it.ic ? ico(it.ic, 16) : `<span class="ck"></span>`}<span>${it.t}</span>${it.k ? `<span class="k">${it.k}</span>` : ""}</div>`).join("");
+  document.body.append(m); const R = m.getBoundingClientRect(); m.style.left = Math.max(6, Math.min(x, innerWidth - R.width - 6)) + "px"; m.style.top = Math.max(6, Math.min(y, innerHeight - R.height - 6)) + "px";
+  m.onclick = (ev) => { const i = ev.target.closest(".mi")?.dataset.i; if (i == null) return; m.remove(); items[i].f?.(); dirty = true; };
+  setTimeout(() => document.addEventListener("mousedown", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("mousedown", off); } }), 0);
+}
+const NAMES = { trend: "Trend line", hline: "Horizontal line", vline: "Vertical line", rect: "Rectangle", text: "Text", vp: "Volume profile" };
+function ctxMenu(cx, cy, G, mx, my, d) {
+  const p = snapP(G.py(my)), t = G.tOf(Math.round(G.ix(mx)));
+  if (d) return menu(cx, cy, [{ h: NAMES[d.type] || (d.side > 0 ? "Long position" : "Short position") }, { t: "Settings…", ic: "gear", f: () => openDrawSettings(d) },
+    { t: "Clone", ic: "clone", k: "Alt+drag", f: () => cloneDr(d) }, { t: "Bring to front", ic: "front", f: () => { snap(); DR = DR.filter((x) => x !== d).concat(d); commit(); } }, { t: d.lock ? "Unlock" : "Lock", ic: d.lock ? "unlock" : "lock", f: () => { d.lock = !d.lock; commit(); } },
+    ...(S.tools[d.type] ? [{ t: "Save style as default", ic: "palette", f: () => { S.tools[d.type] = stOf(d); sv(SKEY, S); } }] : []), "-", { t: "Remove", ic: "trash", k: "Del", red: true, f: () => { snap(); DR = DR.filter((x) => x !== d); V.sel = null; commit(); } }]);
+  menu(cx, cy, [
+    { t: "Reset chart view", ic: "reset", k: "Alt+R", f: () => { V.auto = true; V.off = 0; } }, "-",
+    { t: `Horizontal line at ${fmtP(p)}`, ic: "hline", f: () => { snap(); DR.push({ id: uid(), type: "hline", p, s: {} }); commit(); } },
+    { t: `Long position at ${fmtP(p)}`, ic: "long", f: () => newPos(1, p, t) }, { t: `Short position at ${fmtP(p)}`, ic: "short", f: () => newPos(-1, p, t) },
+    { t: `Copy price ${fmtP(p)}`, ic: "copy", f: () => navigator.clipboard?.writeText(fmtP(p)) }, "-",
+    { h: "Indicators" }, { t: "Big Trades", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-",
+    { t: "Magnet", ck: S.magnet, k: "or hold Ctrl", f: () => { S.magnet = !S.magnet; sv(SKEY, S); syncTogs(); } }, { t: S.hideDr ? "Show drawings" : "Hide drawings", ic: S.hideDr ? "eye" : "eyeoff", f: () => { S.hideDr = !S.hideDr; sv(SKEY, S); syncTogs(); } },
+    { t: "Undo", ic: "undo", k: "Ctrl+Z", dis: !hist.length, f: undo }, { t: "Remove all drawings", ic: "trash", red: true, dis: !DR.length, f: () => { snap(); DR = []; V.sel = null; commit(); } }, "-",
+    { t: "Trading panel", ck: S.panel, f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } }, { t: "Settings…", ic: "gear", f: () => openSettings("symbol") },
+  ]);
+}
+function cloneDr(d, shift = 3) { snap(); const c = structuredClone(d); c.id = uid(); const G = geo(); for (const k of ["t1", "t2"]) if (c[k] != null) c[k] += shift * G.tfms; DR.push(c); V.sel = c.id; commit(); return c; }
+function tg(k) { S[k] = !S[k]; sv(SKEY, S); syncTogs(); }
+
+// ------------------------------------------------------------------ colour popover: palette + custom + hex + opacity
+function colorPop(anchor, value, onChange) {
+  closeMenus(); let v = h8(value); const pop = document.createElement("div"); pop.className = "cpop";
+  const paint = () => { pop.querySelector("[data-op]").value = Math.round(alphaOf(v) * 100); pop.querySelector("[data-opv]").textContent = Math.round(alphaOf(v) * 100) + "%"; pop.querySelector("[data-hex]").value = v.slice(0, 7); pop.querySelector("[data-pv]").style.background = rgba(v); };
+  pop.innerHTML = `<div class="pal">${PALETTE.map((c) => `<span style="background:${c}" data-p="${c}"></span>`).join("")}</div>
+    <div class="r2"><label class="cust" title="Custom colour">+<input type="color" data-cu value="${v.slice(0, 7)}"></label><input class="hex" data-hex maxlength="7"><span class="swc" style="width:26px;height:26px;padding:2px;margin-left:auto"><i data-pv></i></span></div>
+    <div class="r2"><span>Opacity</span><input type="range" min="0" max="100" data-op><span data-opv style="width:36px;text-align:right"></span></div>`;
+  document.body.append(pop); const R = anchor.getBoundingClientRect(), P = pop.getBoundingClientRect();
+  pop.style.left = Math.max(8, Math.min(R.left, innerWidth - P.width - 8)) + "px"; pop.style.top = (R.bottom + P.height + 8 > innerHeight ? R.top - P.height - 6 : R.bottom + 6) + "px";
+  const set = (nv) => { v = nv; paint(); onChange(v); };
+  pop.addEventListener("click", (e) => { const c = e.target.dataset.p; if (c) set(c + v.slice(7)); });
+  pop.addEventListener("input", (e) => { if (e.target.dataset.op !== undefined) set(withA(v, e.target.value / 100)); if (e.target.dataset.cu !== undefined) set(e.target.value + v.slice(7)); if (e.target.dataset.hex !== undefined && /^#[0-9a-f]{6}$/i.test(e.target.value)) set(e.target.value.toLowerCase() + v.slice(7)); });
+  paint(); setTimeout(() => document.addEventListener("mousedown", function off(ev) { if (!pop.contains(ev.target) && !anchor.contains(ev.target)) { pop.remove(); document.removeEventListener("mousedown", off); } }), 0);
+}
+
+// ------------------------------------------------------------------ settings dialogs (chart + drawing)
+const swatch = (k, v) => `<span class="swc" data-col="${k}"><i style="background:${rgba(v)}"></i></span>`;
+function field(obj, [lab, type, a, b, c]) {
+  const ck = (k) => `<input class="cb" type="checkbox" data-k="${k}" ${obj[k] ? "checked" : ""}>`;
+  if (type === "pair") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}${swatch(c, obj[c])}</div></div>`;
+  if (type === "check") return `<div class="row"><label>${ck(a)}${lab}</label><span></span></div>`;
+  if (type === "checkcolor") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}</div></div>`;
+  if (type === "color") return `<div class="row"><label>${lab}</label><div class="ctl">${swatch(a, obj[a])}</div></div>`;
+  if (type === "colors") return `<div class="row"><label>${lab}</label><div class="ctl">${swatch(a, obj[a])}${swatch(b, obj[b])}</div></div>`;
+  if (type === "colornum") return `<div class="row"><label>${lab}</label><div class="ctl">${swatch(a, obj[a])}<input class="inp" style="width:70px" type="number" data-k="${b}" value="${obj[b]}"></div></div>`;
+  if (type === "num") return `<div class="row"><label>${lab}</label><input class="inp" type="number" step="any" data-k="${a}" value="${obj[a]}"></div>`;
+  if (type === "range") return `<div class="row"><label>${lab}</label><div class="ctl"><input class="rng" type="range" min="${b ?? 0}" max="${c ?? 100}" data-k="${a}" value="${obj[a]}"><span style="width:34px;text-align:right;color:var(--text-2)" data-rv="${a}">${obj[a]}</span></div></div>`;
+  if (type === "select") return `<div class="row"><label>${lab}</label><select class="sel" data-k="${a}">${b.map(([v, t]) => `<option value="${v}" ${String(obj[a]) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
+  if (type === "linestyle") return `<div class="row"><label>${lab}</label><div class="ctl">${swatch(a, obj[a])}<select class="sel" style="width:80px" data-k="${b}">${[1, 2, 3, 4].map((w) => `<option value="${w}" ${+obj[b] === w ? "selected" : ""}>${w}px</option>`).join("")}</select><select class="sel" style="width:110px" data-k="${c}">${[["solid", "Solid"], ["dash", "Dashed"], ["dot", "Dotted"], ["dashdot", "Dash-dot"]].map(([v, t]) => `<option value="${v}" ${obj[c] === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>`;
+  return `<div class="row"><label>${lab}</label><input class="inp" style="width:240px" data-k="${a}" value="${obj[a] ?? ""}"></div>`;
+}
+const DASHES = [["solid", "Solid"], ["dash", "Dashed"], ["dot", "Dotted"]];
 const TABS = [
-  ["symbol", "Symbol", "candles", [["CANDLES", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]]]],
-  ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]]]],
-  ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Label colors (up / down)", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text", "colornum", "scaleText", "scaleSize"]]]]],
-  ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
-  ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "num", "minOp"], ["Maximum opacity", "num", "maxOp"], ["Ask / Bid color", "colors", "askColor", "bidColor"]]]]],
-  ["vp", "Volume Profile", "vp", [["GENERAL", [["Session profile (D-VP)", "check", "dvp"], ["D-VP: RTH only", "check", "rth"], ["Width of range %", "num", "vpWidth"], ["Opacity %", "num", "vpOpacity"]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside color", "colors", "inColor", "outColor"], ["Line color", "color", "vaLine"]]], ["POINT OF CONTROL", [["Color", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valley enable", "check", "valleys"], ["Sensitivity", "num", "sens"], ["Valley color", "color", "valleyColor"]]], ["VWAP / DELTA", [["VWAP color", "color", "vwapColor"], ["Session VWAP line", "check", "vwap"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
-  ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop color", "colors", "tpColor", "slColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
+  ["symbol", "Symbol", "candles", [["CANDLES (colour + transparency each)", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]]]],
+  ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]], ["TEXT", [["Text colour", "color", "legendText"], ["Values up / down", "colors", "legendUp", "legendDn"]]]]],
+  ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
+  ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["INTERFACE (glass)", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Interface text", "color", "uiText"], ["Accent", "color", "accent"]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
+  ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
+  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["ROWS", [["Tick grouping", "select", "vpGroup", [["auto", "Auto (rows ≥ 2.5 px)"], ["1", "1 tick (as in the video)"], ["2", "2 ticks"], ["4", "4 ticks"], ["8", "8 ticks"], ["16", "16 ticks"]]], ["Width of drawn range %", "range", "vpWidth", 10, 100], ["Range edges", "color", "vpEdge"]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
+  ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
 ];
+function dialog({ title, tabs, obj, small, onOk, onCancel, onLive, foot = "" }) {
+  closeMenus(); const ov = document.createElement("div"); ov.className = "ov"; let cur = tabs[0][0];
+  const render = () => { const T = tabs.find((x) => x[0] === cur) || tabs[0]; ov.innerHTML = `<div class="dlg ${small ? "small" : ""}"><h2>${title}<button data-x>×</button></h2><div class="tabs">${tabs.map(([id, nm, ic]) => `<div class="tab ${id === T[0] ? "on" : ""}" data-tab="${id}">${ic ? ico(ic) : ""}${nm}</div>`).join("")}</div><div class="pane">${T[3].map(([h, fs]) => `<h4>${h}</h4>${fs.map((f) => field(obj, f)).join("")}`).join("")}</div><div class="foot">${foot}<span class="sp"></span><button class="btn ghost" data-cancel>Cancel</button><button class="btn w" data-ok>Ok</button></div></div>`; };
+  const api = { set tab(t) { cur = t; render(); }, render, el: ov };
+  render(); document.body.append(ov);
+  ov.addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; obj[k] = e.target.type === "checkbox" ? e.target.checked : e.target.type === "number" || e.target.type === "range" ? +e.target.value : e.target.value; const rv = ov.querySelector(`[data-rv="${k}"]`); if (rv) rv.textContent = e.target.value; onLive?.(); dirty = true; });
+  ov.addEventListener("click", (e) => {
+    const tb = e.target.closest("[data-tab]"); if (tb) { cur = tb.dataset.tab; render(); return; }
+    const sw = e.target.closest("[data-col]"); if (sw) { const k = sw.dataset.col; colorPop(sw, obj[k], (v) => { obj[k] = v; sw.querySelector("i").style.background = rgba(v); onLive?.(); dirty = true; }); return; }
+    if (e.target.closest("[data-ok]")) { onOk?.(); ov.remove(); dirty = true; }
+    else if (e.target.closest("[data-cancel],[data-x]") || e.target === ov) { onCancel?.(); ov.remove(); dirty = true; }
+  });
+  return api;
+}
 function openSettings(tab = "symbol") {
-  const backup = structuredClone(S); const ov = document.createElement("div"); ov.className = "ov";
-  const field = ([lab, type, a, b, c]) => {
-    const col = (k) => `<span class="sw2" style="background:${S[k]}"><input type="color" data-k="${k}" value="${S[k]}"></span>`;
-    const ck = (k) => `<input class="cb" type="checkbox" data-k="${k}" ${S[k] ? "checked" : ""}>`;
-    if (type === "pair") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${col(b)}${col(c)}</div></div>`;
-    if (type === "check") return `<div class="row"><label>${ck(a)}${lab}</label><span></span></div>`;
-    if (type === "checkcolor") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${col(b)}</div></div>`;
-    if (type === "color") return `<div class="row"><label>${lab}</label><div class="ctl">${col(a)}</div></div>`;
-    if (type === "colors") return `<div class="row"><label>${lab}</label><div class="ctl">${col(a)}${col(b)}</div></div>`;
-    if (type === "colornum") return `<div class="row"><label>${lab}</label><div class="ctl">${col(a)}<input class="inp" style="width:70px" type="number" data-k="${b}" value="${S[b]}"></div></div>`;
-    if (type === "num") return `<div class="row"><label>${lab}</label><input class="inp" type="number" step="any" data-k="${a}" value="${S[a]}"></div>`;
-    return `<div class="row"><label>${lab}</label><input class="inp" style="width:220px" data-k="${a}" value="${S[a]}"></div>`;
-  };
-  const render = (t) => {
-    const T = TABS.find((x) => x[0] === t) || TABS[0];
-    ov.innerHTML = `<div class="dlg"><h2>Settings<button data-x>×</button></h2>
-      <div class="tabs">${TABS.map(([id, nm, ic]) => `<div class="tab ${id === T[0] ? "on" : ""}" data-tab="${id}">${ico(ic).replace("<svg", '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"')}${nm}</div>`).join("")}</div>
-      <div class="pane">${T[3].map(([h, fs]) => `<h4>${h}</h4>${fs.map(field).join("")}`).join("")}</div>
-      <div class="foot"><select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select><span class="sp"></span><button class="btn" data-cancel>Cancel</button><button class="btn w" data-ok>Ok</button></div></div>`;
-  };
-  render(tab); document.body.append(ov);
-  ov.addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.type === "checkbox" ? e.target.checked : e.target.type === "number" ? +e.target.value : e.target.value; if (e.target.type === "color") e.target.parentElement.style.background = e.target.value; document.body.style.background = S.bg; syncChips(); panelKey = ""; dirty = true; });
-  ov.addEventListener("change", (e) => {
-    const tpl = e.target.dataset.tpl !== undefined ? e.target.value : null; if (!tpl) return;
-    const keep = { url: S.url, demo: S.demo, tf: S.tf, risk: S.risk, exec: S.exec };
+  const backup = structuredClone(S);
+  const dl = dialog({ title: "Settings", tabs: TABS, obj: S, onLive: () => { applyUi(); syncTogs(); panelKey = ""; },
+    onOk: () => { sv(SKEY, S); if (S.url !== backup.url || S.demo !== backup.demo) location.reload(); },
+    onCancel: () => { Object.assign(S, backup); applyUi(); syncTogs(); panelKey = ""; },
+    foot: `<select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select>` });
+  dl.tab = tab;
+  dl.el.addEventListener("change", (e) => {
+    if (e.target.dataset.tpl === undefined || !e.target.value) return; const tpl = e.target.value, keep = { url: S.url, demo: S.demo, tf: S.tf, risk: S.risk, exec: S.exec, tools: S.tools };
     const tv = ["showBody", "bodyUp", "bodyDn", "showBorder", "borderUp", "borderDn", "showWick", "wickUp", "wickDn", "bg", "vgrid", "hgrid", "cross", "scaleText", "scaleSize", "mTop", "mBot", "mRight"];
     const vid = ["bt", "filterMin", "filterMax", "stdDev", "minSize", "maxSize", "minOp", "maxOp", "showText", "askColor", "bidColor", "va", "pocColor", "outColor", "vaLine", "vwapColor", "valleys", "sens"];
     if (tpl === "tv") tv.forEach((k) => (S[k] = DEF[k])); if (tpl === "video") vid.forEach((k) => (S[k] = DEF[k])); if (tpl === "reset") Object.assign(S, structuredClone(DEF), keep);
-    render(ov.querySelector(".tab.on").dataset.tab); document.body.style.background = S.bg; syncChips(); panelKey = ""; dirty = true;
-  });
-  ov.addEventListener("click", (e) => {
-    const tb = e.target.closest("[data-tab]"); if (tb) return render(tb.dataset.tab);
-    if (e.target.closest("[data-ok]")) { const re = S.url !== backup.url || S.demo !== backup.demo; sv(SKEY, S); ov.remove(); if (re) location.reload(); }
-    else if (e.target.closest("[data-cancel],[data-x]") || e.target === ov) { Object.assign(S, backup); document.body.style.background = S.bg; syncChips(); panelKey = ""; ov.remove(); dirty = true; }
+    applyUi(); syncTogs(); panelKey = ""; dl.render(); dirty = true;
   });
 }
+function openDrawSettings(d) {
+  if (d.type === "pos") return openSettings("trading"); if (d.type === "vp") return openSettings("vp");
+  const base = S.tools[d.type]; if (!base) return;
+  const obj = stOf(d), backup = structuredClone(d.s || {});
+  const style = { trend: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Extend left", "check", "extL"], ["Extend right", "check", "extR"], ["Arrow at the end", "check", "arrow"], ["Show stats (Δ, bars, angle)", "check", "info"]]]],
+    hline: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Price label on the scale", "check", "axis"]]]], vline: [["LINE", [["Line", "linestyle", "color", "width", "dash"]]]],
+    rect: [["BORDER", [["Show border", "check", "border"], ["Border", "linestyle", "color", "width", "dash"]]], ["FILL", [["Background (colour + transparency)", "color", "fill"], ["Middle line", "check", "mid"], ["Extend right", "check", "extR"]]]],
+    text: [["TEXT", [["Text", "text", "text"], ["Colour", "color", "textColor"], ["Size", "num", "fontSize"], ["Bold", "check", "bold"], ["Background", "color", "bg"]]]] }[d.type];
+  const tabs = [["style", "Style", "palette", style]];
+  if ("text" in base && d.type !== "text") tabs.push(["text", "Text", "text", [["TEXT", [["Text", "text", "text"], ["Colour", "color", "textColor"], ["Size", "num", "fontSize"]]]]]);
+  dialog({ title: NAMES[d.type], tabs, obj, small: true, onLive: () => { d.s = { ...obj }; }, onOk: () => { d.s = { ...obj }; commit(); }, onCancel: () => { d.s = backup; },
+    foot: `<button class="btn ghost" data-def>Save as default</button>` }).el.addEventListener("click", (e) => { if (e.target.closest("[data-def]")) { S.tools[d.type] = { ...obj }; sv(SKEY, S); e.target.textContent = "Saved ✓"; } });
+}
+
+// ------------------------------------------------------------------ toolbar wiring
+function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
+function setTool(t) { V.tool = t; if (t !== "cross" && t !== "cursor") V.sel = null; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
+function syncTogs() { document.querySelectorAll(".chip[data-tg]").forEach((c) => c.classList.toggle("on", !!S[c.dataset.tg])); $("#magbtn").classList.toggle("on", S.magnet); $("#hidebtn").classList.toggle("on", S.hideDr); $("#hidebtn").innerHTML = ico(S.hideDr ? "eyeoff" : "eye", 20); dirty = true; }
+document.querySelectorAll(".tf").forEach((b) => (b.onclick = () => setTf(+b.dataset.tf)));
+document.querySelectorAll(".tool[data-tool]").forEach((b) => (b.onclick = () => { V.create = null; setTool(V.tool === b.dataset.tool && b.dataset.tool !== "cross" ? "cross" : b.dataset.tool); }));
+$("#magbtn").onclick = () => { S.magnet = !S.magnet; sv(SKEY, S); syncTogs(); };
+$("#hidebtn").onclick = () => { S.hideDr = !S.hideDr; sv(SKEY, S); syncTogs(); };
+$("#trash").onclick = () => { if (!DR.length) return; snap(); DR = []; V.sel = null; commit(); dirty = true; };
+$("#undobtn").onclick = undo;
+$("#fsbtn").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+document.querySelectorAll(".chip[data-tg]").forEach((c) => (c.onclick = () => tg(c.dataset.tg)));
+$("#tpsw").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
+$("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"); if (eye) tg(eye.dataset.eye); if (g) openSettings(g.dataset.gear); });
+$("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } dirty = true; });
+$("#tp").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return; const G = geo(), d = selPos(), lastT = G.N ? G.A[G.N - 1].t : Date.now();
+  if ((a === "long" || a === "short") && D.last != null) newPos(a === "long" ? 1 : -1, D.last, lastT - 14 * G.tfms, lastT + Math.max(2, S.mRight - 2) * G.tfms);
+  if (a === "longc") setTool("long"); if (a === "shortc") setTool("short");
+  if (a === "be" && d) { snap(); d.sl = d.e; commit(); } if (a === "flip" && d) { snap(); d.side = -d.side; [d.sl, d.tp] = [d.tp, d.sl]; commit(); }
+  if (a === "clear") { snap(); DR = DR.filter((x) => x.type !== "pos"); commit(); }
+  panelKey = ""; dirty = true;
+});
+$("#dtb").addEventListener("click", (e) => {
+  const d = DR.find((x) => x.id === V.sel); if (!d) return; const b = e.target.closest("button"); if (!b) return;
+  const setS = (k, v) => { d.s = { ...(d.s || {}), [k]: v }; commit(); dtbKey = ""; dirty = true; };
+  if (b.dataset.c) return colorPop(b, stOf(d)[b.dataset.c], (v) => setS(b.dataset.c, v));
+  if (b.dataset.w !== undefined) { const r = b.getBoundingClientRect(); return menu(r.left, r.bottom + 4, [1, 2, 3, 4].map((w) => ({ t: `${w}px`, ck: stOf(d).width === w, f: () => setS("width", w) }))); }
+  if (b.dataset.dash !== undefined) { const r = b.getBoundingClientRect(); return menu(r.left, r.bottom + 4, [["solid", "Solid ────"], ["dash", "Dashed ‒ ‒ ‒"], ["dot", "Dotted · · · ·"], ["dashdot", "Dash-dot ‒ · ‒"]].map(([v, t]) => ({ t, ck: stOf(d).dash === v, f: () => setS("dash", v) }))); }
+  const act = b.dataset.act;
+  if (act === "settings") openDrawSettings(d); if (act === "clone") cloneDr(d); if (act === "lock") { d.lock = !d.lock; commit(); dtbKey = ""; }
+  if (act === "del") { snap(); DR = DR.filter((x) => x !== d); V.sel = null; commit(); }
+  dirty = true;
+});
+$("#indbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Big Trades (aggregated)", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-", { t: "Fixed-range volume profile - draw it", ic: "vp", f: () => setTool("vp") }, { t: "Indicator settings…", ic: "gear", f: () => openSettings("vp") }]); };
+$("#sym").onclick = () => openSettings("conn");
+$("#setbtn").onclick = () => openSettings("symbol");
 
 // ------------------------------------------------------------------ start
-setTf(S.tf); setTool("cross"); syncChips();
-new ResizeObserver(() => (dirty = true)).observe(cv);
+applyUi(); setTf(S.tf); setTool("cross"); syncTogs();
+new ResizeObserver(() => (dirty = true)).observe(document.body);
 setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); dirty = true; }, 500);
 (function loop() { if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); })();
 connect();
