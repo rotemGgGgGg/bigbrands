@@ -132,7 +132,8 @@ button { font: inherit; color: inherit; }
 .left { border-right: 0; } .left::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: linear-gradient(180deg, var(--acc-glow), rgba(255, 255, 255, .06) 40%, transparent); }
 .bottom { border-top: 1px solid var(--edge); }
 
-.brand em { font-family: "Grenze Gotisch", serif; font-weight: 600; font-size: 21px; line-height: 1; letter-spacing: 0; color: #fff; background: none; padding: 0 0 2px 2px; border-radius: 0; text-transform: none; }
+.brand span, .brand em { font-family: "UnifrakturCook", serif; font-weight: 700; font-size: 19px; line-height: 1; letter-spacing: .01em; color: #fff; white-space: nowrap; }
+.brand em { background: none; padding: 0 0 0 1px; border-radius: 0; text-transform: none; }
 .tool.on { box-shadow: 0 0 0 1px var(--acc-glow), 0 0 16px -2px var(--acc-glow); }
 .seg .tb.on { box-shadow: inset 0 0 0 1px var(--acc-glow), 0 0 14px -4px var(--acc-glow); }
 .dot.on { box-shadow: 0 0 0 3px var(--acc-soft), 0 0 10px var(--acc); }
