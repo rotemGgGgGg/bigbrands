@@ -196,3 +196,30 @@ Battery, 2012-26: 253 trades (17 / yr), +2.6 bp, win 56 %, **t +1.26**, shuffle 
 Reading: acceptance inside an AVP zone does not send price on to the next zone in 2012-19. The 2020-26 half is positive
 again (as every earlier AVP round found after 2023) but not significant, and ES points the other way.
 Output: loop/r7_avp_accept_results.txt.
+
+## Round 8 - AVP: weekly ladder, first touch Mon-Wed, fade (NQ, sister ES) - written before the run, 2026-12-08
+(Queued by the user before the IDEA RULES; the four answers anyway.)
+- Not textbook: our own AVP ladder on a weekly anchor; earlier AVP rounds were all daily.
+- Mechanism (weak, stated honestly): last week's volume-weighted inventory sits around its VWAP; the k-sigma edges are
+  where last week's holders are most offside, so the first return there early in the new week meets them.
+- Information: the AVP construction on 5 sessions; touches at any RTH minute, not only 10:00.
+- Falsifiable control: the same rule on zones moved 0.5 S should earn about nothing.
+Script checked on 2012 trade lists only (no summary numbers seen); weekly S is about 0.43 % of price.
+**Rule**: for each ISO week, mu = the volume-weighted mean of typical price over all of the PREVIOUS week's sessions
+(18:00-16:00), S = 0.59 x its volume-weighted sigma (the daily AVP's 0.59). Zones mu +/- k S +/- 0.1 S, k = 1..3.
+Monday-Wednesday RTH 09:30-15:30: the first minute of the day touching a zone that the 09:30 open is outside of and that
+has not traded yet this week -> fade it with a limit at the near edge (open below -> short). Stop 0.4 S, target 0.6 S
+(1.5 x), stop filled 1 tick worse, flat at the 15:55 close. In the fill minute only the stop counts. One trade a day,
+each zone at most once a week. Stops under 0.1 % of price skipped (round 49).
+**Variants (1)**: none - the rule as written in the queue.
+**Control (T4)**: every zone moved 0.5 S up or down (fixed coin per zone per week), same rule.
+**late (T6)**: market entry at the close one minute after the touch, same stop / target distances from that price.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES (its own weekly ladder). **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 8 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 599 trades, -4.1 bp, t -3.91, win 38 %.
+Battery, 2012-26: 1,234 trades (82 / yr), -2.1 bp, win 40 %, **t -2.33**, shuffle p 0.751 (T1 fail); 4/15 years (T2 fail);
+2012-19 -4.1 bp, 2020-26 -0.2 bp t -0.15 (T3 fail); moved zones -3.2 bp vs -2.1 bp (T4 pass only because both lose);
+ES -0.8 bp t -0.88 (T5 fail); costs x2 -3.6 bp, 1 min late -1.9 bp (T6 fail); bootstrap 5th -3.9 bp (T7 fail).
+Reading: last week's AVP levels do not hold early in the new week - the fade loses, and about as much as on moved zones,
+so the weekly levels are not special. Output: loop/r8_avp_week_results.txt.

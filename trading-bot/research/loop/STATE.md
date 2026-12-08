@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 7 (focus block to round 15) | variants tested: 33 | DEAD 7 | LEAD 0 | CANDIDATE 0
+Rounds done: 8 (focus block to round 15) | variants tested: 34 | DEAD 8 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after the CREATIVE block (up to round 15) with no LEAD or CANDIDATE,
@@ -9,8 +9,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-8. AVP - weekly zones: AVP ladder built from the last 5 sessions; first RTH touch Monday-Wednesday -> fade, 0.4 S stop,
-   1.5 x target. Control: moved zones. (New: weekly anchor, any time of day.)
 9. AVP x time - the zone hit at a round half hour: first touch of an AVP zone on the bar that ends at :00 or :30 vs any
    other minute -> fade. Control: the same touches at other minutes. (Is "time + level" stronger than level alone?)
 10. CREATIVE - leveraged-ETF close flow: TQQQ / SQQQ (and the like) must rebalance into the close by an amount that grows
@@ -45,6 +43,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 8 weekly AVP fade Mon-Wed (NQ / ES): DEAD. 2012-26 -2.1 bp, t -2.33 (2012-19 -4.1 bp, t -3.91); moved zones
+  lose about the same (-3.2 bp); ES -0.8 bp.
 - Round 7 AVP acceptance (NQ / ES): DEAD. 7 of 8 variants negative on 2012-19; the one positive (L1-3, 3 closes,
   stop 1 S) 2012-26 +2.6 bp, t 1.26; 2020-26 t 1.32; ES -3.0 bp (opposite sign).
 - Round 6 balance break / time at price (NQ / ES): DEAD. 2012-26 -0.5 bp, t -0.69 (2012-19 -2.5 bp, t -2.97);
