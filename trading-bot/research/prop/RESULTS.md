@@ -541,3 +541,12 @@ Year by year: H10 short lost every year 2011-19 and won every year 2020-26 (+0.8
 Lucid REV vs 20 coins: 1/3 at every size (all of it 2023-24) -> no.
 Lesson: seasonality edges of < ~2 pts per NQ trade are not prop-tradeable; we need bigger per-trade expectancy.
 Next: nb_prop.py - the noise band (proven CORE leg) through the Lucid sim for the first time (engine checked = nb_day).
+
+## Round 64 - nb_prop.py: the noise band through the Lucid sim (cost 1.0 pt, 20 coin twins) -> PASSES the prop gate
+Trades (pts per NQ after cost, 2011-16 | 17-22 | 23-24 | 25-26): plain -0.10 | +5.96 | +8.63 | +10.94 (t 3.28 / 2.22 / 1.27
+recent), win 34-43 %, avg win 2x avg loss; hard 40: -0.11 | +6.30 | +7.83 | +10.90, worst -40. ~0.8 trades a day.
+Lucid net per account (start 2020-22 | 23-24 | 25) vs coin 95th:
+  Flex hard 40 1 MNQ +909 | +1333 | +258 (95th +369 | +504 | +349) 2/3; 2 MNQ +306 | +517 | +386 2/3 -> PASS
+  Pro  hard 40 1-3 MNQ 2/3 each -> PASS; plain Pro 1-2 / Flex 1-3 2/3 -> PASS.
+Red flags: every Pro account started in 2025 = -81 (payout 0 %); Flex 2025 positive. 2011-16 ~0. 2025-26 t only 1.3-1.5.
+Hypothesis to test: Pro's 40 % consistency rule vs few, large trend wins. -> nb_prop2.py (why 2025, year by year, plateau).
