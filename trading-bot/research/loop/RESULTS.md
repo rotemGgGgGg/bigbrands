@@ -378,3 +378,27 @@ Battery, 2012-26: 1,973 trades (132 / yr), +0.4 bp, win 44 %, **t +0.72**, shuff
 bootstrap 5th -0.6 bp (T7 fail).
 Reading: ES's AVP levels do not stop NQ either - the same picture as every NQ-ladder round: negative before 2020,
 mildly positive after (t 1.98), not enough. The mirror on ES is negative. Output: loop/r14_xlevels_results.txt.
+
+## Round 15 - CREATIVE: selection as the strategy (NQ, sister ES) - written before the run, 2026-12-08
+- Not textbook: the rule is the selection procedure, so every traded year is out of sample by construction.
+- Mechanism (stated honestly, weak): intraday seasonality comes from slow-changing structural flows (index
+  rebalancing, hedging schedules, regional sessions); if those persist for years, last years' best half hour is still
+  carried by them next year.
+- Information: our own research history says hour-of-day seasonality is dead at 1 pt cost on fixed windows; this asks
+  whether an ADAPTIVE choice survives.
+- Falsifiable control: a random window and side each year (fixed seed) - should be about -cost.
+**Rule**: 13 RTH windows 09:30-10:00 ... 15:30-16:00 (entry at the close of the minute before the window, exit at the
+close of its last minute) x long / short = 26 candidates. Each January, pick the candidate with the best t (net of
+cost) over the previous 3 calendar years (2012 uses 2011 only, 2013 uses 2011-12 - all the data there is), then trade
+it every session of that year. No stop.
+**Variants (1)**: none (3-year lookback as queued). **Control (T4)**: as above. **late (T6)**: entry one minute later.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same procedure on ES's own history. **Gates**: loop/battery.py. 2012-26.
+
+### Round 15 result (2026-12-08) -> **DEAD**
+Picks (NQ): 09:30-10:00 long in 7 of 15 years, then 14:30-15:00 long 2023-25; the chosen candidate's own 3-year t was
+negative in every year to 2020 (every window lost after cost) - traded anyway, as pre-registered.
+Battery, 2012-26: 3,832 trades (255 / yr), -1.2 bp, win 50 %, **t -2.11**, shuffle p 0.243 (T1 fail); 4/15 years (T2 fail);
+2012-19 -2.8 bp, 2020-26 +0.6 bp t +0.70 (T3 fail); random window -1.0 bp vs -1.2 bp (T4 pass only because both lose);
+ES -2.2 bp t -4.79 (T5 fail); costs x2 -2.7 bp, 1 min late -1.4 bp (T6 fail); bootstrap 5th -2.0 bp (T7 fail).
+Reading: last years' best half hour is no better than a random one next year - at 1 pt cost no 30-minute window on NQ
+or ES pays for itself, so selecting among them only selects noise. Output: loop/r15_select_results.txt.
