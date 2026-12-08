@@ -398,3 +398,9 @@ Rule from the user; stops (10/20/30/none), candle 1/3/5/15 min, RTH/ETH fixed be
 - Why: a fixed 30-pt body is rare at NQ 13-17k (915 signals in 2023-24) and routine at NQ 21-27k (5,345 in 2025-26):
   the same number means a different candle. The 2023-24 edge was the rare big candle; it did not survive the price level.
   A size-relative trigger (body vs recent range / ATR) is a new idea and would need its own pre-registered test.
+
+## Round 48 - trail30.py: body30 signal, stop 30 stepping 5 per 5 in favour, no target (RTH / ETH / 15-17 Israel) - DEAD
+No parameters chosen, every period out-of-sample. Win ~35 %, avg win ~+35 pts, avg loss ~-19, losing streaks 11-16.
+RTH 2020-22 +0.11 | 2023-24 +1.79 (t 1.4) | 2025-26 -0.81 (t -1.6). ETH -0.14 | +0.45 | -0.44.
+15-17 Israel: -0.37 | -0.16 | **+0.62 (t 0.7)**, below the twins' 95th pct (+1.13). Not one window is positive in all
+three periods -> no edge; the trailing exit only reshapes the noise.
