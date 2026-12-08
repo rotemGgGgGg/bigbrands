@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 10 (focus block to round 15) | variants tested: 45 | DEAD 10 | LEAD 0 | CANDIDATE 0
+Rounds done: 11 (focus block to round 15) | variants tested: 46 | DEAD 11 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - 10 סיבובים (08.12.2026)
@@ -26,10 +26,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-11. CREATIVE - the loop's own losers, both markets: round 4 (fading the overnight extreme in the first hour) lost on NQ
-   (t -2.64) AND on ES (t -4.38). Test the mirror ONCE, written before: when RTH trades through the overnight high / low
-   in 09:30-10:30, go WITH the break, stop at the overnight midpoint, out 12:00. Honest flag in RESULTS: idea came from a
-   failed test; it still has to pass all seven checks, sister included.
 12. CREATIVE - "the high is in": the RTH high (or low) printed in 09:30-10:30 and NOT exceeded for 90 minutes -> trade
    against it from that moment to 15:55, stop 1 tick beyond that extreme. Time decides when a level becomes the day's
    extreme. Control: extremes that were exceeded within 90 minutes, same entry minute.
@@ -54,6 +50,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 11 overnight break, go WITH it (mirror of round 4) (NQ / ES): DEAD. 2012-26 -0.5 bp, t -0.53; ES -2.8 bp,
+  t -3.33. The level loses both ways - chop, not signal.
 - Round 10 leveraged-ETF close flow, no stop (NQ / ES): DEAD. k 1.5 chosen (2012-19 t +1.15); 2012-26 +0.4 bp, t 0.25;
   2020-26 -1.8 bp. With quant_loop iter 9 + prop round 41 the family is closed.
 - Round 9 AVP touch on a :00 / :30 bar, fade (NQ / ES): DEAD. Best of 8 on 2012-19 t +0.27; 2012-26 -2.1 bp, t -2.12;

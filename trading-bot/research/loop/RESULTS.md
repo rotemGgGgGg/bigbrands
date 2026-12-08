@@ -274,3 +274,28 @@ ES +1.1 bp t +0.66 (T5 fail); costs x2 -1.2 bp, 1 min late +0.5 bp (T6 fail); bo
 Reading: without brackets the leveraged-ETF continuation is still ~0 on NQ futures after 1 pt, and it faded after 2019
 - the flow is real but too small (or pre-positioned) to move the last 30 minutes enough. With quant_loop iter 9 and
 prop round 41 this family is now closed. Output: loop/r10_letf_results.txt.
+
+## Round 11 - CREATIVE: go WITH the overnight-extreme break (NQ, sister ES) - written before the run, 2026-12-08
+HONEST FLAG: this idea comes from a failed test - round 4 (fading the same break) lost on NQ (t -2.64) and ES (t -4.38).
+Tested ONCE, as written in the queue, and it still has to pass all seven checks.
+- Not textbook: the overnight-extreme fade/break is a known level, but the side is taken from our own failure database.
+- Mechanism: overnight positions park their stops just beyond the overnight high / low; when cash-session volume trades
+  through, those stops are forced market orders in the break's direction, plus breakout entries.
+- Information: the loop's own losing trade on two markets (a significant loss reversed is a candidate gain).
+- Falsifiable control: the same break when it comes late (first touch 12:00-13:00, after the stops were already
+  rebuilt around the morning range), flat 14:30 - should earn about nothing.
+**Rule**: ONH / ONL = high / low 18:00-09:30. The FIRST minute in 09:30-10:30 trading 1 tick beyond either (both in one
+minute -> no trade) -> enter WITH the break by stop order at the extreme +/- 1 tick (or that minute's open if it gapped
+past). Stop = the overnight midpoint, filled 1 tick worse; flat at the 12:00 close. No target. One trade a day.
+Stop distance under 0.1 % of price -> skipped (round 49). In the entry minute only the stop counts.
+**Variants (1)**: none. **Control (T4)**: as above. **late (T6)**: market entry at the close one minute after the break.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 11 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,661 trades, -2.0 bp, t -1.74, win 39 %.
+Battery, 2012-26: 3,045 trades (203 / yr), -0.5 bp, win 41 %, **t -0.53**, shuffle p 0.160 (T1 fail); 7/15 years (T2 fail);
+2012-19 -2.0 bp, 2020-26 +1.2 bp t +0.65 (T3 fail); late breaks -6.4 bp vs -0.5 bp (T4 pass); ES -2.8 bp t -3.33
+(T5 fail); costs x2 -2.1 bp, 1 min late -0.8 bp (T6 fail); bootstrap 5th -2.1 bp (T7 fail).
+Reading: the overnight-extreme break loses BOTH ways (round 4 fade, round 11 follow) on NQ and ES - the level makes
+price chop, not trend or turn, and the cost on ~200 trades a year is what both versions pay. The mirror of a
+significant loser was not a winner. Output: loop/r11_onbreak_results.txt.
