@@ -250,3 +250,27 @@ Battery, 2012-26: 492 trades (33 / yr), -2.1 bp, win 40 %, **t -2.12**, shuffle 
 lose); ES -1.8 bp t -1.47 (T5 fail); costs x2 -3.4 bp, 1 min late -1.3 bp (T6 fail); bootstrap 5th -3.7 bp (T7 fail).
 Reading: an AVP touch at a half-hour bar close is no better a fade than a touch at any other minute - time + level adds
 nothing; 2020-26 is clearly negative. Output: loop/r9_avp_clock_results.txt.
+
+## Round 10 - CREATIVE: leveraged-ETF close flow (NQ, sister ES) - written before the run, 2026-12-08
+- Not textbook: Cheng & Madhavan (2009) flow, not a chart pattern. HONEST FLAG - related tests exist: quant_loop iter 9
+  (same trigger, but with 0.1-0.2 sigma stops and 1:2 / 1:3 brackets - all negative) and prop round 41 (the noise band's
+  15:30 leg, negative). This round is the version those did not run: no stop, hold 15:30 -> 15:59, as the flow implies.
+- Mechanism: leveraged / inverse ETFs (TQQQ, SQQQ, QLD, SSO, UPRO, SPXU, ...) must rebalance at the close by an amount
+  proportional to L(L-1) x the day's return: they BUY on up days and SELL on down days, every day, by mandate.
+- Information: the size of the day's move scaled by its own 20-day volatility (the flow grows with the move).
+- Falsifiable control: the same 15:30 -> 15:59 trade on small-move days (|z| < 0.5) should be ~0.
+**Rule**: z = (15:30 price / 09:30 open - 1) / the standard deviation of that same return over the previous 20 sessions.
+If |z| > k -> go WITH the move at the 15:30 price (the 15:29 bar close), exit at the 15:59 close. No stop. One trade a day.
+**Variants (3)**: k = 1 / 1.5 / 2. Chosen on 2012-19 by the highest t (n >= 100); only that one goes to the battery.
+**Control (T4)**: days with |z| < 0.5, same direction rule (sign of the day's move), same minutes.
+**late (T6)**: entry at the 15:31 price (15:30 bar close). **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same k.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 10 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1 -0.1 bp (t -0.07, n 578) | k 1.5 +2.2 bp (t +1.15, n 311) | k 2 +0.7 bp (t +0.27, n 155).
+Chosen k 1.5. Battery, 2012-26: 571 trades (38 / yr), +0.4 bp, win 44 %, **t +0.25**, shuffle p 0.097 (T1 fail);
+6/15 years (T2 fail); 2012-19 +2.2 bp, 2020-26 -1.8 bp t -0.69 (T3 fail); small-move days -1.9 bp vs +0.4 bp (T4 pass);
+ES +1.1 bp t +0.66 (T5 fail); costs x2 -1.2 bp, 1 min late +0.5 bp (T6 fail); bootstrap 5th -2.3 bp (T7 fail).
+Reading: without brackets the leveraged-ETF continuation is still ~0 on NQ futures after 1 pt, and it faded after 2019
+- the flow is real but too small (or pre-positioned) to move the last 30 minutes enough. With quant_loop iter 9 and
+prop round 41 this family is now closed. Output: loop/r10_letf_results.txt.
