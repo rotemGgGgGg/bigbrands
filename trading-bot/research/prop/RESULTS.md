@@ -550,3 +550,14 @@ Lucid net per account (start 2020-22 | 23-24 | 25) vs coin 95th:
   Pro  hard 40 1-3 MNQ 2/3 each -> PASS; plain Pro 1-2 / Flex 1-3 2/3 -> PASS.
 Red flags: every Pro account started in 2025 = -81 (payout 0 %); Flex 2025 positive. 2011-16 ~0. 2025-26 t only 1.3-1.5.
 Hypothesis to test: Pro's 40 % consistency rule vs few, large trend wins. -> nb_prop2.py (why 2025, year by year, plateau).
+
+## Round 65 - nb_prop2.py: noise band on Lucid - why 2025, year by year, plateau -> PASSES all three
+Why Pro failed in 2025: Pro 1 MNQ start 2024 funded 95 % but payout 2 %; start 2025 36 % / 0 % -> the 40 % per-cycle
+consistency rule blocks a rule with few, large wins (confirmed). Flex (no funded consistency): every start year 2018-25
+pays except 2019 (0 % funded, -68 = a chop year: every account fails).
+Flex 1 MNQ hard 40 by start year (net | coin mean): 18 +519 (-42) 19 -68 (+22) 20 +1029 (+97) 21 +356 (+63)
+22 +1344 (+496) 23 +694 (+195) 24 +1970 (+11) 25 +258 (-40) -> 7/8 above coin -> PASS; Flex 2 MNQ 7/8 -> PASS.
+Plateau Flex 1 MNQ (start 2020-22 | 23-24 | 25 vs coin 95th): hard 30 2/3, hard 40 3/3, hard 60 2/3, hard 80 2/3,
+hard 40 at cost 2.0 2/3 -> PASS everywhere. 2025 starts are the weak cell (only hard 40 beats the 95th there).
+Status: CANDIDATE for the bot = noise band final rule, Lucid Flex 25K, 1 MNQ, hard stop 40 pts, flat 15:55.
+Next: nb_prop3.py - execution lag 1/2/5 min, and the real plan (one Flex account at a time 2018-26 vs coin).
