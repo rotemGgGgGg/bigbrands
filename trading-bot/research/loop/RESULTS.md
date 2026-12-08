@@ -223,3 +223,30 @@ Battery, 2012-26: 1,234 trades (82 / yr), -2.1 bp, win 40 %, **t -2.33**, shuffl
 ES -0.8 bp t -0.88 (T5 fail); costs x2 -3.6 bp, 1 min late -1.9 bp (T6 fail); bootstrap 5th -3.9 bp (T7 fail).
 Reading: last week's AVP levels do not hold early in the new week - the fade loses, and about as much as on moved zones,
 so the weekly levels are not special. Output: loop/r8_avp_week_results.txt.
+
+## Round 9 - AVP x time: zone touched on a bar ending at :00 / :30 (NQ, sister ES) - written before the run, 2026-12-08
+(Queued by the user before the IDEA RULES; the four answers anyway.)
+- Not textbook: our AVP ladder crossed with the clock; earlier AVP rounds used one fixed window (10:00) only.
+- Mechanism (weak, stated honestly): systematic and execution algos act on half-hour bar closes (TWAP slices, bar-close
+  signals); a level reached exactly then meets that flow, which may mark the turn better than a touch at a random minute.
+- Information: AVP ladder x minute of the day.
+- Falsifiable control: the same fade on first touches at all OTHER minutes. If time adds nothing, real ~ control.
+**Rule**: daily AVP zones as prop/avp10.py (L1-3 +/-, half-height 0.1 S, blue = previous close +/- 0.11 %). RTH
+09:30-15:30; for each zone whose 09:30 open lies outside it, its first touch minute. Signal: a first touch inside a bar
+that ends at :00 or :30 - bar = 1 minute (the :59 / :29 minute) or 5 minutes (:55-:59 / :25-:29). The day's FIRST such
+signal -> fade with a limit at the near edge (open below the zone -> short). Stop = X x S beyond the entry (1 tick worse),
+target = R x the stop distance, flat at the 15:55 close. In the fill minute only the stop counts. One trade a day.
+Stops under 0.1 % of price skipped (round 49; S is about 0.18 % of price, so X >= 0.6).
+**Variants (8)**: bar 1 / 5 min x X = 0.6 / 1.0 S x R = 1 / 1.5. Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: the day's first first-touch at a minute NOT in the signal set, same trade.
+**late (T6)**: market entry at the close one minute after the touch, same distances. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES (its own ladder), same settings. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 9 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): all 8 variants within t -0.76 .. +0.40 (avg -2.2 .. +0.9 bp); the 1-min bar gives under 100 trades.
+Chosen: 5-min bar, X 0.6, R 1.5 (+0.4 bp, t +0.27, n 194).
+Battery, 2012-26: 492 trades (33 / yr), -2.1 bp, win 40 %, **t -2.12**, shuffle p 0.803 (T1 fail); 4/15 years (T2 fail);
+2012-19 +0.4 bp, 2020-26 -3.8 bp t -2.83 (T3 fail); other-minute touches -1.4 bp vs -2.1 bp (T4 pass only because both
+lose); ES -1.8 bp t -1.47 (T5 fail); costs x2 -3.4 bp, 1 min late -1.3 bp (T6 fail); bootstrap 5th -3.7 bp (T7 fail).
+Reading: an AVP touch at a half-hour bar close is no better a fade than a touch at any other minute - time + level adds
+nothing; 2020-26 is clearly negative. Output: loop/r9_avp_clock_results.txt.
