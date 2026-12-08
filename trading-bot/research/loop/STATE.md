@@ -20,7 +20,7 @@ Best so far: -
 שורה תחתונה: 10/10 DEAD, 0 LEAD, 0 CANDIDATE - שום רעיון זמן x מחיר או AVP לא מתקרב לרף של RDM.
 ($ ל-MNQ = ממוצע הנקודות x 2; הסימן יכול להיות שונה מה-bp כי השנים האחרונות במחיר גבוה יותר.)
 
-## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after the CREATIVE block (up to round 15) with no LEAD or CANDIDATE,
+## [DONE, superseded by SCOPE below] FOCUS: TIME x PRICE and AVP first. Old pivot rule: after the CREATIVE block (up to round 15) with no LEAD or CANDIDATE,
 ## move to the "AFTER PIVOT" ideas. Market NQ, sister ES, unless the idea says otherwise. Data from 2011 (choose 2012-19).
 ## Known AVP history (prop/RESULTS.md rounds 31-38, 53): zones matter since 2023 (beat moved zones 20/20) but 2011-22
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
