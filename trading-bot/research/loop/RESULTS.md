@@ -166,3 +166,33 @@ bootstrap 5th -1.7 bp (T7 fail).
 Reading: the break of a midday balance has no direction on NQ - with and against it both lose after cost. Also noted
 after the run: "60 minutes under 0.3 x the 20-day range" happens on about 9 days in 10, so as written this is not a
 rare balance but nearly every lunch hour. Output: loop/r6_balance_results.txt.
+
+## Round 7 - AVP: acceptance, not touch (NQ, sister ES) - written before the run, 2026-12-08
+(Queued by the user before the IDEA RULES; the four answers anyway.)
+- Not textbook: the AVP ladder is our own level set; earlier AVP rounds traded the touch / pierce, never acceptance.
+- Mechanism (weak, stated honestly): if the ladder marks where yesterday's volume-weighted inventory sits, 15 minutes of
+  closes inside a zone means the level was absorbed, and inventory on the far side is what is next.
+- Information: the AVP ladder (yesterday's 18:00-16:00 VWAP mu, step S = 0.59 x mean VWAP sigma of 3 sessions).
+- Falsifiable control: the same rule on zones moved 0.5 S should earn about nothing.
+Measured before writing the rule (no trade numbers seen): S is about 0.18 % of price, a zone (0.2 S) about 0.037 %.
+**Rule**: zones as prop/avp10.py (L1-3 +/- , half-height 0.1 S; blue = previous close +/- 0.11 %). The 09:30 open must be
+outside the zone. Clock-aligned 5-min bars closing 10:05 .. 12:00: the FIRST time N consecutive closes sit inside one
+zone -> enter at the last of those closes, in the direction away from the 09:30 open's side (open below -> long).
+Target = the near edge of the next zone in that direction (none -> no target); stop = the zone's back edge minus
+B x S (filled 1 tick worse); flat at the 15:55 close. Stop distance under 0.1 % of price -> skipped (round 49).
+Stop before target in one minute. One trade a day.
+**Variants (8)**: zone set L1-3 / L1-3 + blue x N = 2 / 3 x B = 0.5 / 1.0. Chosen on 2012-19 by the highest t
+(n >= 100); only that one goes to the battery.
+**Control (T4)**: every zone moved 0.5 S up or down (fixed seed coin per zone per day), same rule.
+**late (T6)**: entry at the close one minute later, same levels (skipped if already beyond either).
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES (its own AVP ladder), same settings. **Gates**: loop/battery.py.
+
+### Round 7 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): 7 of 8 variants negative (-1.0 to -3.4 bp; with the blue zone all four negative, t down to -3.56).
+Only L1-3, N 3, B 1.0 was positive: +0.8 bp, t +0.33, n 130 -> to the battery.
+Battery, 2012-26: 253 trades (17 / yr), +2.6 bp, win 56 %, **t +1.26**, shuffle p 0.021 (T1 fail); 7/15 years (T2 fail);
+2012-19 +0.8 bp, 2020-26 +4.5 bp t +1.32 (T3 fail); moved zones -1.9 bp vs +2.6 bp (T4 pass); ES -3.0 bp t -1.47
+(T5 fail - opposite sign); costs x2 +1.1 bp, 1 min late +2.2 bp (T6 pass); bootstrap 5th -2.3 bp (T7 fail).
+Reading: acceptance inside an AVP zone does not send price on to the next zone in 2012-19. The 2020-26 half is positive
+again (as every earlier AVP round found after 2023) but not significant, and ES points the other way.
+Output: loop/r7_avp_accept_results.txt.
