@@ -470,3 +470,17 @@ DD -10.6 % · SAT +0.22 | +2.22 | +3.21 · MEGA +0.56 | +2.59 | +3.02, 13 %/yr, 
 Gate: CORE misses only 2025-26 (-0.20, as in round 44); SAT / MEGA lose 2012-22 by >1 Sharpe.
 Reading: since 2023 the AVP-type legs add a lot (MEGA 2023-26 Sharpe ~2.8) - but nothing before 2023 says it lasts.
 Choosing MEGA now would be a bet on the post-2023 regime, not a passed test.
+
+## Round 55 - anomaly_lab.py: documented effects, fixed rules, NQ 2011-26 in four blocks
+- OVERNIGHT hold (buy 15:59 close, sell 09:30 open): +0.70 | +2.42 | +12.53 | +14.41 pts (2011-16 | 17-22 | 23-24 | 25-26),
+  win 54-57 %, t +2.96 -> KEEP. After a red day (OVNR) t +2.36, above the 20-day average (OVNT) t +2.84 -> KEEP.
+  Long-only: a paid risk premium for holding NQ overnight (gap risk), not a free edge. Prop accounts usually must be
+  flat before 16:59 NY -> the prop version needs the 18:00 open -> 09:30 hold (to test).
+- GAP fade: positive in all four blocks (+0.50 | +1.10 | +4.20 | +13.58) but t +1.55 -> no (lead).
+- Turn of month: 2011-16 negative -> no. NQ/ES pair: t -3.56 -> dead.
+## Round 56 - fib1042.py: user's 10:42 -> 10:49 Israel fib leg, limit at the retrace until 11:30 - DEAD
+0 of 120 variants positive on 2023-24. Chosen (0.5, stop at the leg start, ext 0.618, out 11:30): -0.37 | 2025-26 -1.55
+(t -2.12) | 2020-22 +0.35. Placebo anchor times: the real pair beats only 30 % of random pairs.
+## Round 57 - fib369.py: is '369' the secret of that rule? - NO
+Every NY anchor 03:00-04:20: 369 minutes -0.98 vs others -0.94 (2023-26), -0.78 vs -0.79 (2020-22) = the same.
+3:42 ranks 76 of 81 on 2023-26 (4 of 81 on 2020-22): no stable special minute. Third test of 369, third null.
