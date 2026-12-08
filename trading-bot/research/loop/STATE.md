@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 38 (NQ-only scope) | variants tested: 107 | DEAD 38 | LEAD 0 | CANDIDATE 0
+Rounds done: 39 (NQ-only scope) | variants tested: 109 | DEAD 39 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -79,9 +79,6 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 
 (Queue empty after round 38 -> 5 more NQ ideas by the loop, IDEA RULES applied. Lesson from 1-38 used: the only ideas
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
-39. NQ - NQ / ES overnight divergence: when NQ's 18:00 -> 09:30 move and ES's point opposite ways (|NQ - ES relative move|
-   > k x its 20-day sigma, k 1.5 / 2), index-arbitrage and dispersion desks bring NQ back toward ES once cash opens ->
-   trade NQ in ES's direction 09:30 -> 12:00. Information = cross-market; control = nights when they agree.
 40. NQ - margin-call open: after an RTH day below -2.5 x its 20-day sigma, brokers liquidate under-margined accounts at the
    next open; that forced selling is done by ~10:00 -> buy at 10:00, hold to 15:55 (variant: only if 09:30-10:00 fell).
    Control: the same 10:00 -> 15:55 long after ordinary days.
@@ -94,6 +91,7 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
    pre-holiday session's RTH move at the next session (open -> 12:00). Control: the same trade on normal days.
 
 ## DONE (newest first)
+- Round 39 NQ / ES opposite overnight moves -> NQ toward ES 09:30-12:00: DEAD. 3 trades a year; +1.4 bp, t 0.16.
 - Round 38 overnight after a VXN spike, with the day's move (NQ / ES): DEAD. +1.0 bp, t 0.12; ES t 0.15.
 - Round 37 CTA first 50-day breakout -> next day with it (NQ / ES): DEAD. -9.4 bp, t -0.75, 4 / yr; ES +8.5 bp (opposite).
 - Round 36 opening-auction imbalance fade (NQ / ES): DEAD. 2012-19 -6.7 bp (t -2.33) vs 2020-26 +13.9 bp (t +2.32) - a

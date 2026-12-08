@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 (4087) | ES 2011-01-06 .. 2026-12-01 (4092)
+
+## Choice on 2012-19 (highest t, n >= 100 else >= 30)
+  k 1.5: n   56 | avg   +0.7 bp | t +0.10 | win 54%
+  k 2.0: n   33 | avg   +7.9 bp | t +0.81 | win 58%
+CHOSEN: k 2.0 (2012-19 t +0.81, n 33)
+
+NQ/ES overnight divergence NQ (k 2.0; sister = mirror on ES): 46 trades (3/yr) | avg +1.4 bp | win 52% | t +0.16
+  T1 significant   t +0.16, shuffle p 0.368                         fail
+  T2 every year    9/14 years up                              fail
+  T3 out of sample 2012-19 +7.9 bp | 2020-26 -15.1 bp (t -0.96)    fail
+  T4 control       signal-NO days -3.9 bp vs real +1.4 bp                PASS
+  T5 sister        -3.7 bp (t -0.68)                          fail
+  T6 execution     costs x2 -0.7 bp | 1 min late +2.0 bp            fail
+  T7 luck          bootstrap 5th -9.5 bp | without 2013 -2.5 bp      fail
+  -> DEAD
+
+VERDICT round 39: DEAD

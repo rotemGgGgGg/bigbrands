@@ -947,3 +947,24 @@ Battery, 2012-26: 180 trades (12 / yr), +1.0 bp, win 45 %, **t +0.12**, shuffle 
 costs x2 -0.6 bp, 1 min late +3.6 bp (T6 fail); bootstrap 5th -11.9 bp (T7 fail).
 Reading: no overnight continuation after vol spikes - short-gamma hedging does not show up in the 16:00 -> 09:30 hold.
 Output: loop/r38_vxnnight_results.txt.
+
+## Round 39 - NQ / ES overnight divergence (sister: the mirror on ES) - written before the run, 2026-12-08
+(Idea written by the loop after round 38 - IDEA RULES answers in STATE.md item 39.)
+- Mechanism: the two index futures hold mostly the same stocks; when the thin night pushes them opposite ways,
+  index-arbitrage and dispersion desks must close the gap once cash liquidity arrives, moving the outlier toward the other.
+- Information: cross-market (NQ vs ES), not visible on one chart. Control: nights when they agree.
+**Rule**: rN = NQ 09:30 open / NQ 18:00 open - 1; rE the same for ES (same session date; both inside one session, so no
+roll gap). d = rN - rE; sigma = std of d over the previous 20 common sessions. If rN and rE have OPPOSITE signs and
+|d| > k x sigma -> trade NQ in ES's overnight direction from NQ's 09:30 open to the 12:00 price (11:59 close).
+No stop. One trade a day.
+**Variants (2)**: k = 1.5 / 2. Chosen on 2012-19 by the highest t (n >= 100, else n >= 30).
+**Control (T4)**: |d| > k x sigma with the SAME sign, trade NQ in ES's direction. **late (T6)**: entry at the 09:31 open.
+**Sister (T5)**: the mirror - trade ES in NQ's direction, same rule. **Costs**: NQ 1.0, ES 0.5 pt. **Gates**: battery.
+
+### Round 39 result (2026-12-08) -> **DEAD** (too rare)
+2012-19 choice (NQ; neither reaches 100, both >= 30): k 1.5 +0.7 bp (t +0.10, n 56) | k 2 +7.9 bp (t +0.81, n 33).
+Chosen k 2. Battery, 2012-26: 46 trades (3 / yr), +1.4 bp, win 52 %, **t +0.16**, shuffle p 0.368 (T1 fail); 9/14 years
+(T2 fail); 2012-19 +7.9 bp, 2020-26 -15.1 bp t -0.96 (T3 fail); same-sign nights -3.9 bp (T4 pass); mirror on ES -3.7 bp
+t -0.68 (T5 fail); costs x2 -0.7 bp, 1 min late +2.0 bp (T6 fail); bootstrap 5th -9.5 bp (T7 fail).
+Reading: real NQ / ES overnight divergences are rare (3 a year at 2 sigma) and do not close in NQ's favour by noon.
+Output: loop/r39_nqes_div_results.txt.
