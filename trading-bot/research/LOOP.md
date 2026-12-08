@@ -20,8 +20,19 @@ State lives in `loop/STATE.md` (queue, done, best so far). Results go to `loop/R
 5. **Judge** with the fixed gates. Write the numbers and ONE verdict: DEAD / LEAD / CANDIDATE. Update STATE.md.
    Commit + push (`git add loop/ && git commit -m "loop round N: <name> -> <verdict>" && git push`).
 6. Go back to 1.
-7. **Empty queue**: write 5 new ideas into the QUEUE (native to their market: session flows, fixings, carry, term
-   structure, calendar, documented anomalies from papers - not US-index intraday rules copied elsewhere), then go to 1.
+7. **Empty queue**: write 5 new ideas into the QUEUE, then go to 1. Every new idea must pass the IDEA RULES first.
+
+## Idea rules (the user: "creative and smart, not things already tried")
+A new idea is allowed only if ALL four are true - write the four answers into its pre-registration:
+- **Not textbook.** Not a known retail / book pattern (opening range, IB, 80 % rule, NR7, VWAP bands, POC magnets, fib
+  levels, kill zones, ICT, candle-size rules, gap fades) and not on the dead list (prop/RESULTS.md, loop/RESULTS.md,
+  multi/RESULTS.md, creative/RESULTS.md, lab/build.py status DEAD).
+- **A mechanism.** One sentence: who is FORCED (or paid) to trade at that time / price, and why they cannot avoid it -
+  rebalancing, hedging, fixings, index / roll / expiry flows, margin, mandates. "Price tends to..." is not a mechanism.
+- **An edge in information.** It uses something most traders do not combine: our AVP ladder, cross-market data (ES vs
+  NQ, FX vs index), volume at a specific minute-of-day, our own failure database, calendar mechanics.
+- **Falsifiable control.** A control (T4) that should be ~0 if the mechanism is real.
+Prefer ideas that would still make sense if explained to a market maker. Fewer, better ideas beat many quick ones.
 
 ## Gates = THE RDM STANDARD (`loop/battery.py`, never loosened, never re-chosen after a run)
 Every idea is judged by the same checks that made RDM live. The script only has to provide

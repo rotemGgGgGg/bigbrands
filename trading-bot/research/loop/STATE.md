@@ -3,7 +3,7 @@
 Rounds done: 6 (focus rounds 6 of 12) | variants tested: 25 | DEAD 6 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
-## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after 12 focus rounds with no LEAD or CANDIDATE,
+## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after the CREATIVE block (up to round 15) with no LEAD or CANDIDATE,
 ## move to the "AFTER PIVOT" ideas. Market NQ, sister ES, unless the idea says otherwise. Data from 2011 (choose 2012-19).
 ## Known AVP history (prop/RESULTS.md rounds 31-38, 53): zones matter since 2023 (beat moved zones 20/20) but 2011-22
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
@@ -15,8 +15,26 @@ Best so far: -
    1.5 x target. Control: moved zones. (New: weekly anchor, any time of day.)
 9. AVP x time - the zone hit at a round half hour: first touch of an AVP zone on the bar that ends at :00 or :30 vs any
    other minute -> fade. Control: the same touches at other minutes. (Is "time + level" stronger than level alone?)
-10. TIME-PRICE - prior-day high / low at the open: open within 0.1 x ATR of yesterday's high or low -> fade or break in the
-   first 15 min (one variant chosen on 2012-19), out 11:00. Control: opens mid-range.
+10. CREATIVE - leveraged-ETF close flow: TQQQ / SQQQ (and the like) must rebalance into the close by an amount that grows
+   with the SQUARE of the day's move - forced buying on up days, forced selling on down days. Rule: at 15:30, if the
+   09:30->15:30 move is beyond k x its 20-day sigma (k 1 / 1.5 / 2), go WITH it 15:30 -> 15:59. Control: the same
+   minutes on days with a small move (should be ~0). Mechanism: a forced, size-predictable flow at a known time.
+11. CREATIVE - the loop's own losers, both markets: round 4 (fading the overnight extreme in the first hour) lost on NQ
+   (t -2.64) AND on ES (t -4.38). Test the mirror ONCE, written before: when RTH trades through the overnight high / low
+   in 09:30-10:30, go WITH the break, stop at the overnight midpoint, out 12:00. Honest flag in RESULTS: idea came from a
+   failed test; it still has to pass all seven checks, sister included.
+12. CREATIVE - "the high is in": the RTH high (or low) printed in 09:30-10:30 and NOT exceeded for 90 minutes -> trade
+   against it from that moment to 15:55, stop 1 tick beyond that extreme. Time decides when a level becomes the day's
+   extreme. Control: extremes that were exceeded within 90 minutes, same entry minute.
+13. CREATIVE - volume footprint: the first RTH minute after 10:00 with volume > 5 x the 20-day average of THAT minute of
+   the day (not at a scheduled news minute) -> go with its direction for 30 / 60 min (one chosen on 2012-19). Big
+   size arriving at an odd time = someone informed. Control: 5 x minutes at news times (08:30 / 10:00 / 14:00 FOMC).
+14. CREATIVE - cross-market levels: build the AVP ladder from ES and trade its first touch on NQ (ES-level touch fade,
+   0.4 S, 1.5 x). If the zones are real watched levels, the index-wide ones (ES) should matter for NQ too. Control:
+   ES zones moved 0.5 S. (Needs only NQ + ES.)
+15. CREATIVE - selection as the strategy: each January, pick the 30-min RTH window (and side) with the best t over the
+   PREVIOUS 3 years, trade only that window all year. The rule is the selection, so every year is out of sample by
+   construction. Control: a random window each year. (Does "what worked lately" keep working one more year?)
 
 ## AFTER PIVOT (only when the focus rule fires)
 1. GOLD - time-series trend: long / short XAUUSD by the sign of its 12-month return, rebalanced monthly, vol-scaled.
