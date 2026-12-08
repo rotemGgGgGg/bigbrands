@@ -381,3 +381,12 @@ Rule from the user; stops (10/20/30/none), candle 1/3/5/15 min, RTH/ETH fixed be
 - Win rates sit below the random-walk break-even for every stop (stop 10: 45 % vs 50 %) -> after a 30-pt move NQ tends to
   come back. A FADE version (same trigger, opposite side) is a new idea: it needs its own pre-registered test, not a pick
   from this table.
+
+## Round 46 - candle30b.py: the 30-pt candle rule with 13 stops (5..100, none) x 4 candles x RTH/ETH, both sides - DEAD
+- WITH (the rule): all 104 variants negative on 2023-24. Chosen RTH 15m stop 5 (-0.51) -> 2025-26 **-0.82 pts, t -10.67**,
+  below the random-side twins (median -0.58). 2020-22: -0.68.
+- FADE (opposite side, limit fill needs a trade-through): all 104 negative on 2023-24. Chosen ETH 15m stop 5 (-0.15) ->
+  2025-26 **-0.35 pts, t -6.33**; it does beat the twins (95th pct -0.40), i.e. there is a little reversion after a 30-pt
+  move, but far less than the 0.5-pt cost. 2020-22: -0.26.
+- The least bad cells are always stop 5: small trades lose least because the cost is the whole story (and 1-min bars flatter
+  tiny stops a little). Stop size does not create an edge here. Both sides closed.
