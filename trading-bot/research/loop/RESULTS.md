@@ -223,3 +223,105 @@ Battery, 2012-26: 1,234 trades (82 / yr), -2.1 bp, win 40 %, **t -2.33**, shuffl
 ES -0.8 bp t -0.88 (T5 fail); costs x2 -3.6 bp, 1 min late -1.9 bp (T6 fail); bootstrap 5th -3.9 bp (T7 fail).
 Reading: last week's AVP levels do not hold early in the new week - the fade loses, and about as much as on moved zones,
 so the weekly levels are not special. Output: loop/r8_avp_week_results.txt.
+
+## Round 9 - AVP x time: zone touched on a bar ending at :00 / :30 (NQ, sister ES) - written before the run, 2026-12-08
+(Queued by the user before the IDEA RULES; the four answers anyway.)
+- Not textbook: our AVP ladder crossed with the clock; earlier AVP rounds used one fixed window (10:00) only.
+- Mechanism (weak, stated honestly): systematic and execution algos act on half-hour bar closes (TWAP slices, bar-close
+  signals); a level reached exactly then meets that flow, which may mark the turn better than a touch at a random minute.
+- Information: AVP ladder x minute of the day.
+- Falsifiable control: the same fade on first touches at all OTHER minutes. If time adds nothing, real ~ control.
+**Rule**: daily AVP zones as prop/avp10.py (L1-3 +/-, half-height 0.1 S, blue = previous close +/- 0.11 %). RTH
+09:30-15:30; for each zone whose 09:30 open lies outside it, its first touch minute. Signal: a first touch inside a bar
+that ends at :00 or :30 - bar = 1 minute (the :59 / :29 minute) or 5 minutes (:55-:59 / :25-:29). The day's FIRST such
+signal -> fade with a limit at the near edge (open below the zone -> short). Stop = X x S beyond the entry (1 tick worse),
+target = R x the stop distance, flat at the 15:55 close. In the fill minute only the stop counts. One trade a day.
+Stops under 0.1 % of price skipped (round 49; S is about 0.18 % of price, so X >= 0.6).
+**Variants (8)**: bar 1 / 5 min x X = 0.6 / 1.0 S x R = 1 / 1.5. Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: the day's first first-touch at a minute NOT in the signal set, same trade.
+**late (T6)**: market entry at the close one minute after the touch, same distances. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES (its own ladder), same settings. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 9 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): all 8 variants within t -0.76 .. +0.40 (avg -2.2 .. +0.9 bp); the 1-min bar gives under 100 trades.
+Chosen: 5-min bar, X 0.6, R 1.5 (+0.4 bp, t +0.27, n 194).
+Battery, 2012-26: 492 trades (33 / yr), -2.1 bp, win 40 %, **t -2.12**, shuffle p 0.803 (T1 fail); 4/15 years (T2 fail);
+2012-19 +0.4 bp, 2020-26 -3.8 bp t -2.83 (T3 fail); other-minute touches -1.4 bp vs -2.1 bp (T4 pass only because both
+lose); ES -1.8 bp t -1.47 (T5 fail); costs x2 -3.4 bp, 1 min late -1.3 bp (T6 fail); bootstrap 5th -3.7 bp (T7 fail).
+Reading: an AVP touch at a half-hour bar close is no better a fade than a touch at any other minute - time + level adds
+nothing; 2020-26 is clearly negative. Output: loop/r9_avp_clock_results.txt.
+
+## Round 10 - CREATIVE: leveraged-ETF close flow (NQ, sister ES) - written before the run, 2026-12-08
+- Not textbook: Cheng & Madhavan (2009) flow, not a chart pattern. HONEST FLAG - related tests exist: quant_loop iter 9
+  (same trigger, but with 0.1-0.2 sigma stops and 1:2 / 1:3 brackets - all negative) and prop round 41 (the noise band's
+  15:30 leg, negative). This round is the version those did not run: no stop, hold 15:30 -> 15:59, as the flow implies.
+- Mechanism: leveraged / inverse ETFs (TQQQ, SQQQ, QLD, SSO, UPRO, SPXU, ...) must rebalance at the close by an amount
+  proportional to L(L-1) x the day's return: they BUY on up days and SELL on down days, every day, by mandate.
+- Information: the size of the day's move scaled by its own 20-day volatility (the flow grows with the move).
+- Falsifiable control: the same 15:30 -> 15:59 trade on small-move days (|z| < 0.5) should be ~0.
+**Rule**: z = (15:30 price / 09:30 open - 1) / the standard deviation of that same return over the previous 20 sessions.
+If |z| > k -> go WITH the move at the 15:30 price (the 15:29 bar close), exit at the 15:59 close. No stop. One trade a day.
+**Variants (3)**: k = 1 / 1.5 / 2. Chosen on 2012-19 by the highest t (n >= 100); only that one goes to the battery.
+**Control (T4)**: days with |z| < 0.5, same direction rule (sign of the day's move), same minutes.
+**late (T6)**: entry at the 15:31 price (15:30 bar close). **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same k.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 10 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1 -0.1 bp (t -0.07, n 578) | k 1.5 +2.2 bp (t +1.15, n 311) | k 2 +0.7 bp (t +0.27, n 155).
+Chosen k 1.5. Battery, 2012-26: 571 trades (38 / yr), +0.4 bp, win 44 %, **t +0.25**, shuffle p 0.097 (T1 fail);
+6/15 years (T2 fail); 2012-19 +2.2 bp, 2020-26 -1.8 bp t -0.69 (T3 fail); small-move days -1.9 bp vs +0.4 bp (T4 pass);
+ES +1.1 bp t +0.66 (T5 fail); costs x2 -1.2 bp, 1 min late +0.5 bp (T6 fail); bootstrap 5th -2.3 bp (T7 fail).
+Reading: without brackets the leveraged-ETF continuation is still ~0 on NQ futures after 1 pt, and it faded after 2019
+- the flow is real but too small (or pre-positioned) to move the last 30 minutes enough. With quant_loop iter 9 and
+prop round 41 this family is now closed. Output: loop/r10_letf_results.txt.
+
+## Round 11 - CREATIVE: go WITH the overnight-extreme break (NQ, sister ES) - written before the run, 2026-12-08
+HONEST FLAG: this idea comes from a failed test - round 4 (fading the same break) lost on NQ (t -2.64) and ES (t -4.38).
+Tested ONCE, as written in the queue, and it still has to pass all seven checks.
+- Not textbook: the overnight-extreme fade/break is a known level, but the side is taken from our own failure database.
+- Mechanism: overnight positions park their stops just beyond the overnight high / low; when cash-session volume trades
+  through, those stops are forced market orders in the break's direction, plus breakout entries.
+- Information: the loop's own losing trade on two markets (a significant loss reversed is a candidate gain).
+- Falsifiable control: the same break when it comes late (first touch 12:00-13:00, after the stops were already
+  rebuilt around the morning range), flat 14:30 - should earn about nothing.
+**Rule**: ONH / ONL = high / low 18:00-09:30. The FIRST minute in 09:30-10:30 trading 1 tick beyond either (both in one
+minute -> no trade) -> enter WITH the break by stop order at the extreme +/- 1 tick (or that minute's open if it gapped
+past). Stop = the overnight midpoint, filled 1 tick worse; flat at the 12:00 close. No target. One trade a day.
+Stop distance under 0.1 % of price -> skipped (round 49). In the entry minute only the stop counts.
+**Variants (1)**: none. **Control (T4)**: as above. **late (T6)**: market entry at the close one minute after the break.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 11 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,661 trades, -2.0 bp, t -1.74, win 39 %.
+Battery, 2012-26: 3,045 trades (203 / yr), -0.5 bp, win 41 %, **t -0.53**, shuffle p 0.160 (T1 fail); 7/15 years (T2 fail);
+2012-19 -2.0 bp, 2020-26 +1.2 bp t +0.65 (T3 fail); late breaks -6.4 bp vs -0.5 bp (T4 pass); ES -2.8 bp t -3.33
+(T5 fail); costs x2 -2.1 bp, 1 min late -0.8 bp (T6 fail); bootstrap 5th -2.1 bp (T7 fail).
+Reading: the overnight-extreme break loses BOTH ways (round 4 fade, round 11 follow) on NQ and ES - the level makes
+price chop, not trend or turn, and the cost on ~200 trades a year is what both versions pay. The mirror of a
+significant loser was not a winner. Output: loop/r11_onbreak_results.txt.
+
+## Round 12 - CREATIVE: "the high is in" (NQ, sister ES) - written before the run, 2026-12-08
+- Not textbook: not a level pattern; time alone confirms that a morning extreme is the day's extreme.
+- Mechanism (stated honestly, moderate): the first hour carries the opening-auction imbalance and the overnight
+  inventory unwind; once its extreme has stood for 90 minutes those forced orders are done, and the side that pushed
+  there has no further fuel - the rest of the day trades back into the range.
+- Information: elapsed time since the extreme (minute-of-day structure), not the price level itself.
+- Falsifiable control: first-hour extremes that WERE exceeded within 90 minutes, same entry minute, same side - if
+  "standing for 90 minutes" carries the information, the control should be ~0.
+**Rule**: first-hour high H = max high 09:30-10:30 at minute mH (first minute it was printed); low L likewise at mL.
+"Holds" = not exceeded (1 tick) in the 90 minutes after it was printed. At the close of minute mH + 90 a held high ->
+SHORT; a held low -> LONG at mL + 90. If both hold, the earlier entry. Stop 1 tick beyond that extreme (filled one more
+tick worse); flat at the 15:55 close. Stop distance under 0.1 % of price -> skipped (round 49). One trade a day.
+**Variants (1)**: none. **Control (T4)**: as above (the day's first-hour extreme that did NOT hold; stop 1 tick beyond the
+day's high / low so far at the entry minute). **late (T6)**: entry at the close one minute later.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 12 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,936 trades, -3.1 bp, t -2.59, win 43 %.
+Battery, 2012-26: 3,658 trades (244 / yr), -0.0 bp, win 45 %, **t -0.01**, shuffle p 0.069 (T1 fail); 7/15 years (T2 fail);
+2012-19 -3.1 bp, 2020-26 +3.5 bp t +1.87 (T3 fail - the two halves have opposite signs); extremes that did not hold
++0.0 bp vs -0.0 bp (T4 fail); ES -1.2 bp t -1.41 (T5 fail); costs x2 -1.5 bp, 1 min late -0.0 bp (T6 fail);
+bootstrap 5th -1.7 bp (T7 fail).
+Reading: "held for 90 minutes" is not rare (a trade on almost every day) and carries no information - held and broken
+extremes earn the same. The 2020-26 positive half follows a 2012-19 negative one: a regime swing, not an edge.
+Output: loop/r12_highin_results.txt.
