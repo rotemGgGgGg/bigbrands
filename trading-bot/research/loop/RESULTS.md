@@ -582,3 +582,27 @@ Battery, 2012-26: 199 trades (13 / yr), -0.3 bp, win 37 %, **t -0.08**, shuffle 
 t -2.52 (T5 fail); costs x2 -1.9 bp, 1 min late +0.4 bp (T6 fail); bootstrap 5th -6.4 bp (T7 fail).
 Reading: a sweep of yesterday's high / low followed by an IFVG back inside is a coin flip on NQ and a loser on ES; the
 real levels do no better than moved ones. Output: loop/r22_s2_sweep_ifvg_results.txt.
+
+## Round 23 - SETUP LAB S3: value-area rejection -> IFVG back inside (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; shared definitions exactly as rounds 21-22.)
+**Levels**: yesterday's RTH POC and 70 % value area VAL .. VAH (as round 21).
+**Rule**: the first 5-min bar from 09:30 to 14:55 that trades >= 1 tick beyond VAH (or VAL) = the excursion (one bar
+beyond both -> skip). Approach FVGs = FVGs in the excursion's direction whose third bar is within the 6 bars up to and
+including the excursion bar (so a day that OPENS outside the value area usually has none and is skipped - stated
+before the run); the most recent is the candidate. If one of the next 6 bars closes through its far side AND back
+inside the value area -> trade toward the POC (excursion above VAH -> short).
+**Variants (3)**: target 2R / the POC / the far value-area edge (skipped if already past). Chosen on 2012-19, highest
+t, n >= 100. **Control (T4)**: POC, VAL, VAH moved together by +/- 0.5 x the 20-day average RTH range.
+**late (T6)**: entry one minute later. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py.
+Note: round 1 (the 80 % rule: open outside, two 30-min closes inside) is DEAD; this is a different trigger (excursion
+from inside + IFVG), as the SETUP LAB asks.
+
+### Round 23 result (2026-12-08) -> **DEAD** (too rare to judge)
+2012-19 choice (NQ): no variant reaches n 100 (the rule then picks among all) - 2R -4.0 bp (t -0.60, n 43) | POC +10.7 bp
+(t +1.07, n 25) | far VA edge +2.4 bp (t +0.25, n 43). Chosen: POC.
+Battery, 2012-26: 50 trades (3 / yr), +5.0 bp, win 60 %, **t +0.82**, shuffle p 0.159 (T1 fail); 10/15 years (T2 fail);
+2012-19 +10.7 bp, 2020-26 -0.8 bp t -0.12 (T3 fail); moved levels -4.3 bp vs +5.0 bp (T4 pass); ES +1.8 bp t +0.27
+(T5 fail); costs x2 +3.6 bp, 1 min late +4.7 bp (T6 pass); bootstrap 5th -2.3 bp (T7 fail).
+Reading: as defined, the setup almost never fires - the first bar outside the value area rarely has an approach FVG
+right behind it (and days that open outside are skipped by construction). Three trades a year cannot be judged; what
+there is fades to ~0 after 2019. Output: loop/r23_s3_va_ifvg_results.txt.
