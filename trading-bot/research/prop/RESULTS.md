@@ -571,3 +571,14 @@ Real plan 2018-26 (buy one Flex, replace when blown / done): bought 12 accounts 
 Coin plan: mean +$642, 95th +$2,705 -> PASS. Losing years 2.
 Verdict: the plan beats chance by a wide margin, BUT the edge needs the fill within the first minute after the
 half-hour check -> nb_prop4.py: which side (entry / exit) loses, and is the xx:00 / xx:30 clock itself fragile?
+
+## Round 67 - nb_prop4.py: lag split + clock shift for the noise band prop version
+Lag (pts per NQ trade after cost, 2017-22 | 23-24 | 25-26 | t 2017-26): base +6.30 | +7.83 | +10.90 | t 4.22;
+entry +1 min +5.20 | +3.80 | +0.66 (t 2.92); entry +4 min ... -3.95 (t 1.94). Exit lag 2-5: no change (t 4.21-4.28).
+-> the edge sits in the ENTRY minute. A bot fills ~2 s after the bar close = the base case (the user's point, correct).
+Clock shift (whole schedule -2..+2 min): t +4.53 / +3.77 / +4.22 / +3.41 / +2.01 -> gate (-1 and +1 t >= 2) PASS.
+BUT 2025-26 per trade: -2 +1.81 | -1 +0.36 | 0 +10.90 | +1 -1.35 | +2 -3.74 -> in the recent period only the exact
+half-hour clock works; 2017-24 is robust at every shift. Expect live results nearer the neighbours (~breakeven 2025-26)
+than the +10.9 of the exact clock. Flex 1 MNQ vs coin 95th: 2/3 at -2, -1, 0, +2; 1/3 at +1.
+Verdict: PASS with a warning -> paper / one-account live test, not a scale-up. Pine: pine/noise_area.pine got the
+prop hard stop (input, default 40 pts).

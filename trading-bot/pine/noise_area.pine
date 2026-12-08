@@ -11,6 +11,8 @@
 //     long exits when close falls back below Upper; short exits when close rises back above Lower. Flat at 16:00.
 //   Backtest NQ 2011-26 (1-min data, 0.5 pt cost): 13/16 years up, Sharpe ~1 at 1x; passes walk-forward, 2x costs,
 //   1-minute-late and random-side checks. Paper candidate for The Algo V3 (with RDM + Gotobi).
+//   PROP VERSION (rounds 64-67): + hard stop 40 pts, Lucid FLEX 25K (not Pro: its 40 % consistency rule blocks the
+//   payouts of a rule with few, large wins), 1 MNQ. Needs an automated fill within seconds of the half-hour bar close.
 //   "Paper 2024" rule (old): enter beyond the band, exit only on the opposite band (kept as an option).
 strategy("Noise-Area Momentum [NQ]", shorttitle = "NoiseArea", overlay = true,
      process_orders_on_close = true, pyramiding = 0,
@@ -25,6 +27,7 @@ mode      = input.string("Final (band + VWAP)", "Rule", options = ["Final (band 
 useVwap   = input.bool(false, "Paper rule only: also exit on VWAP cross")
 longOnly  = input.bool(false, "Long only (variant, weaker out-of-sample)")
 qty       = input.int(1, "Contracts", minval = 1)
+hardStop  = input.float(40, "Hard stop (NQ points, 0 = off)", minval = 0, tooltip = "Prop version (research/prop rounds 64-67): Lucid Flex 25K, 1 MNQ, hard stop 40 pts.")
 showBands = input.bool(true, "Show bands")
 
 if timeframe.period != "30"
@@ -98,6 +101,12 @@ if isMark and not na(ub)
             strategy.entry("Short", strategy.short, qty = qty, comment = "NA short", alert_message = "NA SHORT")
         else
             strategy.close_all(comment = "NA exit", alert_message = "NA FLAT")
+
+// ---------- hard stop (prop version): a resting stop hardStop points from the fill, checked on every tick
+if hardStop > 0 and strategy.position_size > 0
+    strategy.exit("SL L", "Long", stop = strategy.position_avg_price - hardStop, comment = "hard stop", alert_message = "NA FLAT")
+if hardStop > 0 and strategy.position_size < 0
+    strategy.exit("SL S", "Short", stop = strategy.position_avg_price + hardStop, comment = "hard stop", alert_message = "NA FLAT")
 
 // ---------- end of the regular session: flat, remember the close, store today's noise row
 lastBar = slot == 12 or (isRTH and session.islastbar_regular)
