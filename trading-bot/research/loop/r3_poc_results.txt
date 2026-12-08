@@ -1,0 +1,19 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  POC 1 day(s) back: n  658 | avg   -2.0 bp | t -1.13 | win 46%
+  POC 2 day(s) back: n  401 | avg   -4.5 bp | t -1.86 | win 45%
+  POC 3 day(s) back: n  305 | avg   -7.2 bp | t -2.45 | win 40%
+CHOSEN: POC 1 day(s) back (2012-19 t -1.13, n 658)
+
+naked POC NQ (k 1; sister ES): 1162 trades (77/yr) | avg -1.8 bp | win 46% | t -1.13
+  T1 significant   t -1.13, shuffle p 0.547                         fail
+  T2 every year    7/15 years up                              fail
+  T3 out of sample 2012-19 -2.0 bp | 2020-26 -1.5 bp (t -0.52)    fail
+  T4 control       signal-NO days -1.7 bp vs real -1.8 bp                PASS
+  T5 sister        -2.7 bp (t -2.15)                          fail
+  T6 execution     costs x2 -3.4 bp | 1 min late -1.6 bp            fail
+  T7 luck          bootstrap 5th -3.8 bp | without 2025 -2.3 bp      fail
+  -> DEAD
+
+VERDICT round 3: DEAD
