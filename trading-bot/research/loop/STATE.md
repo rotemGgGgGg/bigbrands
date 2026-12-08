@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 3 (focus rounds 3 of 12) | variants tested: 20 | DEAD 3 | LEAD 0 | CANDIDATE 0
+Rounds done: 4 (focus rounds 4 of 12) | variants tested: 21 | DEAD 4 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after 12 focus rounds with no LEAD or CANDIDATE,
@@ -9,8 +9,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-4. TIME-PRICE - overnight extreme: RTH reaches the overnight (18:00-09:30) high or low in the first 60 min -> fade it,
-   stop 0.25 x overnight range beyond, target the overnight midpoint, out 12:00. Control: touches after 12:00.
 5. TIME-PRICE - 15:00 VWAP stretch: at 15:00, price > k x the day's 1-min sigma away from RTH VWAP -> trade back to
    VWAP, out 15:55. k = 1 / 1.5 / 2. Control: same stretch at 13:00 (does the late time matter?).
 6. TIME-PRICE - time at price: a 60-min window (10:30-14:30) where the whole range < 0.3 x 20-day RTH range (balance)
@@ -35,6 +33,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 4 overnight extreme fade (NQ / ES): DEAD. 2012-26 -2.0 bp, t -2.64, win 35 %; ES -3.2 bp, t -4.38;
+  4/15 years up.
 - Round 3 naked POC magnet (NQ / ES): DEAD. k = 1 / 2 / 3 days back all negative on 2012-19 (-2.0 / -4.5 / -7.2 bp);
   k = 1 on 2012-26 -1.8 bp, t -1.13; touched POCs the same (-1.7 bp).
 - Round 2 Initial Balance break (NQ / ES): DEAD. All 9 variants negative on 2012-19 (about -0.9 bp on 1,800 trades);

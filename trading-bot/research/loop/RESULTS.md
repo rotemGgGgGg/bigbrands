@@ -98,3 +98,26 @@ lose); ES -2.7 bp t -2.15 (T5 fail); costs x2 -3.4 bp, 1 min late -1.6 bp (T6 fa
 Reading: an untouched POC is not a magnet on NQ - naked and touched POCs behave the same, and the older the naked POC,
 the worse the trade toward it (the market that left a POC behind keeps going). That last line is an observation made
 AFTER the run, not a result: it was not pre-registered and is not counted. Output: loop/r3_poc_results.txt.
+
+## Round 4 - TIME-PRICE: overnight extreme fade (NQ, sister ES) - written before the run, 2026-12-08
+**Hypothesis**: the overnight high / low is the edge of the range the thin session built; when the cash session reaches
+it in its first hour, the opening push is exhausted there and price rotates back to the middle of the overnight range.
+**Rule**: ONH / ONL = high / low of 18:00-09:30, R = ONH - ONL. The FIRST minute in 09:30-10:30 that trades 1 tick
+through either extreme (both in one minute -> no trade) -> fade it with a limit at the extreme. Stop = 0.25 x R beyond
+the extreme, filled 1 tick worse; target = the overnight midpoint (limit); flat at the 12:00 close. Days whose stop
+distance is under 0.1 % of price are skipped (round 49). In the entry minute only the stop can count; later, stop
+before target. One trade a day.
+**Variants (1)**: none - the rule as written in the queue.
+**Control (T4)**: days with no touch in 09:30-12:00 whose first touch comes in 12:00-13:00 -> the same fade, flat at the
+14:30 close (same holding room as the real trade).
+**late (T6)**: market entry at the close of the minute after the touch, same levels (skipped if already beyond either).
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same settings. **Gates**: loop/battery.py (round 0). Years 2012-26.
+
+### Round 4 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,321 trades, -3.0 bp, t -3.61, win 35 %.
+Battery, 2012-26: 2,634 trades (176 / yr), -2.0 bp, win 35 %, **t -2.64**, shuffle p 0.729 (T1 fail); 4/15 years (T2 fail);
+2012-19 -3.0 bp, 2020-26 -0.9 bp t -0.74 (T3 fail); control (first touch 12:00-13:00) -0.2 bp vs -2.0 bp (T4 fail);
+ES -3.2 bp t -4.38 (T5 fail); costs x2 -3.5 bp, 1 min late -0.8 bp (T6 fail); bootstrap 5th -3.1 bp (T7 fail).
+Reading: fading the overnight high / low in the first cash hour loses on both NQ and ES, significantly - the stop
+(a quarter of the overnight range) is hit about two times in three. The overnight extreme is not a wall at the open.
+Output: loop/r4_onx_results.txt.
