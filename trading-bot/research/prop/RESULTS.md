@@ -453,3 +453,10 @@ Combo (nb, no gap, expansion, day/week, opening drive, 2nd break, NY): +2.29 on 
 2020-22 = fitted noise.
 Reading: his ENTRY carries no edge in any context we can measure. Whatever makes his P&L is in the management
 (adds against the position, exits) or in what he chooses to show - test the scale-in model next, not more entry filters.
+
+## Round 53 - avp1100.py: reversal limit at the nearest AVP zone, 11:00-11:30, run to target (user idea)
+- 11:00 Israel (04:00 NY), 5-session zones: 0 of 45 positive on 2023-24 - dead. Same-weekday Asia zones: too few trades.
+- 11:00 NY, 5-session zones: 14 of 45 positive on 2023-24, 10 of 14 stay positive on 2025-26 (71 %, noise 50 %).
+  Chosen near edge, stop zone + 5 (median 40 pts), target 40: +2.95 (54 %) | 2025-26 **+3.47 (65 %, t 0.62)** |
+  2020-22 **-3.55**. Moved zones: real beats 97 % of 30 placebo runs (2023-26) -> the zones matter since 2023, like
+  AVP Pierce, and again not before. ~53 trades a year. Gate FAIL (t, twins). Weak lead, same shape as the other AVP finds.
