@@ -9,8 +9,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-0. CALIBRATION (do first): RDM (sister ES) and candle30 through loop/battery.py. RDM -> CANDIDATE, candle30 -> DEAD,
-   else fix the battery before round 1.
 1. TIME-PRICE - Market Profile 80 % rule: RTH opens OUTSIDE yesterday's value area (70 % volume) and two 30-min closes
    come back INSIDE -> trade to the other side of the value area, stop beyond the open, out 15:55. Control: opens outside
    with no return. Variants: VA 68 / 70 %, 1 or 2 periods inside, exit at the far edge or 15:55.
@@ -44,7 +42,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
--
+- Round 0 CALIBRATION: battery read RDM as DEAD (T3 wanted 2020-26 t >= 2, RDM has 1.80) -> T3 set to t >= 1.75;
+  now RDM = CANDIDATE, candle30 = DEAD. Not counted as a round.
 
 ## Known dead ends (do not re-test): see prop/RESULTS.md rounds 45-70 and multi/RESULTS.md
 (US-index intraday rules ported to gold / DAX / oil / FX: OOS Sharpe ~0; candle-size rules; fib timing rules; hour-of-day

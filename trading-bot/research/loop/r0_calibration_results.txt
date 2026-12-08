@@ -1,0 +1,23 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+RDM reproduces lab/algo_build.py: trades 1879 vs 1879 | t +3.07 vs +2.53 (algo_build t is on $)
+RDM (NQ, sister ES): 1879 trades (125/yr) | avg +6.0 bp | win 50% | t +3.07
+  T1 significant   t +3.07, shuffle p 0.001                         PASS
+  T2 every year    12/15 years up                              PASS
+  T3 out of sample 2012-19 +6.0 bp | 2020-26 +6.0 bp (t +1.80)    PASS
+  T4 control       signal-NO days -0.2 bp vs real +6.0 bp                PASS
+  T5 sister        +3.2 bp (t +2.01)                          PASS
+  T6 execution     costs x2 +4.4 bp | 1 min late +6.0 bp            PASS
+  T7 luck          bootstrap 5th +3.0 bp | without 2016 +4.9 bp      PASS
+  -> CANDIDATE
+
+candle30 (NQ ETH 3m, no stop, sister ES): 14122 trades (1086/yr) | avg -1.5 bp | win 94% | t -4.74
+  T1 significant   t -4.74, shuffle p 0.997                         fail
+  T2 every year    4/13 years up                              fail
+  T3 out of sample 2012-19 +1.4 bp | 2020-26 -1.6 bp (t -4.94)    fail
+  T4 control       signal-NO days -1.9 bp vs real -1.5 bp                PASS
+  T5 sister        -2.0 bp (t -4.55)                          fail
+  T6 execution     costs x2 -2.1 bp | 1 min late -0.3 bp            fail
+  T7 luck          bootstrap 5th -2.1 bp | without 2018 -1.6 bp      fail
+  -> DEAD
+
+CALIBRATION: RDM -> CANDIDATE (expected CANDIDATE) | candle30 -> DEAD (expected DEAD)  =>  OK
