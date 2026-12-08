@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 16 (NQ-only scope) | variants tested: 57 | DEAD 16 | LEAD 0 | CANDIDATE 0
+Rounds done: 17 (NQ-only scope) | variants tested: 61 | DEAD 17 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - 10 סיבובים (08.12.2026)
@@ -29,9 +29,6 @@ Best so far: -
 ## The loop never stops for missing data or a dry spell - it parks the idea and goes on. It writes new NQ ideas itself.
 
 ## QUEUE (top = next)
-17. NQ - month-end rebalancing: balanced / pension funds must sell what rose and buy what fell to get back to fixed
-   weights. When NQ's month-to-date return is beyond k x its 20-day sigma x sqrt(days) (k 1 / 1.5), trade AGAINST it from
-   the close 3 days before month end to the last close. Variants: month-ends / quarter-ends only. Control: small MTD moves.
 18. NQ - quarterly roll week: the roll date (Thursday, 8 days before the 3rd Friday of Mar / Jun / Sep / Dec) moves tens
    of billions between contracts and through index arbitrage. Trade the roll week's Monday open -> Friday close in the
    direction of the prior 20-day trend (and the opposite, one chosen on 2012-19). Control: the same week of other months.
@@ -51,6 +48,8 @@ Best so far: -
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 17 month-end rebalancing, against a big MTD move (NQ / ES): DEAD. Best variant with enough trades (k 1, all)
+  +20.5 bp, t 1.01 on 2012-19; the rule picked a 3-trade variant (flaw owned in RESULTS; monthly ideas now need n >= 30).
 - Round 16 turn of the month, 5 windows, long (NQ / ES): DEAD. Chosen -3..+3: +54.8 bp, t 2.56, ES t 2.48 - but the same
   7-day hold mid-month earns MORE (+69.1 bp): it is NQ's long drift (beta), not a calendar effect.
 - Round 15 selection (last 3 years' best 30-min window + side, traded next year) (NQ / ES): DEAD. 2012-26 -1.2 bp,

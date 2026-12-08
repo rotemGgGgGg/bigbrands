@@ -431,3 +431,29 @@ Battery, 2012-26: 179 trades (12 / yr), +54.8 bp, win 60 %, **t +2.56**, shuffle
 Reading: the turn-of-month "edge" on NQ is just being long NQ for 7 days - any 7 days earn as much (the control earns
 more). No calendar effect beyond the index's drift; the shuffle p only says long beats random sides, i.e. beta.
 Output: loop/r16_tom_results.txt.
+
+## Round 17 - NQ month-end rebalancing (sister ES) - written before the run, 2026-12-08
+- Not textbook: an institutional flow, not a chart pattern (cf. Harvey, Mazzoleni & Melone 2025 on pension rebalancing).
+- Mechanism: balanced / pension / target-date funds hold fixed stock-bond weights and must sell equities after a strong
+  month (buy after a weak one) to get back to target, mostly in the last days of the month - by mandate, on schedule.
+- Information: month-to-date move scaled by recent volatility (how far weights drifted) x the calendar.
+- Falsifiable control: months with a small month-to-date move (|z| < 0.5) - little to rebalance, should earn ~0.
+**Rule**: day 0 = the last session of the month. MTD = (15:59 close of day -3) / (15:59 close of the previous month's
+last session) - 1; sigma = std of the 20 daily close-to-close returns before day -3; days = sessions from the month
+start through day -3; z = MTD / (sigma x sqrt(days)). If |z| > k -> trade AGAINST the MTD sign from the day -3 close
+to the day 0 close. No stop. One trade a month.
+**Variants (4)**: k = 1 / 1.5 x all month-ends / quarter-ends only. Chosen on 2012-19 by the highest t; 2012-19 has at
+most 96 months, so the n >= 100 rule cannot apply - the choice is among all four (the battery needs >= 30 trades).
+**Control (T4)**: |z| < 0.5, same direction rule. **late (T6)**: entry and exit at the 16:00 bar close.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 17 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1 all +20.5 bp (t +1.01, n 42) | k 1 quarter +50.3 bp (t +0.71, n 9) | k 1.5 all -0.9 bp
+(t -0.06, n 21) | k 1.5 quarter +39.5 bp (t +1.02, n 3). By the pre-registered rule (highest t, no n filter) the chosen
+variant was k 1.5 quarter-ends - 7 trades in 2012-26 -> the battery calls it DEAD (under 30 trades).
+FLAW IN MY PRE-REGISTRATION (owned, not fixed after the fact): with no minimum n the choice landed on 3 trades. The
+variant with enough trades (k 1, all month-ends) was +20.5 bp at t 1.01 on 2012-19 - nowhere near the gates either, so
+the verdict would not change; it is NOT run through the battery now (that would be choosing after the run).
+Lesson for later rounds: monthly ideas get a minimum of 30 trades in 2012-19 in the choice rule.
+Reading: no sign that equity rebalancing flow in the last 3 days reverses NQ's month-to-date move.
+Output: loop/r17_meRebal_results.txt.

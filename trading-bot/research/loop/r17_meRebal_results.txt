@@ -1,0 +1,12 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t; at most 96 months, so no n >= 100 filter)
+  k 1.0 all    : n  42 | avg  +20.5 bp | t +1.01 | win 48%
+  k 1.0 quarter: n   9 | avg  +50.3 bp | t +0.71 | win 44%
+  k 1.5 all    : n  21 | avg   -0.9 bp | t -0.06 | win 48%
+  k 1.5 quarter: n   3 | avg  +39.5 bp | t +1.02 | win 67%
+CHOSEN: k 1.5, quarter (2012-19 t +1.02, n 3)
+
+month-end rebalancing NQ (k 1.5, quarter; sister ES): only 7 trades -> DEAD
+
+VERDICT round 17: DEAD
