@@ -20,7 +20,7 @@ import os, sys, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "dfr")); sys.path.insert(0, H)
 J = lambda hh, mm: (hh * 60 + mm - 18 * 60) % 1440
 TFS, STOPS, SESS = (1, 3, 5, 15), (10, 20, 30, None), {"RTH": (J(9, 30), J(15, 55)), "ETH": (0, J(15, 55))}
-TRIG, TGT, COST = 30.0, 10.0, 0.5
+TRIG, TGT, COST = float(os.environ.get("CANDLE_TRIG", 30)), 10.0, 0.5      # CANDLE_TRIG: engine tests only
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 
@@ -36,15 +36,16 @@ def load_csv(f):
     return S
 
 
-def day_trades(s, tf, stop, sess, rng=None):
+def day_trades(s, tf, stop, sess, rng=None, fade=False):
     """-> list of (side, pts before cost) for one session. rng given = random-side twin (same triggers, coin-flip side)."""
     o, h, l, c = s["o"], s["h"], s["l"], s["c"]; a, b = sess; out = []; m = a
     while m < b:
         c0 = a + (m - a) // tf * tf; op = o[c0]
-        up, dn = h[m] - op >= TRIG, op - l[m] >= TRIG
+        tt = 0.25 if fade else 0.0                       # FADE = limit order: needs a trade 1 tick through the price
+        up, dn = h[m] - op >= TRIG + tt, op - l[m] >= TRIG + tt
         if not (up or dn) or (up and dn): m += 1; continue
         e = op + (1 if up else -1) * TRIG
-        side = (1 if up else -1) if rng is None else (1 if rng.random() < 0.5 else -1)
+        side = ((-1 if up else 1) if fade else (1 if up else -1)) if rng is None else (1 if rng.random() < 0.5 else -1)
         sl = e - side * stop if stop else None; tp = e + side * TGT; res = None
         if sl is not None and (c[m] - sl) * side <= 0: res = (sl - e) * side      # entry minute: close beyond the stop
         j = m + 1
@@ -58,8 +59,8 @@ def day_trades(s, tf, stop, sess, rng=None):
     return out
 
 
-def book(S, years, tf, stop, sname):
-    rows = [(s["d"].year, sd, p) for s in S if years[0] <= s["d"].year <= years[1] for sd, p in day_trades(s, tf, stop, SESS[sname])]
+def book(S, years, tf, stop, sname, fade=False):
+    rows = [(s["d"].year, sd, p) for s in S if years[0] <= s["d"].year <= years[1] for sd, p in day_trades(s, tf, stop, SESS[sname], fade=fade)]
     return np.array(rows, float).reshape(-1, 3)
 
 
