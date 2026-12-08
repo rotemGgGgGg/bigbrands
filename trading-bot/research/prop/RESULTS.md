@@ -597,3 +597,13 @@ median 162 days (109-211) ~7.7 months; first payout $564 avg. 2 MNQ: pass 46 % i
 32 % after 80 days (~4 months); $637. By start year: 2019 0 % (every account dies), 2025 only 12 % (1 MNQ) / 11 % (2 MNQ)
 but fast when it works (41 / 72 days, $900). 2022-23 1 MNQ: payout in ~92-96 days (~4.5 months).
 Verdict: slow money - ~8 months to a first ~$560 at 1 MNQ; 2 MNQ halves the time but fewer accounts get there.
+
+## Round 70 - algo4.py: can Asia (limit) / the noise band upgrade the live Algo at REALISTIC costs (1.0 pt)? -> NO
+Legs (Sharpe 2012-22 | 23-24 | 25-26): RDM +0.63 | +0.94 | +1.34 · Gotobi +1.82 | +0.83 | +1.70 · ASIA (limit) +0.75 |
++0.88 | +0.23 · NB (1.0 pt) +0.82 | +1.71 | +1.00. Correlations ~0 except RDM/NB +0.42.
+Books: OLD 1.61 | 0.83 | 2.09 (1.58, DD -16.6 %, costs x2 1.42) · A +ASIA 1.39 | 1.24 | 1.89 (DD -11.8 %) ·
+B +ASIA+NB 1.54 | 1.93 | 1.87 (1.64, DD -8.9 %) · C +NB 1.65 | 1.62 | 1.87 (1.67, DD -10.8 %).
+Gate: all three lose 2025-26 to OLD and lose at costs x2; bootstrap 19 / 68 / 78 % (< 90 %) -> The Algo stays OLD.
+Round 59's CORE + ASIA 2.01 used 0.5-pt costs and the market-entry Asia leg; at realistic costs the gain disappears.
+What the candidates DO give: max drawdown -16.6 % -> -8.9..-11.8 %. Not a passed test (the gate was set on Sharpe);
+B / C stay paper candidates (round 44 rule: join after 6 months of live paper if they beat OLD over the same days).
