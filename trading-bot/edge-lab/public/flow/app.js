@@ -10,8 +10,12 @@ const TOOLDEF = {
 };
 // Theme presets: each sets the interface and the chart surface (not the candles - those stay in the Symbol tab).
 const THEME_KEYS = ["bg", "uiGlass", "uiBlur", "uiText", "uiText2", "uiEdge", "accent", "longBtn", "shortBtn", "orbs", "orbA", "orbB", "orbC", "orbPower",
-  "cross", "crossLabel", "crossLabelText", "scaleText", "scaleLine", "gridColor", "legendText", "upLabel", "dnLabel"];
+  "cross", "crossLabel", "crossLabelText", "scaleText", "scaleLine", "gridColor", "legendText", "upLabel", "dnLabel",
+  "legendUp", "legendDn", "bodyUp", "bodyDn", "showBorder", "wickUp", "wickDn", "askColor", "bidColor", "btStyle", "showText"];
 const PRESETS = {
+  deep: { name: "Deep", sub: "lime / purple on charcoal", bg: "#1b1b1bff", uiGlass: "#1b1b1bff", uiBlur: 0, uiText: "#e2e2e2ff", uiText2: "#9a9a9aff", uiEdge: "#ffffff17", accent: "#2ee82eff", longBtn: "#1f9d3aff", shortBtn: "#6a2fc0ff", orbs: false,
+    cross: "#ffffff66", crossLabel: "#3a3a3aff", crossLabelText: "#ffffffff", scaleText: "#e2e2e2ff", scaleLine: "#ffffff1f", gridColor: "#ffffff08", legendText: "#e2e2e2ff", legendUp: "#2ee82eff", legendDn: "#9b5de5ff", upLabel: "#22c022ff", dnLabel: "#7d3fc8ff",
+    bodyUp: "#22dd22ff", bodyDn: "#7d3fc8ff", showBorder: false, wickUp: "#22dd22ff", wickDn: "#7d3fc8ff", askColor: "#22dd22ff", bidColor: "#7d3fc8ff", btStyle: "ring", showText: false },
   graphite: { name: "Graphite", sub: "neutral, no colour", bg: "#0c0d0fff", uiGlass: "#121316ff", uiBlur: 0, uiText: "#e6e7eaff", uiText2: "#8b8f98ff", uiEdge: "#ffffff12", accent: "#e6e7eaff", longBtn: "#22a06bff", shortBtn: "#e5484dff", orbs: false,
     cross: "#ffffff52", crossLabel: "#2a2c31ff", crossLabelText: "#ffffffff", scaleText: "#8b8f98ff", scaleLine: "#ffffff14", gridColor: "#ffffff0a", legendText: "#c9ccd2ff", upLabel: "#22a06bff", dnLabel: "#e5484dff" },
   midnight: { name: "Midnight", sub: "deep navy, blue", bg: "#0a0e17ff", uiGlass: "#0f1522ff", uiBlur: 0, uiText: "#e3e8f2ff", uiText2: "#7f8aa3ff", uiEdge: "#9fb4ff17", accent: "#6e9bffff", longBtn: "#2bb673ff", shortBtn: "#f0565bff", orbs: false,
@@ -33,14 +37,14 @@ const DEF = {
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
   bg: "#000000a8", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
   uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff",
-  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 2, theme: "graphite",
+  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 3, theme: "deep", btStyle: "fill",
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   tools: structuredClone(TOOLDEF),
 };
-Object.assign(DEF, PRESETS.graphite); delete DEF.name; delete DEF.sub;
+Object.assign(DEF, PRESETS.deep); delete DEF.name; delete DEF.sub; DEF.stTitle = false; DEF.volBars = false; DEF.sessLines = false; DEF.liveDot = false; DEF.watermark = false;
 function applyPreset(obj, id) { const P = PRESETS[id]; if (!P) return; for (const k of THEME_KEYS) if (k in P) obj[k] = P[k]; obj.theme = id; }
 const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (!v) return structuredClone(d); if (Array.isArray(d)) return v; const o = { ...structuredClone(d), ...v }; o.tools = {}; for (const t in TOOLDEF) o.tools[t] = { ...TOOLDEF[t], ...((v.tools || {})[t] || {}) }; return o; } catch { return structuredClone(d); } };
 const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
@@ -49,7 +53,7 @@ if ((S.vpv || 0) < 2) for (const k of ["inColor", "outColor", "deltaPos", "delta
 for (const d of DR) if (d.type === "vp" && !d.c) { d.t2 -= 60000; d.c = 1; }
 if ((S.vpv || 0) < 3) { S.vpLabelMode = DEF.vpLabelMode; S.vpv = 3; }
 if ((S.uiv || 0) < 1) { for (const k of ["uiGlass", "uiBlur", "uiText", "accent"]) S[k] = DEF[k]; if (S.bg === "#000000ff") S.bg = "#000000a8"; S.uiv = 1; }   // the glow redesign: orbs show through
-if ((S.uiv || 0) < 2) { applyPreset(S, "graphite"); S.uiv = 2; sv(SKEY, S); }   // the minimal remake: start everyone on Graphite once
+if ((S.uiv || 0) < 3) { applyPreset(S, "deep"); Object.assign(S, { stTitle: false, volBars: false, sessLines: false, liveDot: false, watermark: false, uiv: 3 }); sv(SKEY, S); }   // the Deepcharts look, once
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -160,15 +164,17 @@ function profileOf(a, b, rth, grp) {
 document.getElementById("app").innerHTML = `
 <canvas id="cv"></canvas>
 <div class="top glass">
-  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""><span>Edge Lab</span><em>Flow</em></a>
-  <div class="sep"></div><button class="tb sym" id="sym">—</button><div class="sep"></div>
-  <div class="seg">${[1, 2, 3, 5, 15, 30, 60, 240].map((m) => `<button class="tb tf" data-tf="${m}">${m < 60 ? m + "m" : m / 60 + "h"}</button>`).join("")}</div>
-  <div class="sep"></div><button class="tb" id="indbtn">${ico("ind")}<span>Indicators</span></button>
-  <button class="tb" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
+  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""></a>
+  <button class="tb ic" id="indbtn" title="Indicators">${ico("candles")}</button>
+  <button class="tb ic" id="volbtn" title="Volume bars"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4"/></svg></button>
+  <button class="tb ic" id="setbtn" title="Settings">${ico("gear")}</button>
+  <button class="tb ic" id="tpbtn" title="Trading panel"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></button>
+  <div class="mid"><button class="pill" id="sym">—</button><button class="pill" id="tfbtn">1 Min</button><button class="pill" id="barbtn">Time bars</button></div>
   <div class="sp"></div>
-  <button class="tb kbtn" id="cmdbtn" title="Command palette"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>Search</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd></button>
+  <button class="tb ic" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
+  <button class="tb ic" id="cmdbtn" title="Command palette (${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
   <span class="conn"><span class="dot" id="dot"></span><span id="conn">connecting…</span></span>
-  <button class="tb" id="setbtn" title="Settings">${ico("gear")}</button><button class="tb" id="fsbtn" title="Fullscreen">${ico("full")}</button>
+  <button class="tb ic" id="fsbtn" title="Fullscreen">${ico("full")}</button>
 </div>
 <div class="left glass">
   ${[["cursor", "Cursor"], ["cross", "Crosshair"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
@@ -179,11 +185,13 @@ document.getElementById("app").innerHTML = `
   <button class="tool tog" id="hidebtn" title="Hide all drawings">${ico("eye", 20)}</button>
   <button class="tool" id="trash" title="Remove all drawings">${ico("trash", 20)}</button>
 </div>
-<div class="legend" id="legend"></div><div class="hint" id="hint"></div>
+<div class="legend" id="legend"></div><div class="srcmark" id="srcmark"></div><button class="golive" id="golive" title="Back to the live edge">▶</button><div class="hint" id="hint"></div>
 <div class="dtb glass" id="dtb" hidden></div>
 <aside class="tp glass" id="tp"></aside>
 <div class="bottom glass">
-  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span>
+  <button class="sq" id="sqbtn" title="Theme"></button>
+  <span class="chip tpl" id="tplbtn"><svg viewBox="0 0 24 24"><path d="M4 18L9 6M9 18l5-12M14 18l5-12"/></svg>Templates</span>
+  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span>
   <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
@@ -202,8 +210,8 @@ function applyUi() {
 }
 
 // ------------------------------------------------------------------ view + geometry
-const V = { barW: 8, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
-const PS = 74, TS = 26, L0 = 44, T0 = 40, B0 = 30;
+const V = { barW: 11, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
+const PS = 86, TS = 26, L0 = 40, T0 = 40, B0 = 34;
 function geo() {
   const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP, PY0 = T0, PY1 = H - B0 - TS, PW = PX1 - PX0;
   const A = bars(), N = A.length, tfms = S.tf * 60000, right = N - 1 + S.mRight - V.off;
@@ -286,7 +294,7 @@ function draw() {
   }
   ctx.restore();
   ctx.strokeStyle = rgba(S.scaleLine); line(PX1 + 0.5, PY0, PX1 + 0.5, PY1); line(PX0, PY1 + 0.5, PX1, PY1 + 0.5);
-  ctx.font = `${S.scaleSize - 1}px ${MONOF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
+  ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
   for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = y(p); if (yy > PY0 + 8 && yy < PY1 - 8) ctx.fillText(fmtP(p), PX1 + 8, yy); }
   ctx.textAlign = "center"; for (const [xx, lab] of tl) if (xx > PX0 + 20 && xx < PX1 - 20) ctx.fillText(lab, xx, PY1 + TS / 2);
   const plab = (p, bg, fg = "#ffffffff", sub) => { const yy = y(p); if (yy < PY0 - 10 || yy > PY1 + 10) return; ctx.fillStyle = rgba(bg); rr(PX1 + 1, yy - 9, PS - 3, sub ? 30 : 18, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "left"; ctx.fillText(fmtP(p), PX1 + 8, yy); if (sub) ctx.fillText(sub, PX1 + 8, yy + 13); };
@@ -341,9 +349,10 @@ function drawBigs(G) {
   BIGS = []; if (!G.N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
   const vis = D.bigs.filter((g) => g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax) && g.ts >= t0 && g.ts < t1);
   const mean = vis.reduce((a, g) => a + g.s, 0) / (vis.length || 1), sd = Math.sqrt(vis.reduce((a, g) => a + (g.s - mean) ** 2, 0) / (vis.length || 1)) || 1, scale = Math.max(1, Math.min(3, V.barW / 5));
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 9.5px ${MONOF}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 10px ${FONTF}`;
   for (const g of vis) {
     const f = Math.max(0, Math.min(1, (g.s - S.filterMin) / (S.stdDev * sd))), r = (S.minSize + (S.maxSize - S.minSize) * f) * scale, xx = G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
+    if (S.btStyle === "ring") { ctx.strokeStyle = rgba(col); ctx.lineWidth = Math.max(1.5, Math.min(3, r / 4)); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.stroke(); ctx.lineWidth = 1; if (S.showText && r >= 9) { ctx.fillStyle = rgba(S.btText); ctx.fillText(String(Math.round(g.s)), xx, yy); } BIGS.push([xx, yy, r, g]); continue; }
     const op = (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col), gr = ctx.createRadialGradient(xx - r * 0.3, yy - r * 0.3, r * 0.1, xx, yy, r);
     gr.addColorStop(0, rgba(withA(col, Math.min(1, op * 1.9)))); gr.addColorStop(1, rgba(withA(col, op * 0.55))); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
     ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.3 + 0.5 * f) * alphaOf(col))); ctx.lineWidth = 0.75; ctx.stroke(); ctx.lineWidth = 1;
@@ -489,11 +498,15 @@ function drawShape(G, d, sel, creating) {
 // ------------------------------------------------------------------ legend, panel, drawing toolbar, clock
 function legend(G) {
   const el = $("#legend"), j = V.mouse && V.mouse.mx < G.PX1 && V.mouse.mx > G.PX0 ? Math.round(G.ix(V.mouse.mx)) : G.N - 1, b = G.A[Math.max(0, Math.min(G.N - 1, j))];
-  const col = rgba(b && b.c >= b.o ? S.legendUp : S.legendDn), ch = b ? b.c - b.o : 0, lt = rgba(S.legendText);
-  const html = `<div style="color:${lt}">` + (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="opacity:.6">· ${S.tf < 60 ? S.tf : S.tf / 60 + "h"} · ${D.src || "—"}</span><span class="dot ${status}"></span></div>` : "")
-    + (S.stValues && b ? `<div class="ohlc">O<i style="color:${col}">${fmtP(b.o)}</i>H<i style="color:${col}">${fmtP(b.h)}</i>L<i style="color:${col}">${fmtP(b.l)}</i>C<i style="color:${col}">${fmtP(b.c)}</i>${S.stChange ? `<i style="color:${col}">${ch >= 0 ? "+" : ""}${ch.toFixed(2)} (${(ch / b.o * 100).toFixed(2)}%)</i>` : ""}${S.stVolume ? `Vol<i style="color:${col}">${Math.round(b.v)}</i>` : ""}</div>` : "")
-    + (S.stInd ? [["bt", `Big Trades · aggregated · ${S.filterMin}`, "bt"], ["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("") : "") + "</div>";
+  const col = rgba(b && b.c >= b.o ? S.legendUp : S.legendDn), lt = rgba(S.legendText);
+  let dv = 0; if (b) { const ms = S.tf * 60000; for (const k of D.keys) { if (k < b.t) continue; if (k >= b.t + ms) break; for (const [x, y] of D.bars.get(k).lv.values()) dv += y - x; } }
+  const v = (lab, val, c = col) => `<span>${lab}:</span><i style="color:${c}">${val}</i>`;
+  const html = `<div style="color:${lt}">` + (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="opacity:.6">· ${tfName(S.tf)} · ${D.src || "—"}</span></div>` : "")
+    + (S.stValues && b ? `<div class="ohlc">${v("O", fmtP(b.o))}${v("H", fmtP(b.h))}${v("L", fmtP(b.l))}${v("C", fmtP(b.c))}${S.stChange ? v("%V", ((b.c - b.o) / b.o * 100).toFixed(2) + "%", lt) : ""}${v("ΣV", Math.round(b.v), lt)}${v("ΔV", Math.round(dv), rgba(dv >= 0 ? S.legendUp : S.legendDn))}</div>` : "")
+    + (S.stInd ? [["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
+  const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm.textContent !== st) sm.textContent = st;
+  $("#golive").style.right = (S.panel ? 244 : 0) + PS + 6 + "px"; $("#golive").hidden = V.off === 0 && V.auto;
 }
 function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") || [...DR].reverse().find((d) => d.type === "pos"); }
 let panelKey = "";
@@ -746,7 +759,7 @@ const TABS = [
   ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]], ["TEXT", [["Text colour", "color", "legendText"], ["Values up / down", "colors", "legendUp", "legendDn"]]]]],
   ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
-  ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
+  ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["ring", "Ring (Deepcharts)"], ["fill", "Filled"]]], ["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
@@ -799,7 +812,8 @@ function openDrawSettings(d) {
 }
 
 // ------------------------------------------------------------------ toolbar wiring
-function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
+const tfName = (m) => (m < 60 ? `${m} Min` : `${m / 60} Hour`);
+function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; const tb = $("#tfbtn"); if (tb) tb.textContent = tfName(m); document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
 function setTool(t) { V.tool = t; if (t !== "cross" && t !== "cursor") V.sel = null; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
 function syncTogs() { document.querySelectorAll(".chip[data-tg]").forEach((c) => c.classList.toggle("on", !!S[c.dataset.tg])); $("#magbtn").classList.toggle("on", S.magnet); $("#hidebtn").classList.toggle("on", S.hideDr); $("#hidebtn").innerHTML = ico(S.hideDr ? "eyeoff" : "eye", 20); dirty = true; }
 document.querySelectorAll(".tf").forEach((b) => (b.onclick = () => setTf(+b.dataset.tf)));
@@ -875,6 +889,12 @@ function palette() {
   paint(); inp.focus();
 }
 $("#cmdbtn").onclick = palette;
+$("#tfbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ t: tfName(m), ck: S.tf === m, f: () => setTf(m) }))); };
+$("#barbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Time bars", ck: true, f: () => {} }, { t: "Volume / range bars - coming", f: () => {} }]); };
+$("#volbtn").onclick = () => tg("volBars");
+$("#tpbtn").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
+$("#sqbtn").onclick = () => openSettings("ui"); $("#tplbtn").onclick = () => openSettings("ui");
+$("#golive").onclick = () => { V.off = 0; V.auto = true; dirty = true; };
 
 // ------------------------------------------------------------------ start
 applyUi(); setTf(S.tf); setTool("cross"); syncTogs();

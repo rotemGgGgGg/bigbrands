@@ -181,3 +181,44 @@ kbd { font: 500 10px var(--mono); color: var(--text-3); border: 1px solid var(--
 .ov { animation: fade .14s ease-out; } .dlg { animation: pop .18s cubic-bezier(.2, .9, .3, 1.15); }
 .menu, .cpop, .dtb:not([hidden]) { animation: pop .12s ease-out; }
 @media (prefers-reduced-motion: reduce) { .ov, .dlg, .menu, .cpop, .dtb, .cmdov, .cmdk { animation: none; } }
+
+/* ================================================================ Deepcharts layout (1:1 look, our own name) */
+:root { --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; }
+html, body { font-size: 13px; }
+.top { height: 40px; padding: 0 6px; gap: 4px; }
+.left { top: 40px; width: 40px; padding: 8px 0; gap: 3px; border-right: 1px solid var(--edge); }
+.bottom { height: 34px; gap: 6px; padding: 0 8px 0 6px; }
+.top .brand { padding: 0 6px 0 4px; } .top .brand img { width: 18px; height: 18px; border-radius: 4px; }
+.tb.ic { min-width: 32px; width: 32px; padding: 0; justify-content: center; color: var(--text-2); }
+.tb.ic svg { width: 19px; height: 19px; }
+.mid { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.pill { height: 28px; min-width: 110px; padding: 0 30px 0 12px; border: 1px solid var(--edge-2); border-radius: 3px; background: #262626; color: var(--text); font: 13px var(--font); cursor: pointer; text-align: left; position: relative; white-space: nowrap; }
+.pill::after { content: ""; position: absolute; right: 12px; top: 9px; width: 6px; height: 6px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg); }
+.pill:hover { border-color: var(--text-3); background: #2c2c2c; }
+.sym { font: 13px var(--font); padding: 0 30px 0 12px; }
+.conn { font-size: 12px; }
+
+/* tool rail: the active tool is a filled accent square with a dark icon */
+.tool { width: 28px; height: 28px; border-radius: 3px; color: var(--text); }
+.tool svg { width: 18px; height: 18px; }
+.tool.on { background: var(--acc); color: #111; box-shadow: none; }
+.tool.tog.on { background: var(--acc); color: #111; } .tool.tog.on::after { display: none; }
+.ltsep { width: 18px; margin: 6px 0; }
+
+/* bottom bar: accent square, Templates, radio indicators */
+.sq { width: 24px; height: 24px; border-radius: 3px; border: 2px solid var(--acc); background: linear-gradient(var(--acc), var(--acc)) center / 14px 10px no-repeat; cursor: pointer; margin-right: 6px; }
+.chip { font-size: 13px; color: var(--text); gap: 7px; padding: 3px 6px; }
+.chip.tpl svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.chip.tpl { margin-right: 6px; }
+.chip .r { width: 12px; height: 12px; border-radius: 50%; background: none; border: 1.5px solid var(--text-2); }
+.chip.on .r { border-color: var(--acc); background: radial-gradient(var(--acc) 0 3px, transparent 3.5px); }
+.sw { width: 30px; height: 16px; background: #555; } .sw::after { width: 12px; height: 12px; background: #ddd; } .on > .sw::after { left: 16px; background: #fff; }
+#clock { font: 12px var(--font); }
+
+/* chart text: one plain face, values coloured */
+.legend { left: 50px; top: 50px; } .legend .ohlc { font: 13px var(--font); gap: 0; } .legend .ohlc span { margin-left: 9px; } .legend .ohlc span:first-child { margin-left: 0; }
+.legend .ohlc i { margin-left: 2px; }
+.srcmark { position: fixed; left: 46px; bottom: 62px; z-index: 3; padding: 2px 6px; font-size: 13px; color: var(--text); background: rgba(0, 0, 0, .35); pointer-events: none; }
+.golive { position: fixed; bottom: 62px; z-index: 4; width: 26px; height: 22px; border: 0; background: none; color: var(--text); font-size: 15px; cursor: pointer; }
+.golive[hidden] { display: none; } .golive:hover { color: var(--acc); }
+.tp { top: 40px; bottom: 34px; }
