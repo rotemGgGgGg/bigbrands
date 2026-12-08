@@ -372,3 +372,12 @@ The gate is kept as written (not changed after seeing results). OLD passes all c
 1 min late 1.57, bootstrap 5th pct 1.14, without 2016 1.48. lab/algo3.json = OLD book for the page.
 V3 stays a paper candidate: re-judged on new data only (pre-set: after 6 months of paper, V3 joins if its live Sharpe
 beats OLD's over the same days).
+
+## Round 45 - candle30.py: "candle moves 30 pts from its open -> go with it, target 10" - DEAD
+Rule from the user; stops (10/20/30/none), candle 1/3/5/15 min, RTH/ETH fixed before the run.
+- 2023-24: all 32 variants negative (t -0.6 to -11). Best = ETH 3m no stop, -0.56 pts/trade, t -0.64.
+- Judged once on 2025-26: n 6478, win 94.8 %, **-3.67 pts/trade, t -3.57** (cost 1.0: -4.17). 2020-22 info: -2.02, t -2.60.
+- Random-side twins (coin-flip direction, same exits): median -3.10, 95th pct -2.05 -> the rule is WORSE than a coin flip.
+- Win rates sit below the random-walk break-even for every stop (stop 10: 45 % vs 50 %) -> after a 30-pt move NQ tends to
+  come back. A FADE version (same trigger, opposite side) is a new idea: it needs its own pre-registered test, not a pick
+  from this table.
