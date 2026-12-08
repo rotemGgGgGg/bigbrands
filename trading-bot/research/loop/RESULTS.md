@@ -696,3 +696,29 @@ half-hour turns are WORSE than other times); ES -3.6 bp t -1.94 (T5 fail); costs
 Reading: restricting level + IFVG setups to the 10:00 / 14:00 turns makes them worse, not better. (After the run, not
 counted: the other-times version at +2.4 bp is in line with rounds 21-26 - all near zero.)
 Output: loop/r27_s7_time_level_results.txt.
+
+## Round 28 - SETUP LAB S8: London sweeps the Asia range -> IFVG at the open toward Asia (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; FVG / IFVG, entry at the next 1-min open, stops under 0.1 % skipped, one trade a day - as 21-27.)
+**Levels**: Asia = 18:00-03:00 high / low / midpoint; London = 03:00-08:00.
+**Rule**: London trades >= 1 tick above the Asia high and NOT below the Asia low -> "high swept" (bias short); the
+reverse -> "low swept" (bias long); both or neither -> no trade. In RTH, 5-min bars from 09:30: the first bar starting
+09:30 .. 10:25 that closes through the far side of an FVG in the sweep's direction (bullish FVG for a high sweep) whose
+third bar is within the 6 bars before it = the IFVG -> trade toward the Asia range. The price must still be on the
+swept side of the Asia midpoint (else skip). Stop = 1 tick beyond the extreme from that FVG's first bar to the entry bar.
+**Variants (3)**: target 2R (flat 15:55) / the Asia midpoint (flat 15:55) / time exit at the 12:00 close. Chosen on
+2012-19, highest t, n >= 100.
+**Control (T4)**: Asia high / low / midpoint moved together by +/- 0.5 x the 20-day average RTH range (fixed coin per
+day); the sweep test uses the moved levels. **late (T6)**: entry one minute later. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 28 result (2026-12-08) -> **DEAD** (2020-26 positive, 2012-19 negative)
+2012-19 choice (NQ): all three negative - 2R -4.6 bp (t -1.89) | Asia midpoint -1.9 bp (t -0.90) | 12:00 -2.3 bp
+(t -0.98), n 271 each. Chosen: the midpoint.
+Battery, 2012-26: 537 trades (36 / yr), +3.0 bp, win 48 %, **t +1.54**, shuffle p 0.016 (T1 fail); 9/15 years (T2 fail);
+**2012-19 -1.9 bp, 2020-26 +8.0 bp t +2.39** (T3 fail - the in-sample half is negative); moved Asia levels +1.4 bp vs
++3.0 bp (T4 pass); ES -1.7 bp t -0.84 (T5 fail); costs x2 +1.5 bp, 1 min late +4.0 bp (T6 pass); bootstrap 5th -0.7 bp
+(T7 fail).
+Reading: the same regime pattern as the AVP rounds - nothing before 2020, a clear positive after (t 2.4). By the
+pre-set rule (2012-19 must be positive) it is DEAD; the sign flip is recorded, not traded.
+SETUP LAB complete: S1-S8 (rounds 21-28) all DEAD; best t S8 1.54, S6 0.87, S3 0.82.
+Output: loop/r28_s8_asia_ifvg_results.txt.
