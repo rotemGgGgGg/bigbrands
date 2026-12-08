@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 21 (NQ-only scope) | variants tested: 68 | DEAD 21 | LEAD 0 | CANDIDATE 0
+Rounds done: 22 (NQ-only scope) | variants tested: 71 | DEAD 22 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - סיבובים 11-20 (08.12.2026)
@@ -56,8 +56,6 @@ Best so far: -
 ##     opposite level / 15:55 close (3 variants), chosen on 2012-19 like every round.
 ##   CONTROL (T4) for every S-idea: the same setup with the LEVEL moved by +-0.5 x the 20-day RTH ATR (placebo level).
 ##     If the moved level works as well, the level is not what made money.
-S2. Liquidity sweep -> IFVG: price trades beyond yesterday's RTH high (or low) by >= 1 tick, then within 6 bars an IFVG
-    forms back inside -> reverse. Targets: 2R / yesterday's POC / 15:55.
 S3. Value-area rejection: price trades outside yesterday's value area, then an IFVG pushes it back inside -> trade toward
     the POC. Targets: 2R / POC / the far VA edge.
 S4. AVP zone pierce -> IFVG: our AVP ladder (avp_engine2) zone is pierced 09:45-12:00, then an IFVG back out of the zone ->
@@ -84,6 +82,8 @@ S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia 
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 22 SETUP S2 sweep of yesterday's high / low -> IFVG back inside (NQ / ES): DEAD. 15:55 chosen; 2012-26 -0.3 bp,
+  t -0.08, 13 / yr; moved levels the same; ES -8.8 bp, t -2.52.
 - Round 21 SETUP S1 POC touch -> IFVG (NQ / ES): DEAD. 2R chosen; 2012-26 +2.0 bp, t 0.66, 19 / yr; moved POC -3.1 bp
   (level a bit better than placebo); ES -2.7 bp.
 - Round 20 VIX settlement Wednesday, 09:30-10:30 against the overnight move (NQ / ES): DEAD. -2.1 bp, t -0.51; other

@@ -1,0 +1,19 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  target 2R : n  107 | avg   -0.9 bp | t -0.21 | win 42%
+  target POC: n   94 | avg   -0.6 bp | t -0.15 | win 53%
+  target eod: n  107 | avg   +2.8 bp | t +0.48 | win 41%
+CHOSEN: target eod (2012-19 t +0.48, n 107)
+
+S2 sweep -> IFVG NQ (target eod; sister ES): 199 trades (13/yr) | avg -0.3 bp | win 37% | t -0.08
+  T1 significant   t -0.08, shuffle p 0.408                         fail
+  T2 every year    7/15 years up                              fail
+  T3 out of sample 2012-19 +2.8 bp | 2020-26 -3.9 bp (t -0.57)    fail
+  T4 control       signal-NO days -1.1 bp vs real -0.3 bp                PASS
+  T5 sister        -8.8 bp (t -2.52)                          fail
+  T6 execution     costs x2 -1.9 bp | 1 min late +0.4 bp            fail
+  T7 luck          bootstrap 5th -6.4 bp | without 2015 -2.0 bp      fail
+  -> DEAD
+
+VERDICT round 22: DEAD

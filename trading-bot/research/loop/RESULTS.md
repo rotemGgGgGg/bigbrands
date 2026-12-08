@@ -561,3 +561,24 @@ real level does a little better than the fake one); ES -2.7 bp t -0.95 (T5 fail)
 Reading: the POC touch + IFVG setup is about break-even on NQ (+2 bp on ~19 trades a year) and negative on ES. The level
 beats its placebo by ~5 bp, which is the only hint here, but the setup itself has no edge after cost.
 Output: loop/r21_s1_poc_ifvg_results.txt.
+
+## Round 22 - SETUP LAB S2: liquidity sweep of yesterday's high / low -> IFVG back inside (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; shared definitions exactly as round 21: 5-min RTH bars, FVG / IFVG, entry at the next 1-min
+open, stop 1 tick beyond the extreme from the sweep bar to the entry bar, stops under 0.1 % skipped, flat 15:55,
+one trade a day, stop before target in one minute.)
+**Levels**: yesterday's RTH (09:30-16:00) high H and low L; yesterday's RTH POC (as round 21) for the target.
+**Rule**: the first 5-min bar from 09:30 to 14:55 that trades >= 1 tick beyond H (or L) = the sweep (if one bar sweeps
+both, the day is skipped). Approach FVGs = FVGs in the sweep's direction (bullish for a sweep of H) whose third bar is
+within the 6 bars up to and including the sweep bar; the most recent is the candidate. If one of the next 6 bars closes
+through its far side AND back inside yesterday's range (below H / above L) -> reverse (sweep of H -> short).
+**Variants (3)**: target 2R / yesterday's POC (skipped if already past) / 15:55. Chosen on 2012-19, highest t, n >= 100.
+**Control (T4)**: H, L and POC moved together by +/- 0.5 x the 20-day average RTH range (fixed coin per day).
+**late (T6)**: entry one minute later. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py.
+
+### Round 22 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): 2R -0.9 bp (t -0.21, n 107) | POC -0.6 bp (t -0.15, n 94) | 15:55 +2.8 bp (t +0.48, n 107). Chosen 15:55.
+Battery, 2012-26: 199 trades (13 / yr), -0.3 bp, win 37 %, **t -0.08**, shuffle p 0.408 (T1 fail); 7/15 years (T2 fail);
+2012-19 +2.8 bp, 2020-26 -3.9 bp t -0.57 (T3 fail); moved levels -1.1 bp vs -0.3 bp (T4 pass - both ~0); ES -8.8 bp
+t -2.52 (T5 fail); costs x2 -1.9 bp, 1 min late +0.4 bp (T6 fail); bootstrap 5th -6.4 bp (T7 fail).
+Reading: a sweep of yesterday's high / low followed by an IFVG back inside is a coin flip on NQ and a loser on ES; the
+real levels do no better than moved ones. Output: loop/r22_s2_sweep_ifvg_results.txt.
