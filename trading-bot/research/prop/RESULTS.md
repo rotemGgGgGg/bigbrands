@@ -494,3 +494,13 @@ Long holds, pts per NQ after 0.5 (2011-16 | 17-22 | 23-24 | 25-26):
 Gap fade grid: 1 of 12 passes (0.5 ATR, out 12:00, full gap, t +2.27) - about what luck gives with 12 tries -> lead only.
 Lucid Pro (net per account, start 2020-22 | 2023-24 | 2025): N1 2 MNQ +66 | +13 | +144 (coin -68 | -45 | -81);
 N5 2 MNQ -40 | +240 | +717. Payouts in 5-27 % of accounts. Worst night -1,039 pts (a gap that kills any account).
+
+## Round 59 - asia_lab.py: the Asia hold as a book leg + prop sim
+Hour map (bp, long, 4 blocks): all-four-up hours 19:00, 20:00, 23:00, 01:00, 11:00, 16:00; 10:00 NY is negative in all four.
+Asia holds (pts/NQ 2011-16 | 17-22 | 23-24 | 25-26): 18->03 t +3.76 KEEP (+0.27 | +3.94 | +5.65 | +11.58);
+18->03 after red day t +3.26 KEEP (+22.62 in 25-26); 18->03 disaster stop 1.5x Asia range t +3.72 KEEP, worst night -642
+(was -1039); 20->03 t +2.68 KEEP (weak recent); 18->00 / 18->02 / trend filter: no. 2011-16 is barely positive everywhere.
+BOOK: ASIA corr ~0 with RDM / Gotobi / NB. CORE + ASIA Sharpe 1.94 | 2.13 | 2.23 (2012-22 | 23-24 | 25-26), 2.01 overall,
++24.1 %/yr, DD -9.1 % vs CORE 1.80 overall, DD -10.6 % -> ASIA beats in all three periods -> JOINS the book (pre-registered gate).
+Lucid Pro (net/account 2020-22 | 23-24 | 25): stop 1.5x 1 MNQ +69 | +961 | +323 (coin -81 | -81 | -21), payouts 10-44 %.
+Coin cells swing up to +626 on single seeds -> next round uses 20 coin twins (95th pct) before calling the prop version real.
