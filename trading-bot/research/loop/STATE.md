@@ -4,6 +4,8 @@ Rounds done: 0 | variants tested: 0 | DEAD 0 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## QUEUE (top = next)
+0. CALIBRATION (do first): run RDM (prop/algo_checks.rdm_series logic, sister = ES) and one known-dead rule (candle30)
+   through loop/battery.py. RDM must come out CANDIDATE and candle30 DEAD - if not, fix the battery before round 1.
 1. GOLD - time-series trend: long / short XAUUSD by the sign of its 12-month return, rebalanced monthly, vol-scaled.
    Sister: silver (XAGUSD). Book: corr with RDM / Gotobi.
 2. GOLD - London fixes: the move from 30 min before to 30 min after the 10:30 and 15:00 London fixes (fade / follow).

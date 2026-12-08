@@ -22,23 +22,22 @@ State lives in `loop/STATE.md` (queue, done, best so far). Results go to `loop/R
 7. **Empty queue**: write 5 new ideas into the QUEUE (native to their market: session flows, fixings, carry, term
    structure, calendar, documented anomalies from papers - not US-index intraday rules copied elsewhere), then go to 1.
 
-## Gates (fixed, never loosened, never re-chosen after a run)
-- CHOOSE on 2012-2019 (or the first 60 % of the data if shorter). JUDGE once on 2020-2026. Never the other way round.
-- JUDGE pass: average after realistic costs > 0, t >= 2, positive in both 2020-22 and 2023-26.
-- Random-side twins: the real result beats the 95th percentile of 200 coin-flip-side twins on the same entries.
-- Placebo: the same rule at 20 random times / levels; the real one beats >= 90 % of them.
-- SISTER MARKET (never looked at while choosing): ES for NQ, silver for gold, EURJPY for USDJPY, etc. Same rule, same
-  parameters: t >= 1.5 and the same sign.
-- Costs: NQ 1.0 pt, ES 0.5 pt, gold 0.4 $, FX 1 pip round trip, unless the market file says otherwise.
-- Stops smaller than the 1-minute bar range are NOT judged on 1-minute bars (round 49 lesson).
-- Multiple testing: STATE.md counts every variant ever tested. A CANDIDATE needs all gates above, not just t >= 2.
-
-Verdicts: **DEAD** fails the judge period. **LEAD** passes the judge but fails twins / placebo / sister. **CANDIDATE**
-passes everything -> also run the book test (does it raise The Algo's Sharpe in 2012-22, 2023-24 and 2025-26 at the same
-vol, costs x2 still higher, bootstrap >= 90 %).
+## Gates = THE RDM STANDARD (`loop/battery.py`, never loosened, never re-chosen after a run)
+Every idea is judged by the same checks that made RDM live. The script only has to provide
+`make(data="main"|"sister", cost_mult, late, control)` -> trades `(date, gross_return, cost)`; then `battery.run(...)`.
+  T1 significant    t >= 3 over all years AND sign-shuffle p < 0.01 (RDM: t 3.7, p 0.004)
+  T2 every year     >= 70 % of years positive (RDM 15/15)
+  T3 out of sample  settings chosen on 2012-19 only; positive in 2012-19 AND 2020-26 with t >= 2 in 2020-26
+  T4 control        the same trade when the signal says NO earns < half (RDM on AGREE days: -0.9 bp)
+  T5 sister market  same rule, same settings: same sign, t >= 1.5 (RDM: S&P same sign)
+  T6 execution      costs x2 still > 0 AND every fill 1 minute late still > 0
+  T7 luck           bootstrap 5th pct > 0 AND > 0 without the best year
+Verdict: DEAD (T1 or T3 fails) / LEAD (T1 + T3 pass, another fails) / CANDIDATE (all seven pass).
+Costs: NQ 1.0 pt, ES 0.5 pt, gold 0.4 $, FX 1 pip round trip. Stops smaller than the 1-min bar range are not judged on
+1-min bars (round 49). At most 12 variants per idea, chosen on 2012-19; only the chosen one goes to the battery.
 
 ## When to stop and tell the user
-- A CANDIDATE passes the book test -> stop the loop, write a /rotem summary at the top of STATE.md.
+- A CANDIDATE (all seven checks) -> stop the loop, write a /rotem summary at the top of STATE.md.
 - Every 10 rounds -> a short /rotem summary line in STATE.md (rounds, DEAD / LEAD / CANDIDATE counts).
 - Something is broken that needs the user (data missing, a download refused, disk full) -> stop and say exactly what.
 
