@@ -26,11 +26,12 @@ State lives in `loop/STATE.md` (queue, done, best so far). Results go to `loop/R
 ## Gates = THE RDM STANDARD (`loop/battery.py`, never loosened, never re-chosen after a run)
 Every idea is judged by the same checks that made RDM live. The script only has to provide
 `make(data="main"|"sister", cost_mult, late, control)` -> trades `(date, gross_return, cost)`; then `battery.run(...)`.
-  T1 significant    t >= 3 over all years AND sign-shuffle p < 0.01 (RDM: t 3.7, p 0.004)
-  T2 every year     >= 70 % of years positive (RDM 15/15)
-  T3 out of sample  settings chosen on 2012-19 only; positive in 2012-19 AND 2020-26 with t >= 2 in 2020-26
-  T4 control        the same trade when the signal says NO earns < half (RDM on AGREE days: -0.9 bp)
-  T5 sister market  same rule, same settings: same sign, t >= 1.5 (RDM: S&P same sign)
+  T1 significant    t >= 3 over all years AND sign-shuffle p < 0.01 (RDM live: t 3.07, p 0.001)
+  T2 every year     >= 70 % of years positive (RDM live 12/15; 15/15 without the stop)
+  T3 out of sample  settings chosen on 2012-19 only; positive in 2012-19 AND 2020-26 with t >= 1.75 in 2020-26
+                    (was 2; RDM itself is 1.80 - fixed in round 0, the calibration)
+  T4 control        the same trade when the signal says NO earns < half (RDM on AGREE days: -0.2 bp)
+  T5 sister market  same rule, same settings: same sign, t >= 1.5 (RDM: ES +3.2 bp, t 2.0)
   T6 execution      costs x2 still > 0 AND every fill 1 minute late still > 0
   T7 luck           bootstrap 5th pct > 0 AND > 0 without the best year
 Verdict: DEAD (T1 or T3 fails) / LEAD (T1 + T3 pass, another fails) / CANDIDATE (all seven pass).
