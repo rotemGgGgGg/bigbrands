@@ -606,3 +606,24 @@ Battery, 2012-26: 50 trades (3 / yr), +5.0 bp, win 60 %, **t +0.82**, shuffle p 
 Reading: as defined, the setup almost never fires - the first bar outside the value area rarely has an approach FVG
 right behind it (and days that open outside are skipped by construction). Three trades a year cannot be judged; what
 there is fades to ~0 after 2019. Output: loop/r23_s3_va_ifvg_results.txt.
+
+## Round 24 - SETUP LAB S4: AVP zone pierce -> IFVG back out -> fade (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; shared definitions exactly as rounds 21-23.)
+**Levels**: daily AVP zones as prop/avp10.py (L1-3 +/-, half-height 0.1 S; blue = previous close +/- 0.11 %); S = step.
+**Rule**: zones whose 09:30 open is outside them. The first 5-min bar starting 09:45 .. 11:55 that trades >= 1 tick
+through a zone's FAR edge (from the open's side) = the pierce. Approach FVGs = FVGs in the pierce direction whose third
+bar is within the 6 bars up to and including the pierce bar; the most recent is the candidate. If one of the next 6
+bars closes through its far side AND back out of the zone on the open's side (beyond the zone's near edge) -> fade
+(pierced upward -> short).
+**Variants (3)**: target 2R / 1 S from the entry / 15:55. Chosen on 2012-19, highest t, n >= 100.
+**Control (T4)**: every zone moved 0.5 S up or down (fixed coin per zone per day) - the engine's moved-zone placebo.
+**late (T6)**: entry one minute later. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES (own ladder).
+**Gates**: loop/battery.py. Years 2012-26. (Rounds 31-38 / 53 traded the pierce itself; this adds the IFVG step.)
+
+### Round 24 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): 2R +2.3 bp (t +0.71, n 224) | 1 S -1.6 bp (t -0.90, win 65 %) | 15:55 -0.9 bp (t -0.24). Chosen 2R.
+Battery, 2012-26: 422 trades (28 / yr), -0.9 bp, win 41 %, **t -0.30**, shuffle p 0.406 (T1 fail); 7/15 years (T2 fail);
+2012-19 +2.3 bp, 2020-26 -4.5 bp t -0.90 (T3 fail); moved zones +1.0 bp vs -0.9 bp (T4 fail - the placebo does
+better); ES +1.4 bp t +0.52 (T5 fail); costs x2 -2.5 bp, 1 min late -1.3 bp (T6 fail); bootstrap 5th -5.4 bp (T7 fail).
+Reading: adding an IFVG confirmation to the AVP pierce does not create an edge, and the moved zones do as well - by
+the SETUP LAB rule this is DEAD whatever its t. Output: loop/r24_s4_avp_ifvg_results.txt.
