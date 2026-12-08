@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 44 (NQ-only scope) | variants tested: 120 | DEAD 44 | LEAD 0 | CANDIDATE 0
+Rounds done: 45 (NQ-only scope) | variants tested: 122 | DEAD 45 | LEAD 0 | CANDIDATE 0
 Best so far: round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
@@ -98,9 +98,6 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
 
 (Queue empty after round 43 -> 5 more NQ ideas by the loop, IDEA RULES applied; none re-runs a DEAD rule.)
-45. NQ - month-end MOC hour: balanced funds rebalance through the closing auction of the month's LAST day; trade AGAINST
-   the month-to-date move 15:00 -> 15:59 on that day only (k 0 / 1 sigma). Control: the same hour on the day before.
-   (Round 17 held the last 3 days; this is the final hour, where the MOC flow lands.)
 46. NQ - crash-day overnight: after an RTH day below -2 x its 20-day sigma, margin liquidations are queued for the next
    open -> SHORT 16:00 -> 09:30 (halt skipped). Control: overnights after ordinary days.
 47. NQ - overnight premium scaled by fear: market makers charge for overnight gap risk in proportion to implied vol;
@@ -109,6 +106,8 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
    from Friday 14:00 to 15:55. Control: the same on Thursdays (no weekend behind them).
 
 ## DONE (newest first)
+- Round 45 month-end last hour against the MTD move (NQ / ES): DEAD. -7.3 bp, t -1.60, win 30 %; the last hour goes WITH
+  the month.
 - Round 44 Monday 10:00-15:55 long after a week below -1 sigma (NQ / ES): DEAD (T1, T2, T5). +24.0 bp, t 1.88; passes
   T3 (2020-26 t 2.25), T4, T6, T7; 2012-19 only +4.1 bp; ES t 1.16. Same family as 31 / 40.
 - Round 43 fade the pre-holiday session at the next open (NQ / ES): DEAD. +8.0 bp, t 1.42; 2012-19 t 2.12 but 2020-26 +1.3 bp;

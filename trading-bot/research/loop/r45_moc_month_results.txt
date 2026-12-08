@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 (4087) | ES 2011-01-06 .. 2026-12-01 (4092)
+
+## Choice on 2012-19 (highest t, n >= 30)
+  k 0: n   96 | avg   -5.9 bp | t -2.02 | win 36%
+  k 1.0: n   36 | avg   -4.3 bp | t -1.25 | win 25%
+CHOSEN: k 1.0 (2012-19 t -1.25, n 36)
+
+month-end MOC hour NQ (k 1.0; sister ES): 66 trades (4/yr) | avg -7.3 bp | win 30% | t -1.60
+  T1 significant   t -1.60, shuffle p 0.903                         fail
+  T2 every year    4/15 years up                              fail
+  T3 out of sample 2012-19 -4.3 bp | 2020-26 -11.0 bp (t -1.19)    fail
+  T4 control       signal-NO days +0.4 bp vs real -7.3 bp                fail
+  T5 sister        -2.8 bp (t -0.61)                          fail
+  T6 execution     costs x2 -8.9 bp | 1 min late -7.8 bp            fail
+  T7 luck          bootstrap 5th -13.5 bp | without 2013 -10.2 bp      fail
+  -> DEAD
+
+VERDICT round 45: DEAD

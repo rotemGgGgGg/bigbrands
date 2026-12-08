@@ -1077,3 +1077,25 @@ costs x2 +22.5 bp, 1 min late +24.3 bp (T6 PASS); bootstrap 5th +3.3 bp, without
 Reading: buying the Monday after a bad week is strong since 2020 (+42 bp) and only marginally positive before (+4 bp);
 same family as rounds 31 / 40 (forced selling unwound after it is done). Too weak overall (t 1.9), ES weaker.
 Output: loop/r44_weekmon_results.txt.
+
+## Round 45 - NQ month-end closing-auction hour, against the month (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 43 - IDEA RULES answers in STATE.md item 45.)
+- Mechanism: balanced / pension funds rebalance to fixed weights through the closing auction of the month's last day;
+  after a strong month they must sell equities into the close (and buy after a weak one).
+- Information: month-to-date move x the last hour of the last day. (Round 17 held the last 3 days - DEAD on too few
+  trades; this is a different window, every month.) Falsifiable control: the same hour on the day before.
+**Rule**: last session of the month. MTD = its 15:00 price (14:59 close) / the previous month's last 15:59 close - 1
+(unadjusted series: a roll gap <= ~0.3 % can sit inside the MTD in Mar / Jun / Sep / Dec - stated); sigma = std of the
+20 daily close-to-close returns before that day x sqrt(sessions in the month so far). Trade AGAINST the MTD sign from
+the 15:00 price to the 15:59 close. No stop. One trade a month.
+**Variants (2)**: every month-end (k 0) / only |MTD| > 1 sigma. Chosen on 2012-19 by the highest t, n >= 30.
+**Control (T4)**: the same rule on the second-to-last session. **late (T6)**: entry at the 15:01 price.
+**Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 45 result (2026-12-09) -> **DEAD**
+2012-19 choice (NQ): every month-end and the 1-sigma filter both negative (1-sigma -4.3 bp, t -1.25, n 36; see the file
+for k 0). Chosen 1-sigma. Battery, 2012-26: 66 trades (4 / yr), -7.3 bp, win 30 %, **t -1.60**, shuffle p 0.903
+(T1 fail); 4/15 years (T2 fail); 2012-19 -4.3 bp, 2020-26 -11.0 bp t -1.19 (T3 fail); the day before +0.4 bp (T4 fail);
+ES -2.8 bp t -0.61 (T5 fail); costs x2 -8.9 bp, 1 min late -7.8 bp (T6 fail); bootstrap 5th -13.5 bp (T7 fail).
+Reading: on month-end the last hour goes WITH the month, not against it - no sign of rebalancing selling into strength
+(window dressing would fit, noted after the run, not counted). Output: loop/r45_moc_month_results.txt.
