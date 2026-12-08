@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 13 (focus block to round 15) | variants tested: 49 | DEAD 13 | LEAD 0 | CANDIDATE 0
+Rounds done: 15 (focus block DONE - pivot fired) | variants tested: 52 | DEAD 15 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - 10 סיבובים (08.12.2026)
@@ -26,14 +26,14 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-14. CREATIVE - cross-market levels: build the AVP ladder from ES and trade its first touch on NQ (ES-level touch fade,
-   0.4 S, 1.5 x). If the zones are real watched levels, the index-wide ones (ES) should matter for NQ too. Control:
-   ES zones moved 0.5 S. (Needs only NQ + ES.)
-15. CREATIVE - selection as the strategy: each January, pick the 30-min RTH window (and side) with the best t over the
-   PREVIOUS 3 years, trade only that window all year. The rule is the selection, so every year is out of sample by
-   construction. Control: a random window each year. (Does "what worked lately" keep working one more year?)
+(empty - the focus block is done: 15 rounds, 0 LEAD, 0 CANDIDATE -> PIVOT RULE fired, see AFTER PIVOT)
 
 ## AFTER PIVOT (only when the focus rule fires)
+## LOOP STOPPED 08.12.2026 after round 15: pivot ideas 1-4 need data that is NOT on disk (LOOP.md: data missing -> stop):
+##   gold XAUUSD: HistData has 2009-2016, 2018-2019 only -> need 2017 and 2020-2026 (T3 judges 2020-26)
+##   silver XAGUSD (sister of 1-3): nothing on disk -> need 2011-2026
+##   USDJPY + EURJPY (idea 4): nothing on disk (edge-data/duka/USDJPY.npz is gone) -> need 2011-2026
+##   Idea 5 (NQ turn of the month) HAS data and can run now.
 1. GOLD - time-series trend: long / short XAUUSD by the sign of its 12-month return, rebalanced monthly, vol-scaled.
    Sister: silver (XAGUSD). Book: corr with RDM / Gotobi.
 2. GOLD - London fixes: the move from 30 min before to 30 min after the 10:30 and 15:00 London fixes (fade / follow).
@@ -44,6 +44,10 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 15 selection (last 3 years' best 30-min window + side, traded next year) (NQ / ES): DEAD. 2012-26 -1.2 bp,
+  t -2.11; ES t -4.79; no 30-min window pays 1 pt, so the selection picks noise.
+- Round 14 ES AVP ladder -> fade on NQ (sister NQ ladder -> ES) : DEAD. Both X negative on 2012-19; X 0.6 2012-26
+  +0.4 bp, t 0.72; 2020-26 t 1.98; mirror on ES -1.2 bp.
 - Round 13 5 x volume spike at an odd minute, go with it (NQ / ES): DEAD. hold 60 chosen (2012-19 t -0.31);
   2012-26 +0.7 bp, t 0.70 (shuffle p 0.008: direction carries a little, under the cost); ES -0.5 bp.
 - Round 12 "the high is in" (first-hour extreme held 90 min -> fade to 15:55) (NQ / ES): DEAD. 2012-26 -0.0 bp, t -0.01;
