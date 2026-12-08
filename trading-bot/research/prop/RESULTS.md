@@ -416,3 +416,18 @@ three periods -> no edge; the trailing exit only reshapes the noise.
   minute and the engine's choices (entry minute: close only; trail moves after the check) flatter tight stops by ~+3 pts.
   The real TOUCH +3.03 equals that artefact. Wide stops (>= 30) are not affected (random walk: -0.8 to -1.2 = cost).
   Rule from now on: any stop below ~the median 1-min range needs second or tick data, or it is not judged.
+
+## Round 50 - kz_lab.py: kill-zone wall x every tool (VWAP, hours, distance, level type, SMT/PSP with ES, FVG, QT FVG,
+## iFVG entries, value area, POC, fib, AVP, round numbers, exit + ATR grids) - nothing adds a proven edge
+Base (fade the touch +20/-100), 392 touches: 2023-24 +2.60 (77.6 %) | 2025-26 +5.62 (84.4 %) | 2020-22 +1.92 (72.8 %),
+each t < 2 (pooled ~+3.1 pts).
+A. Filters: 0 of 12 beat 200 random subsets on 2025-26; 5 of 12 chosen on 2023-24 also beat the base on 2025-26 (noise).
+   Consistent in all three periods but not significant (n 31-50 per period): RTH-VWAP NOT behind the level +7.66 / +6.48 /
+   +7.00; touch in the 12:00 hour +3.49 / +6.19 / +3.25; level not near yesterday's VAH/VAL/POC +3.96 / +5.17 / +3.32.
+   SMT vs ES and round numbers: no value beats the base on 2023-24.
+B. Entries: chosen iFVG-30 (+6.42 on 23-24) -> +2.39 on 25-26, -9.73 on 2020-22. PSP vs ES, close-back: no. Limit at the
+   touch stays best.
+C. Exits: the +40 targets win on 2023-24 (+8.19) and 2025-26 but lose on 2020-22 (-0.5..-2.7). +20/-100 stays.
+D. Combo (iFVG-30, +40/-80): 2025-26 +3.91, 2020-22 -6.83 -> worse than the base.
+Next if wanted: one pre-registered check of 'RTH VWAP not behind the level' + 'touch before 13:00' on 2020-26 pooled,
+with neighbours and placebo - the only signals that repeat in all three periods.
