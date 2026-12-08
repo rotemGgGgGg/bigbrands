@@ -8,6 +8,23 @@ const TOOLDEF = {
   rect: { color: "#2962ffff", width: 1, dash: "solid", border: true, fill: "#2962ff26", mid: false, extR: false, text: "", textColor: "#ffffffff", fontSize: 12 },
   text: { text: "Text", textColor: "#ffffffff", fontSize: 14, bold: false, bg: "#00000000" },
 };
+// Theme presets: each sets the interface and the chart surface (not the candles - those stay in the Symbol tab).
+const THEME_KEYS = ["bg", "uiGlass", "uiBlur", "uiText", "uiText2", "uiEdge", "accent", "longBtn", "shortBtn", "orbs", "orbA", "orbB", "orbC", "orbPower",
+  "cross", "crossLabel", "crossLabelText", "scaleText", "scaleLine", "gridColor", "legendText", "upLabel", "dnLabel"];
+const PRESETS = {
+  graphite: { name: "Graphite", sub: "neutral, no colour", bg: "#0c0d0fff", uiGlass: "#121316ff", uiBlur: 0, uiText: "#e6e7eaff", uiText2: "#8b8f98ff", uiEdge: "#ffffff12", accent: "#e6e7eaff", longBtn: "#22a06bff", shortBtn: "#e5484dff", orbs: false,
+    cross: "#ffffff52", crossLabel: "#2a2c31ff", crossLabelText: "#ffffffff", scaleText: "#8b8f98ff", scaleLine: "#ffffff14", gridColor: "#ffffff0a", legendText: "#c9ccd2ff", upLabel: "#22a06bff", dnLabel: "#e5484dff" },
+  midnight: { name: "Midnight", sub: "deep navy, blue", bg: "#0a0e17ff", uiGlass: "#0f1522ff", uiBlur: 0, uiText: "#e3e8f2ff", uiText2: "#7f8aa3ff", uiEdge: "#9fb4ff17", accent: "#6e9bffff", longBtn: "#2bb673ff", shortBtn: "#f0565bff", orbs: false,
+    cross: "#9fb4ff59", crossLabel: "#1c2640ff", crossLabelText: "#ffffffff", scaleText: "#7f8aa3ff", scaleLine: "#9fb4ff1a", gridColor: "#9fb4ff0d", legendText: "#c8d1e3ff", upLabel: "#2bb673ff", dnLabel: "#f0565bff" },
+  ember: { name: "Ember", sub: "warm black, amber", bg: "#0f0c0aff", uiGlass: "#16120fff", uiBlur: 0, uiText: "#efe7dfff", uiText2: "#9a8c7fff", uiEdge: "#ffd9b014", accent: "#f59e0bff", longBtn: "#3fb27fff", shortBtn: "#ef5a4cff", orbs: false,
+    cross: "#ffd9b052", crossLabel: "#2e241bff", crossLabelText: "#ffffffff", scaleText: "#9a8c7fff", scaleLine: "#ffd9b01a", gridColor: "#ffd9b00b", legendText: "#ddd2c6ff", upLabel: "#3fb27fff", dnLabel: "#ef5a4cff" },
+  forest: { name: "Forest", sub: "green on black", bg: "#0a0f0cff", uiGlass: "#101712ff", uiBlur: 0, uiText: "#e2ece5ff", uiText2: "#7f978aff", uiEdge: "#b5ffd014", accent: "#3ecf8eff", longBtn: "#3ecf8eff", shortBtn: "#f25f5cff", orbs: false,
+    cross: "#b5ffd052", crossLabel: "#18271eff", crossLabelText: "#ffffffff", scaleText: "#7f978aff", scaleLine: "#b5ffd01a", gridColor: "#b5ffd00b", legendText: "#c9d9ceff", upLabel: "#3ecf8eff", dnLabel: "#f25f5cff" },
+  violet: { name: "Violet", sub: "the Flow purple, flat", bg: "#0d0b12ff", uiGlass: "#14111bff", uiBlur: 0, uiText: "#ebe7f5ff", uiText2: "#8d86a3ff", uiEdge: "#d4c4ff14", accent: "#9b7bffff", longBtn: "#22a06bff", shortBtn: "#8b5cf6ff", orbs: false,
+    cross: "#d4c4ff52", crossLabel: "#241d33ff", crossLabelText: "#ffffffff", scaleText: "#8d86a3ff", scaleLine: "#d4c4ff1a", gridColor: "#d4c4ff0b", legendText: "#d6d0e6ff", upLabel: "#22a06bff", dnLabel: "#e5484dff" },
+  aurora: { name: "Aurora", sub: "the old glow + orbs", bg: "#000000a8", uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff", orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85,
+    cross: "#ffffff8c", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleText: "#c8cad0ff", scaleLine: "#ffffff14", gridColor: "#ffffff10", legendText: "#d9dbe1ff", upLabel: "#089981ff", dnLabel: "#f23645ff" },
+};
 const DEF = {
   url: "ws://127.0.0.1:8765", demo: false, tf: 1, magnet: false, hideDr: false,
   showBody: true, bodyUp: "#ffffffff", bodyDn: "#000000ff", showBorder: true, borderUp: "#ffffffff", borderDn: "#ffffffff", showWick: true, wickUp: "#ffffffff", wickDn: "#ffffffff",
@@ -15,13 +32,15 @@ const DEF = {
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
   bg: "#000000a8", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
   uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff",
-  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 1,
+  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 2, theme: "graphite",
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   tools: structuredClone(TOOLDEF),
 };
+Object.assign(DEF, PRESETS.graphite); delete DEF.name; delete DEF.sub;
+function applyPreset(obj, id) { const P = PRESETS[id]; if (!P) return; for (const k of THEME_KEYS) if (k in P) obj[k] = P[k]; obj.theme = id; }
 const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); if (!v) return structuredClone(d); if (Array.isArray(d)) return v; const o = { ...structuredClone(d), ...v }; o.tools = {}; for (const t in TOOLDEF) o.tools[t] = { ...TOOLDEF[t], ...((v.tools || {})[t] || {}) }; return o; } catch { return structuredClone(d); } };
 const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
 const S = ld(SKEY, DEF); let DR = ld(DKEY, []);
@@ -29,6 +48,7 @@ if ((S.vpv || 0) < 2) for (const k of ["inColor", "outColor", "deltaPos", "delta
 for (const d of DR) if (d.type === "vp" && !d.c) { d.t2 -= 60000; d.c = 1; }
 if ((S.vpv || 0) < 3) { S.vpLabelMode = DEF.vpLabelMode; S.vpv = 3; }
 if ((S.uiv || 0) < 1) { for (const k of ["uiGlass", "uiBlur", "uiText", "accent"]) S[k] = DEF[k]; if (S.bg === "#000000ff") S.bg = "#000000a8"; S.uiv = 1; }   // the glow redesign: orbs show through
+if ((S.uiv || 0) < 2) { applyPreset(S, "graphite"); S.uiv = 2; sv(SKEY, S); }   // the minimal remake: start everyone on Graphite once
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -166,12 +186,16 @@ document.getElementById("app").innerHTML = `
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
 let dirty = true;
+const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
 function applyUi() {
-  const r = document.documentElement.style; r.setProperty("--glass", rgba(S.uiGlass)); r.setProperty("--glass-2", rgba(withA(S.uiGlass, Math.min(0.92, alphaOf(S.uiGlass) + 0.22)))); r.setProperty("--blur", S.uiBlur + "px");
-  r.setProperty("--text", rgba(S.uiText)); r.setProperty("--acc", rgba(S.accent)); r.setProperty("--acc-soft", rgba(withA(S.accent, 0.14))); r.setProperty("--acc-glow", rgba(withA(S.accent, 0.45)));
-  r.setProperty("--text-2", rgba(S.uiText2)); r.setProperty("--text-3", rgba(withA(S.uiText2, alphaOf(S.uiText2) * 0.65))); r.setProperty("--edge", rgba(S.uiEdge)); r.setProperty("--edge-2", rgba(withA(S.uiEdge, Math.min(1, alphaOf(S.uiEdge) * 1.7))));
-  r.setProperty("--green", rgba(S.longBtn)); r.setProperty("--green-hi", rgba(withA(S.longBtn, 1))); r.setProperty("--purple", rgba(S.shortBtn)); r.setProperty("--purple-hi", rgba(withA(S.shortBtn, 1)));
-  document.body.style.background = "#000";
+  const r = document.documentElement.style, set = (k, v) => r.setProperty(k, v);
+  set("--bg", rgba(withA(S.bg, 1))); set("--glass", rgba(S.uiGlass)); set("--glass-2", rgba(withA(mix(S.uiGlass, "#ffffff", 0.035), Math.min(1, alphaOf(S.uiGlass) + 0.25)))); set("--blur", S.uiBlur + "px");
+  set("--text", rgba(S.uiText)); set("--text-2", rgba(S.uiText2)); set("--text-3", rgba(withA(S.uiText2, alphaOf(S.uiText2) * 0.62)));
+  set("--edge", rgba(S.uiEdge)); set("--edge-2", rgba(withA(S.uiEdge, Math.min(1, alphaOf(S.uiEdge) * 1.6))));
+  set("--hover", rgba(withA(S.uiText, 0.05))); set("--active", rgba(withA(S.uiText, 0.09)));
+  set("--acc", rgba(S.accent)); set("--acc-soft", rgba(withA(S.accent, 0.12))); set("--acc-glow", rgba(withA(S.accent, S.orbs ? 0.45 : 0)));
+  set("--green", rgba(withA(S.longBtn, 1))); set("--green-hi", rgba(withA(S.longBtn, 1))); set("--purple", rgba(withA(S.shortBtn, 1))); set("--purple-hi", rgba(withA(S.shortBtn, 1)));
+  document.body.style.background = rgba(withA(S.bg, 1));
   FONTF = getComputedStyle(document.body).fontFamily;
 }
 
@@ -179,7 +203,7 @@ function applyUi() {
 const V = { barW: 8, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
 const PS = 74, TS = 26, L0 = 44, T0 = 40, B0 = 30;
 function geo() {
-  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 252 : 0, PX0 = L0, PX1 = W - PS - RP, PY0 = T0, PY1 = H - B0 - TS, PW = PX1 - PX0;
+  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP, PY0 = T0, PY1 = H - B0 - TS, PW = PX1 - PX0;
   const A = bars(), N = A.length, tfms = S.tf * 60000, right = N - 1 + S.mRight - V.off;
   const x = (i) => PX1 - (right - i) * V.barW - V.barW / 2, ix = (px) => right - (PX1 - px - V.barW / 2) / V.barW;
   const i0 = Math.max(0, Math.floor(ix(PX0))), i1 = Math.min(N - 1, Math.ceil(ix(PX1)));
@@ -668,6 +692,7 @@ const swatch = (k, v) => `<span class="swc" data-col="${k}"><i style="background
 function field(obj, [lab, type, a, b, c]) {
   const ck = (k) => `<input class="cb" type="checkbox" data-k="${k}" ${obj[k] ? "checked" : ""}>`;
   if (type === "pair") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}${swatch(c, obj[c])}</div></div>`;
+  if (type === "presets") return `<div class="presets">${Object.entries(PRESETS).map(([id, P]) => `<button class="pset ${obj.theme === id ? "on" : ""}" data-preset="${id}"><span class="strip"><i style="background:${rgba(withA(P.bg, 1))}"></i><i style="background:${rgba(P.accent)}"></i><i style="background:${rgba(P.longBtn)}"></i><i style="background:${rgba(P.shortBtn)}"></i></span><b>${P.name}</b><small>${P.sub}</small></button>`).join("")}</div>`;
   if (type === "note") return `<div class="row note-row"><span>${lab}</span><span></span></div>`;
   if (type === "check") return `<div class="row"><label>${ck(a)}${lab}</label><span></span></div>`;
   if (type === "checkcolor") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}</div></div>`;
@@ -682,14 +707,14 @@ function field(obj, [lab, type, a, b, c]) {
 }
 const DASHES = [["solid", "Solid"], ["dash", "Dashed"], ["dot", "Dotted"]];
 const TABS = [
+  ["ui", "Theme", "palette", [["PRESETS (interface + chart surface; candles stay in Symbol)", [["", "presets"]]], ["GLOWING ORBS (behind the chart and the glass)", [["Show orbs", "check", "orbs"], ["Strength", "range", "orbPower", 0, 100], ["Slow motion", "check", "orbMove"], ["Orb 1 / orb 2", "colors", "orbA", "orbB"], ["Orb 3", "color", "orbC"]]],
+    ["GLASS PANELS", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Borders", "color", "uiEdge"]]],
+    ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
+    ["TIP", [["Orbs only show through a chart background with some transparency (Canvas tab) - the Aurora preset sets both.", "note"]]]]],
   ["symbol", "Symbol", "candles", [["CANDLES (colour + transparency each)", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]]]],
   ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]], ["TEXT", [["Text colour", "color", "legendText"], ["Values up / down", "colors", "legendUp", "legendDn"]]]]],
   ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
-  ["ui", "Interface", "full", [["GLOWING ORBS (behind the chart and the glass)", [["Show orbs", "check", "orbs"], ["Strength", "range", "orbPower", 0, 100], ["Slow motion", "check", "orbMove"], ["Orb 1 / orb 2", "colors", "orbA", "orbB"], ["Orb 3", "color", "orbC"]]],
-    ["GLASS PANELS", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Borders", "color", "uiEdge"]]],
-    ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
-    ["TIP", [["The chart background (Canvas tab) needs some transparency for the orbs to glow through it.", "note"]]]]],
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
@@ -709,14 +734,17 @@ function dialog({ title, tabs, obj, small, onOk, onCancel, onLive, foot = "" }) 
   });
   return api;
 }
-function openSettings(tab = "symbol") {
+function openSettings(tab = "ui") {
   const backup = structuredClone(S);
   const dl = dialog({ title: "Settings", tabs: TABS, obj: S, onLive: () => { applyUi(); syncTogs(); panelKey = ""; },
     onOk: () => { sv(SKEY, S); if (S.url !== backup.url || S.demo !== backup.demo) location.reload(); },
     onCancel: () => { Object.assign(S, backup); applyUi(); syncTogs(); panelKey = ""; },
     foot: `<button class="fakebtn" data-fake title="Fill the chart with fake candles, just to look (click again = back to live)">${faking ? "live" : "fake"}</button><select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select>` });
   dl.tab = tab;
-  dl.el.addEventListener("click", (e) => { if (e.target.closest("[data-fake]")) { dl.el.remove(); fake(); } });
+  dl.el.addEventListener("click", (e) => {
+    if (e.target.closest("[data-fake]")) { dl.el.remove(); fake(); return; }
+    const pr = e.target.closest("[data-preset]"); if (pr) { applyPreset(S, pr.dataset.preset); applyUi(); syncTogs(); panelKey = ""; dl.render(); dirty = true; }
+  });
   dl.el.addEventListener("change", (e) => {
     if (e.target.dataset.tpl === undefined || !e.target.value) return; const tpl = e.target.value, keep = { url: S.url, demo: S.demo, tf: S.tf, risk: S.risk, exec: S.exec, tools: S.tools };
     const tv = ["showBody", "bodyUp", "bodyDn", "showBorder", "borderUp", "borderDn", "showWick", "wickUp", "wickDn", "bg", "vgrid", "hgrid", "cross", "scaleText", "scaleSize", "mTop", "mBot", "mRight"];
@@ -775,7 +803,7 @@ $("#dtb").addEventListener("click", (e) => {
 });
 $("#indbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Big Trades (aggregated)", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-", { t: "Fixed-range volume profile - draw it", ic: "vp", f: () => setTool("vp") }, { t: "Indicator settings…", ic: "gear", f: () => openSettings("vp") }]); };
 $("#sym").onclick = () => openSettings("conn");
-$("#setbtn").onclick = () => openSettings("symbol");
+$("#setbtn").onclick = () => openSettings("ui");
 
 // ------------------------------------------------------------------ start
 applyUi(); setTf(S.tf); setTool("cross"); syncTogs();
