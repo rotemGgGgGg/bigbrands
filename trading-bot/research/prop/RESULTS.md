@@ -504,3 +504,13 @@ BOOK: ASIA corr ~0 with RDM / Gotobi / NB. CORE + ASIA Sharpe 1.94 | 2.13 | 2.23
 +24.1 %/yr, DD -9.1 % vs CORE 1.80 overall, DD -10.6 % -> ASIA beats in all three periods -> JOINS the book (pre-registered gate).
 Lucid Pro (net/account 2020-22 | 23-24 | 25): stop 1.5x 1 MNQ +69 | +961 | +323 (coin -81 | -81 | -21), payouts 10-44 %.
 Coin cells swing up to +626 on single seeds -> next round uses 20 coin twins (95th pct) before calling the prop version real.
+
+## Round 60 - asia2.py: robustness of the Asia hold (18:00 -> 03:00, stop 1.5x)
+Placebo windows (9 h long, t by start hour): 19:00 3.79, 18:00 3.76, 23:00 2.98 ... 01:00 2.37; every start 02:00-07:00
+t 0.76-1.11 -> the drift is an EVENING/Asia effect (18:00-01:00 starts), not 'any 9 hours of long NQ'. 18:00 ranks 2/14.
+Stop plateau: 1.0 / 1.25 / 1.5 / 2.0 / 2.5 / 3.0 x all KEEP (t 3.44-3.80) -> no lucky point. Worst night -432 at 1.0x.
+ES (second market): t +0.80 plain, +0.56 stopped -> FAILS. The effect is NQ-specific (tech), not 'the market rises in Asia'.
+Weekday: no day carries it alone; Wed best (t 2.52), Tue 2025-26 -31.7 pts (32 % wins), Fri weakest (t 0.49).
+Lucid vs 20 coin twins (95th): Pro 1 MNQ +69 | +961 | +323 vs 95th +163 | +111 | -22 -> PASS 2/3; Pro 2 MNQ PASS 2/3;
+Flex 1 MNQ +79 | +810 | +317 PASS 2/3; Flex 2 MNQ 0/3. -> 1 MNQ is the size.
+Verdict: survives 3 of 4 checks; ES failure means treat it as an NQ-tech premium, small size. Next: execution costs (asia3).
