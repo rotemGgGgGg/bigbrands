@@ -460,3 +460,13 @@ Reading: his ENTRY carries no edge in any context we can measure. Whatever makes
   Chosen near edge, stop zone + 5 (median 40 pts), target 40: +2.95 (54 %) | 2025-26 **+3.47 (65 %, t 0.62)** |
   2020-22 **-3.55**. Moved zones: real beats 97 % of 30 placebo runs (2023-26) -> the zones matter since 2023, like
   AVP Pierce, and again not before. ~53 trades a year. Gate FAIL (t, twins). Weak lead, same shape as the other AVP finds.
+
+## Round 54 - megabook.py: every live leg in one risk-parity book (10 % vol) - no book replaces The Algo by the gate
+Legs alone (Sharpe 2012-22 | 23-24 | 25-26): RDM +0.63 | +0.94 | +1.34 · Gotobi +1.82 | +0.83 | +1.70 · NB +1.08 | +1.81 |
++1.04 · KZ +0.08 | +0.67 | +1.43 · AF -0.29 | +0.69 | +1.40 · AV11 -0.66 | +0.26 | +0.31 · Pierce -1.01 | +2.45 | +1.59.
+Satellites: all four positive in BOTH 2023-24 and 2025-26, all flat-to-negative 2012-22 (correlations to the core ~0).
+Books: OLD (RDM+Gotobi) +1.61 | +0.83 | +2.09, 18.7 %/yr, DD -16.6 % · CORE (+NB) +1.80 | +1.67 | +1.90, 21.6 %/yr,
+DD -10.6 % · SAT +0.22 | +2.22 | +3.21 · MEGA +0.56 | +2.59 | +3.02, 13 %/yr, DD -20.3 %.
+Gate: CORE misses only 2025-26 (-0.20, as in round 44); SAT / MEGA lose 2012-22 by >1 Sharpe.
+Reading: since 2023 the AVP-type legs add a lot (MEGA 2023-26 Sharpe ~2.8) - but nothing before 2023 says it lasts.
+Choosing MEGA now would be a bet on the post-2023 regime, not a passed test.
