@@ -32,6 +32,9 @@ A new idea is allowed only if ALL four are true - write the four answers into it
 - **An edge in information.** It uses something most traders do not combine: our AVP ladder, cross-market data (ES vs
   NQ, FX vs index), volume at a specific minute-of-day, our own failure database, calendar mechanics.
 - **Falsifiable control.** A control (T4) that should be ~0 if the mechanism is real.
+EXCEPTION - SETUP LAB: the user's multi-step setups (level -> time -> trigger, e.g. POC touch -> IFVG) are allowed even
+when they use textbook pieces, IF every step is defined mechanically before the run and the control is the same setup
+on a moved (placebo) level. A setup that works as well on the fake level is DEAD, whatever its t.
 Prefer ideas that would still make sense if explained to a market maker. Fewer, better ideas beat many quick ones.
 
 ## Gates = THE RDM STANDARD (`loop/battery.py`, never loosened, never re-chosen after a run)

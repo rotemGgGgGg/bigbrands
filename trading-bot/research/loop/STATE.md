@@ -29,6 +29,35 @@ Best so far: -
 ## The loop never stops for missing data or a dry spell - it parks the idea and goes on. It writes new NQ ideas itself.
 
 ## QUEUE (top = next)
+## SETUP LAB (user, 08.12.2026: "a real strategy with logic - e.g. touch the POC, then an IFVG") - FIRST, in this order
+## Shared definitions (fixed for every S-idea; write them into each pre-registration):
+##   bars: 5-min RTH bars built from 1-min data (a 1-min variant only if its stop is >= 0.1 % of price - round 49).
+##   FVG: 3 bars a,b,c; bullish if c.low > a.high (gap = a.high..c.low), bearish if c.high < a.low.
+##   IFVG: an FVG that a later bar CLOSES through the far side of (a bullish FVG closed below its low = bearish IFVG, and
+##     the reverse). Entry = that close (market, next 1-min open). One trade per setup per day.
+##   stop: 1 tick beyond the extreme made between the level touch and the entry. Target variants: 2R / the named
+##     opposite level / 15:55 close (3 variants), chosen on 2012-19 like every round.
+##   CONTROL (T4) for every S-idea: the same setup with the LEVEL moved by +-0.5 x the 20-day RTH ATR (placebo level).
+##     If the moved level works as well, the level is not what made money.
+S1. POC touch -> IFVG (the user's example): price touches yesterday's RTH POC (from 10:00 to 15:00); within the next 6
+    bars an FVG formed on the approach (pointing INTO the POC) is inverted -> trade AWAY from the POC.
+    Targets: 2R / yesterday's VAH or VAL on that side / 15:55.
+S2. Liquidity sweep -> IFVG: price trades beyond yesterday's RTH high (or low) by >= 1 tick, then within 6 bars an IFVG
+    forms back inside -> reverse. Targets: 2R / yesterday's POC / 15:55.
+S3. Value-area rejection: price trades outside yesterday's value area, then an IFVG pushes it back inside -> trade toward
+    the POC. Targets: 2R / POC / the far VA edge.
+S4. AVP zone pierce -> IFVG: our AVP ladder (avp_engine2) zone is pierced 09:45-12:00, then an IFVG back out of the zone ->
+    fade. Control = the AVP moved-zone placebo already in the engine. (Round 33 pierce + a confirmation step.)
+S5. Overnight extreme sweep -> IFVG: 09:30-10:30, the overnight (18:00-09:30) high or low is swept, then an IFVG back
+    inside -> reverse. Targets: 2R / overnight midpoint / 12:00.
+S6. VWAP pullback in a trend: the first 60 min move > 1 x the 20-day first-hour range; the first pullback that touches RTH
+    VWAP, then a NEW FVG in the trend direction (continuation, not inversion) -> join the trend. Targets: 2R / the day's
+    extreme so far / 15:55. Control: the same on days with a small first hour.
+S7. Time x level x trigger: S1-S5 levels, but only touches in 09:50-10:10 and 13:50-14:10 (the half-hour turns) -> IFVG.
+    Control: the same levels and trigger at other times of day.
+S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia (18:00-03:00) high or low; in 09:30-10:30
+    an IFVG back toward the Asia range -> trade to the Asia midpoint. Targets: 2R / Asia mid / 12:00.
+
 20. NQ - VIX settlement: on VIX expiry Wednesdays the SPX opening print settles VIX options; hedges unwind at the open.
    Trade 09:30 -> 10:30 against the overnight (18:00 -> 09:30) move. Control: the other Wednesdays.
 21. NQ - Monday after monthly opex: dealer gamma that pinned price until Friday is gone. Go with the 09:30-10:00 direction
