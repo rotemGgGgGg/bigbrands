@@ -533,3 +533,11 @@ Adverse selection: the nights the limit misses average +6 to +18 pts (they are t
 Lucid 1 MNQ MAIN vs 20 coin twins: Pro -45 | -72 | +71, Flex +11 | -5 | -16 -> 0/3 beat the coin's 95th -> FAIL for prop.
 Verdict: the Asia hold stays a BOOK leg (CORE + ASIA, round 59); for a single prop account it does not beat chance
 once the cost is real. Asia line closed for prop. Next: hour_lab (10:00 short / 11:00 long, ES as judge).
+
+## Round 63 - hour_lab.py: the hour-map hours (data-mined) judged on ES -> DEAD
+NQ (cost 1.0): H10 short t -1.20 | H11 long t -0.59 | H16 long t -1.98 | REV (both, 2 a day) t -1.31.
+ES (cost 0.25): H10 -1.14 | H11 +0.01 | H16 -1.67 | REV -0.87 -> 0 of 4 pass. The 1-2 bp hourly drifts die at 1 pt cost.
+Year by year: H10 short lost every year 2011-19 and won every year 2020-26 (+0.8..+4.6) -> a regime, not a rule; watch only.
+Lucid REV vs 20 coins: 1/3 at every size (all of it 2023-24) -> no.
+Lesson: seasonality edges of < ~2 pts per NQ trade are not prop-tradeable; we need bigger per-trade expectancy.
+Next: nb_prop.py - the noise band (proven CORE leg) through the Lucid sim for the first time (engine checked = nb_day).
