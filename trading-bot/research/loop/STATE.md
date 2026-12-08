@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 0 | variants tested: 0 | DEAD 0 | LEAD 0 | CANDIDATE 0
+Rounds done: 1 (focus rounds 1 of 12) | variants tested: 8 | DEAD 1 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after 12 focus rounds with no LEAD or CANDIDATE,
@@ -9,9 +9,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-1. TIME-PRICE - Market Profile 80 % rule: RTH opens OUTSIDE yesterday's value area (70 % volume) and two 30-min closes
-   come back INSIDE -> trade to the other side of the value area, stop beyond the open, out 15:55. Control: opens outside
-   with no return. Variants: VA 68 / 70 %, 1 or 2 periods inside, exit at the far edge or 15:55.
 2. TIME-PRICE - Initial Balance (09:30-10:30): first break of the IB after 10:30 -> go with it to 1.5 x / 2 x IB or 15:55;
    stop = IB midpoint. Control: breaks before 10:30 excluded / opposite side. Variants: break time windows 10:30-12 / 12-14.
 3. TIME-PRICE - naked POC magnet: yesterday's RTH POC not touched by 10:00 -> trade toward it 10:00, target the POC,
@@ -42,6 +39,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 1 Market Profile 80 % rule (NQ / ES): DEAD. Best of 8 on 2012-19 = VA 70 %, 2 closes inside, hold to 15:55;
+  2012-26 +3.4 bp, t 1.03, 2020-26 t 0.38, ES t 0.34. Far-edge target versions negative.
 - Round 0 CALIBRATION: battery read RDM as DEAD (T3 wanted 2020-26 t >= 2, RDM has 1.80) -> T3 set to t >= 1.75;
   now RDM = CANDIDATE, candle30 = DEAD. Not counted as a round.
 
