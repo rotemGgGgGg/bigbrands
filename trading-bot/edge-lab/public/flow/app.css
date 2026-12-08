@@ -222,3 +222,5 @@ html, body { font-size: 13px; }
 .golive { position: fixed; bottom: 62px; z-index: 4; width: 26px; height: 22px; border: 0; background: none; color: var(--text); font-size: 15px; cursor: pointer; }
 .golive[hidden] { display: none; } .golive:hover { color: var(--acc); }
 .tp { top: 40px; bottom: 34px; }
+.top .brand img.wm { width: auto; height: 15px; border-radius: 0; }
+.top .brand { padding: 0 10px 0 6px; margin-right: 4px; }

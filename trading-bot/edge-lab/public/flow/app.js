@@ -15,7 +15,7 @@ const THEME_KEYS = ["bg", "uiGlass", "uiBlur", "uiText", "uiText2", "uiEdge", "a
 const PRESETS = {
   deep: { name: "Deep", sub: "lime / purple on charcoal", bg: "#1b1b1bff", uiGlass: "#1b1b1bff", uiBlur: 0, uiText: "#e2e2e2ff", uiText2: "#9a9a9aff", uiEdge: "#ffffff17", accent: "#2ee82eff", longBtn: "#1f9d3aff", shortBtn: "#6a2fc0ff", orbs: false,
     cross: "#ffffff66", crossLabel: "#3a3a3aff", crossLabelText: "#ffffffff", scaleText: "#e2e2e2ff", scaleLine: "#ffffff1f", gridColor: "#ffffff08", legendText: "#e2e2e2ff", legendUp: "#2ee82eff", legendDn: "#9b5de5ff", upLabel: "#22c022ff", dnLabel: "#7d3fc8ff",
-    bodyUp: "#22dd22ff", bodyDn: "#7d3fc8ff", showBorder: false, wickUp: "#22dd22ff", wickDn: "#7d3fc8ff", askColor: "#22dd22ff", bidColor: "#7d3fc8ff", btStyle: "ring", showText: false },
+    bodyUp: "#22dd22ff", bodyDn: "#7d3fc8ff", showBorder: false, wickUp: "#22dd22ff", wickDn: "#7d3fc8ff", askColor: "#22dd22ff", bidColor: "#8a4fe0ff", btStyle: "ring", showText: true },
   graphite: { name: "Graphite", sub: "neutral, no colour", bg: "#0c0d0fff", uiGlass: "#121316ff", uiBlur: 0, uiText: "#e6e7eaff", uiText2: "#8b8f98ff", uiEdge: "#ffffff12", accent: "#e6e7eaff", longBtn: "#22a06bff", shortBtn: "#e5484dff", orbs: false,
     cross: "#ffffff52", crossLabel: "#2a2c31ff", crossLabelText: "#ffffffff", scaleText: "#8b8f98ff", scaleLine: "#ffffff14", gridColor: "#ffffff0a", legendText: "#c9ccd2ff", upLabel: "#22a06bff", dnLabel: "#e5484dff" },
   midnight: { name: "Midnight", sub: "deep navy, blue", bg: "#0a0e17ff", uiGlass: "#0f1522ff", uiBlur: 0, uiText: "#e3e8f2ff", uiText2: "#7f8aa3ff", uiEdge: "#9fb4ff17", accent: "#6e9bffff", longBtn: "#2bb673ff", shortBtn: "#f0565bff", orbs: false,
@@ -37,7 +37,7 @@ const DEF = {
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
   bg: "#000000a8", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
   uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff",
-  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 3, theme: "deep", btStyle: "fill",
+  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 4, theme: "deep", btStyle: "fill",
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
@@ -53,7 +53,8 @@ if ((S.vpv || 0) < 2) for (const k of ["inColor", "outColor", "deltaPos", "delta
 for (const d of DR) if (d.type === "vp" && !d.c) { d.t2 -= 60000; d.c = 1; }
 if ((S.vpv || 0) < 3) { S.vpLabelMode = DEF.vpLabelMode; S.vpv = 3; }
 if ((S.uiv || 0) < 1) { for (const k of ["uiGlass", "uiBlur", "uiText", "accent"]) S[k] = DEF[k]; if (S.bg === "#000000ff") S.bg = "#000000a8"; S.uiv = 1; }   // the glow redesign: orbs show through
-if ((S.uiv || 0) < 3) { applyPreset(S, "deep"); Object.assign(S, { stTitle: false, volBars: false, sessLines: false, liveDot: false, watermark: false, uiv: 3 }); sv(SKEY, S); }   // the Deepcharts look, once
+if ((S.uiv || 0) < 3) { applyPreset(S, "deep"); Object.assign(S, { stTitle: false, volBars: false, sessLines: false, liveDot: false, watermark: false, uiv: 3 }); sv(SKEY, S); }
+if ((S.uiv || 0) < 4) { if (S.theme === "deep") { S.showText = true; S.bidColor = "#8a4fe0ff"; } S.uiv = 4; sv(SKEY, S); }   // the Deepcharts look, once
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -164,7 +165,7 @@ function profileOf(a, b, rth, grp) {
 document.getElementById("app").innerHTML = `
 <canvas id="cv"></canvas>
 <div class="top glass">
-  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img src="/img/edge-lab-logo.png" alt=""></a>
+  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img class="wm" src="/img/edge-lab-wordmark.png" alt="Edge Lab"></a>
   <button class="tb ic" id="indbtn" title="Indicators">${ico("candles")}</button>
   <button class="tb ic" id="volbtn" title="Volume bars"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4"/></svg></button>
   <button class="tb ic" id="setbtn" title="Settings">${ico("gear")}</button>
@@ -350,14 +351,27 @@ function drawBigs(G) {
   const vis = D.bigs.filter((g) => g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax) && g.ts >= t0 && g.ts < t1);
   const mean = vis.reduce((a, g) => a + g.s, 0) / (vis.length || 1), sd = Math.sqrt(vis.reduce((a, g) => a + (g.s - mean) ** 2, 0) / (vis.length || 1)) || 1, scale = Math.max(1, Math.min(3, V.barW / 5));
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 10px ${FONTF}`;
+  const labels = []; if (S.btStyle === "ring") vis.sort((a, b) => a.s - b.s);          // big ones on top
   for (const g of vis) {
     const f = Math.max(0, Math.min(1, (g.s - S.filterMin) / (S.stdDev * sd))), r = (S.minSize + (S.maxSize - S.minSize) * f) * scale, xx = G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
-    if (S.btStyle === "ring") { ctx.strokeStyle = rgba(col); ctx.lineWidth = Math.max(1.5, Math.min(3, r / 4)); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.stroke(); ctx.lineWidth = 1; if (S.showText && r >= 9) { ctx.fillStyle = rgba(S.btText); ctx.fillText(String(Math.round(g.s)), xx, yy); } BIGS.push([xx, yy, r, g]); continue; }
+    if (S.btStyle === "ring") {                                   // ring + a faint fill, the contract count inside
+      ctx.fillStyle = rgba(withA(col, 0.16 + 0.14 * f)); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = rgba(col); ctx.lineWidth = Math.max(1.4, Math.min(2.6, r / 6)); ctx.stroke(); ctx.lineWidth = 1;
+      if (S.showText && r >= 7) labels.push([r, xx, yy, Math.round(g.s)]);
+      BIGS.push([xx, yy, r, g]); continue; }
     const op = (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col), gr = ctx.createRadialGradient(xx - r * 0.3, yy - r * 0.3, r * 0.1, xx, yy, r);
     gr.addColorStop(0, rgba(withA(col, Math.min(1, op * 1.9)))); gr.addColorStop(1, rgba(withA(col, op * 0.55))); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
     ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.3 + 0.5 * f) * alphaOf(col))); ctx.lineWidth = 0.75; ctx.stroke(); ctx.lineWidth = 1;
     if (S.showText && r >= 9) { ctx.fillStyle = rgba(S.btText); ctx.fillText(String(Math.round(g.s)), xx, yy); }
     BIGS.push([xx, yy, r, g]);
+  }
+  if (labels.length) {
+    labels.sort((a, b) => b[0] - a[0]); const placed = [];
+    for (const [r, xx, yy, n] of labels) {
+      const fs = Math.max(8, Math.min(14, r * (n >= 100 ? 0.62 : 0.8))); ctx.font = `700 ${fs}px ${FONTF}`; const w = ctx.measureText(String(n)).width / 2 + 2, h = fs / 2 + 1;
+      if (placed.some(([x, y, pw, ph]) => Math.abs(x - xx) < w + pw && Math.abs(y - yy) < h + ph)) continue;
+      placed.push([xx, yy, w, h]); ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillText(String(n), xx + 0.6, yy + 1.2); ctx.fillStyle = rgba(S.btText); ctx.fillText(String(n), xx, yy + 0.5);
+    }
   }
   ctx.textAlign = "left";
 }
