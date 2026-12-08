@@ -325,3 +325,29 @@ bootstrap 5th -1.7 bp (T7 fail).
 Reading: "held for 90 minutes" is not rare (a trade on almost every day) and carries no information - held and broken
 extremes earn the same. The 2020-26 positive half follows a 2012-19 negative one: a regime swing, not an edge.
 Output: loop/r12_highin_results.txt.
+
+## Round 13 - CREATIVE: volume footprint at an odd minute (NQ, sister ES) - written before the run, 2026-12-08
+- Not textbook: not a volume indicator; volume compared with ITS OWN minute of the day (20-day profile).
+- Mechanism (stated honestly, moderate): a block that size at a minute with no scheduled news is a large participant
+  who chose to pay for immediacy - usually because they know or must do something now (a hedge, a rebalance, informed
+  flow); the rest of that order is still to come.
+- Information: minute-of-day volume profile (checked first: Databento volume present in every year for NQ and ES).
+- Falsifiable control: the same 5 x spikes at scheduled news minutes (10:00, 10:30, 14:00 bars) - public information,
+  should carry ~no continuation.
+**Rule**: for every RTH minute, its average volume over the previous 20 sessions. Signal: the FIRST minute from the
+10:01 bar to the 15:30 bar (excluding the news bars 10:00-10:01, 10:30, 14:00-14:02) whose volume > 5 x that average.
+Direction = its close vs its open (equal -> no trade). Enter at its close, exit at the close H minutes later. No stop.
+One trade a day.
+**Variants (2)**: H = 30 / 60. Chosen on 2012-19 by the highest t (n >= 100); only that one goes to the battery.
+**Control (T4)**: the first 5 x spike among the news bars, same direction rule and holding time.
+**late (T6)**: entry at the close one minute later, same exit. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 13 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): hold 30 -1.3 bp (t -2.01, n 1,141) | hold 60 -0.3 bp (t -0.31, n 1,104). Chosen hold 60.
+Battery, 2012-26: 1,596 trades (106 / yr), +0.7 bp, win 46 %, **t +0.70**, shuffle p 0.008 (T1 fail on t); 9/15 years
+(T2 fail); 2012-19 -0.3 bp, 2020-26 +3.1 bp t +1.13 (T3 fail); news-minute spikes -0.7 bp vs +0.7 bp (T4 pass);
+ES -0.5 bp t -0.59 (T5 fail); costs x2 -1.1 bp, 1 min late +0.5 bp (T6 fail); bootstrap 5th -0.9 bp (T7 fail).
+Reading: the spike's direction does carry a little (random sides on the same trades do worse, p 0.008), but the
+continuation is about the size of the cost; 2012-19 is flat and ES shows nothing. Only 2020-26 is positive.
+Output: loop/r13_volspike_results.txt.
