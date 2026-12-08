@@ -862,3 +862,24 @@ Battery, 2012-26: 270 trades (18 / yr), -10.6 bp, win 46 %, **t -1.50**, shuffle
 (T5 fail); costs x2 -12.2 bp, 1 min late -8.5 bp (T6 fail); bootstrap 5th -19.8 bp (T7 fail).
 Reading: the day after a big VXN move does NOT mean-revert in price the way a lagged vol-target flow would predict - it
 leans the other way (fear continues a day), not significantly. Output: loop/r34_voltarget_results.txt.
+
+## Round 35 - NQ opex Friday pin to round strikes (sister ES) - written before the run, 2026-12-08
+(Idea written by the loop after round 33 - IDEA RULES answers in STATE.md item 35.)
+- Mechanism: on monthly option expiry, dealers long gamma at heavy strikes hedge AGAINST moves, which pulls price toward
+  those strikes into the close ("pinning"); open interest clusters on round numbers.
+- Information: options calendar x the round-strike grid. Control: the same rule on the other (non-opex) Fridays.
+**Rule**: 3rd Friday of each month. At 14:00 (13:59 bar close) find the nearest grid level G (NQ grid 100 / 250 points;
+ES grid 25 / 50 points - the same index fraction). If 2 ticks < |price - G| <= 0.25 % of price -> trade toward G; exit
+at G (limit) or at the 15:55 close. No stop. One trade.
+**Variants (2)**: grid small / large (NQ 100 / 250). Chosen on 2012-19 by the highest t, n >= 30 (monthly idea).
+**Control (T4)**: all other Fridays, same rule. **late (T6)**: entry at the 14:01 price. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES (25 / 50 grid). **Gates**: loop/battery.py. Years 2012-26.
+Stated before the run: at 2025-26 prices a 100-point grid is always within 0.25 %, so the filter mostly binds early.
+
+### Round 35 result (2026-12-08) -> **DEAD** (too few trades - a design flaw, owned)
+2012-19 choice (NQ): grid 100 -2.5 bp (t -0.75, n 22) | grid 250 +5.8 bp (n 2). Neither reaches n 30, so the fallback
+picked among all -> grid 250 -> 29 trades in 2012-26 -> the battery calls it DEAD (under 30).
+FLAW (owned, not fixed after the run): the grid is in fixed points but the 0.25 % filter scales with price. At 2012-19
+prices (2,500-8,000) 0.25 % is 6-20 points, so a 100- or 250-point strike was almost never that close; the note in the
+pre-registration had it backwards. The idea was not really tested before 2020; a price-scaled strike grid would be a
+NEW pre-registration, not a re-run of this one. Output: loop/r35_opexpin_results.txt.

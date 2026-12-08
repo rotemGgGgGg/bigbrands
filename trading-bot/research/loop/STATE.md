@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 34 (NQ-only scope) | variants tested: 99 | DEAD 34 | LEAD 0 | CANDIDATE 0
+Rounds done: 35 (NQ-only scope) | variants tested: 101 | DEAD 35 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -76,9 +76,6 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 
 (Queue empty after round 33 -> 5 new NQ ideas written by the loop under the IDEA RULES, 08.12.2026.
  Considered and dropped: pre-FOMC drift - already faded in macro/RESULTS.md, and the FOMC date pages are not on disk.)
-35. NQ - opex Friday pin: on monthly opex Fridays dealers long gamma hedge against moves and pull price toward big round
-   strikes. At 14:00, if price is within 0.25 % of a 100-point NQ round number, trade toward it to 15:55 (variants:
-   100 / 250-point grid). Information = options calendar x strike grid; control = the same on non-opex Fridays.
 36. NQ - opening-auction imbalance: the 09:30-09:34 volume vs its 20-day average for those minutes; when > k x (k 1.5 /
    2), market-on-open orders were filled by dealers who lay them off over the next half hour -> fade the 09:30-09:35 move
    09:35 -> 10:05. Control: the same fade on opens with normal volume (should be ~0).
@@ -90,6 +87,8 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
    > k sigma (k 1.5 / 2). Control: overnight after days with |VXN z| < 0.5.
 
 ## DONE (newest first)
+- Round 35 opex Friday pin to round strikes (NQ / ES): DEAD - 29 trades. Fixed-point grid vs a %-filter almost never fired
+  before 2020 (design flaw owned in RESULTS); grid 100 on 2012-19 -2.5 bp on 22 trades.
 - Round 34 vol-target flow: next RTH against a big VXN move (NQ / ES): DEAD. Both k negative; -10.6 bp, t -1.50;
   the price leans WITH the VXN move the next day (not significant).
 - Round 33 after the cash close, fade 15:30-16:00 from 16:00 to 16:15 (NQ / ES): DEAD. gross +0.5 bp vs 1.5 bp cost; -1.0 bp,

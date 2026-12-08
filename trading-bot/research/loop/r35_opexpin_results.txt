@@ -1,0 +1,10 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 30)
+  grid small (100): n   22 | avg   -2.5 bp | t -0.75 | win 59%
+  grid large (250): n    2 | avg   +5.8 bp | t +0.00 | win 100%
+CHOSEN: grid large (2012-19 t +0.00, n 2)
+
+opex Friday pin NQ (grid large; sister ES): only 29 trades -> DEAD
+
+VERDICT round 35: DEAD
