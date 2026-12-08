@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 24 (NQ-only scope) | variants tested: 77 | DEAD 24 | LEAD 0 | CANDIDATE 0
+Rounds done: 25 (NQ-only scope) | variants tested: 80 | DEAD 25 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - סיבובים 11-20 (08.12.2026)
@@ -56,8 +56,6 @@ Best so far: -
 ##     opposite level / 15:55 close (3 variants), chosen on 2012-19 like every round.
 ##   CONTROL (T4) for every S-idea: the same setup with the LEVEL moved by +-0.5 x the 20-day RTH ATR (placebo level).
 ##     If the moved level works as well, the level is not what made money.
-S5. Overnight extreme sweep -> IFVG: 09:30-10:30, the overnight (18:00-09:30) high or low is swept, then an IFVG back
-    inside -> reverse. Targets: 2R / overnight midpoint / 12:00.
 S6. VWAP pullback in a trend: the first 60 min move > 1 x the 20-day first-hour range; the first pullback that touches RTH
     VWAP, then a NEW FVG in the trend direction (continuation, not inversion) -> join the trend. Targets: 2R / the day's
     extreme so far / 15:55. Control: the same on days with a small first hour.
@@ -78,6 +76,8 @@ S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia 
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 25 SETUP S5 overnight-extreme sweep -> IFVG (NQ / ES): DEAD. All 3 targets negative on 2012-19; 2012-26 +1.0 bp,
+  t 0.25; moved levels +2.9 bp (placebo better). Third DEAD test of the overnight extreme (4, 11, 25).
 - Round 24 SETUP S4 AVP zone pierce -> IFVG back out (NQ / ES): DEAD. 2R chosen; 2012-26 -0.9 bp, t -0.30; moved zones
   +1.0 bp (placebo better); 2020-26 -4.5 bp.
 - Round 23 SETUP S3 value-area excursion -> IFVG back inside -> POC (NQ / ES): DEAD, too rare (3 / yr). 2012-26 +5.0 bp,

@@ -627,3 +627,25 @@ Battery, 2012-26: 422 trades (28 / yr), -0.9 bp, win 41 %, **t -0.30**, shuffle 
 better); ES +1.4 bp t +0.52 (T5 fail); costs x2 -2.5 bp, 1 min late -1.3 bp (T6 fail); bootstrap 5th -5.4 bp (T7 fail).
 Reading: adding an IFVG confirmation to the AVP pierce does not create an edge, and the moved zones do as well - by
 the SETUP LAB rule this is DEAD whatever its t. Output: loop/r24_s4_avp_ifvg_results.txt.
+
+## Round 25 - SETUP LAB S5: overnight extreme sweep -> IFVG back inside (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; shared definitions exactly as rounds 21-24. Related DEAD rounds stated: 4 = plain fade of the
+overnight extreme, 11 = plain follow; this adds the IFVG confirmation, as the SETUP LAB asks.)
+**Levels**: overnight (18:00-09:30) high ONH, low ONL, midpoint.
+**Rule**: the first 5-min bar starting 09:30 .. 10:25 that trades >= 1 tick beyond ONH (or ONL) = the sweep (both in one
+bar -> skip). Approach FVGs = FVGs in the sweep direction whose third bar is within the 6 bars up to and including the
+sweep bar; the most recent is the candidate. If one of the next 6 bars closes through its far side AND back inside the
+overnight range -> reverse (sweep of ONH -> short).
+**Variants (3)**: target 2R (flat 15:55) / the overnight midpoint (skipped if already past; flat 15:55) / time exit at
+the 12:00 close. Chosen on 2012-19, highest t, n >= 100.
+**Control (T4)**: ONH, ONL, midpoint moved together by +/- 0.5 x the 20-day average RTH range (fixed coin per day).
+**late (T6)**: entry one minute later. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py.
+
+### Round 25 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): all three negative - 2R -0.9 bp (t -0.20, n 106) | midpoint -2.4 bp (t -0.96, n 74) | 12:00 -4.0 bp
+(t -1.26, n 106). Chosen 2R (least bad).
+Battery, 2012-26: 194 trades (13 / yr), +1.0 bp, win 41 %, **t +0.25**, shuffle p 0.251 (T1 fail); 6/15 years (T2 fail);
+2012-19 -0.9 bp, 2020-26 +3.3 bp t +0.47 (T3 fail); moved levels +2.9 bp vs +1.0 bp (T4 fail - placebo better);
+ES +4.4 bp t +1.26 (T5 fail); costs x2 -0.6 bp, 1 min late +2.1 bp (T6 fail); bootstrap 5th -5.2 bp (T7 fail).
+Reading: with the IFVG step, the overnight-extreme sweep is still ~0 and does no better on fake levels - the third
+DEAD test of this level (rounds 4, 11, 25). Output: loop/r25_s5_on_ifvg_results.txt.
