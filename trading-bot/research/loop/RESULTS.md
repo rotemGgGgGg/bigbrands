@@ -485,3 +485,26 @@ the clearest control gap in the loop so far); ES +16.2 bp t +0.58 (T5 fail); cos
 Reading: the reversal in roll week is the same size in both halves (+35 / +33 bp) and absent in non-roll weeks, but at
 4 trades a year a weekly hold this noisy cannot reach t 3 in 15 years. It does not pass, and it is not re-run.
 Output: loop/r18_rollweek_results.txt.
+
+## Round 19 - NQ quarterly index close: 3rd Friday of Mar / Jun / Sep / Dec (sister ES) - written before the run, 2026-12-08
+- Not textbook: an index-event flow at a fixed minute, not a chart pattern.
+- Mechanism: on these Fridays the Nasdaq-100 / S&P quarterly rebalances take effect at the close and quarterly options
+  and stock futures expire (quad witching); index funds MUST trade the closing auction, and dealers unwind expiring
+  hedges into it - a large forced flow with a known time.
+- Information: the index / expiry calendar x the day's direction.
+- Falsifiable control: the same trade on the other 8 third Fridays (monthly opex only, no index rebalance) - if the
+  quarterly flow is the cause, the control should be ~0.
+Related dead result, stated: round 10 (the same 15:30 -> 15:59 continuation on big-move days of any date) was DEAD.
+**Rule**: on the 3rd Friday of Mar / Jun / Sep / Dec (skipped if there is no session), side = sign of (15:30 price /
+09:30 open - 1); enter at the 15:30 price (the 15:29 bar close), exit at the 15:59 close. No stop. One trade.
+**Variants (1)**: none. 2012-19 has 32 trades (minimum 30 met).
+**Control (T4)**: the other 3rd Fridays. **late (T6)**: entry at the 15:30 bar close, same exit.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 19 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 31 trades (one quarterly Friday without a session), -3.1 bp, t -1.29, win 39 %.
+Battery, 2012-26: 58 trades (4 / yr), +2.0 bp, win 47 %, **t +0.42**, shuffle p 0.280 (T1 fail); 7/15 years (T2 fail);
+2012-19 -3.1 bp, 2020-26 +7.8 bp t +0.82 (T3 fail); other 3rd Fridays +0.2 bp vs +2.0 bp (T4 pass); ES +1.8 bp t +0.42
+(T5 fail); costs x2 +0.4 bp, 1 min late +4.1 bp (T6 pass); bootstrap 5th -2.8 bp, without 2020 -1.3 bp (T7 fail).
+Reading: the quarterly index close does not push NQ's last half hour in the day's direction - about zero, and negative
+before 2020. Output: loop/r19_qclose_results.txt.
