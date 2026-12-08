@@ -1,0 +1,13 @@
+## 2012-19 (one variant): n 585 | avg +2.9 bp | t +0.62 | win 55%
+
+RTH long on high-VXN days, NQ (sister ES): 1255 trades (90/yr) | avg +3.3 bp | win 55% | t +0.85
+  T1 significant   t +0.85, shuffle p 0.134                         fail
+  T2 every year    9/14 years up                              fail
+  T3 out of sample 2012-19 +2.9 bp | 2020-26 +3.6 bp (t +0.60)    fail
+  T4 control       signal-NO days +2.6 bp vs real +3.3 bp                fail
+  T5 sister        +2.4 bp (t +0.77)                          fail
+  T6 execution     costs x2 +2.0 bp | 1 min late +2.8 bp            PASS
+  T7 luck          bootstrap 5th -1.8 bp | without 2019 +1.8 bp      fail
+  -> DEAD
+
+VERDICT round 51: DEAD

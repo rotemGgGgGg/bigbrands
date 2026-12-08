@@ -1164,3 +1164,39 @@ Battery, 2012-26: 194 trades (13 / yr), -3.8 bp, win 39 %, **t -0.89**, shuffle 
 costs x2 -5.4 bp, 1 min late -4.6 bp (T6 fail); bootstrap 5th -10.7 bp (T7 fail).
 Reading: Friday afternoons go WITH the week, not against it - no visible weekend de-risking flow.
 Output: loop/r48_friday_results.txt.
+
+## Rounds 49-51 - the VXN regime (sister ES on the same signal) - all three written before any of them is run, 2026-12-09
+(Ideas written by the loop after round 48 - IDEA RULES answers in STATE.md items 49-51.)
+Shared: q = the percentile of the last VXN close before the session within the previous 252 VXN closes (as round 47).
+"High" = q > 67 %, "low" = q < 33 %. One variant each (nothing to choose). Control (T4) = the same trade on LOW days.
+late (T6) = entry one minute later. Costs NQ 1.0 / ES 0.5 pt. Gates: loop/battery.py. Years 2012-26.
+**Round 49 - short-gamma close.** Mechanism: after high implied vol, dealers are short gamma and hedge WITH the move
+into the close. Rule: on high days trade WITH the 09:30 -> 15:30 move (15:29 close vs 09:30 open) from the 15:30 price
+to the 15:59 close. (Round 10 tested this window on big-move days of any vol - DEAD; here the condition is the regime.)
+**Round 50 - high-vol morning liquidity.** Mechanism: in high vol, liquidity providers are paid more to absorb the
+opening rush, so the first half hour overshoots. Rule: on high days trade AGAINST the 09:30 -> 10:00 move from the
+10:00 price (09:59 close) to the 12:00 price (11:59 close).
+**Round 51 - is the vol premium also in the day?** Rule: on high days long from the 09:30 open to the 15:55 close.
+(If only round 47's overnight is paid, this is ~0 - the gap-risk story.)
+
+### Round 49 result (2026-12-09) -> **DEAD**
+Battery, 2012-26: 1,252 trades (89 / yr), +1.0 bp, win 49 %, **t +0.77**, shuffle p 0.041 (T1 fail); 5/14 years (T2 fail);
+2012-19 +2.7 bp, 2020-26 -0.5 bp t -0.23 (T3 fail); low-VXN days -2.7 bp (T4 pass); ES +0.5 bp t +0.45 (T5 fail);
+costs x2 -0.3 bp, 1 min late +1.2 bp (T6 fail); bootstrap 5th -1.5 bp (T7 fail).
+Reading: the last half hour goes slightly more with the day on high-vol days than on calm ones (+1.0 vs -2.7 bp), but
+it is about the cost. Output: loop/r49_gammaclose_results.txt.
+
+### Round 50 result (2026-12-09) -> **DEAD**
+Battery, 2012-26: 1,248 trades (89 / yr), -3.6 bp, win 47 %, **t -1.70**, shuffle p 0.855 (T1 fail); 4/14 years (T2 fail);
+2012-19 -6.3 bp, 2020-26 -1.3 bp t -0.40 (T3 fail); low-VXN days -1.6 bp (T4 fail); ES -2.1 bp t -1.24 (T5 fail);
+costs x2 -5.0 bp, 1 min late -3.4 bp (T6 fail); bootstrap 5th -6.9 bp (T7 fail).
+Reading: in high vol the first half hour does not overshoot - fading it loses (momentum, as the noise-band leg of The
+Algo already uses). Output: loop/r50_hvmorning_results.txt.
+
+### Round 51 result (2026-12-09) -> **DEAD** (and the answer to its question)
+Battery, 2012-26: 1,255 trades (90 / yr), +3.3 bp, win 55 %, **t +0.85**, shuffle p 0.134 (T1 fail); 9/14 years (T2 fail);
+2012-19 +2.9 bp, 2020-26 +3.6 bp t +0.60 (T3 fail); low-VXN days +2.6 bp vs +3.3 bp (T4 fail); ES +2.4 bp t +0.77
+(T5 fail); costs x2 +2.0 bp, 1 min late +2.8 bp (T6 pass); bootstrap 5th -1.8 bp (T7 fail).
+Reading: the cash session earns about the same on high- and low-vol days, much noisier. So round 47's vol premium is
+an OVERNIGHT premium (paid for carrying gap risk while the cash market is closed), not a general high-vol drift.
+Output: loop/r51_hvday_results.txt.

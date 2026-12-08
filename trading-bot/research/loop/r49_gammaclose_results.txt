@@ -1,0 +1,13 @@
+## 2012-19 (one variant): n 584 | avg +2.7 bp | t +2.00 | win 50%
+
+short-gamma close, high VXN, NQ (sister ES): 1252 trades (89/yr) | avg +1.0 bp | win 49% | t +0.77
+  T1 significant   t +0.77, shuffle p 0.041                         fail
+  T2 every year    5/14 years up                              fail
+  T3 out of sample 2012-19 +2.7 bp | 2020-26 -0.5 bp (t -0.23)    fail
+  T4 control       signal-NO days -2.7 bp vs real +1.0 bp                PASS
+  T5 sister        +0.5 bp (t +0.45)                          fail
+  T6 execution     costs x2 -0.3 bp | 1 min late +1.2 bp            fail
+  T7 luck          bootstrap 5th -1.5 bp | without 2022 -0.2 bp      fail
+  -> DEAD
+
+VERDICT round 49: DEAD
