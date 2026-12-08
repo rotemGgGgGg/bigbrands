@@ -673,3 +673,26 @@ Battery, 2012-26: 104 trades (7 / yr), +5.4 bp, win 47 %, **t +0.87**, shuffle p
 t +0.02 (T5 fail); costs x2 +3.7 bp, 1 min late +5.6 bp (T6 pass); bootstrap 5th -3.7 bp (T7 fail).
 Reading: joining a trend day after its VWAP pullback is mildly positive on NQ (the trend condition does matter vs the
 control) but rare - 7 trades a year - and flat on ES. Not significant. Output: loop/r26_s6_vwap_fvg_results.txt.
+
+## Round 27 - SETUP LAB S7: time x level x trigger - touches at the half-hour turns only (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; shared definitions as rounds 21-26.)
+**Levels (S1-S5 together)**: yesterday's RTH POC, VAH, VAL, high, low; today's overnight high and low.
+**Trigger (one rule for every level, the S1 form)**: a 5-min bar whose range contains the level = a touch; approach side
+= the previous bar's close vs the level; approach FVG = an FVG pointing INTO the level whose third bar is within the 6
+bars up to and including the touch (the most recent); if one of the next 6 bars inverts it (closes through its far
+side) -> trade AWAY from the level (back to the approach side).
+**Time filter**: only touch bars starting 09:50 .. 10:05 or 13:50 .. 14:05 (the 10:00 and 14:00 turns). The day's first
+qualifying event (earliest touch bar; ties -> the level listed first) is the trade. One trade a day.
+**Variants (2)**: target 2R / 15:55. Chosen on 2012-19, highest t, n >= 100.
+**Control (T4)** (the queue's): the same levels and trigger with touch bars at all OTHER times 09:30 .. 14:55.
+**late (T6)**: entry one minute later. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py.
+
+### Round 27 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): 2R -1.7 bp (t -0.81, n 355) | 15:55 -2.0 bp (t -0.76, n 355). Chosen 15:55 (both negative).
+Battery, 2012-26: 638 trades (43 / yr), -2.3 bp, win 36 %, **t -1.05**, shuffle p 0.614 (T1 fail); 5/15 years (T2 fail);
+2012-19 -2.0 bp, 2020-26 -2.7 bp t -0.73 (T3 fail); the same trigger at other times +2.4 bp vs -2.3 bp (T4 fail - the
+half-hour turns are WORSE than other times); ES -3.6 bp t -1.94 (T5 fail); costs x2 -3.9 bp, 1 min late -2.0 bp
+(T6 fail); bootstrap 5th -5.5 bp (T7 fail).
+Reading: restricting level + IFVG setups to the 10:00 / 14:00 turns makes them worse, not better. (After the run, not
+counted: the other-times version at +2.4 bp is in line with rounds 21-26 - all near zero.)
+Output: loop/r27_s7_time_level_results.txt.

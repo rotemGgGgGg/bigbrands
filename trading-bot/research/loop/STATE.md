@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 26 (NQ-only scope) | variants tested: 83 | DEAD 26 | LEAD 0 | CANDIDATE 0
+Rounds done: 27 (NQ-only scope) | variants tested: 85 | DEAD 27 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - סיבובים 11-20 (08.12.2026)
@@ -56,8 +56,6 @@ Best so far: -
 ##     opposite level / 15:55 close (3 variants), chosen on 2012-19 like every round.
 ##   CONTROL (T4) for every S-idea: the same setup with the LEVEL moved by +-0.5 x the 20-day RTH ATR (placebo level).
 ##     If the moved level works as well, the level is not what made money.
-S7. Time x level x trigger: S1-S5 levels, but only touches in 09:50-10:10 and 13:50-14:10 (the half-hour turns) -> IFVG.
-    Control: the same levels and trigger at other times of day.
 S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia (18:00-03:00) high or low; in 09:30-10:30
     an IFVG back toward the Asia range -> trade to the Asia midpoint. Targets: 2R / Asia mid / 12:00.
 
@@ -73,6 +71,8 @@ S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia 
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 27 SETUP S7 S1-S5 levels + IFVG only at the 10:00 / 14:00 turns (NQ / ES): DEAD. -2.3 bp, t -1.05; the same at
+  other times +2.4 bp (the turns are worse); ES -3.6 bp.
 - Round 26 SETUP S6 trend day, VWAP pullback -> new FVG with the trend (NQ / ES): DEAD. 15:55 chosen; +5.4 bp, t 0.87,
   7 / yr; small-first-hour control -1.6 bp; ES +0.1 bp.
 - Round 25 SETUP S5 overnight-extreme sweep -> IFVG (NQ / ES): DEAD. All 3 targets negative on 2012-19; 2012-26 +1.0 bp,
