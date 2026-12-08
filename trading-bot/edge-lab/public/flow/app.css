@@ -157,3 +157,27 @@ button { font: inherit; color: inherit; }
 /* tiny "fake" button in the settings footer: fills the chart with made-up candles, just to look */
 .fakebtn { height: 22px; padding: 0 8px; margin-right: auto; border-radius: 5px; border: 1px dashed var(--edge-2); background: none; color: var(--text-3); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .fakebtn:hover { color: var(--text); border-color: var(--acc); }
+
+/* command palette (Cmd / Ctrl + K) */
+.kbtn { border: 1px solid var(--edge); height: 26px; margin-right: 6px; padding: 0 6px 0 8px; color: var(--text-3); font-size: 11.5px; }
+.kbtn svg { width: 14px; height: 14px; }
+kbd { font: 500 10px var(--mono); color: var(--text-3); border: 1px solid var(--edge-2); border-radius: 4px; padding: 1px 5px; background: var(--hover); }
+.cmdov { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, .45); display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; animation: fade .12s ease-out; }
+.cmdk { width: min(620px, calc(100vw - 32px)); border: 1px solid var(--edge-2); border-radius: 12px; background: var(--glass-2); box-shadow: 0 30px 90px rgba(0, 0, 0, .7); overflow: hidden; animation: pop .16s cubic-bezier(.2, .9, .3, 1.2); }
+.cmdin { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 52px; border-bottom: 1px solid var(--edge); }
+.cmdin svg { width: 17px; height: 17px; stroke: var(--text-3); fill: none; stroke-width: 1.6; flex: none; }
+.cmdin input { flex: 1; background: none; border: 0; outline: none; color: var(--text); font: 15px var(--font); }
+.cmdin input::placeholder { color: var(--text-3); }
+.cmdl { max-height: min(420px, 56vh); overflow: auto; padding: 6px; }
+.cmdg { padding: 10px 10px 4px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+.cmdi { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 7px; cursor: pointer; color: var(--text-2); }
+.cmdi.on { background: var(--active); color: var(--text); box-shadow: inset 2px 0 0 var(--acc); }
+.cmdi em { margin-left: auto; font: normal 10.5px var(--mono); color: var(--text-3); }
+.cmde { padding: 22px; text-align: center; color: var(--text-3); }
+
+/* motion: everything that opens, opens softly */
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.ov { animation: fade .14s ease-out; } .dlg { animation: pop .18s cubic-bezier(.2, .9, .3, 1.15); }
+.menu, .cpop, .dtb:not([hidden]) { animation: pop .12s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ov, .dlg, .menu, .cpop, .dtb, .cmdov, .cmdk { animation: none; } }

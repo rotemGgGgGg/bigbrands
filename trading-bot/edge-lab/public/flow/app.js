@@ -27,6 +27,7 @@ const PRESETS = {
 };
 const DEF = {
   url: "ws://127.0.0.1:8765", demo: false, tf: 1, magnet: false, hideDr: false,
+  volBars: true, watermark: true, sessLines: true, liveDot: true,
   showBody: true, bodyUp: "#ffffffff", bodyDn: "#000000ff", showBorder: true, borderUp: "#ffffffff", borderDn: "#ffffffff", showWick: true, wickUp: "#ffffffff", wickDn: "#ffffffff",
   stTitle: true, stValues: true, stChange: true, stVolume: false, stInd: true, legendText: "#d9dbe1ff", legendUp: "#089981ff", legendDn: "#f23645ff",
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
@@ -57,7 +58,7 @@ const nyMin = (ms) => { const [h, m] = NYF.format(ms).split(":").map(Number); re
 const hm = (ms) => NYF.format(ms).replace(/^24/, "00");
 const uid = () => Math.random().toString(36).slice(2, 9);
 const $ = (s, el = document) => el.querySelector(s);
-let FONTF = "sans-serif";
+let FONTF = "sans-serif"; const MONOF = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
 
 // ------------------------------------------------------------------ colours (#rrggbbaa everywhere)
 const h8 = (h) => (h && h.length === 7 ? h + "ff" : h || "#000000ff");
@@ -165,6 +166,7 @@ document.getElementById("app").innerHTML = `
   <div class="sep"></div><button class="tb" id="indbtn">${ico("ind")}<span>Indicators</span></button>
   <button class="tb" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
   <div class="sp"></div>
+  <button class="tb kbtn" id="cmdbtn" title="Command palette"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>Search</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd></button>
   <span class="conn"><span class="dot" id="dot"></span><span id="conn">connecting…</span></span>
   <button class="tb" id="setbtn" title="Settings">${ico("gear")}</button><button class="tb" id="fsbtn" title="Fullscreen">${ico("full")}</button>
 </div>
@@ -256,6 +258,9 @@ function draw() {
   if (S.vwap) drawVwap(G);
   if (S.dvp && A.length) { const last = D.keys[D.keys.length - 1]; drawProfile(G, { t1: sessStart(last), t2: last + 60000 }, true); }
   if (!S.hideDr) for (const d of DR) if (d.type === "vp") drawProfile(G, d, false, d.id === V.sel);
+  if (S.watermark && G.N) drawWatermark(G);
+  if (S.sessLines) drawSessions(G);
+  if (S.volBars) drawVolume(G);
   const bw = Math.max(1, Math.round(V.barW * 0.72));
   for (let i = i0; i <= i1; i++) {
     const b = A[i], up = b.c >= b.o, xx = Math.round(x(i)) + 0.5;
@@ -265,6 +270,7 @@ function draw() {
     if (S.showBorder && bw > 2) { ctx.strokeStyle = rgba(up ? S.borderUp : S.borderDn); ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
   }
   if (S.bt) drawBigs(G);
+  if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
@@ -280,7 +286,7 @@ function draw() {
   }
   ctx.restore();
   ctx.strokeStyle = rgba(S.scaleLine); line(PX1 + 0.5, PY0, PX1 + 0.5, PY1); line(PX0, PY1 + 0.5, PX1, PY1 + 0.5);
-  ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
+  ctx.font = `${S.scaleSize - 1}px ${MONOF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
   for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = y(p); if (yy > PY0 + 8 && yy < PY1 - 8) ctx.fillText(fmtP(p), PX1 + 8, yy); }
   ctx.textAlign = "center"; for (const [xx, lab] of tl) if (xx > PX0 + 20 && xx < PX1 - 20) ctx.fillText(lab, xx, PY1 + TS / 2);
   const plab = (p, bg, fg = "#ffffffff", sub) => { const yy = y(p); if (yy < PY0 - 10 || yy > PY1 + 10) return; ctx.fillStyle = rgba(bg); rr(PX1 + 1, yy - 9, PS - 3, sub ? 30 : 18, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "left"; ctx.fillText(fmtP(p), PX1 + 8, yy); if (sub) ctx.fillText(sub, PX1 + 8, yy + 13); };
@@ -301,6 +307,29 @@ function draw() {
   legend(G); panel(); dtb(); clock();
   const sb = $("#sym"); if (sb.textContent !== D.sym) sb.textContent = D.sym;
 }
+// a quiet symbol watermark in the middle of the chart
+function drawWatermark(G) {
+  ctx.save(); ctx.fillStyle = rgba(withA(S.uiText, 0.035)); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const size = Math.max(28, Math.min(110, G.PW / 9)); ctx.font = `700 ${size}px ${MONOF}`; ctx.fillText(String(D.sym || "").split(" ")[0], (G.PX0 + G.PX1) / 2, (G.PY0 + G.PY1) / 2 - size * 0.25);
+  ctx.font = `500 ${size * 0.22}px ${MONOF}`; ctx.fillText(`${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}  ·  FLOW`, (G.PX0 + G.PX1) / 2, (G.PY0 + G.PY1) / 2 + size * 0.45); ctx.restore();
+}
+// thin markers where the session (18:00) and the regular session (09:30) open, with a tiny tag
+function drawSessions(G) {
+  if (!G.N || S.tf >= 240) return; ctx.save(); ctx.setLineDash([2, 4]); ctx.font = `500 9.5px ${MONOF}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  for (let i = Math.max(1, G.i0); i <= G.i1; i++) {
+    const t = G.A[i].t, m = nyMin(t), mp = nyMin(G.A[i - 1].t), cross = (k) => (m >= k && (mp < k || mp > m)) || (k === 1080 && m >= 1080 && mp < 1080);
+    const tag = cross(570) ? "RTH" : cross(1080) ? "GLOBEX" : null; if (!tag) continue;
+    const X = Math.round(G.x(i) - V.barW / 2) + 0.5; ctx.strokeStyle = rgba(withA(S.uiText, tag === "RTH" ? 0.16 : 0.09)); line(X, G.PY0, X, G.PY1);
+    ctx.fillStyle = rgba(withA(S.uiText2, 0.7)); ctx.fillText(tag, X + 4, G.PY0 + 4);
+  }
+  ctx.restore();
+}
+// volume bars along the bottom (14 % of the chart), up / down tinted, very low contrast
+function drawVolume(G) {
+  let mx = 0; for (let i = G.i0; i <= G.i1; i++) mx = Math.max(mx, G.A[i].v); if (!mx) return;
+  const h = G.PH * 0.1, bw = Math.max(1, Math.round(V.barW * 0.72));
+  for (let i = G.i0; i <= G.i1; i++) { const b = G.A[i], hh = Math.max(1, (b.v / mx) * h), X = Math.round(G.x(i) - bw / 2); ctx.fillStyle = rgba(withA(b.c >= b.o ? S.upLabel : S.dnLabel, 0.13)); ctx.fillRect(X, G.PY1 - hh, bw, hh); }
+}
 function timeLabels(G) {
   const out = []; if (!G.N) return out; const minPx = 80, every = [1, 2, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440].find((m) => (m / S.tf) * V.barW >= minPx) || 1440;
   let lastDay = null;
@@ -312,11 +341,12 @@ function drawBigs(G) {
   BIGS = []; if (!G.N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
   const vis = D.bigs.filter((g) => g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax) && g.ts >= t0 && g.ts < t1);
   const mean = vis.reduce((a, g) => a + g.s, 0) / (vis.length || 1), sd = Math.sqrt(vis.reduce((a, g) => a + (g.s - mean) ** 2, 0) / (vis.length || 1)) || 1, scale = Math.max(1, Math.min(3, V.barW / 5));
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 10px ${FONTF}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 9.5px ${MONOF}`;
   for (const g of vis) {
     const f = Math.max(0, Math.min(1, (g.s - S.filterMin) / (S.stdDev * sd))), r = (S.minSize + (S.maxSize - S.minSize) * f) * scale, xx = G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
-    ctx.fillStyle = rgba(withA(col, (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col))); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
-    ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.45 + f) * alphaOf(col))); ctx.lineWidth = 1; ctx.stroke();
+    const op = (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col), gr = ctx.createRadialGradient(xx - r * 0.3, yy - r * 0.3, r * 0.1, xx, yy, r);
+    gr.addColorStop(0, rgba(withA(col, Math.min(1, op * 1.9)))); gr.addColorStop(1, rgba(withA(col, op * 0.55))); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.3 + 0.5 * f) * alphaOf(col))); ctx.lineWidth = 0.75; ctx.stroke(); ctx.lineWidth = 1;
     if (S.showText && r >= 9) { ctx.fillStyle = rgba(S.btText); ctx.fillText(String(Math.round(g.s)), xx, yy); }
     BIGS.push([xx, yy, r, g]);
   }
@@ -625,6 +655,7 @@ cv.addEventListener("contextmenu", (e) => { e.preventDefault(); if (V.create) { 
 
 let tfBox = null;
 window.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette(); return; }
   if (e.key === "Shift") V.shift = true; if (e.key === "Control") { V.ctrl = true; dirty = true; }
   if (e.target.closest?.("input,select,textarea")) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { undo(); e.preventDefault(); return; }
@@ -711,7 +742,7 @@ const TABS = [
     ["GLASS PANELS", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Borders", "color", "uiEdge"]]],
     ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
     ["TIP", [["Orbs only show through a chart background with some transparency (Canvas tab) - the Aurora preset sets both.", "note"]]]]],
-  ["symbol", "Symbol", "candles", [["CANDLES (colour + transparency each)", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]]]],
+  ["symbol", "Symbol", "candles", [["CANDLES (colour + transparency each)", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]], ["CHART LAYERS", [["Volume bars", "check", "volBars"], ["Symbol watermark", "check", "watermark"], ["Session open markers (Globex 18:00 / RTH 09:30)", "check", "sessLines"], ["Live price dot", "check", "liveDot"]]]]],
   ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]], ["TEXT", [["Text colour", "color", "legendText"], ["Values up / down", "colors", "legendUp", "legendDn"]]]]],
   ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
@@ -804,6 +835,46 @@ $("#dtb").addEventListener("click", (e) => {
 $("#indbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Big Trades (aggregated)", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-", { t: "Fixed-range volume profile - draw it", ic: "vp", f: () => setTool("vp") }, { t: "Indicator settings…", ic: "gear", f: () => openSettings("vp") }]); };
 $("#sym").onclick = () => openSettings("conn");
 $("#setbtn").onclick = () => openSettings("ui");
+
+// ------------------------------------------------------------------ command palette (Cmd / Ctrl + K): every action, typed
+function paletteItems() {
+  const tog = (k, t) => ({ g: "Toggle", t: `${t}`, k: S[k] ? "on" : "off", f: () => tg(k) });
+  return [
+    ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
+    ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
+    tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
+    { g: "Toggle", t: "Trading panel", k: S.panel ? "on" : "off", f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } },
+    ...Object.entries(PRESETS).map(([id, P]) => ({ g: "Theme", t: `Theme: ${P.name}`, k: S.theme === id ? "current" : P.sub, f: () => { applyPreset(S, id); sv(SKEY, S); applyUi(); syncTogs(); panelKey = ""; } })),
+    ...TABS.map(([id, nm]) => ({ g: "Settings", t: `Settings: ${nm}`, f: () => openSettings(id) })),
+    { g: "Chart", t: faking ? "Back to live data" : "Fake candles (just to look)", f: fake },
+    { g: "Chart", t: "Reset view", k: "Alt R", f: () => { V.auto = true; V.off = 0; } },
+    { g: "Chart", t: "Undo", k: "Ctrl Z", f: undo },
+    { g: "Chart", t: "Remove all drawings", f: () => { if (!DR.length) return; snap(); DR = []; V.sel = null; commit(); } },
+    { g: "Chart", t: "Fullscreen", f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()) },
+  ];
+}
+function palette() {
+  closeMenus(); document.querySelector(".cmdov")?.remove();
+  const ov = document.createElement("div"); ov.className = "cmdov";
+  ov.innerHTML = `<div class="cmdk"><div class="cmdin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input placeholder="Type a command - timeframe, tool, theme, indicator…" spellcheck="false"><kbd>esc</kbd></div><div class="cmdl"></div></div>`;
+  document.body.append(ov); const inp = ov.querySelector("input"), list = ov.querySelector(".cmdl"); let sel = 0, shown = [];
+  const all = paletteItems(), score = (it, q) => { const t = (it.g + " " + it.t).toLowerCase(); if (!q) return 1; let j = 0; for (const ch of q) { j = t.indexOf(ch, j); if (j < 0) return 0; j++; } return t.includes(q) ? 3 : 1; };
+  const paint = () => {
+    const q = inp.value.trim().toLowerCase(); shown = all.map((it) => [score(it, q), it]).filter(([sc]) => sc).sort((a, b) => b[0] - a[0]).map(([, it]) => it).slice(0, 60); sel = Math.min(sel, Math.max(0, shown.length - 1));
+    let g = ""; list.innerHTML = shown.map((it, i) => { const h = !q && it.g !== g ? `<div class="cmdg">${(g = it.g)}</div>` : ""; return `${h}<div class="cmdi ${i === sel ? "on" : ""}" data-i="${i}"><span>${it.t}</span>${it.k ? `<em>${it.k}</em>` : ""}</div>`; }).join("") || `<div class="cmde">Nothing matches</div>`;
+    list.querySelector(".cmdi.on")?.scrollIntoView({ block: "nearest" });
+  };
+  const run = (i) => { const it = shown[i]; ov.remove(); if (it) { it.f(); dirty = true; } };
+  inp.addEventListener("input", () => { sel = 0; paint(); });
+  inp.addEventListener("keydown", (e) => { e.stopPropagation();
+    if (e.key === "ArrowDown") { sel = Math.min(shown.length - 1, sel + 1); paint(); e.preventDefault(); } else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); paint(); e.preventDefault(); }
+    else if (e.key === "Enter") run(sel); else if (e.key === "Escape") ov.remove(); });
+  list.addEventListener("mousemove", (e) => { const r = e.target.closest("[data-i]"); if (r && +r.dataset.i !== sel) { sel = +r.dataset.i; list.querySelectorAll(".cmdi").forEach((x) => x.classList.toggle("on", +x.dataset.i === sel)); } });
+  list.addEventListener("click", (e) => { const r = e.target.closest("[data-i]"); if (r) run(+r.dataset.i); });
+  ov.addEventListener("mousedown", (e) => { if (e.target === ov) ov.remove(); });
+  paint(); inp.focus();
+}
+$("#cmdbtn").onclick = palette;
 
 // ------------------------------------------------------------------ start
 applyUi(); setTf(S.tf); setTool("cross"); syncTogs();
