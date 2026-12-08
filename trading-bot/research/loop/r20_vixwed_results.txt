@@ -1,0 +1,15 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## 2012-19 (one variant): n 96 | avg -0.4 bp | t -0.11 | win 46%
+
+VIX settlement Wednesday NQ (sister ES): 179 trades (12/yr) | avg -2.1 bp | win 46% | t -0.51
+  T1 significant   t -0.51, shuffle p 0.554                         fail
+  T2 every year    7/15 years up                              fail
+  T3 out of sample 2012-19 -0.4 bp | 2020-26 -4.0 bp (t -0.53)    fail
+  T4 control       signal-NO days +0.0 bp vs real -2.1 bp                fail
+  T5 sister        -0.4 bp (t -0.15)                          fail
+  T6 execution     costs x2 -3.6 bp | 1 min late -2.7 bp            fail
+  T7 luck          bootstrap 5th -8.8 bp | without 2020 -4.5 bp      fail
+  -> DEAD
+
+VERDICT round 20: DEAD

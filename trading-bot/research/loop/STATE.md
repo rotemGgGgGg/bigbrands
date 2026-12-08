@@ -1,7 +1,24 @@
 # Loop state
 
-Rounds done: 19 (NQ-only scope) | variants tested: 64 | DEAD 19 | LEAD 0 | CANDIDATE 0
+Rounds done: 20 (NQ-only scope) | variants tested: 65 | DEAD 20 | LEAD 0 | CANDIDATE 0
 Best so far: -
+
+## /rotem - סיבובים 11-20 (08.12.2026)
+נבדק: 10 רעיונות NQ (אחות ES) - פריצת לילה, "השיא נקבע", ספייק נפח, רמות ES, בחירה שנתית, תחילת חודש, איזון סוף חודש, שבוע רול, סגירת רבעון, פקיעת VIX.
+| גרסה | אחוז הצלחה | ממוצע לעסקה + $ ל-MNQ | סיכון : סיכוי | טוב / לא טוב |
+|---|---|---|---|---|
+| 11 פריצת קיצון לילה (עם) | 41% | -0.5 bp, +$2.1 | 1 : 1.47 | לא טוב (t -0.53) |
+| 12 "השיא נקבע" | 45% | -0.0 bp, +$3.8 | 1 : 1.30 | לא טוב (t -0.01) |
+| 13 ספייק נפח בדקה חריגה | 46% | +0.7 bp, +$2.6 | 1 : 1.29 | לא טוב (t 0.70) |
+| 14 רמות AVP של ES על NQ | 44% | +0.4 bp, +$1.8 | 1 : 1.38 | לא טוב (t 0.72) |
+| 15 בחירת חלון שנתית | 50% | -1.2 bp, -$0.6 | 1 : 0.99 | לא טוב (t -2.11) |
+| 16 תחילת חודש (-3..+3) | 60% | +54.8 bp, +$95 | 1 : 0.96 | לא טוב - בטא, אמצע חודש מרוויח יותר |
+| 17 איזון סוף חודש | 57% | -11.3 bp, -$88 | 1 : 0.27 | לא טוב (7 עסקאות) |
+| 18 שבוע רול נגד המגמה | 58% | +34.1 bp, +$60 | 1 : 1.01 | לא טוב (t 1.12, 4 בשנה) - הביקורת הכי נקייה |
+| 19 סגירת רבעון | 47% | +2.0 bp, +$4.0 | 1 : 1.40 | לא טוב (t 0.42) |
+| 20 פקיעת VIX | 46% | -2.1 bp, -$15 | 1 : 0.80 | לא טוב (t -0.51) |
+שורה תחתונה: 20/20 DEAD, 0 LEAD, 0 CANDIDATE. הקרוב ביותר: שבוע הרול (+34 bp, ביקורת +2 bp) - אמיתי אולי, אבל מעט מדי עסקאות ל-t 3.
+($ ל-MNQ = ממוצע נקודות x 2 לפי מחיר הכניסה; הסימן יכול להיות שונה מה-bp כי השנים האחרונות במחיר גבוה יותר.)
 
 ## /rotem - 10 סיבובים (08.12.2026)
 נבדק: 10 רעיונות זמן x מחיר / AVP / זרימה, NQ (אחות ES), 2012-26, עלות 1 נק', הגרסה שנבחרה על 2012-19.
@@ -58,8 +75,6 @@ S7. Time x level x trigger: S1-S5 levels, but only touches in 09:50-10:10 and 13
 S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia (18:00-03:00) high or low; in 09:30-10:30
     an IFVG back toward the Asia range -> trade to the Asia midpoint. Targets: 2R / Asia mid / 12:00.
 
-20. NQ - VIX settlement: on VIX expiry Wednesdays the SPX opening print settles VIX options; hedges unwind at the open.
-   Trade 09:30 -> 10:30 against the overnight (18:00 -> 09:30) move. Control: the other Wednesdays.
 21. NQ - Monday after monthly opex: dealer gamma that pinned price until Friday is gone. Go with the 09:30-10:00 direction
    to 15:55 on those Mondays. Control: all other Mondays (should be ~0 if the unpinning is real).
 22. NQ - Sunday Globex gap: the Sunday 18:00 open vs Friday's 16:00 close, thin weekend liquidity. When |gap| > k x the
@@ -72,6 +87,8 @@ S8. Asia / London range sweep at the open: London (03:00-08:00) sweeps the Asia 
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 20 VIX settlement Wednesday, 09:30-10:30 against the overnight move (NQ / ES): DEAD. -2.1 bp, t -0.51; other
+  Wednesdays +0.0 bp.
 - Round 19 quarterly index close (3rd Fri of Mar/Jun/Sep/Dec), with the day 15:30 -> 15:59 (NQ / ES): DEAD. +2.0 bp,
   t 0.42; 2012-19 -3.1 bp.
 - Round 18 quarterly roll week, against the 20-day trend (NQ / ES): DEAD. +34.1 bp a week, t 1.12, both halves ~+34 bp,

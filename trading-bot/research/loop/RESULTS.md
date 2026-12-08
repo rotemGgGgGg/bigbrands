@@ -508,3 +508,24 @@ Battery, 2012-26: 58 trades (4 / yr), +2.0 bp, win 47 %, **t +0.42**, shuffle p 
 (T5 fail); costs x2 +0.4 bp, 1 min late +4.1 bp (T6 pass); bootstrap 5th -2.8 bp, without 2020 -1.3 bp (T7 fail).
 Reading: the quarterly index close does not push NQ's last half hour in the day's direction - about zero, and negative
 before 2020. Output: loop/r19_qclose_results.txt.
+
+## Round 20 - NQ VIX settlement Wednesdays (sister ES) - written before the run, 2026-12-08
+- Not textbook: a settlement-mechanics flow on a fixed calendar day.
+- Mechanism: VIX futures / options settle on the SPX opening print (SOQ) of the VIX expiry Wednesday; dealers and
+  volatility funds must trade SPX options at the open and unwind the related index hedges right after it - forced,
+  scheduled, concentrated in the first hour.
+- Information: the VIX expiry calendar (Wednesday 30 days before the 3rd Friday of the next month) x the overnight move.
+- Falsifiable control: the same trade on all other Wednesdays - no settlement, should be ~0.
+**Rule**: VIX expiry Wednesday = the 3rd Friday of the next month minus 30 days (holiday shifts ignored; skipped if
+there is no session). Overnight move = 09:30 open vs the 18:00 open. Trade AGAINST it from the 09:30 open to the 10:30
+price (10:29 bar close). No stop. One trade a month (96 in 2012-19, minimum 30 met).
+**Variants (1)**: none. **Control (T4)**: all other Wednesdays. **late (T6)**: entry at the 09:31 open, same exit.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 20 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 96 trades, -0.4 bp, t -0.11, win 46 %.
+Battery, 2012-26: 179 trades (12 / yr), -2.1 bp, win 46 %, **t -0.51**, shuffle p 0.554 (T1 fail); 7/15 years (T2 fail);
+2012-19 -0.4 bp, 2020-26 -4.0 bp t -0.53 (T3 fail); other Wednesdays +0.0 bp vs -2.1 bp (T4 fail); ES -0.4 bp t -0.15
+(T5 fail); costs x2 -3.6 bp, 1 min late -2.7 bp (T6 fail); bootstrap 5th -8.8 bp (T7 fail).
+Reading: VIX settlement does not reverse the overnight move in the first cash hour - no different from any Wednesday.
+Output: loop/r20_vixwed_results.txt.
