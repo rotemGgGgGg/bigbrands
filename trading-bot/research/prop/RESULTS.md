@@ -431,3 +431,14 @@ C. Exits: the +40 targets win on 2023-24 (+8.19) and 2025-26 but lose on 2020-22
 D. Combo (iFVG-30, +40/-80): 2025-26 +3.91, 2020-22 -6.83 -> worse than the base.
 Next if wanted: one pre-registered check of 'RTH VWAP not behind the level' + 'touch before 13:00' on 2020-26 pooled,
 with neighbours and placebo - the only signals that repeat in all three periods.
+
+## Round 51 - propbook.py: Kill-zone wall + Asia fib on Lucid Pro / Flex (eval window 250 days; size chosen on 2023-24 starts)
+Trades 2020-26: KZ 392 (77.3 %, +3.06 pts) | AF 338 (74.0 %, +3.08) | together 730, ~105 a year.
+Net per account bought (judge 2025 starts | 2020-22 starts):
+  Pro  KZ 5 MNQ +157 | -64    AF 8 MNQ +53 | +168    KZ+AF 8 MNQ +62 | -3
+  Flex KZ 5 MNQ +233 | -28    AF 8 MNQ +54 | +58     KZ+AF 8 MNQ +113 | +25
+Payout rates only 3-27 %: lottery-shaped. Net jumps between neighbouring sizes (Pro KZ 4 MNQ +28, 5 MNQ +142) -> noisy;
+accounts started on nearby days share trades, so the real sample is small. The chosen sizes put one stop at ~$1,000 =
+the max loss: a fresh account dies on its first loss.
+Positive in both judges: Flex AF, Flex KZ+AF, Pro AF. Not yet compared with the zero-edge coin under the SAME 250-day
+eval (audit.py's +$37 used 60 days) -> that comparison decides whether the leads add anything to the account rules.
