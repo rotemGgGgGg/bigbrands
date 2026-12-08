@@ -582,3 +582,11 @@ half-hour clock works; 2017-24 is robust at every shift. Expect live results nea
 than the +10.9 of the exact clock. Flex 1 MNQ vs coin 95th: 2/3 at -2, -1, 0, +2; 1/3 at +1.
 Verdict: PASS with a warning -> paper / one-account live test, not a scale-up. Pine: pine/noise_area.pine got the
 prop hard stop (input, default 40 pts).
+
+## Round 68 - nb_stats.py: the noise band prop version (hard 40, cost 1.0, 1 MNQ) year by year
+~200-250 trades a year (0.8 a day), win 26-43 %, R:R 1.7-3.8. Net per MNQ: 2011-17 about flat (-438..+308 a year);
+2018-26 +$2,271..+$5,420 a year except 2019 (-$618). 2017-26 +$31,280, win 35 %, avg win +73 / loss -28 pts.
+Streaks: longest losing 24 (2011), 16 (2022), 8-12 in most years; 2017-26: 83 runs of 5+ losses, 27 of 8+, 13 of 10+.
+Max drawdown per MNQ: -$2,033 (2017-26); single years -$600..-$1,618 -> LARGER than Lucid's $1,000 max loss at 1 MNQ:
+this is why ~half of the accounts blow (round 66 plan: 6 of 12 paid).
+Concentration: 2025 best trade +$3,746 (April 2025 tariff swing) = 69 % of 2025's net; 2026 best +$1,838.
