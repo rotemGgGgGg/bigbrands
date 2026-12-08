@@ -8,7 +8,8 @@ claude
 State lives in `loop/STATE.md` (queue, done, best so far). Results go to `loop/RESULTS.md`. Every round is committed.
 
 ## The cycle (one round = one idea)
-1. **Read** `loop/STATE.md`. Take the first idea in the QUEUE. If the queue is empty, go to step 7.
+1. **Read** `loop/STATE.md` (run `git pull` first - the user may have changed the queue). Respect its FOCUS and PIVOT RULE.
+   Take the first idea in the QUEUE. If the queue is empty, go to step 7.
 2. **Market**: the idea names its market. Only markets with data on disk (`DATA.md`, `edge-data/`). Check the data loads
    and its date range before writing the test.
 3. **Write the idea down BEFORE any number is seen** - in `loop/RESULTS.md` under a new `## Round N` header:
