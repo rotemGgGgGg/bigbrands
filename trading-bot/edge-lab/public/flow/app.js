@@ -10,28 +10,34 @@ const TOOLDEF = {
 };
 // Theme presets: each sets the interface and the chart surface (not the candles - those stay in the Symbol tab).
 const THEME_KEYS = ["bg", "uiGlass", "uiBlur", "uiText", "uiText2", "uiEdge", "accent", "longBtn", "shortBtn", "orbs", "orbA", "orbB", "orbC", "orbPower",
-  "cross", "crossLabel", "crossLabelText", "scaleText", "scaleLine", "gridColor", "legendText", "upLabel", "dnLabel",
+  "orbs", "orbA", "orbB", "orbC", "orbPower", "cross", "crossLabel", "crossLabelText", "scaleText", "scaleLine", "gridColor", "legendText", "upLabel", "dnLabel",
   "legendUp", "legendDn", "bodyUp", "bodyDn", "showBorder", "wickUp", "wickDn", "askColor", "bidColor", "btStyle", "showText"];
 const PRESETS = {
-  deep: { name: "Deep", sub: "lime / purple on charcoal", bg: "#1b1b1bff", uiGlass: "#1b1b1bff", uiBlur: 0, uiText: "#e2e2e2ff", uiText2: "#9a9a9aff", uiEdge: "#ffffff17", accent: "#2ee82eff", longBtn: "#1f9d3aff", shortBtn: "#6a2fc0ff", orbs: false,
-    cross: "#ffffff66", crossLabel: "#3a3a3aff", crossLabelText: "#ffffffff", scaleText: "#e2e2e2ff", scaleLine: "#ffffff1f", gridColor: "#ffffff08", legendText: "#e2e2e2ff", legendUp: "#2ee82eff", legendDn: "#9b5de5ff", upLabel: "#22c022ff", dnLabel: "#7d3fc8ff",
+  deep: { name: "Deep", sub: "lime / purple on charcoal", bg: "#1b1b1bff", uiGlass: "#1b1b1bff", uiBlur: 0, uiText: "#e2e2e2ff", uiText2: "#9a9a9aff", uiEdge: "#ffffff17", accent: "#2ee82eff", longBtn: "#1f9d3aff", shortBtn: "#6a2fc0ff", orbs: false, orbA: "#2ee82eff", orbB: "#7d3fc8ff", orbC: "#0d3b12ff", orbPower: 55,
+    cross: "#ffffff66", crossLabel: "#3a3a3aff", crossLabelText: "#ffffffff", scaleText: "#e2e2e2ff", scaleLine: "#ffffff17", gridColor: "#ffffff08", legendText: "#e2e2e2ff", legendUp: "#22dd22ff", legendDn: "#7d3fc8ff", upLabel: "#22dd22ff", dnLabel: "#7d3fc8ff",
     bodyUp: "#22dd22ff", bodyDn: "#7d3fc8ff", showBorder: false, wickUp: "#22dd22ff", wickDn: "#7d3fc8ff", askColor: "#22dd22ff", bidColor: "#8a4fe0ff", btStyle: "ring", showText: true },
-  graphite: { name: "Graphite", sub: "neutral, no colour", bg: "#0c0d0fff", uiGlass: "#121316ff", uiBlur: 0, uiText: "#e6e7eaff", uiText2: "#8b8f98ff", uiEdge: "#ffffff12", accent: "#e6e7eaff", longBtn: "#22a06bff", shortBtn: "#e5484dff", orbs: false,
-    cross: "#ffffff52", crossLabel: "#2a2c31ff", crossLabelText: "#ffffffff", scaleText: "#8b8f98ff", scaleLine: "#ffffff14", gridColor: "#ffffff0a", legendText: "#c9ccd2ff", upLabel: "#22a06bff", dnLabel: "#e5484dff" },
-  midnight: { name: "Midnight", sub: "deep navy, blue", bg: "#0a0e17ff", uiGlass: "#0f1522ff", uiBlur: 0, uiText: "#e3e8f2ff", uiText2: "#7f8aa3ff", uiEdge: "#9fb4ff17", accent: "#6e9bffff", longBtn: "#2bb673ff", shortBtn: "#f0565bff", orbs: false,
-    cross: "#9fb4ff59", crossLabel: "#1c2640ff", crossLabelText: "#ffffffff", scaleText: "#7f8aa3ff", scaleLine: "#9fb4ff1a", gridColor: "#9fb4ff0d", legendText: "#c8d1e3ff", upLabel: "#2bb673ff", dnLabel: "#f0565bff" },
-  ember: { name: "Ember", sub: "warm black, amber", bg: "#0f0c0aff", uiGlass: "#16120fff", uiBlur: 0, uiText: "#efe7dfff", uiText2: "#9a8c7fff", uiEdge: "#ffd9b014", accent: "#f59e0bff", longBtn: "#3fb27fff", shortBtn: "#ef5a4cff", orbs: false,
-    cross: "#ffd9b052", crossLabel: "#2e241bff", crossLabelText: "#ffffffff", scaleText: "#9a8c7fff", scaleLine: "#ffd9b01a", gridColor: "#ffd9b00b", legendText: "#ddd2c6ff", upLabel: "#3fb27fff", dnLabel: "#ef5a4cff" },
-  forest: { name: "Forest", sub: "green on black", bg: "#0a0f0cff", uiGlass: "#101712ff", uiBlur: 0, uiText: "#e2ece5ff", uiText2: "#7f978aff", uiEdge: "#b5ffd014", accent: "#3ecf8eff", longBtn: "#3ecf8eff", shortBtn: "#f25f5cff", orbs: false,
-    cross: "#b5ffd052", crossLabel: "#18271eff", crossLabelText: "#ffffffff", scaleText: "#7f978aff", scaleLine: "#b5ffd01a", gridColor: "#b5ffd00b", legendText: "#c9d9ceff", upLabel: "#3ecf8eff", dnLabel: "#f25f5cff" },
-  violet: { name: "Violet", sub: "the Flow purple, flat", bg: "#0d0b12ff", uiGlass: "#14111bff", uiBlur: 0, uiText: "#ebe7f5ff", uiText2: "#8d86a3ff", uiEdge: "#d4c4ff14", accent: "#9b7bffff", longBtn: "#22a06bff", shortBtn: "#8b5cf6ff", orbs: false,
-    cross: "#d4c4ff52", crossLabel: "#241d33ff", crossLabelText: "#ffffffff", scaleText: "#8d86a3ff", scaleLine: "#d4c4ff1a", gridColor: "#d4c4ff0b", legendText: "#d6d0e6ff", upLabel: "#22a06bff", dnLabel: "#e5484dff" },
-  aurora: { name: "Aurora", sub: "the old glow + orbs", bg: "#000000a8", uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff", orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85,
-    cross: "#ffffff8c", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleText: "#c8cad0ff", scaleLine: "#ffffff14", gridColor: "#ffffff10", legendText: "#d9dbe1ff", upLabel: "#089981ff", dnLabel: "#f23645ff" },
+  neon: { name: "Neon", sub: "electric green, glass", bg: "#030805a0", uiGlass: "#06120ab0", uiBlur: 18, uiText: "#eafff0ff", uiText2: "#7fb08fff", uiEdge: "#39ff1426", accent: "#39ff14ff", longBtn: "#16b80cff", shortBtn: "#e0245eff", orbs: true, orbA: "#39ff14ff", orbB: "#00ffa3ff", orbC: "#ff2d6fff", orbPower: 50,
+    cross: "#39ff1470", crossLabel: "#0f2a17ff", crossLabelText: "#ffffffff", scaleText: "#c8f7d4ff", scaleLine: "#39ff1426", gridColor: "#39ff140b", legendText: "#eafff0ff", legendUp: "#39ff14ff", legendDn: "#ff2d6fff", upLabel: "#39ff14ff", dnLabel: "#ff2d6fff",
+    bodyUp: "#39ff14ff", bodyDn: "#ff2d6fff", showBorder: false, wickUp: "#39ff14ff", wickDn: "#ff2d6fff", askColor: "#39ff14ff", bidColor: "#ff2d6fff", btStyle: "ring", showText: true },
+  aurora: { name: "Aurora", sub: "purple glow, glass", bg: "#000000a8", uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff", orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85,
+    cross: "#ffffff8c", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleText: "#c8cad0ff", scaleLine: "#ffffff17", gridColor: "#ffffff10", legendText: "#d9dbe1ff", legendUp: "#f4f4ffff", legendDn: "#8b5cf6ff", upLabel: "#22c55eff", dnLabel: "#8b5cf6ff",
+    bodyUp: "#f4f4ffff", bodyDn: "#8b5cf6ff", showBorder: false, wickUp: "#f4f4ffff", wickDn: "#8b5cf6ff", askColor: "#34d399ff", bidColor: "#a78bfaff", btStyle: "ring", showText: true },
+  ice: { name: "Ice", sub: "cyan on deep blue, glass", bg: "#020a16a8", uiGlass: "#071426b0", uiBlur: 20, uiText: "#e6f6ffff", uiText2: "#7d9bb5ff", uiEdge: "#7dd3fc26", accent: "#22d3eeff", longBtn: "#0891b2ff", shortBtn: "#e11d48ff", orbs: true, orbA: "#0ea5e9ff", orbB: "#1e3a8aff", orbC: "#22d3eeff", orbPower: 70,
+    cross: "#7dd3fc70", crossLabel: "#0c2440ff", crossLabelText: "#ffffffff", scaleText: "#bfe3f5ff", scaleLine: "#7dd3fc26", gridColor: "#7dd3fc0b", legendText: "#e6f6ffff", legendUp: "#22d3eeff", legendDn: "#f43f5eff", upLabel: "#22d3eeff", dnLabel: "#f43f5eff",
+    bodyUp: "#22d3eeff", bodyDn: "#f43f5eff", showBorder: false, wickUp: "#22d3eeff", wickDn: "#f43f5eff", askColor: "#22d3eeff", bidColor: "#f43f5eff", btStyle: "ring", showText: true },
+  sunset: { name: "Sunset", sub: "amber / rose, glass", bg: "#120806a8", uiGlass: "#1c0d0ab0", uiBlur: 20, uiText: "#fff1e8ff", uiText2: "#b39181ff", uiEdge: "#fdba7426", accent: "#fb923cff", longBtn: "#d97706ff", shortBtn: "#e11d48ff", orbs: true, orbA: "#f97316ff", orbB: "#db2777ff", orbC: "#7c3aedff", orbPower: 70,
+    cross: "#fdba7470", crossLabel: "#3a1a10ff", crossLabelText: "#ffffffff", scaleText: "#f5d6c4ff", scaleLine: "#fdba7426", gridColor: "#fdba740b", legendText: "#fff1e8ff", legendUp: "#fbbf24ff", legendDn: "#f43f5eff", upLabel: "#fbbf24ff", dnLabel: "#f43f5eff",
+    bodyUp: "#fbbf24ff", bodyDn: "#f43f5eff", showBorder: false, wickUp: "#fbbf24ff", wickDn: "#f43f5eff", askColor: "#fbbf24ff", bidColor: "#f43f5eff", btStyle: "ring", showText: true },
+  carbon: { name: "Carbon", sub: "black, white, Edge Lab red", bg: "#050505ff", uiGlass: "#0b0b0bff", uiBlur: 0, uiText: "#f2f2f2ff", uiText2: "#8a8a8aff", uiEdge: "#ffffff17", accent: "#ff1a1aff", longBtn: "#e5e5e5ff", shortBtn: "#ff1a1aff", orbs: false, orbA: "#ff1a1aff", orbB: "#3f3f46ff", orbC: "#18181bff", orbPower: 45,
+    cross: "#ffffff59", crossLabel: "#262626ff", crossLabelText: "#ffffffff", scaleText: "#d4d4d4ff", scaleLine: "#ffffff17", gridColor: "#ffffff08", legendText: "#f2f2f2ff", legendUp: "#f2f2f2ff", legendDn: "#ff1a1aff", upLabel: "#e5e5e5ff", dnLabel: "#ff1a1aff",
+    bodyUp: "#f2f2f2ff", bodyDn: "#ff1a1aff", showBorder: false, wickUp: "#f2f2f2ff", wickDn: "#ff1a1aff", askColor: "#f2f2f2ff", bidColor: "#ff1a1aff", btStyle: "ring", showText: true },
+  terminal: { name: "Terminal", sub: "amber on black, like a quote screen", bg: "#000000ff", uiGlass: "#070604ff", uiBlur: 0, uiText: "#ffcf66ff", uiText2: "#a3803aff", uiEdge: "#ffb00022", accent: "#ffb000ff", longBtn: "#c98a00ff", shortBtn: "#d93b1fff", orbs: false, orbA: "#ffb000ff", orbB: "#ff4d2eff", orbC: "#3a2a00ff", orbPower: 45,
+    cross: "#ffb00066", crossLabel: "#2a1f00ff", crossLabelText: "#ffffffff", scaleText: "#ffcf66ff", scaleLine: "#ffb00022", gridColor: "#ffb0000a", legendText: "#ffcf66ff", legendUp: "#ffb000ff", legendDn: "#ff4d2eff", upLabel: "#ffb000ff", dnLabel: "#ff4d2eff",
+    bodyUp: "#ffb000ff", bodyDn: "#ff4d2eff", showBorder: false, wickUp: "#ffb000ff", wickDn: "#ff4d2eff", askColor: "#ffb000ff", bidColor: "#ff4d2eff", btStyle: "ring", showText: true },
 };
 const DEF = {
   url: "ws://127.0.0.1:8765", demo: false, tf: 1, magnet: false, hideDr: false,
-  volBars: true, watermark: true, sessLines: true, liveDot: true,
+  glass: false, volBars: true, watermark: true, sessLines: true, liveDot: true,
   showBody: true, bodyUp: "#ffffffff", bodyDn: "#000000ff", showBorder: true, borderUp: "#ffffffff", borderDn: "#ffffffff", showWick: true, wickUp: "#ffffffff", wickDn: "#ffffffff",
   stTitle: true, stValues: true, stChange: true, stVolume: false, stInd: true, legendText: "#d9dbe1ff", legendUp: "#089981ff", legendDn: "#f23645ff",
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
@@ -54,6 +60,7 @@ for (const d of DR) if (d.type === "vp" && !d.c) { d.t2 -= 60000; d.c = 1; }
 if ((S.vpv || 0) < 3) { S.vpLabelMode = DEF.vpLabelMode; S.vpv = 3; }
 if ((S.uiv || 0) < 1) { for (const k of ["uiGlass", "uiBlur", "uiText", "accent"]) S[k] = DEF[k]; if (S.bg === "#000000ff") S.bg = "#000000a8"; S.uiv = 1; }   // the glow redesign: orbs show through
 if ((S.uiv || 0) < 3) { applyPreset(S, "deep"); Object.assign(S, { stTitle: false, volBars: false, sessLines: false, liveDot: false, watermark: false, uiv: 3 }); sv(SKEY, S); }
+if (!PRESETS[S.theme]) { applyPreset(S, "deep"); sv(SKEY, S); }
 if ((S.uiv || 0) < 4) { if (S.theme === "deep") { S.showText = true; S.bidColor = "#8a4fe0ff"; } S.uiv = 4; sv(SKEY, S); }   // the Deepcharts look, once
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -170,11 +177,12 @@ document.getElementById("app").innerHTML = `
   <button class="tb ic" id="volbtn" title="Volume bars"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4"/></svg></button>
   <button class="tb ic" id="setbtn" title="Settings">${ico("gear")}</button>
   <button class="tb ic" id="tpbtn" title="Trading panel"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></button>
-  <div class="mid"><button class="pill" id="sym">—</button><button class="pill" id="tfbtn">1 Min</button><button class="pill" id="barbtn">Time bars</button></div>
+  <div class="mid"><button class="pill sympill" id="sym">—</button><button class="pill" id="tfbtn">1 Min</button><button class="pill" id="barbtn">Time bars</button></div>
   <div class="sp"></div>
   <button class="tb ic" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
   <button class="tb ic" id="cmdbtn" title="Command palette (${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
-  <span class="conn"><span class="dot" id="dot"></span><span id="conn">connecting…</span></span>
+  <span class="chain" title="Lucid account (Tradovate login) -> NinjaTrader -> Flow"><img src="/img/brands/tradovate.png" alt="Tradovate"><i></i><img src="/img/brands/ninjatrader.png" alt="NinjaTrader"><i></i><span class="dot" id="dot"></span></span>
+  <span class="conn"><span id="conn">connecting…</span></span>
   <button class="tb ic" id="fsbtn" title="Fullscreen">${ico("full")}</button>
 </div>
 <div class="left glass">
@@ -198,9 +206,12 @@ document.getElementById("app").innerHTML = `
 const cv = $("#cv"), ctx = cv.getContext("2d");
 let dirty = true;
 const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
+const glassOf = () => (S.glass ? withA(S.uiGlass, Math.min(alphaOf(S.uiGlass), 0.55)) : S.uiGlass);
+const bgOf = () => (S.glass ? withA(S.bg, Math.min(alphaOf(S.bg), 0.6)) : S.bg);
 function applyUi() {
-  const r = document.documentElement.style, set = (k, v) => r.setProperty(k, v);
-  set("--bg", rgba(withA(S.bg, 1))); set("--glass", rgba(S.uiGlass)); set("--glass-2", rgba(withA(mix(S.uiGlass, "#ffffff", 0.035), Math.min(1, alphaOf(S.uiGlass) + 0.25)))); set("--blur", S.uiBlur + "px");
+  const r = document.documentElement.style, set = (k, v) => r.setProperty(k, v), gl = glassOf();
+  set("--bg", rgba(withA(S.bg, 1))); set("--glass", rgba(gl)); set("--glass-2", rgba(withA(mix(gl, "#ffffff", 0.035), Math.min(S.glass ? 0.82 : 1, alphaOf(gl) + 0.25)))); set("--blur", (S.glass ? Math.max(18, S.uiBlur) : S.uiBlur) + "px");
+  document.body.classList.toggle("is-glass", !!(S.glass || alphaOf(S.uiGlass) < 0.95));
   set("--text", rgba(S.uiText)); set("--text-2", rgba(S.uiText2)); set("--text-3", rgba(withA(S.uiText2, alphaOf(S.uiText2) * 0.62)));
   set("--edge", rgba(S.uiEdge)); set("--edge-2", rgba(withA(S.uiEdge, Math.min(1, alphaOf(S.uiEdge) * 1.6))));
   set("--hover", rgba(withA(S.uiText, 0.05))); set("--active", rgba(withA(S.uiText, 0.09)));
@@ -258,7 +269,7 @@ function drawOrbs(W, H) {
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); if (S.orbs && S.orbPower > 0) drawOrbs(W, H); ctx.fillStyle = rgba(S.bg); ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); if ((S.orbs || S.glass) && S.orbPower > 0) drawOrbs(W, H); ctx.fillStyle = rgba(bgOf()); ctx.fillRect(0, 0, W, H);
   const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
   const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
   ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
@@ -314,7 +325,7 @@ function draw() {
   ctx.textAlign = "left";
   $("#hint").textContent = G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
   legend(G); panel(); dtb(); clock();
-  const sb = $("#sym"); if (sb.textContent !== D.sym) sb.textContent = D.sym;
+  const sb = $("#sym"); if (sb._t !== D.sym) { sb._t = D.sym; sb.innerHTML = `<img src="/img/brands/nasdaq.png" alt="">${D.sym}`; }
 }
 // a quiet symbol watermark in the middle of the chart
 function drawWatermark(G) {
@@ -519,7 +530,7 @@ function legend(G) {
     + (S.stValues && b ? `<div class="ohlc">${v("O", fmtP(b.o))}${v("H", fmtP(b.h))}${v("L", fmtP(b.l))}${v("C", fmtP(b.c))}${S.stChange ? v("%V", ((b.c - b.o) / b.o * 100).toFixed(2) + "%", lt) : ""}${v("ΣV", Math.round(b.v), lt)}${v("ΔV", Math.round(dv), rgba(dv >= 0 ? S.legendUp : S.legendDn))}</div>` : "")
     + (S.stInd ? [["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
-  const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm.textContent !== st) sm.textContent = st;
+  const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm._t !== st) { sm._t = st; sm.innerHTML = `${D.src === "NinjaTrader" ? '<img src="/img/brands/ninjatrader.png" alt="">' : ""}${st}`; }
   $("#golive").style.right = (S.panel ? 244 : 0) + PS + 6 + "px"; $("#golive").hidden = V.off === 0 && V.auto;
 }
 function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") || [...DR].reverse().find((d) => d.type === "pos"); }
@@ -751,6 +762,10 @@ function field(obj, [lab, type, a, b, c]) {
   const ck = (k) => `<input class="cb" type="checkbox" data-k="${k}" ${obj[k] ? "checked" : ""}>`;
   if (type === "pair") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}${swatch(c, obj[c])}</div></div>`;
   if (type === "presets") return `<div class="presets">${Object.entries(PRESETS).map(([id, P]) => `<button class="pset ${obj.theme === id ? "on" : ""}" data-preset="${id}"><span class="strip"><i style="background:${rgba(withA(P.bg, 1))}"></i><i style="background:${rgba(P.accent)}"></i><i style="background:${rgba(P.longBtn)}"></i><i style="background:${rgba(P.shortBtn)}"></i></span><b>${P.name}</b><small>${P.sub}</small></button>`).join("")}</div>`;
+  if (type === "integrations") { const on = status === "on" && D.src === "NinjaTrader";
+    const I = [["ninjatrader.png", "NinjaTrader 8", on ? "connected" : "offline", on], ["tradovate.png", "Tradovate", "Lucid login, inside NinjaTrader", on], ["lucid.png", "Lucid Trading", "prop account", on], ["nasdaq.png", "Nasdaq-100", "NQ / MNQ futures", true],
+      ["cme.png", "CME Group", "exchange (Globex)", true], ["tradingview.png", "TradingView", "charts + Pine scripts", true], ["claude.svg", "Claude Code", "research loop + Edge Lab", true], ["openai.svg", "ChatGPT", "not connected", false]];
+    return `<div class="integ">${I.map(([img, nm, sub, ok]) => `<div class="icard"><img src="/img/brands/${img}" alt=""><div><b>${nm}</b><small>${sub}</small></div><span class="st ${ok ? "ok" : ""}"></span></div>`).join("")}</div>`; }
   if (type === "note") return `<div class="row note-row"><span>${lab}</span><span></span></div>`;
   if (type === "check") return `<div class="row"><label>${ck(a)}${lab}</label><span></span></div>`;
   if (type === "checkcolor") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}</div></div>`;
@@ -765,7 +780,7 @@ function field(obj, [lab, type, a, b, c]) {
 }
 const DASHES = [["solid", "Solid"], ["dash", "Dashed"], ["dot", "Dotted"]];
 const TABS = [
-  ["ui", "Theme", "palette", [["PRESETS (interface + chart surface; candles stay in Symbol)", [["", "presets"]]], ["GLOWING ORBS (behind the chart and the glass)", [["Show orbs", "check", "orbs"], ["Strength", "range", "orbPower", 0, 100], ["Slow motion", "check", "orbMove"], ["Orb 1 / orb 2", "colors", "orbA", "orbB"], ["Orb 3", "color", "orbC"]]],
+  ["ui", "Theme", "palette", [["THEMES (interface, chart, candles and bubbles)", [["", "presets"]]], ["LOOK", [["Glass - see-through panels over glowing orbs (any theme)", "check", "glass"]]], ["GLOWING ORBS (behind the chart and the glass)", [["Show orbs", "check", "orbs"], ["Strength", "range", "orbPower", 0, 100], ["Slow motion", "check", "orbMove"], ["Orb 1 / orb 2", "colors", "orbA", "orbB"], ["Orb 3", "color", "orbC"]]],
     ["GLASS PANELS", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Borders", "color", "uiEdge"]]],
     ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
     ["TIP", [["Orbs only show through a chart background with some transparency (Canvas tab) - the Aurora preset sets both.", "note"]]]]],
@@ -776,7 +791,7 @@ const TABS = [
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["ring", "Ring (Deepcharts)"], ["fill", "Filled"]]], ["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
-  ["conn", "Connection", "full", [["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
+  ["conn", "Connection", "full", [["INTEGRATIONS", [["", "integrations"]]], ["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
 ];
 function dialog({ title, tabs, obj, small, onOk, onCancel, onLive, foot = "" }) {
   closeMenus(); const ov = document.createElement("div"); ov.className = "ov"; let cur = tabs[0][0];
@@ -870,7 +885,7 @@ function paletteItems() {
   return [
     ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
     ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
-    tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
+    tog("glass", "Glass look"), tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
     { g: "Toggle", t: "Trading panel", k: S.panel ? "on" : "off", f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } },
     ...Object.entries(PRESETS).map(([id, P]) => ({ g: "Theme", t: `Theme: ${P.name}`, k: S.theme === id ? "current" : P.sub, f: () => { applyPreset(S, id); sv(SKEY, S); applyUi(); syncTogs(); panelKey = ""; } })),
     ...TABS.map(([id, nm]) => ({ g: "Settings", t: `Settings: ${nm}`, f: () => openSettings(id) })),

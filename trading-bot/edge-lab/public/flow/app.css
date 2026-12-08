@@ -192,9 +192,9 @@ html, body { font-size: 13px; }
 .tb.ic { min-width: 32px; width: 32px; padding: 0; justify-content: center; color: var(--text-2); }
 .tb.ic svg { width: 19px; height: 19px; }
 .mid { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
-.pill { height: 28px; min-width: 110px; padding: 0 30px 0 12px; border: 1px solid var(--edge-2); border-radius: 3px; background: #262626; color: var(--text); font: 13px var(--font); cursor: pointer; text-align: left; position: relative; white-space: nowrap; }
+.pill { height: 28px; min-width: 110px; padding: 0 30px 0 12px; border: 1px solid var(--edge-2); border-radius: 3px; background: var(--hover); color: var(--text); font: 13px var(--font); cursor: pointer; text-align: left; position: relative; white-space: nowrap; }
 .pill::after { content: ""; position: absolute; right: 12px; top: 9px; width: 6px; height: 6px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg); }
-.pill:hover { border-color: var(--text-3); background: #2c2c2c; }
+.pill:hover { border-color: var(--text-3); background: var(--active); }
 .sym { font: 13px var(--font); padding: 0 30px 0 12px; }
 .conn { font-size: 12px; }
 
@@ -224,3 +224,21 @@ html, body { font-size: 13px; }
 .tp { top: 40px; bottom: 34px; }
 .top .brand img.wm { width: auto; height: 15px; border-radius: 0; }
 .top .brand { padding: 0 10px 0 6px; margin-right: 4px; }
+
+/* logos */
+.sympill { display: inline-flex; align-items: center; gap: 8px; } .sympill img { width: 16px; height: 16px; border-radius: 3px; }
+.chain { display: inline-flex; align-items: center; gap: 5px; padding: 0 4px 0 8px; } .chain img { width: 16px; height: 16px; border-radius: 4px; opacity: .92; }
+.chain i { width: 10px; height: 1px; background: var(--edge-2); display: inline-block; }
+.srcmark { display: inline-flex; align-items: center; gap: 6px; } .srcmark img { width: 14px; height: 14px; border-radius: 3px; }
+.integ { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 0 8px; }
+.icard { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--edge-2); border-radius: 8px; background: var(--hover); }
+.icard img { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; background: rgba(255,255,255,.04); padding: 3px; }
+.icard b { display: block; font-size: 12.5px; color: var(--text); } .icard small { color: var(--text-3); font-size: 11px; }
+.icard .st { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); } .icard .st.ok { background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+
+/* glass: see-through panels with a lit edge, the orbs glowing behind */
+body.is-glass .top, body.is-glass .bottom, body.is-glass .left, body.is-glass .tp { box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+body.is-glass .top { background: linear-gradient(180deg, var(--glass-2), var(--glass)); }
+body.is-glass .dlg, body.is-glass .menu, body.is-glass .cpop, body.is-glass .cmdk { backdrop-filter: blur(calc(var(--blur) + 8px)) saturate(150%); -webkit-backdrop-filter: blur(calc(var(--blur) + 8px)) saturate(150%); }
+body.is-glass .bt.g, body.is-glass .bt.p { box-shadow: 0 6px 20px -10px currentColor; }
+body.is-glass .tool.on { box-shadow: 0 0 14px -2px var(--acc); }
