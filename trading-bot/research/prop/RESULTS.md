@@ -561,3 +561,13 @@ Plateau Flex 1 MNQ (start 2020-22 | 23-24 | 25 vs coin 95th): hard 30 2/3, hard 
 hard 40 at cost 2.0 2/3 -> PASS everywhere. 2025 starts are the weak cell (only hard 40 beats the 95th there).
 Status: CANDIDATE for the bot = noise band final rule, Lucid Flex 25K, 1 MNQ, hard stop 40 pts, flat 15:55.
 Next: nb_prop3.py - execution lag 1/2/5 min, and the real plan (one Flex account at a time 2018-26 vs coin).
+
+## Round 66 - nb_prop3.py: execution lag + the real plan (one Flex account at a time)
+Execution lag, Flex 1 MNQ hard 40 (net, start 2020-22 | 23-24 | 25 vs coin 95th):
+  lag 1 +909 | +1333 | +258 (3/3 PASS) | lag 2 +545 | +73 | -68 (1/3) | lag 5 +271 | +101 | -68 (0/3) -> FRAGILE:
+  one minute late already fails the prop gate.
+Real plan 2018-26 (buy one Flex, replace when blown / done): bought 12 accounts ($816), net +$11,661; years 2018 +1,781,
+2019 -68, 2020 +946, 2021 +342, 2022 +5,501, 2024 +3,364, 2026 -204 (2023 / 2025: accounts carried over, nothing bought).
+Coin plan: mean +$642, 95th +$2,705 -> PASS. Losing years 2.
+Verdict: the plan beats chance by a wide margin, BUT the edge needs the fill within the first minute after the
+half-hour check -> nb_prop4.py: which side (entry / exit) loses, and is the xx:00 / xx:30 clock itself fragile?
