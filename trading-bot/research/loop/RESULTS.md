@@ -351,3 +351,30 @@ ES -0.5 bp t -0.59 (T5 fail); costs x2 -1.1 bp, 1 min late +0.5 bp (T6 fail); bo
 Reading: the spike's direction does carry a little (random sides on the same trades do worse, p 0.008), but the
 continuation is about the size of the cost; 2012-19 is flat and ES shows nothing. Only 2020-26 is positive.
 Output: loop/r13_volspike_results.txt.
+
+## Round 14 - CREATIVE: cross-market levels - ES AVP ladder, trade the touch on NQ (sister: NQ ladder on ES) - written before the run, 2026-12-08
+- Not textbook: our AVP ladder, built on one market and traded on another.
+- Mechanism (stated honestly, moderate): index-wide hedgers and ES market makers quote around ES inventory levels;
+  if those levels are real resting liquidity, NQ (same stocks, higher beta) should pause / turn when ES reaches them.
+- Information: cross-market levels - most NQ traders do not watch ES's volume-weighted ladder.
+- Falsifiable control: the same rule with the ES zones moved 0.5 S - should earn about nothing.
+DEVIATION from the queue text, decided before any number: the queue says 0.4 S stop; S is ~0.18 % of price, so 0.4 S
+(~0.07 %) is under the 1-min bar range that LOOP.md forbids judging (round 49). The stop is X x NQ's own S, X >= 0.6.
+**Rule**: ES zones as prop/avp10.py (L1-3 +/-, half-height 0.1 S, from ES's own session data). RTH 09:30-15:30: the first
+minute ES's high/low touches an ES zone that ES's 09:30 open is outside of -> fade on NQ (ES opened below the zone ->
+short NQ) at the NQ close of that minute. Stop = X x S_NQ (NQ's own AVP step), target = 1.5 x the stop, flat at the NQ
+15:55 close; stop before target in one minute, stop filled 1 tick worse. One trade a day. Days missing either market
+skipped. Stops under 0.1 % of price skipped.
+**Variants (2)**: X = 0.6 / 1.0. Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: ES zones moved 0.5 S up or down (fixed coin per zone per day). **late (T6)**: NQ entry one minute later.
+**Sister (T5)**: the mirror - NQ's ladder, trade the touch on ES (X x S_ES), same settings. **Costs**: NQ 1.0, ES 0.5 pt.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 14 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): X 0.6 -1.3 bp (t -1.71, n 792) | X 1.0 -2.6 bp (t -3.70, n 1,457). Both negative; X 0.6 chosen.
+Battery, 2012-26: 1,973 trades (132 / yr), +0.4 bp, win 44 %, **t +0.72**, shuffle p 0.003 (T1 fail on t); 7/15 years
+(T2 fail); 2012-19 -1.3 bp, 2020-26 +1.5 bp t +1.98 (T3 fail - 2012-19 negative); moved ES zones -0.8 bp vs +0.4 bp
+(T4 pass); mirror NQ ladder -> ES -1.2 bp t -1.80 (T5 fail); costs x2 -1.0 bp, 1 min late -0.3 bp (T6 fail);
+bootstrap 5th -0.6 bp (T7 fail).
+Reading: ES's AVP levels do not stop NQ either - the same picture as every NQ-ladder round: negative before 2020,
+mildly positive after (t 1.98), not enough. The mirror on ES is negative. Output: loop/r14_xlevels_results.txt.
