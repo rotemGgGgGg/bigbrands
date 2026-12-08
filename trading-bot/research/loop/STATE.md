@@ -26,10 +26,12 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-(empty - the focus block is done: 15 rounds, 0 LEAD, 0 CANDIDATE -> PIVOT RULE fired, see AFTER PIVOT)
+16. NQ - turn of the month as its own leg (pivot idea 5, moved up by the user 08.12.2026 while gold / FX data is missing;
+   round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
+(focus block done: 15 rounds, 0 LEAD, 0 CANDIDATE -> PIVOT RULE fired; pivot ideas 1-4 wait for data, see AFTER PIVOT)
 
 ## AFTER PIVOT (only when the focus rule fires)
-## LOOP STOPPED 08.12.2026 after round 15: pivot ideas 1-4 need data that is NOT on disk (LOOP.md: data missing -> stop):
+## LOOP PAUSED 08.12.2026 after round 15 (resumed with idea 5 first): pivot ideas 1-4 need data that is NOT on disk (LOOP.md: data missing -> stop):
 ##   gold XAUUSD: HistData has 2009-2016, 2018-2019 only -> need 2017 and 2020-2026 (T3 judges 2020-26)
 ##   silver XAGUSD (sister of 1-3): nothing on disk -> need 2011-2026
 ##   USDJPY + EURJPY (idea 4): nothing on disk (edge-data/duka/USDJPY.npz is gone) -> need 2011-2026
@@ -41,7 +43,7 @@ Best so far: -
 3. GOLD - session split: hold long Asia (18:00-03:00 NY) vs London vs NY hours, as round 58 did for NQ.
    Sister: silver.
 4. USDJPY - Tokyo 09:55 fix on NON-gotobi days (is the fix flow only on gotobi days?). Sister: EURJPY.
-5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
+5. (moved to the QUEUE as round 16)
 
 ## DONE (newest first)
 - Round 15 selection (last 3 years' best 30-min window + side, traded next year) (NQ / ES): DEAD. 2012-26 -1.2 bp,
