@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 15 (focus block DONE - pivot fired) | variants tested: 52 | DEAD 15 | LEAD 0 | CANDIDATE 0
+Rounds done: 16 (NQ-only scope) | variants tested: 57 | DEAD 16 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - 10 סיבובים (08.12.2026)
@@ -29,7 +29,6 @@ Best so far: -
 ## The loop never stops for missing data or a dry spell - it parks the idea and goes on. It writes new NQ ideas itself.
 
 ## QUEUE (top = next)
-16. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 17. NQ - month-end rebalancing: balanced / pension funds must sell what rose and buy what fell to get back to fixed
    weights. When NQ's month-to-date return is beyond k x its 20-day sigma x sqrt(days) (k 1 / 1.5), trade AGAINST it from
    the close 3 days before month end to the last close. Variants: month-ends / quarter-ends only. Control: small MTD moves.
@@ -52,6 +51,8 @@ Best so far: -
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 16 turn of the month, 5 windows, long (NQ / ES): DEAD. Chosen -3..+3: +54.8 bp, t 2.56, ES t 2.48 - but the same
+  7-day hold mid-month earns MORE (+69.1 bp): it is NQ's long drift (beta), not a calendar effect.
 - Round 15 selection (last 3 years' best 30-min window + side, traded next year) (NQ / ES): DEAD. 2012-26 -1.2 bp,
   t -2.11; ES t -4.79; no 30-min window pays 1 pt, so the selection picks noise.
 - Round 14 ES AVP ladder -> fade on NQ (sister NQ ladder -> ES) : DEAD. Both X negative on 2012-19; X 0.6 2012-26

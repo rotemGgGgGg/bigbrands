@@ -402,3 +402,32 @@ Battery, 2012-26: 3,832 trades (255 / yr), -1.2 bp, win 50 %, **t -2.11**, shuff
 ES -2.2 bp t -4.79 (T5 fail); costs x2 -2.7 bp, 1 min late -1.4 bp (T6 fail); bootstrap 5th -2.0 bp (T7 fail).
 Reading: last years' best half hour is no better than a random one next year - at 1 pt cost no 30-minute window on NQ
 or ES pays for itself, so selecting among them only selects noise. Output: loop/r15_select_results.txt.
+
+## Round 16 - PIVOT idea 5: NQ turn of the month as its own leg (sister ES) - written before the run, 2026-12-08
+(Moved up by the user while gold / FX data is missing.) HONEST FLAG: prop round 55 tested ONE window (days -1 .. +3,
+long, 0.5 pt cost): t +1.44, 2011-16 negative -> "no". This round is the queued follow-up: 5 fixed calendar windows from
+the literature, chosen on 2012-19 only, judged by the full battery. If the chosen window is round 55's, it is a re-test.
+- Not textbook for intraday traders; a documented calendar anomaly (Ariel 1987, Lakonishok & Smidt 1988, McConnell &
+  Xu 2008).
+- Mechanism: month-end payroll / 401(k) / pension contributions and fund rebalancing arrive on fixed calendar days;
+  funds must invest that cash, and window dressing happens before the month-end report.
+- Information: calendar mechanics (trading-day count to the month end).
+- Falsifiable control: the same holding length placed mid-month (the window shifted 10 trading days earlier) - should
+  earn only ordinary drift, well under the turn-of-month return.
+**Rule**: day 0 = the last trading session of the month (session dates of the data). Long only. Enter at the 15:59
+close of the day before the window's first day, exit at the 15:59 close of its last day (held through the nights).
+**Windows (5)**: A days 0..+3 (= round 55) | B -3..+3 | C 0..+1 | D +1..+3 | E -3..0. Chosen on 2012-19 by the highest t;
+2012-19 has only 96 months, so the n >= 100 rule cannot apply - the choice is among all five.
+**Control (T4)**: as above. **late (T6)**: entry and exit at the 16:00 bar close (one minute later).
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same window. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 16 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ, long): A 0..+3 (round 55's window) see results file | B -3..+3 +54.9 bp (t +2.22) | C 0..+1 +16.1 bp
+(t +1.02) | D +1..+3 +14.3 bp (t +0.82) | E -3..0 +39.0 bp (t +2.10). Chosen B (-3 .. +3).
+Battery, 2012-26: 179 trades (12 / yr), +54.8 bp, win 60 %, **t +2.56**, shuffle p 0.003 (T1 fail - t under 3);
+10/15 years (T2 fail); 2012-19 +54.9 bp, 2020-26 +54.6 bp t +1.50 (T3 fail); **the same 7-day hold mid-month +69.1 bp vs
++54.8 bp (T4 fail - the control earns MORE)**; ES +40.2 bp t +2.48 (T5 pass); costs x2 +53.2 bp, 1 min late +53.9 bp
+(T6 pass); bootstrap 5th +25.7 bp, without 2020 +42.0 bp (T7 pass).
+Reading: the turn-of-month "edge" on NQ is just being long NQ for 7 days - any 7 days earn as much (the control earns
+more). No calendar effect beyond the index's drift; the shuffle p only says long beats random sides, i.e. beta.
+Output: loop/r16_tom_results.txt.
