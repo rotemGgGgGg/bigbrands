@@ -926,3 +926,24 @@ Battery, 2012-26: 65 trades (4 / yr), -9.4 bp, win 54 %, **t -0.75**, shuffle p 
 (T5 fail - opposite sign); costs x2 -10.9 bp, 1 min late -8.4 bp (T6 fail); bootstrap 5th -20.8 bp (T7 fail).
 Reading: the day after a first 50-day breakout does not continue on NQ - no sign of the CTA entry flow in the next
 cash session. Output: loop/r37_cta_results.txt.
+
+## Round 38 - NQ overnight after a VXN spike day (sister ES) - written before the run, 2026-12-08
+(Idea written by the loop after round 33 - IDEA RULES answers in STATE.md item 38.)
+- Mechanism: after an implied-vol spike, option dealers are short gamma and must hedge WITH the move; much of that
+  hedging spills into the thin overnight session, extending the day's direction.
+- Information: VXN (edge-data/vxn.csv) x the day's RTH direction. Control: overnights after days with |VXN z| < 0.5.
+**Rule**: z as round 34 (VXN daily log change / its 20-day std). On a session whose date has a VXN z > k (VXN ROSE),
+trade in the direction of that session's RTH move (15:59 close vs 09:30 open) from the 16:00 price (15:59 close) to
+the next session's 09:30 open. The 17:00-18:00 halt is skipped (16:00 -> 16:59 close, then 18:00 open -> 09:30 open) so
+a contract roll cannot enter the result. No stop. One trade a day.
+**Variants (2)**: k = 1.5 / 2. Chosen on 2012-19 by the highest t, n >= 30.
+**Control (T4)**: |z| < 0.5, same direction rule. **late (T6)**: entry at the 16:01 price. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES on the same VXN signal. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 38 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1.5 -1.3 bp (t -0.22, n 166) | k 2 +4.6 bp (t +0.46, n 90). Chosen k 2.
+Battery, 2012-26: 180 trades (12 / yr), +1.0 bp, win 45 %, **t +0.12**, shuffle p 0.379 (T1 fail); 7/15 years (T2 fail);
+2012-19 +4.6 bp, 2020-26 -2.6 bp t -0.20 (T3 fail); calm-VXN days -2.4 bp (T4 pass); ES +1.1 bp t +0.15 (T5 fail);
+costs x2 -0.6 bp, 1 min late +3.6 bp (T6 fail); bootstrap 5th -11.9 bp (T7 fail).
+Reading: no overnight continuation after vol spikes - short-gamma hedging does not show up in the 16:00 -> 09:30 hold.
+Output: loop/r38_vxnnight_results.txt.

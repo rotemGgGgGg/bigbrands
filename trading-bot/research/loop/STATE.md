@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 37 (NQ-only scope) | variants tested: 105 | DEAD 37 | LEAD 0 | CANDIDATE 0
+Rounds done: 38 (NQ-only scope) | variants tested: 107 | DEAD 38 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -76,11 +76,25 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 
 (Queue empty after round 33 -> 5 new NQ ideas written by the loop under the IDEA RULES, 08.12.2026.
  Considered and dropped: pre-FOMC drift - already faded in macro/RESULTS.md, and the FOMC date pages are not on disk.)
-38. NQ - after a VXN spike day, the overnight: dealers short options are short gamma after vol spikes and must hedge in
-   the thin overnight session; trade the 16:00 -> 09:30 overnight in the direction of that day's RTH move when VXN rose
-   > k sigma (k 1.5 / 2). Control: overnight after days with |VXN z| < 0.5.
+
+(Queue empty after round 38 -> 5 more NQ ideas by the loop, IDEA RULES applied. Lesson from 1-38 used: the only ideas
+ whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
+39. NQ - NQ / ES overnight divergence: when NQ's 18:00 -> 09:30 move and ES's point opposite ways (|NQ - ES relative move|
+   > k x its 20-day sigma, k 1.5 / 2), index-arbitrage and dispersion desks bring NQ back toward ES once cash opens ->
+   trade NQ in ES's direction 09:30 -> 12:00. Information = cross-market; control = nights when they agree.
+40. NQ - margin-call open: after an RTH day below -2.5 x its 20-day sigma, brokers liquidate under-margined accounts at the
+   next open; that forced selling is done by ~10:00 -> buy at 10:00, hold to 15:55 (variant: only if 09:30-10:00 fell).
+   Control: the same 10:00 -> 15:55 long after ordinary days.
+41. NQ - European cash close: European funds must close / hedge US exposure into their 11:30 NY (17:30 CET) close; trade
+   AGAINST the 10:30 -> 11:30 move from 11:30 to 13:00. Control: the same trade one hour later (12:30 -> 14:00).
+42. NQ - month-start payroll flow at the open: 401(k) / payroll contributions are invested on the first trading day of
+   the month at the open -> long 09:30 -> 10:30 on the first trading day (variant: first 2 days). Control: the same
+   hour on all other days (round 16 showed multi-day TOM holds are beta; one hour isolates the flow).
+43. NQ - holiday-shortened week: before US market holidays, desks flatten risk a session early; trade AGAINST the
+   pre-holiday session's RTH move at the next session (open -> 12:00). Control: the same trade on normal days.
 
 ## DONE (newest first)
+- Round 38 overnight after a VXN spike, with the day's move (NQ / ES): DEAD. +1.0 bp, t 0.12; ES t 0.15.
 - Round 37 CTA first 50-day breakout -> next day with it (NQ / ES): DEAD. -9.4 bp, t -0.75, 4 / yr; ES +8.5 bp (opposite).
 - Round 36 opening-auction imbalance fade (NQ / ES): DEAD. 2012-19 -6.7 bp (t -2.33) vs 2020-26 +13.9 bp (t +2.32) - a
   regime flip; 2012-26 -0.5 bp; ES -4.1 bp.
