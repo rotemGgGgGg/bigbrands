@@ -1013,3 +1013,22 @@ Battery, 2012-26: 1,180 trades (79 / yr), -1.8 bp, win 47 %, **t -1.41**, shuffl
 costs x2 -3.4 bp, 1 min late -1.5 bp (T6 fail); bootstrap 5th -3.9 bp (T7 fail).
 Reading: the hour into the European close does not reverse after it - it slightly continues on both markets.
 Output: loop/r41_euclose_results.txt.
+
+## Round 42 - NQ month-start payroll flow in the first hour (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 38 - IDEA RULES answers in STATE.md item 42.)
+- Mechanism: 401(k) / payroll contributions and pension inflows arrive on fixed calendar days and are invested at the
+  open of the month's first trading day(s) - forced, scheduled buying.
+- Information: calendar mechanics; round 16 showed multi-day turn-of-month holds are just beta, so this isolates the
+  first hour. Falsifiable control: the same 09:30 -> 10:30 long on every other day (plain drift).
+**Rule**: first trading session of the month (its date's month differs from the previous session's). Long from the
+09:30 open to the 10:30 price (10:29 bar close). No stop.
+**Variants (2)**: the first day only / the first two days. Chosen on 2012-19 by the highest t, n >= 30.
+**Control (T4)**: all other days, same hour. **late (T6)**: entry at the 09:31 open. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 42 result (2026-12-09) -> **DEAD**
+2012-19 choice (NQ): first day +0.4 bp (t +0.07, n 96) | first two days -2.7 bp (t -0.80, n 192). Chosen first day.
+Battery, 2012-26: 179 trades (12 / yr), +1.2 bp, win 50 %, **t +0.28**, shuffle p 0.263 (T1 fail); 5/15 years (T2 fail);
+2012-19 +0.4 bp, 2020-26 +2.1 bp t +0.32 (T3 fail); other days -0.8 bp (T4 pass); ES -1.3 bp t -0.44 (T5 fail);
+costs x2 -0.4 bp, 1 min late -0.6 bp (T6 fail); bootstrap 5th -5.6 bp (T7 fail).
+Reading: no visible month-start buying in the first hour - ~0 on NQ and ES. Output: loop/r42_monthstart_results.txt.
