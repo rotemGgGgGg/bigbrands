@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 1 (focus rounds 1 of 12) | variants tested: 8 | DEAD 1 | LEAD 0 | CANDIDATE 0
+Rounds done: 2 (focus rounds 2 of 12) | variants tested: 17 | DEAD 2 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after 12 focus rounds with no LEAD or CANDIDATE,
@@ -9,8 +9,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-2. TIME-PRICE - Initial Balance (09:30-10:30): first break of the IB after 10:30 -> go with it to 1.5 x / 2 x IB or 15:55;
-   stop = IB midpoint. Control: breaks before 10:30 excluded / opposite side. Variants: break time windows 10:30-12 / 12-14.
 3. TIME-PRICE - naked POC magnet: yesterday's RTH POC not touched by 10:00 -> trade toward it 10:00, target the POC,
    stop = distance x 1, out 12:00. Control: POCs already touched. Variants: POC of 1 / 2 / 3 days back.
 4. TIME-PRICE - overnight extreme: RTH reaches the overnight (18:00-09:30) high or low in the first 60 min -> fade it,
@@ -39,6 +37,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 2 Initial Balance break (NQ / ES): DEAD. All 9 variants negative on 2012-19 (about -0.9 bp on 1,800 trades);
+  the least bad (break 12-14, 1.5 x IB) 2012-26 +0.2 bp, t 0.10.
 - Round 1 Market Profile 80 % rule (NQ / ES): DEAD. Best of 8 on 2012-19 = VA 70 %, 2 closes inside, hold to 15:55;
   2012-26 +3.4 bp, t 1.03, 2020-26 t 0.38, ES t 0.34. Far-edge target versions negative.
 - Round 0 CALIBRATION: battery read RDM as DEAD (T3 wanted 2020-26 t >= 2, RDM has 1.80) -> T3 set to t >= 1.75;

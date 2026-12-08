@@ -50,3 +50,28 @@ Battery, 2012-26: 613 trades (41 / yr), +3.4 bp, win 45 %, **t +1.03**, shuffle 
 costs x2 +1.8 bp, 1 min late +3.0 bp (T6 pass); bootstrap 5th -1.3 bp (T7 fail).
 Reading: coming back into yesterday's value area does not carry price across it on NQ - the target version loses, and
 the small positive of holding to the close is not distinguishable from noise. Output: loop/r1_va80_results.txt.
+
+## Round 2 - TIME-PRICE: Initial Balance break (NQ, sister ES) - written before the run, 2026-12-08
+**Hypothesis**: the first hour (09:30-10:30) sets the day's balance; the first time price leaves it later in the day,
+other-timeframe traders have taken control and the move extends (Dalton's range extension).
+**Rule**: IB = high / low of 09:30-10:30. From 10:30, the FIRST minute that trades 1 tick beyond either side (both sides
+in one minute -> no trade) -> enter with it by stop order at IB edge +/- 1 tick (or that minute's open if it gaps past).
+Stop = IB midpoint, filled 1 tick worse; days whose stop is closer than 0.1 % of price are skipped (round 49). Target =
+the IB edge + 0.5 x IB ("1.5 x IB") or + 1.0 x IB ("2 x IB"), or none; flat at the 15:55 close. In the entry minute only
+the stop can count (if that minute also reaches the midpoint); from the next minute stop before target. One trade a day.
+**Variants (9)**: the first break falls in 10:30-12:00 / 12:00-14:00 / 10:30-14:00 x exit 1.5 x / 2 x / 15:55 only.
+Chosen on 2012-19 by the highest t (n >= 100); only that one goes to the battery.
+**Control (T4)**: the opposite side - on days when, after the first break, price later (by 14:00) breaks the OTHER IB
+edge, go with that second break; same stop, target and exit. (Is it the first break that matters?)
+**late (T6)**: market entry at the close of the minute after the break; same stop and target levels; skipped if that
+price is already beyond either. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same settings.
+**Gates**: loop/battery.py as calibrated in round 0. Years 2012-26.
+
+### Round 2 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): all 9 variants are negative after cost (-0.5 to -4.5 bp, t -0.32 to -1.76). The least bad -
+break 12:00-14:00, exit 1.5 x IB (t -0.32, n 177) - went to the battery as the rules require.
+Battery, 2012-26: 350 trades (23 / yr), +0.2 bp, win 51 %, **t +0.10**, shuffle p 0.203 (T1 fail); 6/15 years (T2 fail);
+2012-19 -0.7 bp, 2020-26 +1.2 bp t +0.33 (T3 fail); control (second, opposite break) +2.2 bp vs +0.2 bp (T4 fail);
+ES +2.5 bp t +1.30 (T5 fail); costs x2 -1.3 bp, 1 min late -0.4 bp (T6 fail); bootstrap 5th -3.2 bp (T7 fail).
+Reading: on NQ the first break of the first-hour range has no follow-through at 1 pt cost - about 1,800 trades in
+2012-19 average -0.9 bp. The IB edge is not a level worth a stop order. Output: loop/r2_ib_results.txt.
