@@ -1032,3 +1032,24 @@ Battery, 2012-26: 179 trades (12 / yr), +1.2 bp, win 50 %, **t +0.28**, shuffle 
 2012-19 +0.4 bp, 2020-26 +2.1 bp t +0.32 (T3 fail); other days -0.8 bp (T4 pass); ES -1.3 bp t -0.44 (T5 fail);
 costs x2 -0.4 bp, 1 min late -0.6 bp (T6 fail); bootstrap 5th -5.6 bp (T7 fail).
 Reading: no visible month-start buying in the first hour - ~0 on NQ and ES. Output: loop/r42_monthstart_results.txt.
+
+## Round 43 - NQ around US market holidays: fade the pre-holiday session at the next open (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 38 - IDEA RULES answers in STATE.md item 43.)
+- Mechanism: before a long weekend, desks MUST cut risk (VaR limits over the closed days), so the pre-holiday session's
+  move is position-squaring, not information; when they return the squaring is partly undone.
+- Information: the NYSE holiday calendar, built from the standard rules (New Year, MLK, Presidents, Good Friday,
+  Memorial, Juneteenth from 2022, July 4, Labor, Thanksgiving, Christmas; weekend observance to the nearest weekday).
+  Holiday-dated Globex sessions are skipped. Falsifiable control: the same fade on all other days.
+**Rule**: pre-holiday session = the last session before a holiday; next session = the first after it. Trade AGAINST the
+pre-holiday session's RTH move (15:59 close vs 09:30 open) from the next session's 09:30 open to the 12:00 price.
+No stop. **Variants (1)**: none. ~9 a year (minimum 30 in 2012-19 met).
+**Control (T4)**: every other session, fading the previous session's RTH move, same hours. **late (T6)**: entry at the
+09:31 open. **Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 43 result (2026-12-09) -> **DEAD** (worked before 2020, not after)
+2012-19 (NQ, the one variant): 71 trades, +14.3 bp, t +2.12, win 58 %.
+Battery, 2012-26: 138 trades (9 / yr), +8.0 bp, win 51 %, **t +1.42**, shuffle p 0.057 (T1 fail); 10/15 years (T2 fail);
+2012-19 +14.3 bp, 2020-26 +1.3 bp t +0.14 (T3 fail); normal days -0.6 bp (T4 pass); ES -1.9 bp t -0.43 (T5 fail);
+costs x2 +6.4 bp, 1 min late +6.6 bp (T6 pass); bootstrap 5th -4.9 bp (T7 fail).
+Reading: the post-holiday reversal of pre-holiday squaring was there in 2012-19 on NQ (t 2.1) but is gone since 2020
+and never showed on ES. Output: loop/r43_holiday_results.txt.

@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 42 (NQ-only scope) | variants tested: 117 | DEAD 42 | LEAD 0 | CANDIDATE 0
+Rounds done: 43 (NQ-only scope) | variants tested: 118 | DEAD 43 | LEAD 0 | CANDIDATE 0
 Best so far: round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
@@ -96,10 +96,23 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
 
 (Queue empty after round 38 -> 5 more NQ ideas by the loop, IDEA RULES applied. Lesson from 1-38 used: the only ideas
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
-43. NQ - holiday-shortened week: before US market holidays, desks flatten risk a session early; trade AGAINST the
-   pre-holiday session's RTH move at the next session (open -> 12:00). Control: the same trade on normal days.
+
+(Queue empty after round 43 -> 5 more NQ ideas by the loop, IDEA RULES applied; none re-runs a DEAD rule.)
+44. NQ - weekly de-risking Monday: after a week down more than 2 x its 20-week sigma, systematic / risk-parity funds that
+   rebalance weekly have finished selling into Friday; buy Monday 10:00 -> 15:55. Control: Mondays after normal weeks.
+45. NQ - month-end MOC hour: balanced funds rebalance through the closing auction of the month's LAST day; trade AGAINST
+   the month-to-date move 15:00 -> 15:59 on that day only (k 0 / 1 sigma). Control: the same hour on the day before.
+   (Round 17 held the last 3 days; this is the final hour, where the MOC flow lands.)
+46. NQ - crash-day overnight: after an RTH day below -2 x its 20-day sigma, margin liquidations are queued for the next
+   open -> SHORT 16:00 -> 09:30 (halt skipped). Control: overnights after ordinary days.
+47. NQ - overnight premium scaled by fear: market makers charge for overnight gap risk in proportion to implied vol;
+   long 18:00 -> 09:30 only when VXN is above its 1-year median (variant: top third). Control: low-VXN nights.
+48. NQ - Friday weekend de-risking: desks cut gap risk into the weekend; trade AGAINST the Monday -> Friday 14:00 week move
+   from Friday 14:00 to 15:55. Control: the same on Thursdays (no weekend behind them).
 
 ## DONE (newest first)
+- Round 43 fade the pre-holiday session at the next open (NQ / ES): DEAD. +8.0 bp, t 1.42; 2012-19 t 2.12 but 2020-26 +1.3 bp;
+  ES -1.9 bp.
 - Round 42 month-start first hour long (NQ / ES): DEAD. +1.2 bp, t 0.28; ES -1.3 bp.
 - Round 41 European cash close, fade 10:30-11:30 from 11:30 to 13:00 (NQ / ES): DEAD. -1.8 bp, t -1.41; ES t -2.89.
 - Round 40 margin-call open (after z < -2 day, next open fell -> long 10:00-15:55) (NQ / ES): DEAD on T1-T3 but passes

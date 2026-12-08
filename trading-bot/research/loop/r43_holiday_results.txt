@@ -1,0 +1,15 @@
+NQ 2011-01-06 .. 2026-11-27 (4087) | ES 2011-01-06 .. 2026-12-01 (4092)
+
+## 2012-19 (one variant): n 71 | avg +14.3 bp | t +2.12 | win 58%
+
+pre-holiday fade NQ (sister ES): 138 trades (9/yr) | avg +8.0 bp | win 51% | t +1.42
+  T1 significant   t +1.42, shuffle p 0.057                         fail
+  T2 every year    10/15 years up                              fail
+  T3 out of sample 2012-19 +14.3 bp | 2020-26 +1.3 bp (t +0.14)    fail
+  T4 control       signal-NO days -0.6 bp vs real +8.0 bp                PASS
+  T5 sister        -1.9 bp (t -0.43)                          fail
+  T6 execution     costs x2 +6.4 bp | 1 min late +6.6 bp            PASS
+  T7 luck          bootstrap 5th -4.9 bp | without 2018 +2.9 bp      fail
+  -> DEAD
+
+VERDICT round 43: DEAD
