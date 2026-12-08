@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 51 (NQ-only scope) | variants tested: 131 | DEAD 51 | LEAD 0 | CANDIDATE 0
+Rounds done: 53 (NQ-only scope) | variants tested: 133 | DEAD 53 | LEAD 0 | CANDIDATE 0
 Best so far: round 47 overnight long when VXN in its top third - DEAD on T1 (t 2.15) / T3 (2020-26 t 1.44), passes T2 + T4-T7
 (low-VXN nights +0.8 bp vs +6.3 bp; ES t 1.96); round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
@@ -101,12 +101,24 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
 (Queue empty after round 43 -> 5 more NQ ideas by the loop, IDEA RULES applied; none re-runs a DEAD rule.)
 (Queue empty after round 48 -> 5 more NQ ideas by the loop, IDEA RULES applied. Lesson from 47: risk premia are paid
  for VOL; these ask where else vol prices a forced flow. None re-runs a DEAD rule.)
-52. NQ - options-expiration week drift (Stivers & Sun; Ni, Pearson & Poteshman): long Monday 09:30 -> Friday 15:55 of
-   monthly opex weeks (intra-session chained, halts skipped). Control: all other weeks.
-53. NQ - the week after opex: hedges unwound, documented weakness -> short Monday 09:30 -> Friday 15:55 of the week
-   after monthly opex. Control: all other weeks.
+(Queue empty after round 53 -> 5 more NQ ideas by the loop, IDEA RULES applied.)
+54. NQ - the week after monthly opex, LONG. HONEST FLAG: comes from a failed test (round 53: shorting it lost -56.8 bp,
+   t -2.99, vs -30.3 bp on other weeks; ES the same sign). Tested ONCE, as written, all seven checks; the control is
+   every other week, so it must beat plain beta by 2 x. Mechanism (stated after the fact): hedges unwound at expiry
+   release dealers' short-delta positions, the following week drifts up.
+55. NQ - the weekend premium: market makers carrying inventory over the 2.5-day close charge for weekend gap risk ->
+   long Friday 15:59 -> Monday 09:30 (halts skipped). Control: weekday overnights 15:59 -> 09:30 (same per-night test).
+   Variant: only when VXN is in its top third (round 47's finding).
+56. NQ - where the overnight premium sits: on high-VXN nights (top third) is the 18:00 -> 09:30 gain earned in Asia
+   (18:00 -> 03:00, gap-risk warehousing) or in Europe (03:00 -> 09:30)? Long Asia only. Control: low-VXN Asia.
+57. NQ - the open gives the premium back: after a high-VXN night that rose, market makers lay off the inventory they
+   were paid to hold -> short 09:30 -> 10:30. Control: low-VXN nights that rose.
+58. NQ - month-end overnight: window dressing + month-start inflows meet over the night between the month's last and
+   first sessions -> long 15:59 -> 09:30 that night (halts skipped). Control: all other overnights.
 
 ## DONE (newest first)
+- Round 53 short the week after opex (NQ / ES): DEAD. -56.8 bp, t -2.99 vs -30.3 bp other weeks - the week after is strong.
+- Round 52 long the opex week (NQ / ES): DEAD. +18.8 bp vs +37.6 bp on other weeks.
 - Round 51 RTH long on high-VXN days (NQ / ES): DEAD. +3.3 bp, t 0.85; low-VXN days +2.6 bp - the vol premium (round 47)
   is overnight only.
 - Round 50 fade 09:30-10:00 on high-VXN days to 12:00 (NQ / ES): DEAD. -3.6 bp, t -1.70.

@@ -1,0 +1,13 @@
+## 2012-19 (one variant): n 95 | avg -58.0 bp | t -2.61 | win 35%
+
+short the week after opex NQ (sister ES): 178 trades (12/yr) | avg -56.8 bp | win 34% | t -2.99
+  T1 significant   t -2.99, shuffle p 0.998                         fail
+  T2 every year    3/15 years up                              fail
+  T3 out of sample 2012-19 -58.0 bp | 2020-26 -55.5 bp (t -1.74)    fail
+  T4 control       signal-NO days -30.3 bp vs real -56.8 bp                PASS
+  T5 sister        -37.6 bp (t -2.43)                          fail
+  T6 execution     costs x2 -58.4 bp | 1 min late -57.7 bp            fail
+  T7 luck          bootstrap 5th -83.7 bp | without 2026 -64.9 bp      fail
+  -> DEAD
+
+VERDICT round 53: DEAD

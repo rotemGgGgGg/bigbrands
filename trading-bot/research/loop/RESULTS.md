@@ -1200,3 +1200,30 @@ Battery, 2012-26: 1,255 trades (90 / yr), +3.3 bp, win 55 %, **t +0.85**, shuffl
 Reading: the cash session earns about the same on high- and low-vol days, much noisier. So round 47's vol premium is
 an OVERNIGHT premium (paid for carrying gap risk while the cash market is closed), not a general high-vol drift.
 Output: loop/r51_hvday_results.txt.
+
+## Rounds 52-53 - monthly options-expiration week and the week after (sister ES) - both written before either is run, 2026-12-09
+(Ideas written by the loop after round 48 - IDEA RULES answers in STATE.md items 52-53. Documented anomalies: Stivers &
+Sun on opex-week returns; Ni, Pearson & Poteshman on hedge rebalancing around expiry.)
+Shared: opex week = the ISO week holding the 3rd Friday of the month; the week after = the next ISO week. Hold from the
+week's first session 09:30 open to its last session 15:55 close, chained INTRA-session (each session's 18:00 open ->
+16:59 close; the 17:00-18:00 halts skipped) so a contract roll cannot enter. No stop. One trade a week. One variant each.
+Control (T4) = the same hold on all other weeks (not opex weeks for 52; not post-opex weeks for 53).
+late (T6) = entry at the 09:31 open, exit at the 15:56 close. Costs NQ 1.0 / ES 0.5 pt. Sister ES. Gates: battery.
+**Round 52**: LONG the opex week. Mechanism: dealer hedges of expiring options pin and support price into expiry.
+**Round 53**: SHORT the week after opex. Mechanism: once expired hedges are unwound, the support is gone.
+
+### Round 52 result (2026-12-09) -> **DEAD**
+2012-19 (NQ): see the results file. Battery, 2012-26: 179 weeks, +18.8 bp, win 54 %, **t +0.92**, shuffle p 0.151 (T1 fail);
+10/15 years (T2 fail); 2012-19 +42.6 bp, 2020-26 -8.6 bp t -0.24 (T3 fail); other weeks +37.6 bp vs +18.8 bp (T4 fail -
+the opex week is WEAKER than an ordinary week); ES +10.6 bp t +0.68 (T5 fail); costs x2 +17.3 bp, 1 min late +17.6 bp
+(T6 pass); bootstrap 5th -8.4 bp (T7 fail).
+Reading: no opex-week drift on NQ futures 2012-26 - it earns about half an ordinary week (beta). Output:
+loop/r52_opexweek_results.txt.
+
+### Round 53 result (2026-12-09) -> **DEAD**
+Battery, 2012-26: 178 weeks, -56.8 bp, win 34 %, **t -2.99**, shuffle p 0.998 (T1 fail); 3/15 years (T2 fail); 2012-19
+-58.0 bp, 2020-26 -55.5 bp t -1.74 (T3 fail); other weeks -30.3 bp vs -56.8 bp (T4 pass - shorting any week loses);
+ES -37.6 bp t -2.43 (T5 fail); costs x2 -58.4 bp, 1 min late -57.7 bp (T6 fail); bootstrap 5th -83.7 bp (T7 fail).
+Reading: the week after opex is not weak on NQ - shorting it loses almost twice as much as shorting an ordinary week,
+in both halves and on ES. Noted after the run (NOT a result): the week after opex looks STRONGER than other weeks.
+That mirror is queued as a separate idea with the same honest flag round 11 used. Output: loop/r53_postopex_results.txt.
