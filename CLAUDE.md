@@ -9,3 +9,7 @@ Lessons read live numbers from the registry, so after `python3 build.py` in `tra
 update by themselves; check the prose around them still matches.
 
 After a registry change: run `python3 build.py`, then republish the Edge Lab page with `data.json` and `learn.js`.
+
+## Answer format when the user writes /rotem (or /רותם)
+Hebrew, no prose: one line "what was checked", then a table (version | win rate | avg per trade + $ per MNQ |
+risk : reward | good / not good), then one line "bottom line". Nothing else.
