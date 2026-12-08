@@ -1,0 +1,24 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  zones L1-3    N 2 B 0.5: n  292 | avg   -3.0 bp | t -2.17 | win 36%
+  zones L1-3    N 2 B 1.0: n  499 | avg   -3.4 bp | t -2.87 | win 46%
+  zones L1-3    N 3 B 0.5: n   78 | avg   -1.0 bp | t -0.33 | win 41%
+  zones L1-3    N 3 B 1.0: n  130 | avg   +0.8 bp | t +0.33 | win 54%
+  zones L1-3+B  N 2 B 0.5: n  692 | avg   -2.6 bp | t -2.77 | win 42%
+  zones L1-3+B  N 2 B 1.0: n  901 | avg   -3.3 bp | t -3.56 | win 48%
+  zones L1-3+B  N 3 B 0.5: n  458 | avg   -2.1 bp | t -1.79 | win 45%
+  zones L1-3+B  N 3 B 1.0: n  557 | avg   -2.5 bp | t -2.14 | win 50%
+CHOSEN: zones L1-3, N 3, B 1.0 (2012-19 t +0.33, n 130)
+
+AVP acceptance NQ (L1-3, N 3, B 1.0; sister ES): 253 trades (17/yr) | avg +2.6 bp | win 56% | t +1.26
+  T1 significant   t +1.26, shuffle p 0.021                         fail
+  T2 every year    7/15 years up                              fail
+  T3 out of sample 2012-19 +0.8 bp | 2020-26 +4.5 bp (t +1.32)    fail
+  T4 control       signal-NO days -1.9 bp vs real +2.6 bp                PASS
+  T5 sister        -3.0 bp (t -1.47)                          fail
+  T6 execution     costs x2 +1.1 bp | 1 min late +2.2 bp            PASS
+  T7 luck          bootstrap 5th -2.3 bp | without 2025 +0.9 bp      fail
+  -> DEAD
+
+VERDICT round 7: DEAD
