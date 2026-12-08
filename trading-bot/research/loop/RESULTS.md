@@ -121,3 +121,25 @@ ES -3.2 bp t -4.38 (T5 fail); costs x2 -3.5 bp, 1 min late -0.8 bp (T6 fail); bo
 Reading: fading the overnight high / low in the first cash hour loses on both NQ and ES, significantly - the stop
 (a quarter of the overnight range) is hit about two times in three. The overnight extreme is not a wall at the open.
 Output: loop/r4_onx_results.txt.
+
+## Round 5 - TIME-PRICE: 15:00 VWAP stretch (NQ, sister ES) - written before the run, 2026-12-08
+**Hypothesis**: in the last hour, institutions that benchmark to VWAP finish their orders; a price left far from the
+day's VWAP at 15:00 is pulled back toward it before the close.
+**Rule**: RTH VWAP and its sigma from 09:30 to 15:00 (1-min typical price, volume-weighted; sigma = the volume-weighted
+standard deviation of typical price around that VWAP - the usual VWAP band). At the 15:00 close, if price is more than
+k x sigma from the VWAP -> enter toward it. Target = that VWAP level (limit, fixed at 15:00); no stop; flat at the
+15:55 close. One trade a day.
+**Variants (3)**: k = 1 / 1.5 / 2. Chosen on 2012-19 by the highest t (n >= 100); only that one goes to the battery.
+**Control (T4)**: the same stretch measured at 13:00 (VWAP 09:30-13:00), same k, flat at the 13:55 close.
+**late (T6)**: entry at the 15:01 close, same target (skipped if price is already at or past the VWAP).
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same settings. **Gates**: loop/battery.py (round 0). Years 2012-26.
+
+### Round 5 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1 -3.6 bp (t -4.17, n 1,071) | k 1.5 -2.2 bp (t -1.65, n 545) | k 2 -3.6 bp (t -1.26, n 167).
+All negative; the least bad by t (k 2) went to the battery.
+Battery, 2012-26: 326 trades (22 / yr), -2.9 bp, win 41 %, **t -1.24**, shuffle p 0.739 (T1 fail); 5/15 years (T2 fail);
+2012-19 -3.6 bp, 2020-26 -2.3 bp t -0.59 (T3 fail); the 13:00 stretch -2.7 bp vs -2.9 bp (T4 pass only because both
+lose); ES -1.7 bp t -0.99 (T5 fail); costs x2 -4.4 bp, 1 min late -2.6 bp (T6 fail); bootstrap 5th -8.0 bp (T7 fail).
+Reading: a price stretched from VWAP at 15:00 does not come back in the last hour on NQ - it loses at every k and at
+13:00 as well. (The significant loss at k 1 fits the known last-hour momentum; noted after the run, not counted.)
+Output: loop/r5_vwap15_results.txt.

@@ -1,0 +1,19 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  k 1.0: n 1071 | avg   -3.6 bp | t -4.17 | win 44%
+  k 1.5: n  545 | avg   -2.2 bp | t -1.65 | win 44%
+  k 2.0: n  167 | avg   -3.6 bp | t -1.26 | win 41%
+CHOSEN: k 2.0 (2012-19 t -1.26, n 167)
+
+15:00 VWAP stretch NQ (k 2.0; sister ES): 326 trades (22/yr) | avg -2.9 bp | win 41% | t -1.24
+  T1 significant   t -1.24, shuffle p 0.739                         fail
+  T2 every year    5/15 years up                              fail
+  T3 out of sample 2012-19 -3.6 bp | 2020-26 -2.3 bp (t -0.59)    fail
+  T4 control       signal-NO days -2.7 bp vs real -2.9 bp                PASS
+  T5 sister        -1.7 bp (t -0.99)                          fail
+  T6 execution     costs x2 -4.4 bp | 1 min late -2.6 bp            fail
+  T7 luck          bootstrap 5th -8.0 bp | without 2025 -4.8 bp      fail
+  -> DEAD
+
+VERDICT round 5: DEAD
