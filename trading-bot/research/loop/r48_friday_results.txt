@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 (4087) | ES 2011-01-06 .. 2026-12-01 (4092)
+
+## Choice on 2012-19 (highest t, n >= 100 else >= 30)
+  all: n  341 | avg   -6.2 bp | t -2.95 | win 38%
+  1sd: n  102 | avg   -7.3 bp | t -1.30 | win 33%
+CHOSEN: 1sd (2012-19 t -1.30, n 102)
+
+Friday weekend de-risking NQ (1sd; sister ES): 194 trades (13/yr) | avg -3.8 bp | win 39% | t -0.89
+  T1 significant   t -0.89, shuffle p 0.684                         fail
+  T2 every year    6/15 years up                              fail
+  T3 out of sample 2012-19 -7.3 bp | 2020-26 +0.1 bp (t +0.02)    fail
+  T4 control       signal-NO days -9.9 bp vs real -3.8 bp                PASS
+  T5 sister        -4.6 bp (t -1.24)                          fail
+  T6 execution     costs x2 -5.4 bp | 1 min late -4.6 bp            fail
+  T7 luck          bootstrap 5th -10.7 bp | without 2020 -5.6 bp      fail
+  -> DEAD
+
+VERDICT round 48: DEAD

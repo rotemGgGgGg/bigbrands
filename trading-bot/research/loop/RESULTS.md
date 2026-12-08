@@ -1143,3 +1143,24 @@ low-VXN nights +0.8 bp vs +6.3 bp (T4 PASS - the premium sits almost entirely in
 Reading: the overnight premium on NQ is paid for vol - nights after VXN sits in its top third earn ~8 x the rest, on NQ
 and ES, steadily in both halves. Too weak per trade for t 3 at 1 pt cost (and it is a risk premium, long-only: it
 carries crash risk). Not re-run. Output: loop/r47_vxnnight_long_results.txt.
+
+## Round 48 - NQ Friday weekend de-risking: fade the week into Friday's close (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 43 - IDEA RULES answers in STATE.md item 48.)
+- Mechanism: desks must cut gap risk before the weekend (VaR over 2.5 closed days), so on Friday afternoon they take
+  profits on the week's winners and cover the losers - flow AGAINST the week's move.
+- Information: weekday x the week-to-date move. Falsifiable control: the same on Thursdays (no weekend behind them).
+DATA NOTE: the week move runs Monday 09:30 -> Friday 14:00 on the unadjusted series; weeks of a quarterly roll (the roll
+week and the expiration week of Mar / Jun / Sep / Dec) are skipped so no contract switch sits inside.
+**Rule**: W = Friday 14:00 price (13:59 close) / that week's first session 09:30 open - 1. Trade AGAINST W from the
+Friday 14:00 price to the 15:55 close. No stop. One trade a week.
+**Variants (2)**: every Friday / only |W| > 1 x the std of W over the previous 20 weeks. Chosen on 2012-19 by the
+highest t (n >= 100, else >= 30). **Control (T4)**: Thursdays, week move to Thursday 14:00, same trade.
+**late (T6)**: entry at the 14:01 price. **Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES. **Gates**: battery. 2012-26.
+
+### Round 48 result (2026-12-09) -> **DEAD**
+2012-19 choice (NQ): every Friday -6.2 bp (t -2.95, n 341) | 1-sigma weeks -7.3 bp (t -1.30, n 102). Chosen 1-sigma.
+Battery, 2012-26: 194 trades (13 / yr), -3.8 bp, win 39 %, **t -0.89**, shuffle p 0.684 (T1 fail); 6/15 years (T2 fail);
+2012-19 -7.3 bp, 2020-26 +0.1 bp t +0.02 (T3 fail); Thursdays -9.9 bp (T4 pass - both lose); ES -4.6 bp t -1.24 (T5 fail);
+costs x2 -5.4 bp, 1 min late -4.6 bp (T6 fail); bootstrap 5th -10.7 bp (T7 fail).
+Reading: Friday afternoons go WITH the week, not against it - no visible weekend de-risking flow.
+Output: loop/r48_friday_results.txt.
