@@ -390,3 +390,11 @@ Rule from the user; stops (10/20/30/none), candle 1/3/5/15 min, RTH/ETH fixed be
   move, but far less than the 0.5-pt cost. 2020-22: -0.26.
 - The least bad cells are always stop 5: small trades lose least because the cost is the whole story (and 1-min bars flatter
   tiny stops a little). Stop size does not create an edge here. Both sides closed.
+
+## Round 47 - body30.py: 1-min candle BODY >= 30 pts -> trade its direction at its close (384 target/stop/hold variants) - DEAD
+- 2023-24: 144 of 384 variants positive; best RTH target 20 / stop 30: +2.23 pts, t +2.64 (n 790).
+- Judged once on 2025-26: V1 prop (RTH t8/s60) **-1.74, t -5.50**; V2 = V3 (RTH t20/s30) **-1.69, t -5.00**, win 57.5 %.
+  Both below the random-side twins. 2020-22 info: +0.63 / -0.22.
+- Why: a fixed 30-pt body is rare at NQ 13-17k (915 signals in 2023-24) and routine at NQ 21-27k (5,345 in 2025-26):
+  the same number means a different candle. The 2023-24 edge was the rare big candle; it did not survive the price level.
+  A size-relative trigger (body vs recent range / ATR) is a new idea and would need its own pre-registered test.
