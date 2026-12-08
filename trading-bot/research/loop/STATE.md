@@ -25,25 +25,31 @@ Best so far: -
 ## Known AVP history (prop/RESULTS.md rounds 31-38, 53): zones matter since 2023 (beat moved zones 20/20) but 2011-22
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
-## QUEUE (top = next)
-16. NQ - turn of the month as its own leg (pivot idea 5, moved up by the user 08.12.2026 while gold / FX data is missing;
-   round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
-(focus block done: 15 rounds, 0 LEAD, 0 CANDIDATE -> PIVOT RULE fired; pivot ideas 1-4 wait for data, see AFTER PIVOT)
+## SCOPE (user, 08.12.2026, late): NQ ONLY. ES only as the sister market. No gold / FX / other markets, no pivot.
+## The loop never stops for missing data or a dry spell - it parks the idea and goes on. It writes new NQ ideas itself.
 
-## AFTER PIVOT (only when the focus rule fires)
-## LOOP PAUSED 08.12.2026 after round 15 (resumed with idea 5 first): pivot ideas 1-4 need data that is NOT on disk (LOOP.md: data missing -> stop):
-##   gold XAUUSD: HistData has 2009-2016, 2018-2019 only -> need 2017 and 2020-2026 (T3 judges 2020-26)
-##   silver XAGUSD (sister of 1-3): nothing on disk -> need 2011-2026
-##   USDJPY + EURJPY (idea 4): nothing on disk (edge-data/duka/USDJPY.npz is gone) -> need 2011-2026
-##   Idea 5 (NQ turn of the month) HAS data and can run now.
-1. GOLD - time-series trend: long / short XAUUSD by the sign of its 12-month return, rebalanced monthly, vol-scaled.
-   Sister: silver (XAGUSD). Book: corr with RDM / Gotobi.
-2. GOLD - London fixes: the move from 30 min before to 30 min after the 10:30 and 15:00 London fixes (fade / follow).
-   Sister: silver. Placebo: the same windows at 20 random times.
-3. GOLD - session split: hold long Asia (18:00-03:00 NY) vs London vs NY hours, as round 58 did for NQ.
-   Sister: silver.
-4. USDJPY - Tokyo 09:55 fix on NON-gotobi days (is the fix flow only on gotobi days?). Sister: EURJPY.
-5. (moved to the QUEUE as round 16)
+## QUEUE (top = next)
+16. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
+17. NQ - month-end rebalancing: balanced / pension funds must sell what rose and buy what fell to get back to fixed
+   weights. When NQ's month-to-date return is beyond k x its 20-day sigma x sqrt(days) (k 1 / 1.5), trade AGAINST it from
+   the close 3 days before month end to the last close. Variants: month-ends / quarter-ends only. Control: small MTD moves.
+18. NQ - quarterly roll week: the roll date (Thursday, 8 days before the 3rd Friday of Mar / Jun / Sep / Dec) moves tens
+   of billions between contracts and through index arbitrage. Trade the roll week's Monday open -> Friday close in the
+   direction of the prior 20-day trend (and the opposite, one chosen on 2012-19). Control: the same week of other months.
+19. NQ - quarterly index close: on the 3rd Friday of Mar / Jun / Sep / Dec (Nasdaq-100 rebalance + quad witching) index
+   funds trade the close. Go WITH the 09:30 -> 15:30 move from 15:30 to 15:59. Control: the other 3rd Fridays.
+20. NQ - VIX settlement: on VIX expiry Wednesdays the SPX opening print settles VIX options; hedges unwind at the open.
+   Trade 09:30 -> 10:30 against the overnight (18:00 -> 09:30) move. Control: the other Wednesdays.
+21. NQ - Monday after monthly opex: dealer gamma that pinned price until Friday is gone. Go with the 09:30-10:00 direction
+   to 15:55 on those Mondays. Control: all other Mondays (should be ~0 if the unpinning is real).
+22. NQ - Sunday Globex gap: the Sunday 18:00 open vs Friday's 16:00 close, thin weekend liquidity. When |gap| > k x the
+   20-day average overnight range (k 0.3 / 0.5), fade it to 03:00 or 09:30 (one chosen). Control: small gaps.
+23. NQ - overnight exhaustion: Globex (18:00 -> 09:30) range > 1.5 x its 20-day average -> fade the overnight direction
+   09:30 -> 12:00. Liquidity providers absorbed a one-sided night. Control: nights with a normal range.
+24. NQ - lunch vacuum: a 12:00 -> 13:30 move beyond k x sigma on BELOW-median volume for that window -> reverse it 13:30 ->
+   15:00. Thin-book moves are not informed. Control: the same moves on ABOVE-median volume (should not reverse).
+25. NQ - after the cash close: futures trade 16:00 -> 16:15 after the MOC auction. Trade AGAINST the 15:30 -> 16:00 move
+   from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
 - Round 15 selection (last 3 years' best 30-min window + side, traded next year) (NQ / ES): DEAD. 2012-26 -1.2 bp,

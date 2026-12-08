@@ -53,10 +53,14 @@ Costs: NQ 1.0 pt, ES 0.5 pt, gold 0.4 $, FX 1 pip round trip. Stops smaller than
 The Windows console prints Hebrew backwards. Everything printed in the terminal (round summaries, tables) is in ENGLISH,
 short: one line per round - `round N <idea>: <verdict> | t | avg bp | why`. Hebrew only inside files (STATE.md / RESULTS.md).
 
-## When to stop and tell the user
-- A CANDIDATE (all seven checks) -> stop the loop, write a /rotem summary at the top of STATE.md.
-- Every 10 rounds -> a short /rotem summary line in STATE.md (rounds, DEAD / LEAD / CANDIDATE counts).
-- Something is broken that needs the user (data missing, a download refused, disk full) -> stop and say exactly what.
+## Scope and stopping (user, 08.12.2026): NQ ONLY, NEVER STOP
+- Market: NQ only. ES is used only as the sister market (T5). No other market, no pivot.
+- The loop does not stop on its own. Not for a dry spell, not for an empty queue (write 5 new NQ ideas under the idea
+  rules and go on), not for missing data (move the idea to PARKED with the reason and take the next one).
+- A CANDIDATE (all seven checks) -> write a /rotem summary at the top of STATE.md, send a push notification, and KEEP
+  GOING with the next idea.
+- Every 10 rounds -> a short /rotem summary line in STATE.md.
+- It stops only when the user says stop.
 
 ## Never
 Fabricate a number. Edit a round's pre-registration after the run. Re-run a DEAD idea with new parameters and call it
