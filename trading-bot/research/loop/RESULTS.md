@@ -1099,3 +1099,23 @@ for k 0). Chosen 1-sigma. Battery, 2012-26: 66 trades (4 / yr), -7.3 bp, win 30 
 ES -2.8 bp t -0.61 (T5 fail); costs x2 -8.9 bp, 1 min late -7.8 bp (T6 fail); bootstrap 5th -13.5 bp (T7 fail).
 Reading: on month-end the last hour goes WITH the month, not against it - no sign of rebalancing selling into strength
 (window dressing would fit, noted after the run, not counted). Output: loop/r45_moc_month_results.txt.
+
+## Round 46 - NQ crash-day overnight short (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 43 - IDEA RULES answers in STATE.md item 46.)
+- Mechanism: after a very large down day, margin calls must be met by the next open; liquidations that cannot wait are
+  queued into the overnight / pre-open, pushing price lower before the cash open (round 40 then bought AFTER the open).
+- Information: yesterday's RTH move vs its 20-day sigma x the overnight session. Control: overnights after ordinary days.
+**Rule**: z = the RTH return (15:59 close / 09:30 open - 1) / std of the previous 20 RTH returns. If z < -k: SHORT from
+the 16:00 price (15:59 close) to the next session's 09:30 open, the 17:00-18:00 halt skipped (16:00 -> 16:59 close,
+then 18:00 open -> 09:30 open) so no roll gap enters. No stop.
+**Variants (2)**: k = 1.5 / 2. Chosen on 2012-19 by the highest t, n >= 30.
+**Control (T4)**: |z| < 1, the same short overnight. **late (T6)**: entry at the 16:01 price. **Costs**: NQ 1.0, ES 0.5.
+**Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 46 result (2026-12-09) -> **DEAD**
+2012-19 choice (NQ): both negative; k 2 -4.4 bp (t -0.50, n 104) chosen (see the file for k 1.5).
+Battery, 2012-26: 178 trades (12 / yr), -10.2 bp, win 43 %, **t -1.24**, shuffle p 0.845 (T1 fail); 7/15 years (T2 fail);
+2012-19 -4.4 bp, 2020-26 -18.3 bp t -1.19 (T3 fail); ordinary days -7.5 bp (T4 pass - shorting any night loses);
+ES -11.0 bp t -1.57 (T5 fail); costs x2 -11.8 bp, 1 min late -6.4 bp (T6 fail); bootstrap 5th -24.2 bp (T7 fail).
+Reading: no pre-open liquidation after crash days - the overnight after a crash rises like any other night (the known
+overnight premium, prop round 58). Output: loop/r46_crashnight_results.txt.

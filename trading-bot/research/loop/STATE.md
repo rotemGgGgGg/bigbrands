@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 45 (NQ-only scope) | variants tested: 122 | DEAD 45 | LEAD 0 | CANDIDATE 0
+Rounds done: 46 (NQ-only scope) | variants tested: 124 | DEAD 46 | LEAD 0 | CANDIDATE 0
 Best so far: round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
@@ -98,14 +98,13 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
 
 (Queue empty after round 43 -> 5 more NQ ideas by the loop, IDEA RULES applied; none re-runs a DEAD rule.)
-46. NQ - crash-day overnight: after an RTH day below -2 x its 20-day sigma, margin liquidations are queued for the next
-   open -> SHORT 16:00 -> 09:30 (halt skipped). Control: overnights after ordinary days.
 47. NQ - overnight premium scaled by fear: market makers charge for overnight gap risk in proportion to implied vol;
    long 18:00 -> 09:30 only when VXN is above its 1-year median (variant: top third). Control: low-VXN nights.
 48. NQ - Friday weekend de-risking: desks cut gap risk into the weekend; trade AGAINST the Monday -> Friday 14:00 week move
    from Friday 14:00 to 15:55. Control: the same on Thursdays (no weekend behind them).
 
 ## DONE (newest first)
+- Round 46 short the overnight after a crash day (NQ / ES): DEAD. -10.2 bp, t -1.24; the overnight premium wins.
 - Round 45 month-end last hour against the MTD move (NQ / ES): DEAD. -7.3 bp, t -1.60, win 30 %; the last hour goes WITH
   the month.
 - Round 44 Monday 10:00-15:55 long after a week below -1 sigma (NQ / ES): DEAD (T1, T2, T5). +24.0 bp, t 1.88; passes
