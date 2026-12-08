@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 40 (NQ-only scope) | variants tested: 113 | DEAD 40 | LEAD 0 | CANDIDATE 0
+Rounds done: 41 (NQ-only scope) | variants tested: 115 | DEAD 41 | LEAD 0 | CANDIDATE 0
 Best so far: round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
@@ -96,8 +96,6 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
 
 (Queue empty after round 38 -> 5 more NQ ideas by the loop, IDEA RULES applied. Lesson from 1-38 used: the only ideas
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
-41. NQ - European cash close: European funds must close / hedge US exposure into their 11:30 NY (17:30 CET) close; trade
-   AGAINST the 10:30 -> 11:30 move from 11:30 to 13:00. Control: the same trade one hour later (12:30 -> 14:00).
 42. NQ - month-start payroll flow at the open: 401(k) / payroll contributions are invested on the first trading day of
    the month at the open -> long 09:30 -> 10:30 on the first trading day (variant: first 2 days). Control: the same
    hour on all other days (round 16 showed multi-day TOM holds are beta; one hour isolates the flow).
@@ -105,6 +103,7 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
    pre-holiday session's RTH move at the next session (open -> 12:00). Control: the same trade on normal days.
 
 ## DONE (newest first)
+- Round 41 European cash close, fade 10:30-11:30 from 11:30 to 13:00 (NQ / ES): DEAD. -1.8 bp, t -1.41; ES t -2.89.
 - Round 40 margin-call open (after z < -2 day, next open fell -> long 10:00-15:55) (NQ / ES): DEAD on T1-T3 but passes
   T4-T7: +22.4 bp, t 2.11, p 0.009, ES t 1.83, control -6.4 bp. 5 trades a year.
 - Round 39 NQ / ES opposite overnight moves -> NQ toward ES 09:30-12:00: DEAD. 3 trades a year; +1.4 bp, t 0.16.

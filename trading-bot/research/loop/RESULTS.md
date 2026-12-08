@@ -992,3 +992,24 @@ without 2019 +17.3 bp (T7 PASS).
 Reading: buying at 10:00 after a crash day whose next open also sold off is positive on NQ and ES, steady in both halves
 (+24 / +20 bp), with a clean control - but 5 trades a year cannot reach t 3. Same family as round 31 (forced
 inventory unwound after the open). Not re-run. Output: loop/r40_margincall_results.txt.
+
+## Round 41 - NQ European cash close: fade 10:30-11:30 from 11:30 to 13:00 (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 38 - IDEA RULES answers in STATE.md item 41.)
+- Mechanism: European funds and desks must close / hedge their US exposure into their own cash close (17:30 CET =
+  11:30 NY on most days); that flow pushes the hour before and stops at 11:30, so the move partly reverses after.
+- Information: the European close time. (The 2-3 weeks a year when US and EU clocks are out of step are NOT excluded -
+  stated before the run.) Control: the same trade one hour later (fade 11:30-12:30 from 12:30 to 14:00).
+**Rule**: m = 11:30 price - 10:30 price (11:29 / 10:29 bar closes). Trade AGAINST m from the 11:30 price to the 13:00
+price (12:59 close). No stop. One trade a day.
+**Variants (2)**: every day / only when |m| > 1 x the std of m over the previous 20 sessions. Chosen on 2012-19 by the
+highest t (n >= 100). **late (T6)**: entry at the 11:31 price. **Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 41 result (2026-12-09) -> **DEAD**
+2012-19 choice (NQ): every day and the 1-sigma filter both negative (1-sigma: -4.0 bp, t -2.77, n 635); chosen 1-sigma
+(the higher t of two negatives - see the results file for "all").
+Battery, 2012-26: 1,180 trades (79 / yr), -1.8 bp, win 47 %, **t -1.41**, shuffle p 0.586 (T1 fail); 5/15 years (T2 fail);
+2012-19 -4.0 bp, 2020-26 +0.8 bp t +0.35 (T3 fail); one hour later -0.2 bp (T4 fail); ES -3.1 bp t -2.89 (T5 fail);
+costs x2 -3.4 bp, 1 min late -1.5 bp (T6 fail); bootstrap 5th -3.9 bp (T7 fail).
+Reading: the hour into the European close does not reverse after it - it slightly continues on both markets.
+Output: loop/r41_euclose_results.txt.

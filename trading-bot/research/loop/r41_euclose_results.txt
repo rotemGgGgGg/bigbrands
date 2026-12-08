@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 (4087) | ES 2011-01-06 .. 2026-12-01 (4092)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  all: n 2026 | avg   -3.5 bp | t -4.98 | win 45%
+  1sd: n  635 | avg   -4.0 bp | t -2.77 | win 44%
+CHOSEN: 1sd (2012-19 t -2.77, n 635)
+
+European close fade NQ (1sd; sister ES): 1180 trades (79/yr) | avg -1.8 bp | win 47% | t -1.41
+  T1 significant   t -1.41, shuffle p 0.586                         fail
+  T2 every year    5/15 years up                              fail
+  T3 out of sample 2012-19 -4.0 bp | 2020-26 +0.8 bp (t +0.35)    fail
+  T4 control       signal-NO days -0.2 bp vs real -1.8 bp                fail
+  T5 sister        -3.1 bp (t -2.89)                          fail
+  T6 execution     costs x2 -3.4 bp | 1 min late -1.5 bp            fail
+  T7 luck          bootstrap 5th -3.9 bp | without 2020 -2.6 bp      fail
+  -> DEAD
+
+VERDICT round 41: DEAD
