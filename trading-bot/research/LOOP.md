@@ -38,6 +38,10 @@ Verdict: DEAD (T1 or T3 fails) / LEAD (T1 + T3 pass, another fails) / CANDIDATE 
 Costs: NQ 1.0 pt, ES 0.5 pt, gold 0.4 $, FX 1 pip round trip. Stops smaller than the 1-min bar range are not judged on
 1-min bars (round 49). At most 12 variants per idea, chosen on 2012-19; only the chosen one goes to the battery.
 
+## Talking in the terminal
+The Windows console prints Hebrew backwards. Everything printed in the terminal (round summaries, tables) is in ENGLISH,
+short: one line per round - `round N <idea>: <verdict> | t | avg bp | why`. Hebrew only inside files (STATE.md / RESULTS.md).
+
 ## When to stop and tell the user
 - A CANDIDATE (all seven checks) -> stop the loop, write a /rotem summary at the top of STATE.md.
 - Every 10 rounds -> a short /rotem summary line in STATE.md (rounds, DEAD / LEAD / CANDIDATE counts).
