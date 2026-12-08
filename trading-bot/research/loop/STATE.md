@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 32 (NQ-only scope) | variants tested: 96 | DEAD 32 | LEAD 0 | CANDIDATE 0
+Rounds done: 33 (NQ-only scope) | variants tested: 97 | DEAD 33 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -74,10 +74,28 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 ##     If the moved level works as well, the level is not what made money.
 (SETUP LAB done: S1-S8 = rounds 21-28, all DEAD)
 
-25. NQ - after the cash close: futures trade 16:00 -> 16:15 after the MOC auction. Trade AGAINST the 15:30 -> 16:00 move
-   from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
+(Queue empty after round 33 -> 5 new NQ ideas written by the loop under the IDEA RULES, 08.12.2026.
+ Considered and dropped: pre-FOMC drift - already faded in macro/RESULTS.md, and the FOMC date pages are not on disk.)
+34. NQ - volatility-target flow: vol-targeting / risk-parity funds MUST cut exposure after implied vol jumps and add
+   after it falls, with about a one-day lag. Signal = the VXN daily close change (edge-data/vxn.csv, 2009-2026) vs its
+   20-day sigma: |z| > k (k 1.5 / 2) -> next RTH 09:30 -> 15:55 AGAINST the VXN move (VXN down -> long). Not textbook
+   (a fund-mandate flow); information = VXN, which no price-only rule sees; control = days with |z| < 0.5.
+35. NQ - opex Friday pin: on monthly opex Fridays dealers long gamma hedge against moves and pull price toward big round
+   strikes. At 14:00, if price is within 0.25 % of a 100-point NQ round number, trade toward it to 15:55 (variants:
+   100 / 250-point grid). Information = options calendar x strike grid; control = the same on non-opex Fridays.
+36. NQ - opening-auction imbalance: the 09:30-09:34 volume vs its 20-day average for those minutes; when > k x (k 1.5 /
+   2), market-on-open orders were filled by dealers who lay them off over the next half hour -> fade the 09:30-09:35 move
+   09:35 -> 10:05. Control: the same fade on opens with normal volume (should be ~0).
+37. NQ - CTA breakout flow: trend-following CTAs enter on new N-day highs / lows (Donchian), forced by their models,
+   and scale in over days. The FIRST daily close above the prior 50-day high (none in the last 20 days) -> next day
+   09:30 -> 15:55 with it (symmetric for lows). Control: repeat closes at a 50-day high (CTAs already in, no new flow).
+38. NQ - after a VXN spike day, the overnight: dealers short options are short gamma after vol spikes and must hedge in
+   the thin overnight session; trade the 16:00 -> 09:30 overnight in the direction of that day's RTH move when VXN rose
+   > k sigma (k 1.5 / 2). Control: overnight after days with |VXN z| < 0.5.
 
 ## DONE (newest first)
+- Round 33 after the cash close, fade 15:30-16:00 from 16:00 to 16:15 (NQ / ES): DEAD. gross +0.5 bp vs 1.5 bp cost; -1.0 bp,
+  t -3.59.
 - Round 32 lunch vacuum (12:00-13:30 move on low volume -> reverse to 15:00) (NQ / ES): DEAD. -2.5 bp, t -1.02;
   high-volume moves the same.
 - Round 31 overnight exhaustion (ON range > 1.5 x avg) -> fade 09:30-12:00 (NQ / ES): DEAD on T1 (t 2.09) + T2 (10/15),

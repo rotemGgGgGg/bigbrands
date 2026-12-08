@@ -819,3 +819,24 @@ Battery, 2012-26: 236 trades (16 / yr), -2.5 bp, win 43 %, **t -1.02**, shuffle 
 lose); ES -2.0 bp t -0.99 (T5 fail); costs x2 -4.0 bp, 1 min late -2.0 bp (T6 fail); bootstrap 5th -7.5 bp (T7 fail).
 Reading: low-volume lunch moves do not reverse in the next 90 minutes - they behave exactly like high-volume ones.
 Output: loop/r32_lunch_results.txt.
+
+## Round 33 - NQ after the cash close: fade the 15:30-16:00 move 16:00-16:15 (sister ES) - written before the run, 2026-12-08
+- Not textbook: a closing-auction mechanics idea.
+- Mechanism: MOC orders (index funds, leveraged ETFs, mutual-fund flows) MUST trade at the 16:00 auction regardless of
+  price and push the last half hour; after the auction that forced demand is gone while futures keep trading to 17:00,
+  so the auction-driven move partly gives back.
+- Information: the exact cash-close time; futures trading after it.
+- Falsifiable control: the same 16:00-16:15 trade against the 15:00-15:30 move instead (not the auction window) ~0.
+**Rule**: every RTH day: m = 16:00 price (15:59 bar close) - 15:30 price (15:29 close); trade AGAINST m from the 16:00
+price to the 16:15 price (16:14 bar close). No stop. One trade a day. **Variants (1)**: none.
+**Control (T4)**: direction from the 15:00 -> 15:30 move instead. **late (T6)**: entry at the 16:01 price.
+**Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 33 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,955 trades, -2.4 bp, t -6.95, win 37 %. Gross edge +0.52 bp vs cost 1.54 bp a trade.
+Battery, 2012-26: 3,672 trades (245 / yr), -1.0 bp, win 43 %, **t -3.59**, shuffle p 0.026 (T1 fail); 4/15 years (T2 fail);
+2012-19 -2.4 bp, 2020-26 +0.5 bp t +1.15 (T3 fail); fading the 15:00-15:30 move instead -0.9 bp, the same (T4 pass only
+because both lose); ES -1.4 bp t -6.37 (T5 fail); costs x2 -2.6 bp, 1 min late -1.4 bp (T6 fail); bootstrap 5th
+-1.5 bp (T7 fail).
+Reading: the post-auction give-back exists but is a third of a point - a 15-minute trade cannot pay a 1-point cost.
+Output: loop/r33_postclose_results.txt.
