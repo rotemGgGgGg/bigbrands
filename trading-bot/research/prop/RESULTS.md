@@ -484,3 +484,13 @@ Choosing MEGA now would be a bet on the post-2023 regime, not a passed test.
 ## Round 57 - fib369.py: is '369' the secret of that rule? - NO
 Every NY anchor 03:00-04:20: 369 minutes -0.98 vs others -0.94 (2023-26), -0.78 vs -0.79 (2020-22) = the same.
 3:42 ranks 76 of 81 on 2023-26 (4 of 81 on 2020-22): no stable special minute. Third test of 369, third null.
+
+## Round 58 - night_lab.py: where the overnight premium lives + the prop-legal version
+Long holds, pts per NQ after 0.5 (2011-16 | 17-22 | 23-24 | 25-26):
+  N1 18:00->09:30 (prop-legal) +0.60 | +2.78 | +9.58 | +13.78, t +3.23 KEEP · N2 18:00->03:00 (Asia) +0.27 | +3.94 |
+  +5.65 | +11.58, t +3.76 KEEP, max DD only -1,774 pts@20k (N1 -5,849) · N3 03:00->09:30 t -0.08 no ·
+  N5 = N1 after a red RTH day t +2.82 KEEP (+31.41 in 2025-26) · DAY 09:30->15:59 t +0.89 no.
+  -> the NQ drift sits in the Asia session; London -> NY open and the RTH day add ~nothing.
+Gap fade grid: 1 of 12 passes (0.5 ATR, out 12:00, full gap, t +2.27) - about what luck gives with 12 tries -> lead only.
+Lucid Pro (net per account, start 2020-22 | 2023-24 | 2025): N1 2 MNQ +66 | +13 | +144 (coin -68 | -45 | -81);
+N5 2 MNQ -40 | +240 | +717. Payouts in 5-27 % of accounts. Worst night -1,039 pts (a gap that kills any account).
