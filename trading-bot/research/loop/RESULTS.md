@@ -457,3 +457,31 @@ the verdict would not change; it is NOT run through the battery now (that would 
 Lesson for later rounds: monthly ideas get a minimum of 30 trades in 2012-19 in the choice rule.
 Reading: no sign that equity rebalancing flow in the last 3 days reverses NQ's month-to-date move.
 Output: loop/r17_meRebal_results.txt.
+
+## Round 18 - NQ quarterly roll week (sister ES) - written before the run, 2026-12-08
+- Not textbook: a futures-structure flow, not a chart pattern.
+- Mechanism: in roll week every futures holder (index funds, CTAs, hedgers) must sell the expiring contract and buy the
+  next one; spread traders and index arbitrage carry that flow into the underlying, all inside the same few days.
+- Information: CME roll calendar (roll Thursday = 8 days before the 3rd Friday of Mar / Jun / Sep / Dec).
+- Falsifiable control: the same calendar week (the week holding the Thursday 8 days before the 3rd Friday) in the
+  other 8 months - no roll, should earn ~0 beyond drift.
+DATA NOTE (found before any number): NQ.v.0 is NOT back-adjusted; the switch to the new contract happens inside roll
+week and jumps price by the calendar spread (up to ~30 pts, NQ_rolls.json). So the hold is measured as chained
+INTRA-session returns (each session's 18:00 open -> its close; the first day from its 09:30 open), skipping the
+17:00 -> 18:00 halts. On non-roll weeks those halts move price ~0, so the control is measured the same way.
+**Rule**: the roll week = Monday-Friday of the week holding the roll Thursday. Trend = sign of the 15:59 close of the
+session before Monday vs the close 20 sessions earlier. Enter at Monday's 09:30 open, exit at Friday's 15:59 close
+(holidays: the first / last session of that week). No stop. One trade a quarter.
+**Variants (2)**: WITH the trend / AGAINST it. Chosen on 2012-19 by the highest t (32 quarters, minimum n 30 met).
+**Control (T4)**: the same week of the 8 non-quarterly months. **late (T6)**: entry at the 09:31 open, exit at the
+16:00 bar close. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same rule. **Gates**: loop/battery.py. 2012-26.
+
+### Round 18 result (2026-12-08) -> **DEAD** (closest so far on the control, too few trades to be significant)
+2012-19 choice (NQ): with the trend see results file | AGAINST +34.8 bp (t +0.99, n 32). Chosen: against the trend.
+Battery, 2012-26: 59 trades (4 / yr), +34.1 bp, win 58 %, **t +1.12**, shuffle p 0.119 (T1 fail); 9/15 years (T2 fail);
+2012-19 +34.8 bp, 2020-26 +33.3 bp t +0.63 (T3 fail); the same week of non-roll months +2.4 bp vs +34.1 bp (T4 pass -
+the clearest control gap in the loop so far); ES +16.2 bp t +0.58 (T5 fail); costs x2 +32.5 bp, 1 min late +32.8 bp
+(T6 pass); bootstrap 5th +11.4 bp, without 2015 +20.8 bp (T7 pass).
+Reading: the reversal in roll week is the same size in both halves (+35 / +33 bp) and absent in non-roll weeks, but at
+4 trades a year a weekly hold this noisy cannot reach t 3 in 15 years. It does not pass, and it is not re-run.
+Output: loop/r18_rollweek_results.txt.

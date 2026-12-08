@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 17 (NQ-only scope) | variants tested: 61 | DEAD 17 | LEAD 0 | CANDIDATE 0
+Rounds done: 18 (NQ-only scope) | variants tested: 63 | DEAD 18 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - 10 סיבובים (08.12.2026)
@@ -29,9 +29,6 @@ Best so far: -
 ## The loop never stops for missing data or a dry spell - it parks the idea and goes on. It writes new NQ ideas itself.
 
 ## QUEUE (top = next)
-18. NQ - quarterly roll week: the roll date (Thursday, 8 days before the 3rd Friday of Mar / Jun / Sep / Dec) moves tens
-   of billions between contracts and through index arbitrage. Trade the roll week's Monday open -> Friday close in the
-   direction of the prior 20-day trend (and the opposite, one chosen on 2012-19). Control: the same week of other months.
 19. NQ - quarterly index close: on the 3rd Friday of Mar / Jun / Sep / Dec (Nasdaq-100 rebalance + quad witching) index
    funds trade the close. Go WITH the 09:30 -> 15:30 move from 15:30 to 15:59. Control: the other 3rd Fridays.
 20. NQ - VIX settlement: on VIX expiry Wednesdays the SPX opening print settles VIX options; hedges unwind at the open.
@@ -48,6 +45,8 @@ Best so far: -
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 18 quarterly roll week, against the 20-day trend (NQ / ES): DEAD. +34.1 bp a week, t 1.12, both halves ~+34 bp,
+  non-roll weeks +2.4 bp (clean control) - but 4 trades a year cannot reach t 3; ES t 0.58.
 - Round 17 month-end rebalancing, against a big MTD move (NQ / ES): DEAD. Best variant with enough trades (k 1, all)
   +20.5 bp, t 1.01 on 2012-19; the rule picked a 3-trade variant (flaw owned in RESULTS; monthly ideas now need n >= 30).
 - Round 16 turn of the month, 5 windows, long (NQ / ES): DEAD. Chosen -3..+3: +54.8 bp, t 2.56, ES t 2.48 - but the same
