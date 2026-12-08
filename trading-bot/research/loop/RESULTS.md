@@ -744,3 +744,30 @@ Battery, 2012-26: 174 trades (12 / yr), +8.3 bp, win 55 %, **t +1.50**, shuffle 
 (T7 fail by a hair).
 Reading: the post-opex Monday does behave differently from other Mondays on both NQ and ES (same sign, similar size),
 but 12 trades a year and a weaker 2020-26 leave it well under t 3. Not re-run. Output: loop/r29_opexmon_results.txt.
+
+## Round 30 - NQ Sunday Globex gap fade (sister ES) - written before the run, 2026-12-08
+- Not textbook for futures intraday traders (weekend-gap fades are known in stocks; the futures Sunday open is thinner).
+- Mechanism: the Sunday 18:00 reopen has almost no liquidity; the first prints are set by a few market makers and
+  stop / weekend-news orders that MUST execute at the open; as Asian and then European liquidity arrives, the overshoot
+  is absorbed.
+- Information: weekend gap scaled by the normal overnight range.
+- Falsifiable control: small gaps (|gap| < 0.1 x the same average) - nothing to absorb, the fade should earn ~0.
+DATA NOTE (before any number): NQ.v.0 is not roll-adjusted and the contract switch can land on a Monday session (e.g.
+2016-03-14, NQ_rolls.json), which would look like a weekend gap. Mondays of the expiration week (the week of the 3rd
+Friday) of Mar / Jun / Sep / Dec and the Monday before it are excluded; ES the same.
+**Rule**: Monday sessions only, Friday session the day before (gap <= 4 days). gap = the Sunday 18:00 open - Friday's
+16:00 price (15:59 bar close). Average overnight range = mean of the 18:00-09:30 range over the previous 20 sessions.
+If |gap| > k x that average -> fade it from the 18:00 open to the 03:00 price or to the 09:30 open. No stop.
+**Variants (4)**: k = 0.3 / 0.5 x exit 03:00 / 09:30. Chosen on 2012-19 by the highest t with n >= 30 (weekly idea).
+**Control (T4)**: |gap| < 0.1 x the average, same fade. **late (T6)**: entry at the 18:01 open, same exit.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 30 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ; weekly idea, n >= 30): all four negative - k 0.3 to 03:00 -13.9 bp (t -2.08, n 76) | k 0.3 to 09:30
+-16.8 bp (t -1.60) | k 0.5 to 03:00 -17.3 bp (t -2.10, n 36) | k 0.5 to 09:30 -11.1 bp (t -1.04). Chosen k 0.5, 09:30.
+Battery, 2012-26: 74 trades (5 / yr), -15.9 bp, win 47 %, **t -1.06**, shuffle p 0.831 (T1 fail); 7/15 years (T2 fail);
+2012-19 -11.1 bp, 2020-26 -20.5 bp t -0.74 (T3 fail); small gaps +0.1 bp (T4 fail); ES +7.3 bp t +0.69 (T5 fail);
+costs x2 -17.4 bp, **1 min late +2.3 bp** (T6 fail); bootstrap 5th -37.0 bp (T7 fail).
+Reading: large Sunday gaps on NQ are not faded - if anything they continue. Noted after the run, not counted: the
+result swings from -15.9 to +2.3 bp with a one-minute-later entry, so the 18:00 first print itself is unreliable (thin
+book) - any Sunday-open rule would need a later, real fill. Output: loop/r30_sungap_results.txt.

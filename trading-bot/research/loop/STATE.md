@@ -1,7 +1,23 @@
 # Loop state
 
-Rounds done: 29 (NQ-only scope) | variants tested: 89 | DEAD 29 | LEAD 0 | CANDIDATE 0
+Rounds done: 30 (NQ-only scope) | variants tested: 93 | DEAD 30 | LEAD 0 | CANDIDATE 0
 Best so far: -
+
+## /rotem - סיבובים 21-30 (08.12.2026)
+נבדק: SETUP LAB S1-S8 (רמה -> טריגר IFVG / FVG, ביקורת = רמה מוזזת), שני מפוקע, פער יום ראשון. NQ, אחות ES, 2012-26.
+| גרסה | אחוז הצלחה | ממוצע לעסקה + $ ל-MNQ | סיכון : סיכוי | טוב / לא טוב |
+|---|---|---|---|---|
+| 21 S1 נגיעה ב-POC -> IFVG | 41% | +2.0 bp, +$10.7 | 1 : 1.85 | לא טוב (t 0.66) |
+| 22 S2 סוויפ גבוה/נמוך אתמול -> IFVG | 37% | -0.3 bp, -$0.3 | 1 : 1.72 | לא טוב |
+| 23 S3 דחייה מ-VA -> IFVG | 60% | +5.0 bp, +$5.4 | 1 : 0.80 | לא טוב (3 בשנה) |
+| 24 S4 חדירת AVP -> IFVG | 41% | -0.9 bp, -$6.6 | 1 : 1.29 | לא טוב (פלסבו טוב יותר) |
+| 25 S5 סוויפ קיצון לילה -> IFVG | 41% | +1.0 bp, +$0.2 | 1 : 1.46 | לא טוב (פלסבו טוב יותר) |
+| 26 S6 פולבק ל-VWAP ביום מגמה | 47% | +5.4 bp, +$3.1 | 1 : 1.20 | לא טוב (t 0.87, 7 בשנה) |
+| 27 S7 רמות רק ב-10:00 / 14:00 | 36% | -2.3 bp, -$3.4 | 1 : 1.66 | לא טוב - שעות עגולות גרועות יותר |
+| 28 S8 סוויפ אסיה בלונדון -> IFVG | 48% | +3.0 bp, +$9.2 | 1 : 1.36 | לא טוב (t 1.54, רק אחרי 2020) |
+| 29 שני אחרי פקיעה | 55% | +8.3 bp, +$16.3 | 1 : 1.07 | לא טוב (t 1.50, ES אותו כיוון) |
+| 30 פייד פער יום ראשון | 47% | -15.9 bp, -$74 | 1 : 0.59 | לא טוב |
+שורה תחתונה: 30/30 DEAD. ה-SETUP LAB: הרמה האמיתית בדרך כלל עדיפה על המוזזת, אבל אף סטאפ לא מרוויח אחרי עלות. הכי קרובים: S8 ושני אחרי פקיעה (t 1.5).
 
 ## /rotem - סיבובים 11-20 (08.12.2026)
 נבדק: 10 רעיונות NQ (אחות ES) - פריצת לילה, "השיא נקבע", ספייק נפח, רמות ES, בחירה שנתית, תחילת חודש, איזון סוף חודש, שבוע רול, סגירת רבעון, פקיעת VIX.
@@ -58,8 +74,6 @@ Best so far: -
 ##     If the moved level works as well, the level is not what made money.
 (SETUP LAB done: S1-S8 = rounds 21-28, all DEAD)
 
-22. NQ - Sunday Globex gap: the Sunday 18:00 open vs Friday's 16:00 close, thin weekend liquidity. When |gap| > k x the
-   20-day average overnight range (k 0.3 / 0.5), fade it to 03:00 or 09:30 (one chosen). Control: small gaps.
 23. NQ - overnight exhaustion: Globex (18:00 -> 09:30) range > 1.5 x its 20-day average -> fade the overnight direction
    09:30 -> 12:00. Liquidity providers absorbed a one-sided night. Control: nights with a normal range.
 24. NQ - lunch vacuum: a 12:00 -> 13:30 move beyond k x sigma on BELOW-median volume for that window -> reverse it 13:30 ->
@@ -68,6 +82,8 @@ Best so far: -
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 30 Sunday Globex gap fade (NQ / ES): DEAD. All 4 variants negative on 2012-19; -15.9 bp, t -1.06; 1 min late +2.3 bp
+  (the 18:00 first print is unreliable).
 - Round 29 Monday after monthly opex, go with 09:30-10:00 to 15:55 (NQ / ES): DEAD. +8.3 bp, t 1.50; other Mondays -1.3 bp;
   ES +5.8 bp t 1.47 (same sign); 2020-26 t 0.53.
 - Round 28 SETUP S8 London sweeps Asia -> IFVG at the open -> Asia mid (NQ / ES): DEAD. +3.0 bp, t 1.54; 2012-19
