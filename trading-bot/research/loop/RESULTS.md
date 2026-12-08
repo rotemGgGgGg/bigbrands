@@ -968,3 +968,27 @@ Chosen k 2. Battery, 2012-26: 46 trades (3 / yr), +1.4 bp, win 52 %, **t +0.16**
 t -0.68 (T5 fail); costs x2 -0.7 bp, 1 min late +2.0 bp (T6 fail); bootstrap 5th -9.5 bp (T7 fail).
 Reading: real NQ / ES overnight divergences are rare (3 a year at 2 sigma) and do not close in NQ's favour by noon.
 Output: loop/r39_nqes_div_results.txt.
+
+## Round 40 - NQ margin-call open: buy at 10:00 after a crash day (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 38 - IDEA RULES answers in STATE.md item 40.)
+- Mechanism: after a very large down day, brokers liquidate under-margined accounts at the next open (margin calls are
+  due by then); that forced selling is concentrated in the first half hour, and price recovers once it is done.
+- Information: the size of yesterday's RTH move vs its own 20-day sigma x time of day.
+- Falsifiable control: the same 10:00 -> 15:55 long after ordinary days (|z| < 1) - only plain drift.
+**Rule**: z = yesterday's RTH return (15:59 close / 09:30 open - 1) / std of the previous 20 RTH returns. If z < -k:
+long at the 10:00 price (09:59 bar close), exit at the 15:55 close. Variant filter: all such days / only when today's
+09:30 -> 10:00 also fell. No stop. One trade a day.
+**Variants (4)**: k = 2 / 2.5 x filter all / fell. Chosen on 2012-19 by the highest t, n >= 30 (rare event).
+**Control (T4)**: |z| < 1, same long. **late (T6)**: entry at the 10:01 price. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 40 result (2026-12-09) -> **DEAD** - second-best of the loop (4 of 7 checks + the shuffle)
+2012-19 choice (NQ): all four positive - k 2 all +10.6 bp (t +1.07, n 104) | k 2 fell +24.3 bp (t +1.72, n 45) | k 2.5
+all +20.6 bp (t +1.43, n 63) | k 2.5 fell +45.4 bp (t +2.57, n 29 - under 30, not eligible). Chosen k 2, fell.
+Battery, 2012-26: 78 trades (5 / yr), +22.4 bp, win 59 %, **t +2.11**, shuffle p 0.009 (T1 FAIL - t under 3);
+10/15 years (T2 FAIL); 2012-19 +24.3 bp, 2020-26 +19.7 bp t +1.21 (T3 FAIL - t under 1.75); ordinary days -6.4 bp
+(T4 PASS); ES +21.2 bp t +1.83 (T5 PASS); costs x2 +20.7 bp, 1 min late +21.4 bp (T6 PASS); bootstrap 5th +7.9 bp,
+without 2019 +17.3 bp (T7 PASS).
+Reading: buying at 10:00 after a crash day whose next open also sold off is positive on NQ and ES, steady in both halves
+(+24 / +20 bp), with a clean control - but 5 trades a year cannot reach t 3. Same family as round 31 (forced
+inventory unwound after the open). Not re-run. Output: loop/r40_margincall_results.txt.

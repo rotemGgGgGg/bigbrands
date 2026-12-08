@@ -1,7 +1,24 @@
 # Loop state
 
-Rounds done: 39 (NQ-only scope) | variants tested: 109 | DEAD 39 | LEAD 0 | CANDIDATE 0
-Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
+Rounds done: 40 (NQ-only scope) | variants tested: 113 | DEAD 40 | LEAD 0 | CANDIDATE 0
+Best so far: round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
+round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
+
+## /rotem - סיבובים 31-40 (09.12.2026)
+נבדק: רעיונות זרימה כפויה ב-NQ (אחות ES) - מלאי לילה, צהריים, אחרי הסגירה, VXN, פקיעה, פתיחה, CTA, פער NQ/ES, מרג'ין קול.
+| גרסה | אחוז הצלחה | ממוצע לעסקה + $ ל-MNQ | סיכון : סיכוי | טוב / לא טוב |
+|---|---|---|---|---|
+| 31 פייד לילה רחב | 51% | +8.2 bp, +$16.0 | 1 : 1.20 | לא טוב (t 2.09) - עובר 5 מ-7 |
+| 32 ואקום צהריים | 43% | -2.5 bp, -$4.9 | 1 : 1.09 | לא טוב |
+| 33 אחרי סגירת הקאש | 43% | -1.0 bp, -$0.3 | 1 : 1.27 | לא טוב |
+| 34 זרימת יעד-תנודתיות (VXN) | 46% | -10.6 bp, -$26.9 | 1 : 0.86 | לא טוב |
+| 35 נעיצה ביום פקיעה | 62% | -6.2 bp, -$30.8 | 1 : 0.25 | לא טוב (29 עסקאות) |
+| 36 חוסר איזון בפתיחה | 44% | -0.5 bp, +$8.4 | 1 : 1.68 | לא טוב - הפוך לפני/אחרי 2020 |
+| 37 פריצת CTA | 54% | -9.4 bp, +$6.3 | 1 : 0.92 | לא טוב |
+| 38 לילה אחרי זינוק VXN | 45% | +1.0 bp, -$8.1 | 1 : 1.09 | לא טוב |
+| 39 פער NQ/ES בלילה | 52% | +1.4 bp, -$5.4 | 1 : 0.78 | לא טוב (3 בשנה) |
+| 40 פתיחת מרג'ין קול | 59% | +22.4 bp, +$37.9 | 1 : 1.24 | לא טוב (t 2.11, 5 בשנה) - עובר 4 מ-7 |
+שורה תחתונה: 40/40 DEAD. שני הקרובים (31, 40) הם אותה משפחה - מלאי כפוי שמתפרק אחרי הפתיחה; חזקים בשני השווקים אבל חלשים מדי ל-t 3.
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
 נבדק: SETUP LAB S1-S8 (רמה -> טריגר IFVG / FVG, ביקורת = רמה מוזזת), שני מפוקע, פער יום ראשון. NQ, אחות ES, 2012-26.
@@ -79,9 +96,6 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 
 (Queue empty after round 38 -> 5 more NQ ideas by the loop, IDEA RULES applied. Lesson from 1-38 used: the only ideas
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
-40. NQ - margin-call open: after an RTH day below -2.5 x its 20-day sigma, brokers liquidate under-margined accounts at the
-   next open; that forced selling is done by ~10:00 -> buy at 10:00, hold to 15:55 (variant: only if 09:30-10:00 fell).
-   Control: the same 10:00 -> 15:55 long after ordinary days.
 41. NQ - European cash close: European funds must close / hedge US exposure into their 11:30 NY (17:30 CET) close; trade
    AGAINST the 10:30 -> 11:30 move from 11:30 to 13:00. Control: the same trade one hour later (12:30 -> 14:00).
 42. NQ - month-start payroll flow at the open: 401(k) / payroll contributions are invested on the first trading day of
@@ -91,6 +105,8 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
    pre-holiday session's RTH move at the next session (open -> 12:00). Control: the same trade on normal days.
 
 ## DONE (newest first)
+- Round 40 margin-call open (after z < -2 day, next open fell -> long 10:00-15:55) (NQ / ES): DEAD on T1-T3 but passes
+  T4-T7: +22.4 bp, t 2.11, p 0.009, ES t 1.83, control -6.4 bp. 5 trades a year.
 - Round 39 NQ / ES opposite overnight moves -> NQ toward ES 09:30-12:00: DEAD. 3 trades a year; +1.4 bp, t 0.16.
 - Round 38 overnight after a VXN spike, with the day's move (NQ / ES): DEAD. +1.0 bp, t 0.12; ES t 0.15.
 - Round 37 CTA first 50-day breakout -> next day with it (NQ / ES): DEAD. -9.4 bp, t -0.75, 4 / yr; ES +8.5 bp (opposite).
