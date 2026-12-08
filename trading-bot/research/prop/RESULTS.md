@@ -442,3 +442,14 @@ accounts started on nearby days share trades, so the real sample is small. The c
 the max loss: a fresh account dies on its first loss.
 Positive in both judges: Flex AF, Flex KZ+AF, Pro AF. Not yet compared with the zero-edge coin under the SAME 250-day
 eval (audit.py's +$37 used 60 days) -> that comparison decides whether the leads add anything to the account rules.
+
+## Round 52 - eliav_ctx.py: Eliav's decoded entry (fresh 2-min 30-min breaks, his windows) x 14 context filters - DEAD
+32,970 breaks 2020-26. Base +15/-55/10 min: -0.43 | -0.79 | -0.85 pts (23-24 | 25-26 | 20-22), win 54-63 %;
++10 and +20 shapes the same. Random side -0.54: the break direction adds nothing.
+Filters: 1 of 13 beats the random subsets on 2025-26 (second break, still -0.63 = noise level for 13 tries); 5 of 13 keep
+their 2023-24 gain (noise). Our proven legs as a compass do not rescue it: RDM agrees -0.24 | -1.00 | -0.56,
+noise band on +0.13 | -0.81 | -0.63.
+Combo (nb, no gap, expansion, day/week, opening drive, 2nd break, NY): +2.29 on 2023-24 -> -2.62 on 2025-26, -2.41 on
+2020-22 = fitted noise.
+Reading: his ENTRY carries no edge in any context we can measure. Whatever makes his P&L is in the management
+(adds against the position, exits) or in what he chooses to show - test the scale-in model next, not more entry filters.
