@@ -722,3 +722,25 @@ Reading: the same regime pattern as the AVP rounds - nothing before 2020, a clea
 pre-set rule (2012-19 must be positive) it is DEAD; the sign flip is recorded, not traded.
 SETUP LAB complete: S1-S8 (rounds 21-28) all DEAD; best t S8 1.54, S6 0.87, S3 0.82.
 Output: loop/r28_s8_asia_ifvg_results.txt.
+
+## Round 29 - NQ Monday after monthly opex (sister ES) - written before the run, 2026-12-08
+- Not textbook: an options-expiry mechanics idea, not a chart pattern.
+- Mechanism: before monthly expiry (3rd Friday) dealers who are long gamma hedge against moves and pin price near big
+  strikes; on the next Monday that gamma has expired, hedging no longer damps the move, so the first direction of the
+  day is free to run.
+- Information: the options-expiry calendar x the first half hour.
+- Falsifiable control: all other Mondays - the same trade with no expiry behind it should earn ~0.
+**Rule**: the Monday right after the 3rd Friday of every month (no session that day -> skipped). Direction = sign of
+(10:00 price - 09:30 open). Enter at the 10:00 price (09:59 bar close), exit at the 15:55 close. No stop. One trade.
+**Variants (1)**: none. 2012-19 has ~96 trades (minimum 30 met).
+**Control (T4)**: every other Monday. **late (T6)**: entry at the 10:00 bar close. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 29 result (2026-12-08) -> **DEAD** (direction right, too weak)
+2012-19 (NQ, the one variant): 91 trades, +11.4 bp, t +1.78, win 58 %.
+Battery, 2012-26: 174 trades (12 / yr), +8.3 bp, win 55 %, **t +1.50**, shuffle p 0.034 (T1 fail); 9/15 years (T2 fail);
+2012-19 +11.4 bp, 2020-26 +4.9 bp t +0.53 (T3 fail); other Mondays -1.3 bp vs +8.3 bp (T4 pass); ES +5.8 bp t +1.47
+(T5 fail, just under 1.5); costs x2 +6.8 bp, 1 min late +7.9 bp (T6 pass); bootstrap 5th -0.3 bp, without 2020 +5.7 bp
+(T7 fail by a hair).
+Reading: the post-opex Monday does behave differently from other Mondays on both NQ and ES (same sign, similar size),
+but 12 trades a year and a weaker 2020-26 leave it well under t 3. Not re-run. Output: loop/r29_opexmon_results.txt.

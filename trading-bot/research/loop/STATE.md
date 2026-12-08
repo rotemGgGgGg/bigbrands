@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 28 (NQ-only scope) | variants tested: 88 | DEAD 28 | LEAD 0 | CANDIDATE 0
+Rounds done: 29 (NQ-only scope) | variants tested: 89 | DEAD 29 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - סיבובים 11-20 (08.12.2026)
@@ -58,8 +58,6 @@ Best so far: -
 ##     If the moved level works as well, the level is not what made money.
 (SETUP LAB done: S1-S8 = rounds 21-28, all DEAD)
 
-21. NQ - Monday after monthly opex: dealer gamma that pinned price until Friday is gone. Go with the 09:30-10:00 direction
-   to 15:55 on those Mondays. Control: all other Mondays (should be ~0 if the unpinning is real).
 22. NQ - Sunday Globex gap: the Sunday 18:00 open vs Friday's 16:00 close, thin weekend liquidity. When |gap| > k x the
    20-day average overnight range (k 0.3 / 0.5), fade it to 03:00 or 09:30 (one chosen). Control: small gaps.
 23. NQ - overnight exhaustion: Globex (18:00 -> 09:30) range > 1.5 x its 20-day average -> fade the overnight direction
@@ -70,6 +68,8 @@ Best so far: -
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 29 Monday after monthly opex, go with 09:30-10:00 to 15:55 (NQ / ES): DEAD. +8.3 bp, t 1.50; other Mondays -1.3 bp;
+  ES +5.8 bp t 1.47 (same sign); 2020-26 t 0.53.
 - Round 28 SETUP S8 London sweeps Asia -> IFVG at the open -> Asia mid (NQ / ES): DEAD. +3.0 bp, t 1.54; 2012-19
   -1.9 bp vs 2020-26 +8.0 bp (t 2.39) - regime flip; ES -1.7 bp. SETUP LAB S1-S8 all DEAD.
 - Round 27 SETUP S7 S1-S5 levels + IFVG only at the 10:00 / 14:00 turns (NQ / ES): DEAD. -2.3 bp, t -1.05; the same at
