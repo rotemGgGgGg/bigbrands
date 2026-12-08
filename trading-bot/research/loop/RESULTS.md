@@ -771,3 +771,29 @@ costs x2 -17.4 bp, **1 min late +2.3 bp** (T6 fail); bootstrap 5th -37.0 bp (T7 
 Reading: large Sunday gaps on NQ are not faded - if anything they continue. Noted after the run, not counted: the
 result swings from -15.9 to +2.3 bp with a one-minute-later entry, so the 18:00 first print itself is unreliable (thin
 book) - any Sunday-open rule would need a later, real fill. Output: loop/r30_sungap_results.txt.
+
+## Round 31 - NQ overnight exhaustion fade (sister ES) - written before the run, 2026-12-08
+- Not textbook: a liquidity-provision idea, not a chart pattern.
+- Mechanism: a one-sided, unusually wide Globex night means overnight liquidity providers absorbed a large inventory
+  against the move; at the cash open they must lay it off as real liquidity arrives, and the overnight move partly
+  reverses.
+- Information: overnight range scaled by its own 20-day average x the overnight direction.
+- Falsifiable control: nights with a normal range (0.75 .. 1.25 x the average) - no inventory to unwind, ~0.
+Related DEAD rounds stated: 4 / 11 / 25 traded the overnight HIGH / LOW as levels; this trades the night's direction
+conditioned on its size.
+**Rule**: R = high - low of 18:00-09:30; if R > 1.5 x its average over the previous 20 sessions -> trade AGAINST the
+overnight move (09:30 open vs the 18:00 open) from the 09:30 open to the 12:00 price (11:59 bar close). No stop.
+One trade a day. **Variants (1)**: none.
+**Control (T4)**: as above. **late (T6)**: entry at the 09:31 open. **Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 31 result (2026-12-08) -> **DEAD** - but the best of the loop so far (5 of 7 checks)
+2012-19 (NQ, the one variant): 270 trades, +4.3 bp, t +0.90, win 50 %.
+Battery, 2012-26: 546 trades (36 / yr), +8.2 bp, win 51 %, **t +2.09**, shuffle p 0.005 (T1 FAIL - t under 3);
+10/15 years (T2 FAIL - 67 %, needs 70 %); 2012-19 +4.3 bp, 2020-26 +11.9 bp t +1.94 (T3 PASS); normal-range nights
+-3.2 bp vs +8.2 bp (T4 PASS); ES +5.3 bp t +1.66 (T5 PASS); costs x2 +6.7 bp, 1 min late +8.7 bp (T6 PASS);
+bootstrap 5th +1.5 bp, without 2020 +6.1 bp (T7 PASS).
+Verdict by the fixed rule: T1 fails -> DEAD (not LEAD; LEAD needs T1 and T3). It is NOT re-run with other settings.
+Reading: fading a wide, one-sided night in the first 2.5 cash hours is the first idea in 31 rounds whose control, sister
+market, execution and luck checks all hold - but it is too weak (t 2.1) and too uneven (10/15 years) for the RDM bar.
+Output: loop/r31_onexhaust_results.txt.

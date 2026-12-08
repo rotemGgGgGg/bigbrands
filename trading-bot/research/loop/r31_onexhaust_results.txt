@@ -1,0 +1,15 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## 2012-19 (one variant): n 270 | avg +4.3 bp | t +0.90 | win 50%
+
+overnight exhaustion fade NQ (sister ES): 546 trades (36/yr) | avg +8.2 bp | win 51% | t +2.09
+  T1 significant   t +2.09, shuffle p 0.005                         fail
+  T2 every year    10/15 years up                              fail
+  T3 out of sample 2012-19 +4.3 bp | 2020-26 +11.9 bp (t +1.94)    PASS
+  T4 control       signal-NO days -3.2 bp vs real +8.2 bp                PASS
+  T5 sister        +5.3 bp (t +1.66)                          PASS
+  T6 execution     costs x2 +6.7 bp | 1 min late +8.7 bp            PASS
+  T7 luck          bootstrap 5th +1.5 bp | without 2020 +6.1 bp      PASS
+  -> DEAD
+
+VERDICT round 31: DEAD
