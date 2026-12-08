@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 35 (NQ-only scope) | variants tested: 101 | DEAD 35 | LEAD 0 | CANDIDATE 0
+Rounds done: 36 (NQ-only scope) | variants tested: 103 | DEAD 36 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -76,9 +76,6 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 
 (Queue empty after round 33 -> 5 new NQ ideas written by the loop under the IDEA RULES, 08.12.2026.
  Considered and dropped: pre-FOMC drift - already faded in macro/RESULTS.md, and the FOMC date pages are not on disk.)
-36. NQ - opening-auction imbalance: the 09:30-09:34 volume vs its 20-day average for those minutes; when > k x (k 1.5 /
-   2), market-on-open orders were filled by dealers who lay them off over the next half hour -> fade the 09:30-09:35 move
-   09:35 -> 10:05. Control: the same fade on opens with normal volume (should be ~0).
 37. NQ - CTA breakout flow: trend-following CTAs enter on new N-day highs / lows (Donchian), forced by their models,
    and scale in over days. The FIRST daily close above the prior 50-day high (none in the last 20 days) -> next day
    09:30 -> 15:55 with it (symmetric for lows). Control: repeat closes at a 50-day high (CTAs already in, no new flow).
@@ -87,6 +84,8 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
    > k sigma (k 1.5 / 2). Control: overnight after days with |VXN z| < 0.5.
 
 ## DONE (newest first)
+- Round 36 opening-auction imbalance fade (NQ / ES): DEAD. 2012-19 -6.7 bp (t -2.33) vs 2020-26 +13.9 bp (t +2.32) - a
+  regime flip; 2012-26 -0.5 bp; ES -4.1 bp.
 - Round 35 opex Friday pin to round strikes (NQ / ES): DEAD - 29 trades. Fixed-point grid vs a %-filter almost never fired
   before 2020 (design flaw owned in RESULTS); grid 100 on 2012-19 -2.5 bp on 22 trades.
 - Round 34 vol-target flow: next RTH against a big VXN move (NQ / ES): DEAD. Both k negative; -10.6 bp, t -1.50;

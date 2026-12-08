@@ -883,3 +883,23 @@ FLAW (owned, not fixed after the run): the grid is in fixed points but the 0.25 
 prices (2,500-8,000) 0.25 % is 6-20 points, so a 100- or 250-point strike was almost never that close; the note in the
 pre-registration had it backwards. The idea was not really tested before 2020; a price-scaled strike grid would be a
 NEW pre-registration, not a re-run of this one. Output: loop/r35_opexpin_results.txt.
+
+## Round 36 - NQ opening-auction imbalance fade (sister ES) - written before the run, 2026-12-08
+(Idea written by the loop after round 33 - IDEA RULES answers in STATE.md item 36.)
+- Mechanism: market-on-open orders MUST execute in the opening auction; when they are unusually large, dealers and
+  arbitrageurs absorb the imbalance in the first minutes and lay it off over the next half hour, so the first move fades.
+- Information: volume in the first 5 RTH minutes vs ITS OWN 20-day average. Control: opens with normal volume.
+**Rule**: V = volume of the 09:30-09:34 bars; A = its average over the previous 20 sessions. If V > k x A -> trade
+AGAINST the 09:30 open -> 09:35 price (09:34 bar close) move, from the 09:35 price to the 10:05 price (10:04 close).
+No stop. One trade a day.
+**Variants (2)**: k = 1.5 / 2. Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: 0.75 x A <= V <= 1.25 x A, same fade. **late (T6)**: entry at the 09:36 price.
+**Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 36 result (2026-12-08) -> **DEAD** (sign flip between halves)
+2012-19 choice (NQ): k 1.5 -6.7 bp (t -2.33, n 177) | k 2 -15.4 bp (t -2.49, n 37 - under 100). Chosen k 1.5.
+Battery, 2012-26: 253 trades (17 / yr), -0.5 bp, win 44 %, **t -0.19**, shuffle p 0.293 (T1 fail); 7/15 years (T2 fail);
+**2012-19 -6.7 bp (t -2.33) vs 2020-26 +13.9 bp (t +2.32)** (T3 fail); normal-volume opens -3.0 bp (T4 pass); ES -4.1 bp
+t -1.93 (T5 fail); costs x2 -2.5 bp, 1 min late -0.2 bp (T6 fail); bootstrap 5th -6.2 bp (T7 fail).
+Reading: heavy opening volume followed through before 2020 and reversed after - opposite signs, both about t 2.3. A
+regime switch, not a rule. Output: loop/r36_openimb_results.txt.
