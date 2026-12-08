@@ -17,7 +17,7 @@ const DEF = {
   uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff",
   orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 1,
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
-  dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vwapColor: "#ffd400ff",
+  dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   tools: structuredClone(TOOLDEF),
@@ -325,10 +325,17 @@ function drawProfile2(G, r, daily, selected, creating) {
     if (P.del[i] && !daily) { ctx.fillStyle = rgba(P.del[i] > 0 ? S.deltaPos : S.deltaNeg); const w = Math.max(1, (Math.abs(P.del[i]) / P.dmax) * dw); ctx.fillRect(L - w, yT, w, hRow); }
   }
   const hl = (p, c, dash, x0 = L, x1 = R, w = 1) => { ctx.strokeStyle = rgba(c); ctx.lineWidth = w; ctx.setLineDash(dash || []); const Y = Math.round(G.y(p)) + 0.5; line(x0, Y, x1, Y); ctx.setLineDash([]); ctx.lineWidth = 1; };
-  hl(pAt(P.vah) + T / 2, S.vaLine, [2, 3]); hl(pAt(P.val) - T / 2, S.vaLine, [2, 3]);
+  const ext = daily ? "off" : (r.ext || S.vpExtend), XR = G.PX1 - 2;                      // extend right: to the live edge, moves with the chart
+  hl(pAt(P.vah) + T / 2, S.vaLine, [2, 3], L, ext !== "off" ? XR : R); hl(pAt(P.val) - T / 2, S.vaLine, [2, 3], L, ext !== "off" ? XR : R);
+  if (ext !== "off") {
+    ctx.font = `600 10px ${FONTF}`; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillStyle = rgba(S.vaLine);
+    ctx.fillText(`VAH ${fmtP(pAt(P.vah))}`, XR - 2, G.y(pAt(P.vah) + T / 2) - 2); ctx.textBaseline = "top"; ctx.fillText(`VAL ${fmtP(pAt(P.val))}`, XR - 2, G.y(pAt(P.val) - T / 2) + 2);
+    if (ext === "all") { ctx.textBaseline = "bottom"; ctx.fillStyle = rgba(S.pocColor); ctx.fillText(`POC ${fmtP(pAt(P.poc))}`, XR - 2, G.y(pAt(P.poc)) - 2); }
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  }
   if (P.vwap) hl(P.vwap, S.vwapColor, [2, 3]);
   for (const i of P.valleys) hl(pAt(i), S.valleyColor, [1, 3], L, L + width);
-  hl(pAt(P.poc), S.pocColor, null, daily ? L : L - dw, R, 1.5);
+  hl(pAt(P.poc), S.pocColor, null, daily ? L : L - dw, ext === "all" ? XR : R, 1.5);
   const mode = (selected || creating) && !daily ? "full" : S.vpLabelMode;
   if (mode === "full") {
     ctx.font = `600 10.5px ${FONTF}`; ctx.textAlign = "right";
@@ -617,6 +624,7 @@ function ctxMenu(cx, cy, G, mx, my, d) {
   const p = snapP(G.py(my)), t = G.tOf(Math.round(G.ix(mx)));
   if (d) return menu(cx, cy, [{ h: NAMES[d.type] || (d.side > 0 ? "Long position" : "Short position") }, { t: "Settings…", ic: "gear", f: () => openDrawSettings(d) },
     { t: "Clone", ic: "clone", k: "Alt+drag", f: () => cloneDr(d) }, { t: "Bring to front", ic: "front", f: () => { snap(); DR = DR.filter((x) => x !== d).concat(d); commit(); } }, { t: d.lock ? "Unlock" : "Lock", ic: d.lock ? "unlock" : "lock", f: () => { d.lock = !d.lock; commit(); } },
+    ...(d.type === "vp" ? [{ t: "Extend VAH / VAL right", ck: (d.ext || S.vpExtend) !== "off", f: () => { snap(); d.ext = (d.ext || S.vpExtend) !== "off" ? "off" : (S.vpExtend === "all" ? "all" : "va"); commit(); } }] : []),
     ...(S.tools[d.type] ? [{ t: "Save style as default", ic: "palette", f: () => { S.tools[d.type] = stOf(d); sv(SKEY, S); } }] : []), "-", { t: "Remove", ic: "trash", k: "Del", red: true, f: () => { snap(); DR = DR.filter((x) => x !== d); V.sel = null; commit(); } }]);
   menu(cx, cy, [
     { t: "Reset chart view", ic: "reset", k: "Alt+R", f: () => { V.auto = true; V.off = 0; } }, "-",
@@ -675,7 +683,7 @@ const TABS = [
     ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
     ["TIP", [["The chart background (Canvas tab) needs some transparency for the orbs to glow through it.", "note"]]]]],
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
-  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
+  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
 ];
