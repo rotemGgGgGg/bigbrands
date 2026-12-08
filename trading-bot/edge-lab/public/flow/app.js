@@ -484,11 +484,19 @@ function connect() {
   ws.onmessage = (e) => { try { onMsgs(JSON.parse(e.data)); } catch { /* bad frame */ } };
   ws.onclose = () => { setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
+let demoT = null, faking = false;
+// "fake": fill the chart with made-up candles right now, just to look at it (no reload, nothing saved). Again = back to live.
+function fake() {
+  if (faking) return location.reload();
+  faking = true; clearTimeout(retry); if (ws) { ws.onclose = null; try { ws.close(); } catch { /* already closed */ } ws = null; }
+  D.bars = new Map(); D.keys = []; D.bigs = []; D.last = null; D.lastTs = null; D.agg = null; D.ver++; cache = { ver: -1, tf: 0, A: [] };
+  demo(); D.src = "Fake"; D.sym = "NQ FAKE"; setStatus("wait", "fake candles"); V.off = 0; V.auto = true; dirty = true;
+}
 function demo() {
-  D.src = "Demo"; D.sym = "NQ DEMO"; setStatus("wait", "demo data (random)");
+  clearInterval(demoT); D.src = "Demo"; D.sym = "NQ DEMO"; setStatus("wait", "demo data (random)");
   let p = 21500, seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const gen = (ts) => { const n = 1 + Math.floor(rnd() * 4), dr = (rnd() - 0.5) * 0.6; for (let i = 0; i < n; i++) { const a = rnd() < 0.5 + dr ? 1 : -1; p += a * (rnd() < 0.35 ? D.tick : 0); const big = rnd() < 0.0025; onMsgs([{ k: "t", ts, p, s: big ? 30 + Math.floor(rnd() * rnd() * 220) : 1 + Math.floor(-Math.log(rnd() + 1e-9) * 2.5), a }]); } };
-  const now = Date.now(); for (let ts = now - 400 * 60000; ts < now; ts += 250) gen(ts); setInterval(() => gen(Date.now()), 120);
+  const now = Date.now(); for (let ts = now - 400 * 60000; ts < now; ts += 250) gen(ts); demoT = setInterval(() => gen(Date.now()), 120);
 }
 
 // ------------------------------------------------------------------ drawings: history, hit test, create, edit
@@ -706,8 +714,9 @@ function openSettings(tab = "symbol") {
   const dl = dialog({ title: "Settings", tabs: TABS, obj: S, onLive: () => { applyUi(); syncTogs(); panelKey = ""; },
     onOk: () => { sv(SKEY, S); if (S.url !== backup.url || S.demo !== backup.demo) location.reload(); },
     onCancel: () => { Object.assign(S, backup); applyUi(); syncTogs(); panelKey = ""; },
-    foot: `<select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select>` });
+    foot: `<button class="fakebtn" data-fake title="Fill the chart with fake candles, just to look (click again = back to live)">${faking ? "live" : "fake"}</button><select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select>` });
   dl.tab = tab;
+  dl.el.addEventListener("click", (e) => { if (e.target.closest("[data-fake]")) { dl.el.remove(); fake(); } });
   dl.el.addEventListener("change", (e) => {
     if (e.target.dataset.tpl === undefined || !e.target.value) return; const tpl = e.target.value, keep = { url: S.url, demo: S.demo, tf: S.tf, risk: S.risk, exec: S.exec, tools: S.tools };
     const tv = ["showBody", "bodyUp", "bodyDn", "showBorder", "borderUp", "borderDn", "showWick", "wickUp", "wickDn", "bg", "vgrid", "hgrid", "cross", "scaleText", "scaleSize", "mTop", "mBot", "mRight"];

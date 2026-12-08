@@ -165,3 +165,7 @@ button { font: inherit; color: inherit; }
 .note-row span { color: var(--text-3); font-size: 12px; line-height: 1.5; }
 .chip.on .r { box-shadow: 0 0 8px var(--acc); }
 .on > .sw { box-shadow: 0 0 10px var(--acc-glow); }
+
+/* tiny "fake" button in the settings footer: fills the chart with made-up candles, just to look */
+.fakebtn { height: 22px; padding: 0 8px; margin-right: auto; border-radius: 6px; border: 1px dashed var(--edge-2); background: none; color: var(--text-3); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.fakebtn:hover { color: var(--text); border-color: var(--acc); }
