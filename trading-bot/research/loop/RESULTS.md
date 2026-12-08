@@ -1053,3 +1053,27 @@ Battery, 2012-26: 138 trades (9 / yr), +8.0 bp, win 51 %, **t +1.42**, shuffle p
 costs x2 +6.4 bp, 1 min late +6.6 bp (T6 pass); bootstrap 5th -4.9 bp (T7 fail).
 Reading: the post-holiday reversal of pre-holiday squaring was there in 2012-19 on NQ (t 2.1) but is gone since 2020
 and never showed on ES. Output: loop/r43_holiday_results.txt.
+
+## Round 44 - NQ weekly de-risking Monday (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 43 - IDEA RULES answers in STATE.md item 44.)
+- Mechanism: funds that rebalance / de-risk on a weekly schedule finish selling into Friday after a bad week; on Monday
+  that forced supply is gone and price recovers after the open.
+- Information: weekly return vs its own 20-week sigma x the weekday. Control: Mondays after normal weeks (|z| < 0.5).
+DEVIATION from the queue text, decided before any number: "2 sigma" fires ~1 week a year (~8 trades in 2012-19);
+the variants are k = 1 / 1.5 instead. Weekly closes use the unadjusted series (a roll gap <= ~0.3 % vs a weekly sigma
+of ~2-3 %, accepted and stated).
+**Rule**: week = Monday-Friday sessions; weekly return = last session's 15:59 close / the previous week's last 15:59
+close - 1; z = that / std of the previous 20 weekly returns. If z < -k: on the next week's first session, long from the
+10:00 price (09:59 close) to the 15:55 close. No stop.
+**Variants (2)**: k = 1 / 1.5. Chosen on 2012-19 by the highest t, n >= 30.
+**Control (T4)**: |z| < 0.5, same Monday trade. **late (T6)**: entry at the 10:01 price. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 44 result (2026-12-09) -> **DEAD** (4 of 7 incl. T3; carried by 2020-26)
+2012-19 choice (NQ): k 1 +4.1 bp (t +0.24, n 51) | k 1.5 -3.2 bp (t -0.13, n 29 - under 30). Chosen k 1.
+Battery, 2012-26: 106 trades (7 / yr), +24.0 bp, win 63 %, **t +1.88**, shuffle p 0.036 (T1 fail); 10/15 years (T2 fail);
+2012-19 +4.1 bp, 2020-26 +42.4 bp t +2.25 (T3 PASS); normal weeks +1.6 bp (T4 PASS); ES +11.6 bp t +1.16 (T5 fail);
+costs x2 +22.5 bp, 1 min late +24.3 bp (T6 PASS); bootstrap 5th +3.3 bp, without 2020 +17.1 bp (T7 PASS).
+Reading: buying the Monday after a bad week is strong since 2020 (+42 bp) and only marginally positive before (+4 bp);
+same family as rounds 31 / 40 (forced selling unwound after it is done). Too weak overall (t 1.9), ES weaker.
+Output: loop/r44_weekmon_results.txt.
