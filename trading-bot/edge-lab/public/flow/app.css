@@ -92,8 +92,8 @@ button { font: inherit; color: inherit; }
 .hdr { display: grid; grid-template-columns: 1fr 1fr; text-align: center; color: var(--text-3); font-size: 10px; letter-spacing: .12em; margin-top: 6px; }
 .bt { height: 32px; font-size: 11.5px; white-space: nowrap; border-radius: var(--r); border: 1px solid transparent; cursor: pointer; font-weight: 600; letter-spacing: .04em; transition: filter .12s, background .12s, border-color .12s; }
 .bt:active { transform: translateY(1px); }
-.bt.g { background: var(--green); color: #fff; } .bt.g:hover { filter: brightness(1.12); }
-.bt.p { background: var(--purple); color: #fff; } .bt.p:hover { filter: brightness(1.12); }
+.bt.g { background: var(--green); color: var(--long-fg, #fff); } .bt.g:hover { filter: brightness(1.12); }
+.bt.p { background: var(--purple); color: var(--short-fg, #fff); } .bt.p:hover { filter: brightness(1.12); }
 .bt.o { background: none; border-color: var(--edge-2); color: var(--text); font-weight: 500; } .bt.o:hover { background: var(--hover); }
 .bt.of { background: none; border-color: var(--edge-2); color: var(--purple-hi); font-weight: 500; } .bt.of:hover { border-color: var(--purple-hi); }
 .res { font-size: 11.5px; color: var(--text-2); line-height: 1.75; padding: 9px 10px; border-radius: var(--r); background: var(--hover); border: 1px solid var(--edge); }
@@ -242,3 +242,33 @@ body.is-glass .top { background: linear-gradient(180deg, var(--glass-2), var(--g
 body.is-glass .dlg, body.is-glass .menu, body.is-glass .cpop, body.is-glass .cmdk { backdrop-filter: blur(calc(var(--blur) + 8px)) saturate(150%); -webkit-backdrop-filter: blur(calc(var(--blur) + 8px)) saturate(150%); }
 body.is-glass .bt.g, body.is-glass .bt.p { box-shadow: 0 6px 20px -10px currentColor; }
 body.is-glass .tool.on { box-shadow: 0 0 14px -2px var(--acc); }
+
+/* ================================================================ v5: centred logo + Apple glass */
+.top .brand img.mk { width: auto; height: 16px; border-radius: 0; }
+.mid { align-items: center; gap: 14px; height: 40px; }
+.mid .wm { height: 17px; width: auto; display: block; filter: drop-shadow(0 1px 6px rgba(0,0,0,.35)); }
+.msep { width: 1px; height: 18px; background: var(--edge-2); }
+.symchip { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px 0 8px; border-radius: 13px; border: 1px solid var(--edge-2); background: var(--hover); color: var(--text); cursor: pointer; font: 600 12.5px var(--font); letter-spacing: .02em; }
+.symchip img { width: 13px; height: 13px; border-radius: 3px; } .symchip:hover { background: var(--active); }
+.tfchip { height: 26px; padding: 0 9px; border-radius: 13px; border: 0; background: none; color: var(--text-2); cursor: pointer; font: 500 12px var(--font); }
+.tfchip:hover { color: var(--text); background: var(--hover); } .tfchip::after { content: " ▾"; font-size: 9px; opacity: .7; }
+.tool.on, .tool.tog.on { color: var(--acc-fg, #111); }
+.sq { border-color: var(--acc); }
+
+/* Apple-style glass on every bar and panel: frosted, saturated, lit edge, soft inner glow */
+body.is-glass .top, body.is-glass .left, body.is-glass .bottom, body.is-glass .tp {
+  background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.02)), var(--glass);
+  backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.035);
+}
+body.is-glass .top { border-bottom: 1px solid rgba(255,255,255,.08); }
+body.is-glass .bottom { border-top: 1px solid rgba(255,255,255,.08); }
+body.is-glass .left { border-right: 1px solid rgba(255,255,255,.08); background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.015)), var(--glass); }
+body.is-glass .tp { right: 8px; top: 48px; bottom: 42px; width: 236px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 60px -24px rgba(0,0,0,.8); }
+body.is-glass .f, body.is-glass .res { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); border-radius: 9px; }
+body.is-glass .bt { border-radius: 9px; }
+body.is-glass .bt.o, body.is-glass .bt.of { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+body.is-glass .symchip { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+body.is-glass .dlg, body.is-glass .menu, body.is-glass .cpop, body.is-glass .cmdk { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), var(--glass-2); border-color: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.6); }
+body.is-glass .tool:hover { background: rgba(255,255,255,.08); }
+body.is-glass .tool.on { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 4px 16px -4px var(--acc); }

@@ -37,13 +37,13 @@ const PRESETS = {
 };
 const DEF = {
   url: "ws://127.0.0.1:8765", demo: false, tf: 1, magnet: false, hideDr: false,
-  glass: false, volBars: true, watermark: true, sessLines: true, liveDot: true,
+  glass: true, fakeBt: false, volBars: true, watermark: true, sessLines: true, liveDot: true,
   showBody: true, bodyUp: "#ffffffff", bodyDn: "#000000ff", showBorder: true, borderUp: "#ffffffff", borderDn: "#ffffffff", showWick: true, wickUp: "#ffffffff", wickDn: "#ffffffff",
   stTitle: true, stValues: true, stChange: true, stVolume: false, stInd: true, legendText: "#d9dbe1ff", legendUp: "#089981ff", legendDn: "#f23645ff",
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
   bg: "#000000a8", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
   uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff",
-  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 4, theme: "deep", btStyle: "fill",
+  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 5, theme: "deep", btStyle: "fill",
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
@@ -61,6 +61,7 @@ if ((S.vpv || 0) < 3) { S.vpLabelMode = DEF.vpLabelMode; S.vpv = 3; }
 if ((S.uiv || 0) < 1) { for (const k of ["uiGlass", "uiBlur", "uiText", "accent"]) S[k] = DEF[k]; if (S.bg === "#000000ff") S.bg = "#000000a8"; S.uiv = 1; }   // the glow redesign: orbs show through
 if ((S.uiv || 0) < 3) { applyPreset(S, "deep"); Object.assign(S, { stTitle: false, volBars: false, sessLines: false, liveDot: false, watermark: false, uiv: 3 }); sv(SKEY, S); }
 if (!PRESETS[S.theme]) { applyPreset(S, "deep"); sv(SKEY, S); }
+if ((S.uiv || 0) < 5) { S.glass = true; S.uiv = 5; sv(SKEY, S); }
 if ((S.uiv || 0) < 4) { if (S.theme === "deep") { S.showText = true; S.bidColor = "#8a4fe0ff"; } S.uiv = 4; sv(SKEY, S); }   // the Deepcharts look, once
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -172,12 +173,12 @@ function profileOf(a, b, rth, grp) {
 document.getElementById("app").innerHTML = `
 <canvas id="cv"></canvas>
 <div class="top glass">
-  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img class="wm" src="/img/edge-lab-wordmark.png" alt="Edge Lab"></a>
+  <a class="brand" href="${window.top !== window ? "../edge-lab.html#home" : "../#home"}" title="Back to Edge Lab"><img class="mk" src="/img/edge-lab-mark.png" alt="Edge Lab"></a>
   <button class="tb ic" id="indbtn" title="Indicators">${ico("candles")}</button>
   <button class="tb ic" id="volbtn" title="Volume bars"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4"/></svg></button>
   <button class="tb ic" id="setbtn" title="Settings">${ico("gear")}</button>
   <button class="tb ic" id="tpbtn" title="Trading panel"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></button>
-  <div class="mid"><button class="pill sympill" id="sym">—</button><button class="pill" id="tfbtn">1 Min</button><button class="pill" id="barbtn">Time bars</button></div>
+  <div class="mid"><img class="wm" src="/img/edge-lab-wordmark.png" alt="Edge Lab"><span class="msep"></span><button class="symchip" id="sym" title="Symbol / connection"><img src="/img/brands/nasdaq.png" alt=""><b>NQ1!</b></button><button class="tfchip" id="tfbtn">1m</button></div>
   <div class="sp"></div>
   <button class="tb ic" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
   <button class="tb ic" id="cmdbtn" title="Command palette (${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
@@ -206,6 +207,8 @@ document.getElementById("app").innerHTML = `
 const cv = $("#cv"), ctx = cv.getContext("2d");
 let dirty = true;
 const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
+const LUM = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const onColor = (bg) => (LUM(bg) > 0.45 ? "#0b0b0bff" : "#ffffffff");
 const glassOf = () => (S.glass ? withA(S.uiGlass, Math.min(alphaOf(S.uiGlass), 0.55)) : S.uiGlass);
 const bgOf = () => (S.glass ? withA(S.bg, Math.min(alphaOf(S.bg), 0.6)) : S.bg);
 function applyUi() {
@@ -216,6 +219,8 @@ function applyUi() {
   set("--edge", rgba(S.uiEdge)); set("--edge-2", rgba(withA(S.uiEdge, Math.min(1, alphaOf(S.uiEdge) * 1.6))));
   set("--hover", rgba(withA(S.uiText, 0.05))); set("--active", rgba(withA(S.uiText, 0.09)));
   set("--acc", rgba(S.accent)); set("--acc-soft", rgba(withA(S.accent, 0.12))); set("--acc-glow", rgba(withA(S.accent, S.orbs ? 0.45 : 0)));
+  const lum = LUM; const _unused = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  set("--long-fg", lum(S.longBtn) > 0.45 ? "#0b0b0b" : "#ffffff"); set("--short-fg", lum(S.shortBtn) > 0.45 ? "#0b0b0b" : "#ffffff"); set("--acc-fg", lum(S.accent) > 0.45 ? "#0b0b0b" : "#ffffff");
   set("--green", rgba(withA(S.longBtn, 1))); set("--green-hi", rgba(withA(S.longBtn, 1))); set("--purple", rgba(withA(S.shortBtn, 1))); set("--purple-hi", rgba(withA(S.shortBtn, 1)));
   document.body.style.background = rgba(withA(S.bg, 1));
   FONTF = getComputedStyle(document.body).fontFamily;
@@ -309,9 +314,9 @@ function draw() {
   ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
   for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = y(p); if (yy > PY0 + 8 && yy < PY1 - 8) ctx.fillText(fmtP(p), PX1 + 8, yy); }
   ctx.textAlign = "center"; for (const [xx, lab] of tl) if (xx > PX0 + 20 && xx < PX1 - 20) ctx.fillText(lab, xx, PY1 + TS / 2);
-  const plab = (p, bg, fg = "#ffffffff", sub) => { const yy = y(p); if (yy < PY0 - 10 || yy > PY1 + 10) return; ctx.fillStyle = rgba(bg); rr(PX1 + 1, yy - 9, PS - 3, sub ? 30 : 18, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "left"; ctx.fillText(fmtP(p), PX1 + 8, yy); if (sub) ctx.fillText(sub, PX1 + 8, yy + 13); };
-  const tlab = (t, bg, fg = "#ffffffff") => { const xx = x(G.iOf(t)); if (xx < PX0 || xx > PX1) return; const lab = `${NYD.format(t)}  ${hm(t)}`; const w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(bg); rr(xx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "center"; ctx.fillText(lab, xx, PY1 + TS / 2); };
-  if (D.last != null && A.length) { const up = A[A.length - 1].c >= A[A.length - 1].o; plab(D.last, up ? S.upLabel : S.dnLabel, "#ffffffff", S.countdown ? mmss(Math.max(0, A[A.length - 1].t + G.tfms - (D.lastTs || Date.now()))) : null); }
+  const plab = (p, bg, fg = onColor(bg), sub) => { const yy = y(p); if (yy < PY0 - 10 || yy > PY1 + 10) return; ctx.fillStyle = rgba(bg); rr(PX1 + 1, yy - 9, PS - 3, sub ? 30 : 18, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "left"; ctx.fillText(fmtP(p), PX1 + 8, yy); if (sub) ctx.fillText(sub, PX1 + 8, yy + 13); };
+  const tlab = (t, bg, fg = onColor(bg)) => { const xx = x(G.iOf(t)); if (xx < PX0 || xx > PX1) return; const lab = `${NYD.format(t)}  ${hm(t)}`; const w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(bg); rr(xx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "center"; ctx.fillText(lab, xx, PY1 + TS / 2); };
+  if (D.last != null && A.length) { const up = A[A.length - 1].c >= A[A.length - 1].o; plab(D.last, up ? S.upLabel : S.dnLabel, onColor(up ? S.upLabel : S.dnLabel), S.countdown ? mmss(Math.max(0, A[A.length - 1].t + G.tfms - (D.lastTs || Date.now()))) : null); }
   if (!S.hideDr) for (const d of DR) { if (d.type === "pos") { plab(d.tp, S.tpColor); plab(d.sl, S.slColor); } if (d.type === "hline" && stOf(d).axis) plab(d.p, stOf(d).color); }
   const mk = V.create ? V.create.d : DR.find((d) => d.id === V.sel);
   if (mk && !S.hideDr) { const B = "#2962ffff";
@@ -325,7 +330,7 @@ function draw() {
   ctx.textAlign = "left";
   $("#hint").textContent = G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
   legend(G); panel(); dtb(); clock();
-  const sb = $("#sym"); if (sb._t !== D.sym) { sb._t = D.sym; sb.innerHTML = `<img src="/img/brands/nasdaq.png" alt="">${D.sym}`; }
+  const sb = $("#sym"); if (sb._t !== D.sym) { sb._t = D.sym; sb.title = `${D.sym} - ${D.src || "no data"}`; }
 }
 // a quiet symbol watermark in the middle of the chart
 function drawWatermark(G) {
@@ -577,6 +582,14 @@ function connect() {
   ws.onclose = () => { setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
 let demoT = null, faking = false;
+function fakeBubbles(on) {
+  D.bigs = D.bigs.filter((g) => !g.fake);
+  if (on) { let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (const k of D.keys) { const b = D.bars.get(k); if (b.o == null) continue; const n = rnd() < 0.45 ? 1 + Math.floor(rnd() * 2) : 0;
+      for (let i = 0; i < n; i++) D.bigs.push({ ts: k + Math.floor(rnd() * 59000), p: b.l + (b.h - b.l) * rnd(), s: 30 + Math.floor(rnd() * rnd() * 260), a: rnd() < 0.5 ? 1 : -1, n: 1, fake: true }); }
+    D.bigs.sort((x, y) => x.ts - y.ts); }
+  S.fakeBt = on; sv(SKEY, S); dirty = true;
+}
 // "fake": fill the chart with made-up candles right now, just to look at it (no reload, nothing saved). Again = back to live.
 function fake() {
   if (faking) return location.reload();
@@ -791,7 +804,7 @@ const TABS = [
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["ring", "Ring (Deepcharts)"], ["fill", "Filled"]]], ["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
-  ["conn", "Connection", "full", [["INTEGRATIONS", [["", "integrations"]]], ["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"]]]]],
+  ["conn", "Connection", "full", [["INTEGRATIONS", [["", "integrations"]]], ["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"], ["Fake bubbles - big trades on any candles, just to look", "check", "fakeBt"]]]]],
 ];
 function dialog({ title, tabs, obj, small, onOk, onCancel, onLive, foot = "" }) {
   closeMenus(); const ov = document.createElement("div"); ov.className = "ov"; let cur = tabs[0][0];
@@ -810,12 +823,13 @@ function dialog({ title, tabs, obj, small, onOk, onCancel, onLive, foot = "" }) 
 function openSettings(tab = "ui") {
   const backup = structuredClone(S);
   const dl = dialog({ title: "Settings", tabs: TABS, obj: S, onLive: () => { applyUi(); syncTogs(); panelKey = ""; },
-    onOk: () => { sv(SKEY, S); if (S.url !== backup.url || S.demo !== backup.demo) location.reload(); },
+    onOk: () => { if (S.fakeBt !== backup.fakeBt) fakeBubbles(S.fakeBt); sv(SKEY, S); if (S.url !== backup.url || S.demo !== backup.demo) location.reload(); },
     onCancel: () => { Object.assign(S, backup); applyUi(); syncTogs(); panelKey = ""; },
-    foot: `<button class="fakebtn" data-fake title="Fill the chart with fake candles, just to look (click again = back to live)">${faking ? "live" : "fake"}</button><select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select>` });
+    foot: `<button class="fakebtn" data-fake title="Fill the chart with fake candles, just to look (click again = back to live)">${faking ? "live" : "fake"}</button><button class="fakebtn" data-fakebt title="Fake big-trade bubbles on the candles, just to look">${S.fakeBt ? "no bubbles" : "fake bubbles"}</button><select class="sel" data-tpl><option value="">Template</option><option value="tv">My TradingView look</option><option value="video">Deepcharts video settings</option><option value="reset">Reset everything</option></select>` });
   dl.tab = tab;
   dl.el.addEventListener("click", (e) => {
     if (e.target.closest("[data-fake]")) { dl.el.remove(); fake(); return; }
+    if (e.target.closest("[data-fakebt]")) { fakeBubbles(!S.fakeBt); e.target.closest("[data-fakebt]").textContent = S.fakeBt ? "no bubbles" : "fake bubbles"; return; }
     const pr = e.target.closest("[data-preset]"); if (pr) { applyPreset(S, pr.dataset.preset); applyUi(); syncTogs(); panelKey = ""; dl.render(); dirty = true; }
   });
   dl.el.addEventListener("change", (e) => {
@@ -841,8 +855,8 @@ function openDrawSettings(d) {
 }
 
 // ------------------------------------------------------------------ toolbar wiring
-const tfName = (m) => (m < 60 ? `${m} Min` : `${m / 60} Hour`);
-function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; const tb = $("#tfbtn"); if (tb) tb.textContent = tfName(m); document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
+const tfName = (m) => (m < 60 ? `${m} Min` : `${m / 60} Hour`), tfShort = (m) => (m < 60 ? `${m}m` : `${m / 60}h`);
+function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; const tb = $("#tfbtn"); if (tb) tb.textContent = tfShort(m); document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
 function setTool(t) { V.tool = t; if (t !== "cross" && t !== "cursor") V.sel = null; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
 function syncTogs() { document.querySelectorAll(".chip[data-tg]").forEach((c) => c.classList.toggle("on", !!S[c.dataset.tg])); $("#magbtn").classList.toggle("on", S.magnet); $("#hidebtn").classList.toggle("on", S.hideDr); $("#hidebtn").innerHTML = ico(S.hideDr ? "eyeoff" : "eye", 20); dirty = true; }
 document.querySelectorAll(".tf").forEach((b) => (b.onclick = () => setTf(+b.dataset.tf)));
@@ -890,6 +904,7 @@ function paletteItems() {
     ...Object.entries(PRESETS).map(([id, P]) => ({ g: "Theme", t: `Theme: ${P.name}`, k: S.theme === id ? "current" : P.sub, f: () => { applyPreset(S, id); sv(SKEY, S); applyUi(); syncTogs(); panelKey = ""; } })),
     ...TABS.map(([id, nm]) => ({ g: "Settings", t: `Settings: ${nm}`, f: () => openSettings(id) })),
     { g: "Chart", t: faking ? "Back to live data" : "Fake candles (just to look)", f: fake },
+    { g: "Chart", t: S.fakeBt ? "Remove fake bubbles" : "Fake bubbles (just to look)", f: () => fakeBubbles(!S.fakeBt) },
     { g: "Chart", t: "Reset view", k: "Alt R", f: () => { V.auto = true; V.off = 0; } },
     { g: "Chart", t: "Undo", k: "Ctrl Z", f: undo },
     { g: "Chart", t: "Remove all drawings", f: () => { if (!DR.length) return; snap(); DR = []; V.sel = null; commit(); } },
@@ -919,7 +934,7 @@ function palette() {
 }
 $("#cmdbtn").onclick = palette;
 $("#tfbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ t: tfName(m), ck: S.tf === m, f: () => setTf(m) }))); };
-$("#barbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Time bars", ck: true, f: () => {} }, { t: "Volume / range bars - coming", f: () => {} }]); };
+if ($("#barbtn")) $("#barbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Time bars", ck: true, f: () => {} }, { t: "Volume / range bars - coming", f: () => {} }]); };
 $("#volbtn").onclick = () => tg("volBars");
 $("#tpbtn").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
 $("#sqbtn").onclick = () => openSettings("ui"); $("#tplbtn").onclick = () => openSettings("ui");
@@ -931,3 +946,4 @@ new ResizeObserver(() => (dirty = true)).observe(document.body);
 setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); dirty = true; }, 500);
 (function loop() { if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); })();
 connect();
+if (S.fakeBt) setTimeout(() => fakeBubbles(true), 2500);
