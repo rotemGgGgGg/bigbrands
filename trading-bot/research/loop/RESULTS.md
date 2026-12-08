@@ -529,3 +529,35 @@ Battery, 2012-26: 179 trades (12 / yr), -2.1 bp, win 46 %, **t -0.51**, shuffle 
 (T5 fail); costs x2 -3.6 bp, 1 min late -2.7 bp (T6 fail); bootstrap 5th -8.8 bp (T7 fail).
 Reading: VIX settlement does not reverse the overnight move in the first cash hour - no different from any Wednesday.
 Output: loop/r20_vixwed_results.txt.
+
+## Round 21 - SETUP LAB S1: POC touch -> IFVG (NQ, sister ES) - written before the run, 2026-12-08
+(The user's setup; allowed by LOOP.md's SETUP LAB exception: every step mechanical, control = the same setup on a
+placebo level. A setup that works as well on the fake level is DEAD, whatever its t.)
+**Shared definitions (as in STATE.md, fixed)**: 5-min RTH bars from 1-min data, clock-aligned from 09:30 (78 bars).
+FVG on bars a, b, c: bullish if c.low > a.high (gap a.high .. c.low), bearish if c.high < a.low (gap c.high .. a.low).
+IFVG: a later bar CLOSES through the far side - a bullish FVG closed below a.high, a bearish FVG closed above a.low.
+Entry = that bar's close, filled at the next 1-min open. Stop = 1 tick beyond the extreme made from the touch bar to
+the entry bar (filled 1 more tick worse). Stops under 0.1 % of price skipped (round 49). Stop before target in one
+minute. Flat at the 15:55 close. One trade a day.
+**Level**: yesterday's RTH (09:30-16:00) POC = the 0.025 %-of-price bin with the most volume (as round 3); VAH / VAL =
+the 70 % value area around it (as round 1).
+**Rule**: the first 5-min bar starting 10:00 .. 14:55 whose range contains the POC = the touch. Approach side = the
+previous bar's close vs the POC (above -> price came down into it). Approach FVGs = FVGs pointing INTO the POC (bearish
+when coming from above, bullish from below) whose third bar is within the 6 bars up to and including the touch; the
+most recent one is the candidate. If one of the next 6 bars (touch+1 .. touch+6) inverts it -> trade AWAY from the POC
+(came from above -> long).
+**Variants (3)**: target 2R / yesterday's VAH (long) or VAL (short) - skipped if already past it / 15:55 only.
+Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: the POC (and VAH / VAL with it) moved by +/- 0.5 x the 20-day average RTH range (fixed coin per day).
+**late (T6)**: entry one minute later (the 1-min open after next). **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 21 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): 2R +0.2 bp (t +0.05, n 133) | VA edge -3.9 bp (t -1.70, n 84) | 15:55 -0.4 bp (t -0.09, n 133).
+Chosen: 2R. Battery, 2012-26: 278 trades (19 / yr), +2.0 bp, win 41 %, **t +0.66**, shuffle p 0.125 (T1 fail);
+9/15 years (T2 fail); 2012-19 +0.2 bp, 2020-26 +3.6 bp t +0.83 (T3 fail); moved POC -3.1 bp vs +2.0 bp (T4 pass - the
+real level does a little better than the fake one); ES -2.7 bp t -0.95 (T5 fail); costs x2 +0.5 bp, 1 min late
++1.2 bp (T6 pass); bootstrap 5th -3.6 bp (T7 fail).
+Reading: the POC touch + IFVG setup is about break-even on NQ (+2 bp on ~19 trades a year) and negative on ES. The level
+beats its placebo by ~5 bp, which is the only hint here, but the setup itself has no edge after cost.
+Output: loop/r21_s1_poc_ifvg_results.txt.
