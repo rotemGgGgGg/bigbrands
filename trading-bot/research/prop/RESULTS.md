@@ -590,3 +590,10 @@ Streaks: longest losing 24 (2011), 16 (2022), 8-12 in most years; 2017-26: 83 ru
 Max drawdown per MNQ: -$2,033 (2017-26); single years -$600..-$1,618 -> LARGER than Lucid's $1,000 max loss at 1 MNQ:
 this is why ~half of the accounts blow (round 66 plan: 6 of 12 paid).
 Concentration: 2025 best trade +$3,746 (April 2025 tariff swing) = 69 % of 2025's net; 2026 best +$1,838.
+
+## Round 69 - nb_time.py: time to pass and to the first payout (Lucid Flex, noise band hard 40, trading days)
+1 MNQ, all starts 2017-25: pass eval 64 % in median 81 days (25-75 %: 48-129) ~4 months; first payout 51 % after
+median 162 days (109-211) ~7.7 months; first payout $564 avg. 2 MNQ: pass 46 % in 44 days (~2 months); first payout
+32 % after 80 days (~4 months); $637. By start year: 2019 0 % (every account dies), 2025 only 12 % (1 MNQ) / 11 % (2 MNQ)
+but fast when it works (41 / 72 days, $900). 2022-23 1 MNQ: payout in ~92-96 days (~4.5 months).
+Verdict: slow money - ~8 months to a first ~$560 at 1 MNQ; 2 MNQ halves the time but fewer accounts get there.
