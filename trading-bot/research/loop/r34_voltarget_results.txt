@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 | ES 2011-01-06 .. 2026-12-01 | VXN 2009-09-14 .. 2026-11-27 (4331 days)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  k 1.5: n  280 | avg   -6.2 bp | t -1.07 | win 48%
+  k 2.0: n  140 | avg   -8.8 bp | t -0.97 | win 48%
+CHOSEN: k 2.0 (2012-19 t -0.97, n 140)
+
+vol-target flow (VXN) NQ (k 2.0; sister ES): 270 trades (18/yr) | avg -10.6 bp | win 46% | t -1.50
+  T1 significant   t -1.50, shuffle p 0.894                         fail
+  T2 every year    6/15 years up                              fail
+  T3 out of sample 2012-19 -8.8 bp | 2020-26 -12.6 bp (t -1.14)    fail
+  T4 control       signal-NO days +0.3 bp vs real -10.6 bp                fail
+  T5 sister        -5.7 bp (t -1.01)                          fail
+  T6 execution     costs x2 -12.2 bp | 1 min late -8.5 bp            fail
+  T7 luck          bootstrap 5th -19.8 bp | without 2023 -13.7 bp      fail
+  -> DEAD
+
+VERDICT round 34: DEAD

@@ -840,3 +840,25 @@ because both lose); ES -1.4 bp t -6.37 (T5 fail); costs x2 -2.6 bp, 1 min late -
 -1.5 bp (T7 fail).
 Reading: the post-auction give-back exists but is a third of a point - a 15-minute trade cannot pay a 1-point cost.
 Output: loop/r33_postclose_results.txt.
+
+## Round 34 - NQ volatility-target flow from the VXN (sister ES) - written before the run, 2026-12-08
+(Idea written by the loop after round 33 - the four IDEA RULES answers are in STATE.md item 34.)
+- Not textbook: a fund-mandate flow. Mechanism: vol-targeting / risk-parity funds size equity exposure by implied or
+  realised vol; after a big vol jump they MUST sell, after a big vol drop they add - with about a day's lag.
+- Information: VXN (edge-data/vxn.csv, daily, 2009-2026) - not visible to a price-only rule.
+- Falsifiable control: days whose VXN change is small (|z| < 0.5), same direction rule - should earn ~0.
+**Rule**: z = (log VXN close today - log VXN close the day before) / std of those daily log changes over the previous
+20 VXN days. On the NEXT futures session (the first session dated after the VXN date): if |z| > k, trade AGAINST the
+VXN move (VXN fell -> long) from the 09:30 open to the 15:55 close. No stop. One trade a day.
+**Variants (2)**: k = 1.5 / 2. Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: as above. **late (T6)**: entry at the 09:31 open. **Costs**: NQ 1.0, ES 0.5 pt.
+**Sister**: ES, traded on the SAME VXN signal (VXN is the Nasdaq-100 vol index; no VIX on disk - stated).
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 34 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1.5 -6.2 bp (t -1.07, n 280) | k 2 -8.8 bp (t -0.97, n 140). Both negative; chosen k 2.
+Battery, 2012-26: 270 trades (18 / yr), -10.6 bp, win 46 %, **t -1.50**, shuffle p 0.894 (T1 fail); 6/15 years (T2 fail);
+2012-19 -8.8 bp, 2020-26 -12.6 bp t -1.14 (T3 fail); small-VXN-change days +0.3 bp (T4 fail); ES -5.7 bp t -1.01
+(T5 fail); costs x2 -12.2 bp, 1 min late -8.5 bp (T6 fail); bootstrap 5th -19.8 bp (T7 fail).
+Reading: the day after a big VXN move does NOT mean-revert in price the way a lagged vol-target flow would predict - it
+leans the other way (fear continues a day), not significantly. Output: loop/r34_voltarget_results.txt.
