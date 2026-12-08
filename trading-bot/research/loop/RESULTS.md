@@ -649,3 +649,27 @@ Battery, 2012-26: 194 trades (13 / yr), +1.0 bp, win 41 %, **t +0.25**, shuffle 
 ES +4.4 bp t +1.26 (T5 fail); costs x2 -0.6 bp, 1 min late +2.1 bp (T6 fail); bootstrap 5th -5.2 bp (T7 fail).
 Reading: with the IFVG step, the overnight-extreme sweep is still ~0 and does no better on fake levels - the third
 DEAD test of this level (rounds 4, 11, 25). Output: loop/r25_s5_on_ifvg_results.txt.
+
+## Round 26 - SETUP LAB S6: VWAP pullback on a trend day -> new FVG with the trend (NQ, sister ES) - written before the run, 2026-12-08
+(SETUP LAB exception; 5-min bars, FVG definition, entry at the next 1-min open, stop 1 tick beyond the extreme from the
+touch bar to the entry bar, stops under 0.1 % skipped, flat 15:55, one trade a day - as rounds 21-25.)
+**Trend day**: the first hour's move M = (10:30 price - 09:30 open) with |M| > 1 x the average first-hour RANGE
+(high - low, 09:30-10:30) of the previous 20 sessions; trend = sign of M.
+**Rule**: RTH VWAP = cumulative volume-weighted typical price of 1-min bars from 09:30. The first 5-min bar starting
+10:30 .. 14:55 whose range touches the VWAP (at that bar's last minute) = the pullback touch. Then the first NEW FVG in
+the trend direction whose first bar is at or after the touch bar and whose third bar is within the next 6 bars ->
+enter with the trend (continuation, not inversion).
+**Variants (3)**: target 2R / the day's extreme so far on the trend side (high for longs, as of the entry) / 15:55.
+Chosen on 2012-19, highest t, n >= 100.
+**Control (T4)** (the queue's own): the same setup on days with a SMALL first hour (|M| < 0.5 x the same average);
+direction = sign of M. If the trend condition matters, the control should be ~0.
+**late (T6)**: entry one minute later. **Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py.
+
+### Round 26 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ; no variant reaches n 100, so the choice is among all): 2R +4.2 bp (t +0.82, n 60) | day's extreme
+-3.9 bp (t -1.20) | 15:55 +6.4 bp (t +1.03). Chosen 15:55.
+Battery, 2012-26: 104 trades (7 / yr), +5.4 bp, win 47 %, **t +0.87**, shuffle p 0.150 (T1 fail); 9/15 years (T2 fail);
+2012-19 +6.4 bp, 2020-26 +3.9 bp t +0.32 (T3 fail); small-first-hour days -1.6 bp vs +5.4 bp (T4 pass); ES +0.1 bp
+t +0.02 (T5 fail); costs x2 +3.7 bp, 1 min late +5.6 bp (T6 pass); bootstrap 5th -3.7 bp (T7 fail).
+Reading: joining a trend day after its VWAP pullback is mildly positive on NQ (the trend condition does matter vs the
+control) but rare - 7 trades a year - and flat on ES. Not significant. Output: loop/r26_s6_vwap_fvg_results.txt.
