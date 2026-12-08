@@ -404,3 +404,15 @@ No parameters chosen, every period out-of-sample. Win ~35 %, avg win ~+35 pts, a
 RTH 2020-22 +0.11 | 2023-24 +1.79 (t 1.4) | 2025-26 -0.81 (t -1.6). ETH -0.14 | +0.45 | -0.44.
 15-17 Israel: -0.37 | -0.16 | **+0.62 (t 0.7)**, below the twins' 95th pct (+1.13). Not one window is positive in all
 three periods -> no edge; the trailing exit only reshapes the noise.
+
+## Round 49 - il30.py: 30-pt 1-min candle (BODY / TOUCH), signals 15:00-17:00 Israel, 112 stop/target/trail variants each - DEAD
+- BODY: 62 of 112 positive on 2023-24, only 13 % stay positive on 2025-26 (noise 50 %). Chosen stop 30 / target 15:
+  +2.18 (t 2.05) -> 2025-26 **-1.23, t -2.49**. Dead.
+- TOUCH: chosen stop 10, no target, 5-pt step trail: +1.91 | +2.51 | **+3.03 (t 6.8)** in 2020-22 | 2023-24 | 2025-26 -
+  but random-side twins make the same (+2.77 median, 95th +3.40) -> the side adds nothing.
+- ENGINE CHECK (scratchpad rw_il30.py): a 1-second random walk built into 1-min bars (range ~27 pts, like the NQ open)
+  gives TOUCH stop 10 + trail **+2.85 pts, t 14**, and TOUCH stop 10 no target +6.37 - with NO edge in the data.
+  => with 1-min bars, stops smaller than the 1-min range are not testable: the bars cannot say what happened inside the
+  minute and the engine's choices (entry minute: close only; trail moves after the check) flatter tight stops by ~+3 pts.
+  The real TOUCH +3.03 equals that artefact. Wide stops (>= 30) are not affected (random walk: -0.8 to -1.2 = cost).
+  Rule from now on: any stop below ~the median 1-min range needs second or tick data, or it is not judged.
