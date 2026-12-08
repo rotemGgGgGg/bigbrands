@@ -299,3 +299,29 @@ Battery, 2012-26: 3,045 trades (203 / yr), -0.5 bp, win 41 %, **t -0.53**, shuff
 Reading: the overnight-extreme break loses BOTH ways (round 4 fade, round 11 follow) on NQ and ES - the level makes
 price chop, not trend or turn, and the cost on ~200 trades a year is what both versions pay. The mirror of a
 significant loser was not a winner. Output: loop/r11_onbreak_results.txt.
+
+## Round 12 - CREATIVE: "the high is in" (NQ, sister ES) - written before the run, 2026-12-08
+- Not textbook: not a level pattern; time alone confirms that a morning extreme is the day's extreme.
+- Mechanism (stated honestly, moderate): the first hour carries the opening-auction imbalance and the overnight
+  inventory unwind; once its extreme has stood for 90 minutes those forced orders are done, and the side that pushed
+  there has no further fuel - the rest of the day trades back into the range.
+- Information: elapsed time since the extreme (minute-of-day structure), not the price level itself.
+- Falsifiable control: first-hour extremes that WERE exceeded within 90 minutes, same entry minute, same side - if
+  "standing for 90 minutes" carries the information, the control should be ~0.
+**Rule**: first-hour high H = max high 09:30-10:30 at minute mH (first minute it was printed); low L likewise at mL.
+"Holds" = not exceeded (1 tick) in the 90 minutes after it was printed. At the close of minute mH + 90 a held high ->
+SHORT; a held low -> LONG at mL + 90. If both hold, the earlier entry. Stop 1 tick beyond that extreme (filled one more
+tick worse); flat at the 15:55 close. Stop distance under 0.1 % of price -> skipped (round 49). One trade a day.
+**Variants (1)**: none. **Control (T4)**: as above (the day's first-hour extreme that did NOT hold; stop 1 tick beyond the
+day's high / low so far at the entry minute). **late (T6)**: entry at the close one minute later.
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 12 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,936 trades, -3.1 bp, t -2.59, win 43 %.
+Battery, 2012-26: 3,658 trades (244 / yr), -0.0 bp, win 45 %, **t -0.01**, shuffle p 0.069 (T1 fail); 7/15 years (T2 fail);
+2012-19 -3.1 bp, 2020-26 +3.5 bp t +1.87 (T3 fail - the two halves have opposite signs); extremes that did not hold
++0.0 bp vs -0.0 bp (T4 fail); ES -1.2 bp t -1.41 (T5 fail); costs x2 -1.5 bp, 1 min late -0.0 bp (T6 fail);
+bootstrap 5th -1.7 bp (T7 fail).
+Reading: "held for 90 minutes" is not rare (a trade on almost every day) and carries no information - held and broken
+extremes earn the same. The 2020-26 positive half follows a 2012-19 negative one: a regime swing, not an edge.
+Output: loop/r12_highin_results.txt.

@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 11 (focus block to round 15) | variants tested: 46 | DEAD 11 | LEAD 0 | CANDIDATE 0
+Rounds done: 12 (focus block to round 15) | variants tested: 47 | DEAD 12 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## /rotem - 10 סיבובים (08.12.2026)
@@ -26,9 +26,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-12. CREATIVE - "the high is in": the RTH high (or low) printed in 09:30-10:30 and NOT exceeded for 90 minutes -> trade
-   against it from that moment to 15:55, stop 1 tick beyond that extreme. Time decides when a level becomes the day's
-   extreme. Control: extremes that were exceeded within 90 minutes, same entry minute.
 13. CREATIVE - volume footprint: the first RTH minute after 10:00 with volume > 5 x the 20-day average of THAT minute of
    the day (not at a scheduled news minute) -> go with its direction for 30 / 60 min (one chosen on 2012-19). Big
    size arriving at an odd time = someone informed. Control: 5 x minutes at news times (08:30 / 10:00 / 14:00 FOMC).
@@ -50,6 +47,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 12 "the high is in" (first-hour extreme held 90 min -> fade to 15:55) (NQ / ES): DEAD. 2012-26 -0.0 bp, t -0.01;
+  2012-19 t -2.59 vs 2020-26 t +1.87 (sign flip); broken extremes earn the same.
 - Round 11 overnight break, go WITH it (mirror of round 4) (NQ / ES): DEAD. 2012-26 -0.5 bp, t -0.53; ES -2.8 bp,
   t -3.33. The level loses both ways - chop, not signal.
 - Round 10 leveraged-ETF close flow, no stop (NQ / ES): DEAD. k 1.5 chosen (2012-19 t +1.15); 2012-26 +0.4 bp, t 0.25;
