@@ -525,3 +525,11 @@ NQ long / ES short: t +0.93 -> not a significant NQ-vs-ES effect either (ES alon
 Lucid 1 MNQ at cost 2.0: Pro -64 | +624 | +203 (coin 95th +10 | +122 | -57) 2/3; Flex -43 | +286 | +75 2/3 - both
 carried by 2023-24 and 2025 (the strong years above).
 Verdict: real but thin; tradeable only if all-in cost per NQ round trip stays near 1 pt -> asia4 tests a limit entry.
+
+## Round 62 - asia4.py: limit entry for the Asia hold (18:05 open - offset, cost 1.0 pt)
+MAIN (named before the run: offset 2, valid 19:30): fills 68 %, t +2.43, all four blocks up (+0.48 | +3.14 | +4.24 | +1.72)
+-> PASS as a statistical rule. Neighbours: offset 4 / 19:30 t +2.65 KEEP; offset 0-1 t 1.8-2.2 (no).
+Adverse selection: the nights the limit misses average +6 to +18 pts (they are the up-and-away nights).
+Lucid 1 MNQ MAIN vs 20 coin twins: Pro -45 | -72 | +71, Flex +11 | -5 | -16 -> 0/3 beat the coin's 95th -> FAIL for prop.
+Verdict: the Asia hold stays a BOOK leg (CORE + ASIA, round 59); for a single prop account it does not beat chance
+once the cost is real. Asia line closed for prop. Next: hour_lab (10:00 short / 11:00 long, ES as judge).
