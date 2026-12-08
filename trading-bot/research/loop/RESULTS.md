@@ -75,3 +75,26 @@ Battery, 2012-26: 350 trades (23 / yr), +0.2 bp, win 51 %, **t +0.10**, shuffle 
 ES +2.5 bp t +1.30 (T5 fail); costs x2 -1.3 bp, 1 min late -0.4 bp (T6 fail); bootstrap 5th -3.2 bp (T7 fail).
 Reading: on NQ the first break of the first-hour range has no follow-through at 1 pt cost - about 1,800 trades in
 2012-19 average -0.9 bp. The IB edge is not a level worth a stop order. Output: loop/r2_ib_results.txt.
+
+## Round 3 - TIME-PRICE: naked POC magnet (NQ, sister ES) - written before the run, 2026-12-08
+**Hypothesis**: the price where the most volume traded (the POC) is "fair value"; if the market has not come back to it
+since, it is unfinished business and price is drawn to it in the morning.
+**Rule**: POC = the 0.025 %-of-price bin with the most RTH (09:30-16:00) volume of the session k days back (bin centre).
+"Naked" = no bar from that session's 16:00 through today's 10:00 has traded at it. At the 10:00 close enter toward the
+POC; target = the POC (limit); stop = the same distance on the other side, filled 1 tick worse; flat at the 12:00 close.
+Trades whose distance is under 0.1 % of price are skipped (round 49). Stop and target in one minute -> the stop.
+One trade a day. Sessions after a gap > 4 days are skipped.
+**Variants (3)**: k = 1 / 2 / 3 days back. Chosen on 2012-19 by the highest t (n >= 100); only that one goes to the battery.
+**Control (T4)**: the same trade toward the POC of the same day when it HAS been touched since.
+**late (T6)**: entry at the 10:01 close, same levels (skipped if already beyond either).
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same settings. **Gates**: loop/battery.py (round 0). Years 2012-26.
+
+### Round 3 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k = 1 -2.0 bp (t -1.13, n 658) | k = 2 -4.5 bp (t -1.86, n 401) | k = 3 -7.2 bp (t -2.45, n 305).
+All negative; the least bad (k = 1) went to the battery.
+Battery, 2012-26: 1,162 trades (77 / yr), -1.8 bp, win 46 %, **t -1.13**, shuffle p 0.547 (T1 fail); 7/15 years (T2 fail);
+2012-19 -2.0 bp, 2020-26 -1.5 bp t -0.52 (T3 fail); touched POCs -1.7 bp vs naked -1.8 bp (T4 pass only because both
+lose); ES -2.7 bp t -2.15 (T5 fail); costs x2 -3.4 bp, 1 min late -1.6 bp (T6 fail); bootstrap 5th -3.8 bp (T7 fail).
+Reading: an untouched POC is not a magnet on NQ - naked and touched POCs behave the same, and the older the naked POC,
+the worse the trade toward it (the market that left a POC behind keeps going). That last line is an observation made
+AFTER the run, not a result: it was not pre-registered and is not counted. Output: loop/r3_poc_results.txt.
