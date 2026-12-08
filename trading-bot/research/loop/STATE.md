@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 31 (NQ-only scope) | variants tested: 94 | DEAD 31 | LEAD 0 | CANDIDATE 0
+Rounds done: 32 (NQ-only scope) | variants tested: 96 | DEAD 32 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -74,12 +74,12 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 ##     If the moved level works as well, the level is not what made money.
 (SETUP LAB done: S1-S8 = rounds 21-28, all DEAD)
 
-24. NQ - lunch vacuum: a 12:00 -> 13:30 move beyond k x sigma on BELOW-median volume for that window -> reverse it 13:30 ->
-   15:00. Thin-book moves are not informed. Control: the same moves on ABOVE-median volume (should not reverse).
 25. NQ - after the cash close: futures trade 16:00 -> 16:15 after the MOC auction. Trade AGAINST the 15:30 -> 16:00 move
    from 16:00 to 16:14 (the closing-auction price pressure fades). Control: the same 15 minutes against 15:00 -> 15:30.
 
 ## DONE (newest first)
+- Round 32 lunch vacuum (12:00-13:30 move on low volume -> reverse to 15:00) (NQ / ES): DEAD. -2.5 bp, t -1.02;
+  high-volume moves the same.
 - Round 31 overnight exhaustion (ON range > 1.5 x avg) -> fade 09:30-12:00 (NQ / ES): DEAD on T1 (t 2.09) + T2 (10/15),
   but passes T3-T7: +8.2 bp, 2020-26 t 1.94, control -3.2 bp, ES t 1.66. Best of the loop so far.
 - Round 30 Sunday Globex gap fade (NQ / ES): DEAD. All 4 variants negative on 2012-19; -15.9 bp, t -1.06; 1 min late +2.3 bp

@@ -797,3 +797,25 @@ Verdict by the fixed rule: T1 fails -> DEAD (not LEAD; LEAD needs T1 and T3). It
 Reading: fading a wide, one-sided night in the first 2.5 cash hours is the first idea in 31 rounds whose control, sister
 market, execution and luck checks all hold - but it is too weak (t 2.1) and too uneven (10/15 years) for the RDM bar.
 Output: loop/r31_onexhaust_results.txt.
+
+## Round 32 - NQ lunch vacuum: thin-volume midday move reverses (sister ES) - written before the run, 2026-12-08
+- Not textbook: volume-conditioned reversal at a specific time window.
+- Mechanism: 12:00-13:30 NY is the thinnest RTH book; a large move on LOW volume was pushed by a few orders through an
+  empty book (no information), and market makers who took the other side lean back as liquidity returns after lunch.
+- Information: volume in that exact window vs its own 20-day median.
+- Falsifiable control: the same size moves on ABOVE-median volume (informed / real flow) - should NOT reverse.
+**Rule**: move = 13:30 price / 12:00 price - 1 (11:59 and 13:29 bar closes); sigma = std of that move over the previous
+20 sessions; window volume = sum of 1-min volume 12:00-13:29, compared with its median over the previous 20 sessions.
+If |move| > k x sigma AND volume < median -> trade AGAINST the move from the 13:30 price to the 15:00 price (14:59 close).
+No stop. One trade a day.
+**Variants (2)**: k = 1 / 1.5. Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: |move| > k x sigma with volume ABOVE the median, same trade. **late (T6)**: entry at the 13:31 price.
+**Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 32 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): k 1 -3.1 bp (t -1.23, n 117) | k 1.5 +2.0 bp (t +0.32, n 27 - under 100). Chosen k 1.
+Battery, 2012-26: 236 trades (16 / yr), -2.5 bp, win 43 %, **t -1.02**, shuffle p 0.654 (T1 fail); 7/15 years (T2 fail);
+2012-19 -3.1 bp, 2020-26 -1.8 bp t -0.45 (T3 fail); high-volume moves -2.5 bp, the same (T4 pass only because both
+lose); ES -2.0 bp t -0.99 (T5 fail); costs x2 -4.0 bp, 1 min late -2.0 bp (T6 fail); bootstrap 5th -7.5 bp (T7 fail).
+Reading: low-volume lunch moves do not reverse in the next 90 minutes - they behave exactly like high-volume ones.
+Output: loop/r32_lunch_results.txt.

@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 100)
+  k 1.0: n  117 | avg   -3.1 bp | t -1.23 | win 42%
+  k 1.5: n   27 | avg   +2.0 bp | t +0.32 | win 44%
+CHOSEN: k 1.0 (2012-19 t -1.23, n 117)
+
+lunch vacuum reversal NQ (k 1.0; sister ES): 236 trades (16/yr) | avg -2.5 bp | win 43% | t -1.02
+  T1 significant   t -1.02, shuffle p 0.654                         fail
+  T2 every year    7/15 years up                              fail
+  T3 out of sample 2012-19 -3.1 bp | 2020-26 -1.8 bp (t -0.45)    fail
+  T4 control       signal-NO days -2.5 bp vs real -2.5 bp                PASS
+  T5 sister        -2.0 bp (t -0.99)                          fail
+  T6 execution     costs x2 -4.0 bp | 1 min late -2.0 bp            fail
+  T7 luck          bootstrap 5th -7.5 bp | without 2020 -4.1 bp      fail
+  -> DEAD
+
+VERDICT round 32: DEAD
