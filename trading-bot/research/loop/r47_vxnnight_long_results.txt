@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 | ES 2011-01-06 .. 2026-12-01 | VXN 2009-09-14 .. 2026-11-27
+
+## Choice on 2012-19 (highest t, n >= 100)
+  VXN pct > 50%: n  931 | avg   +3.0 bp | t +1.37 | win 57%
+  VXN pct > 67%: n  585 | avg   +5.7 bp | t +1.80 | win 59%
+CHOSEN: VXN pct > 67% (2012-19 t +1.80, n 585)
+
+overnight long when VXN high NQ (> 67%; sister ES): 1255 trades (90/yr) | avg +6.3 bp | win 55% | t +2.15
+  T1 significant   t +2.15, shuffle p 0.006                         fail
+  T2 every year    10/14 years up                              PASS
+  T3 out of sample 2012-19 +5.7 bp | 2020-26 +6.8 bp (t +1.44)    fail
+  T4 control       signal-NO days +0.8 bp vs real +6.3 bp                PASS
+  T5 sister        +5.0 bp (t +1.96)                          PASS
+  T6 execution     costs x2 +5.0 bp | 1 min late +5.8 bp            PASS
+  T7 luck          bootstrap 5th +2.5 bp | without 2020 +4.3 bp      PASS
+  -> DEAD
+
+VERDICT round 47: DEAD

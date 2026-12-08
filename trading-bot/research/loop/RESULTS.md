@@ -1119,3 +1119,27 @@ Battery, 2012-26: 178 trades (12 / yr), -10.2 bp, win 43 %, **t -1.24**, shuffle
 ES -11.0 bp t -1.57 (T5 fail); costs x2 -11.8 bp, 1 min late -6.4 bp (T6 fail); bootstrap 5th -24.2 bp (T7 fail).
 Reading: no pre-open liquidation after crash days - the overnight after a crash rises like any other night (the known
 overnight premium, prop round 58). Output: loop/r46_crashnight_results.txt.
+
+## Round 47 - NQ overnight premium scaled by VXN (sister ES) - written before the run, 2026-12-09
+(Idea written by the loop after round 43 - IDEA RULES answers in STATE.md item 47.)
+- Mechanism: market makers who carry inventory through the closed cash market charge for gap risk; that charge (the
+  overnight premium, prop round 58) should be larger when implied vol is high.
+- Information: VXN level vs its own trailing year. Falsifiable control: the same long on low-VXN nights - if vol is what
+  is paid for, low-VXN nights should earn less than half.
+HONEST FLAG: the plain overnight long is a known risk premium (prop round 58), not new; this round only asks whether the
+VXN level concentrates it.
+**Rule**: V = the last VXN close before the session; q = its percentile within the previous 252 VXN closes. If q > the
+threshold -> long from the session's 18:00 open to its 09:30 open (inside one session, no roll gap). No stop.
+**Variants (2)**: threshold median (q > 50 %) / top third (q > 67 %). Chosen on 2012-19 by the highest t (n >= 100).
+**Control (T4)**: the complement (q <= 50 % / q <= 33 %), same long. **late (T6)**: entry at the 18:01 open.
+**Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES on the same VXN signal. **Gates**: loop/battery.py. Years 2012-26.
+
+### Round 47 result (2026-12-09) -> **DEAD** - 5 of 7 checks (ties round 31 for the most)
+2012-19 choice (NQ): VXN above its median / top third (see the file for the median; top third +5.7 bp, t +1.80, n 585).
+Chosen: top third. Battery, 2012-26: 1,255 trades (90 / yr), +6.3 bp, win 55 %, **t +2.15**, shuffle p 0.006
+(T1 FAIL - t under 3); 10/14 years (T2 PASS); 2012-19 +5.7 bp, 2020-26 +6.8 bp t +1.44 (T3 FAIL - t under 1.75);
+low-VXN nights +0.8 bp vs +6.3 bp (T4 PASS - the premium sits almost entirely in high-vol nights); ES +5.0 bp t +1.96
+(T5 PASS); costs x2 +5.0 bp, 1 min late +5.8 bp (T6 PASS); bootstrap 5th +2.5 bp, without 2020 +4.3 bp (T7 PASS).
+Reading: the overnight premium on NQ is paid for vol - nights after VXN sits in its top third earn ~8 x the rest, on NQ
+and ES, steadily in both halves. Too weak per trade for t 3 at 1 pt cost (and it is a risk premium, long-only: it
+carries crash risk). Not re-run. Output: loop/r47_vxnnight_long_results.txt.

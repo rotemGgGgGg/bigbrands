@@ -1,7 +1,8 @@
 # Loop state
 
-Rounds done: 46 (NQ-only scope) | variants tested: 124 | DEAD 46 | LEAD 0 | CANDIDATE 0
-Best so far: round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
+Rounds done: 47 (NQ-only scope) | variants tested: 126 | DEAD 47 | LEAD 0 | CANDIDATE 0
+Best so far: round 47 overnight long when VXN in its top third - DEAD on T1 (t 2.15) / T3 (2020-26 t 1.44), passes T2 + T4-T7
+(low-VXN nights +0.8 bp vs +6.3 bp; ES t 1.96); round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 31-40 (09.12.2026)
@@ -98,12 +99,12 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
  whose controls held were inventory / liquidity-provision ones (31 overnight exhaustion, 18 roll week, 29 opex Monday).)
 
 (Queue empty after round 43 -> 5 more NQ ideas by the loop, IDEA RULES applied; none re-runs a DEAD rule.)
-47. NQ - overnight premium scaled by fear: market makers charge for overnight gap risk in proportion to implied vol;
-   long 18:00 -> 09:30 only when VXN is above its 1-year median (variant: top third). Control: low-VXN nights.
 48. NQ - Friday weekend de-risking: desks cut gap risk into the weekend; trade AGAINST the Monday -> Friday 14:00 week move
    from Friday 14:00 to 15:55. Control: the same on Thursdays (no weekend behind them).
 
 ## DONE (newest first)
+- Round 47 overnight long when VXN in its top third (NQ / ES): DEAD on T1 (t 2.15) + T3 (2020-26 t 1.44), passes the other
+  five; low-VXN nights +0.8 bp vs +6.3 bp. The overnight premium is paid for vol.
 - Round 46 short the overnight after a crash day (NQ / ES): DEAD. -10.2 bp, t -1.24; the overnight premium wins.
 - Round 45 month-end last hour against the MTD move (NQ / ES): DEAD. -7.3 bp, t -1.60, win 30 %; the last hour goes WITH
   the month.
