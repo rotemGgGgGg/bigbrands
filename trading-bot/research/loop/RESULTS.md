@@ -903,3 +903,26 @@ Battery, 2012-26: 253 trades (17 / yr), -0.5 bp, win 44 %, **t -0.19**, shuffle 
 t -1.93 (T5 fail); costs x2 -2.5 bp, 1 min late -0.2 bp (T6 fail); bootstrap 5th -6.2 bp (T7 fail).
 Reading: heavy opening volume followed through before 2020 and reversed after - opposite signs, both about t 2.3. A
 regime switch, not a rule. Output: loop/r36_openimb_results.txt.
+
+## Round 37 - NQ CTA breakout flow (sister ES) - written before the run, 2026-12-08
+(Idea written by the loop after round 33 - IDEA RULES answers in STATE.md item 37.)
+- Mechanism: trend-following CTAs enter when price makes a new N-day high / low (their models force it) and scale in
+  over the following sessions; the FIRST breakout after a quiet spell is when fresh CTA money arrives.
+- Information: daily breakout state (first vs repeat). Control: repeat closes at an N-day extreme (CTAs already in).
+DATA NOTE: daily closes are from the unadjusted NQ.v.0 series; a roll gap (<= ~0.3 %) can shift a breakout by a day.
+Accepted and stated; ES the same.
+**Rule**: daily close = the 15:59 bar close. A FIRST breakout = today's close above the max of the previous N closes,
+with no such close in the previous 20 sessions (mirror for lows). Next session: trade with it from the 09:30 open to
+the 15:55 close. No stop. One trade a day.
+**Variants (2)**: N = 50 / 100. Chosen on 2012-19 by the highest t, n >= 30 (rare event).
+**Control (T4)**: repeat breakouts (a close above the previous N-close max WITH another such close in the previous 20
+sessions), same next-day trade. **late (T6)**: entry at the 09:31 open. **Costs**: NQ 1.0, ES 0.5 pt. **Sister**: ES.
+**Gates**: loop/battery.py. Years 2012-26.
+
+### Round 37 result (2026-12-08) -> **DEAD**
+2012-19 choice (NQ): N 50 -10.8 bp (t -0.68, n 32) | N 100 -27.9 bp (t -1.44, n 24 - under 30). Chosen N 50.
+Battery, 2012-26: 65 trades (4 / yr), -9.4 bp, win 54 %, **t -0.75**, shuffle p 0.721 (T1 fail); 6/15 years (T2 fail);
+2012-19 -10.8 bp, 2020-26 -8.1 bp t -0.41 (T3 fail); repeat breakouts -5.5 bp (T4 pass - both lose); ES +8.5 bp t +1.03
+(T5 fail - opposite sign); costs x2 -10.9 bp, 1 min late -8.4 bp (T6 fail); bootstrap 5th -20.8 bp (T7 fail).
+Reading: the day after a first 50-day breakout does not continue on NQ - no sign of the CTA entry flow in the next
+cash session. Output: loop/r37_cta_results.txt.

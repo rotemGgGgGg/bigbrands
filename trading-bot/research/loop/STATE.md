@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 36 (NQ-only scope) | variants tested: 103 | DEAD 36 | LEAD 0 | CANDIDATE 0
+Rounds done: 37 (NQ-only scope) | variants tested: 105 | DEAD 37 | LEAD 0 | CANDIDATE 0
 Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
 
 ## /rotem - סיבובים 21-30 (08.12.2026)
@@ -76,14 +76,12 @@ Best so far: round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10
 
 (Queue empty after round 33 -> 5 new NQ ideas written by the loop under the IDEA RULES, 08.12.2026.
  Considered and dropped: pre-FOMC drift - already faded in macro/RESULTS.md, and the FOMC date pages are not on disk.)
-37. NQ - CTA breakout flow: trend-following CTAs enter on new N-day highs / lows (Donchian), forced by their models,
-   and scale in over days. The FIRST daily close above the prior 50-day high (none in the last 20 days) -> next day
-   09:30 -> 15:55 with it (symmetric for lows). Control: repeat closes at a 50-day high (CTAs already in, no new flow).
 38. NQ - after a VXN spike day, the overnight: dealers short options are short gamma after vol spikes and must hedge in
    the thin overnight session; trade the 16:00 -> 09:30 overnight in the direction of that day's RTH move when VXN rose
    > k sigma (k 1.5 / 2). Control: overnight after days with |VXN z| < 0.5.
 
 ## DONE (newest first)
+- Round 37 CTA first 50-day breakout -> next day with it (NQ / ES): DEAD. -9.4 bp, t -0.75, 4 / yr; ES +8.5 bp (opposite).
 - Round 36 opening-auction imbalance fade (NQ / ES): DEAD. 2012-19 -6.7 bp (t -2.33) vs 2020-26 +13.9 bp (t +2.32) - a
   regime flip; 2012-26 -0.5 bp; ES -4.1 bp.
 - Round 35 opex Friday pin to round strikes (NQ / ES): DEAD - 29 trades. Fixed-point grid vs a %-filter almost never fired

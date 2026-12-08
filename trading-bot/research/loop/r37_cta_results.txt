@@ -1,0 +1,18 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## Choice on 2012-19 (highest t, n >= 30)
+  N 50: n   32 | avg  -10.8 bp | t -0.68 | win 56%
+  N 100: n   24 | avg  -27.9 bp | t -1.44 | win 42%
+CHOSEN: N 50 (2012-19 t -0.68, n 32)
+
+CTA first breakout NQ (N 50; sister ES): 65 trades (4/yr) | avg -9.4 bp | win 54% | t -0.75
+  T1 significant   t -0.75, shuffle p 0.721                         fail
+  T2 every year    6/15 years up                              fail
+  T3 out of sample 2012-19 -10.8 bp | 2020-26 -8.1 bp (t -0.41)    fail
+  T4 control       signal-NO days -5.5 bp vs real -9.4 bp                PASS
+  T5 sister        +8.5 bp (t +1.03)                          fail
+  T6 execution     costs x2 -10.9 bp | 1 min late -8.4 bp            fail
+  T7 luck          bootstrap 5th -20.8 bp | without 2026 -18.2 bp      fail
+  -> DEAD
+
+VERDICT round 37: DEAD
