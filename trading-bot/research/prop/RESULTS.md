@@ -514,3 +514,14 @@ Weekday: no day carries it alone; Wed best (t 2.52), Tue 2025-26 -31.7 pts (32 %
 Lucid vs 20 coin twins (95th): Pro 1 MNQ +69 | +961 | +323 vs 95th +163 | +111 | -22 -> PASS 2/3; Pro 2 MNQ PASS 2/3;
 Flex 1 MNQ +79 | +810 | +317 PASS 2/3; Flex 2 MNQ 0/3. -> 1 MNQ is the size.
 Verdict: survives 3 of 4 checks; ES failure means treat it as an NQ-tech premium, small size. Next: execution costs (asia3).
+
+## Round 61 - asia3.py: can the Asia hold be traded? -> execution gate FAILS
+Year by year (stop 1.5x, cost 0.5): 3 losing years (2011, 2012, 2022) of 16; only 2020 and 2024 reach t >= 2 alone.
+2020 + 2024 + 2026 = 9,372 of ~14,600 pts total (~64 %) -> the profit is concentrated in strong NQ years (beta-like).
+Execution (t by entry x round-trip cost): 18:05 entry 0.5 -> +3.98 | 1.0 -> +2.80 | 2.0 -> +0.42 | 3.0 -> -1.95.
+Entry minute barely matters (18:00 3.72 .. 18:15 4.03). Break-even for t 2 ~ 1.3 pts per NQ round trip.
+Pre-registered gate (18:05 + cost 2.0, t >= 2): FAIL (t +0.42).
+NQ long / ES short: t +0.93 -> not a significant NQ-vs-ES effect either (ES alone t 0.80 in round 60).
+Lucid 1 MNQ at cost 2.0: Pro -64 | +624 | +203 (coin 95th +10 | +122 | -57) 2/3; Flex -43 | +286 | +75 2/3 - both
+carried by 2023-24 and 2025 (the strong years above).
+Verdict: real but thin; tradeable only if all-in cost per NQ round trip stays near 1 pt -> asia4 tests a limit entry.
