@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 5 (focus rounds 5 of 12) | variants tested: 24 | DEAD 5 | LEAD 0 | CANDIDATE 0
+Rounds done: 6 (focus rounds 6 of 12) | variants tested: 25 | DEAD 6 | LEAD 0 | CANDIDATE 0
 Best so far: -
 
 ## FOCUS (user, 08.12.2026): TIME x PRICE and AVP first. PIVOT RULE: after 12 focus rounds with no LEAD or CANDIDATE,
@@ -9,8 +9,6 @@ Best so far: -
 ## is negative -> under T3 (2012-19 must be positive) an AVP rule needs something NEW, not the same pierce trade again.
 
 ## QUEUE (top = next)
-6. TIME-PRICE - time at price: a 60-min window (10:30-14:30) where the whole range < 0.3 x 20-day RTH range (balance)
-   -> trade the first 5-min close outside it, stop = the other side, out 15:55. Control: same with the side reversed.
 7. AVP - acceptance not touch: price CLOSES 3 x 5-min bars inside an AVP zone (acceptance) between 10:00-12:00 -> trade
    toward the next zone, stop beyond the far edge. Control: zones moved 0.5 S. (New: acceptance, not the pierce.)
 8. AVP - weekly zones: AVP ladder built from the last 5 sessions; first RTH touch Monday-Wednesday -> fade, 0.4 S stop,
@@ -31,6 +29,8 @@ Best so far: -
 5. NQ - turn of the month as its own leg (round 55 TOM was KEEP-less; test 5 calendar windows, fixed). Sister: ES.
 
 ## DONE (newest first)
+- Round 6 balance break / time at price (NQ / ES): DEAD. 2012-26 -0.5 bp, t -0.69 (2012-19 -2.5 bp, t -2.97);
+  reversed side loses too; the 0.3 x box fires about 9 days in 10.
 - Round 5 15:00 VWAP stretch (NQ / ES): DEAD. k 1 / 1.5 / 2 all negative on 2012-19 (k 1: -3.6 bp, t -4.17);
   k 2 on 2012-26 -2.9 bp, t -1.24; the 13:00 control loses the same.
 - Round 4 overnight extreme fade (NQ / ES): DEAD. 2012-26 -2.0 bp, t -2.64, win 35 %; ES -3.2 bp, t -4.38;

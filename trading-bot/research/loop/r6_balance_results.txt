@@ -1,0 +1,15 @@
+NQ 2011-01-06 .. 2026-11-27 (4087 sessions) | ES 2011-01-06 .. 2026-12-01 (4092 sessions)
+
+## 2012-19 (one variant, nothing to choose): n 1768 | avg -2.5 bp | t -2.97 | win 42%
+
+balance break NQ (sister ES): 3301 trades (220/yr) | avg -0.5 bp | win 44% | t -0.69
+  T1 significant   t -0.69, shuffle p 0.086                         fail
+  T2 every year    6/15 years up                              fail
+  T3 out of sample 2012-19 -2.5 bp | 2020-26 +1.7 bp (t +1.28)    fail
+  T4 control       signal-NO days -2.8 bp vs real -0.5 bp                PASS
+  T5 sister        -1.5 bp (t -2.40)                          fail
+  T6 execution     costs x2 -2.1 bp | 1 min late -0.7 bp            fail
+  T7 luck          bootstrap 5th -1.7 bp | without 2022 -1.0 bp      fail
+  -> DEAD
+
+VERDICT round 6: DEAD

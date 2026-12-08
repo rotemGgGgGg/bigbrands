@@ -143,3 +143,26 @@ lose); ES -1.7 bp t -0.99 (T5 fail); costs x2 -4.4 bp, 1 min late -2.6 bp (T6 fa
 Reading: a price stretched from VWAP at 15:00 does not come back in the last hour on NQ - it loses at every k and at
 13:00 as well. (The significant loss at k 1 fits the known last-hour momentum; noted after the run, not counted.)
 Output: loop/r5_vwap15_results.txt.
+
+## Round 6 - TIME-PRICE: time at price / balance break (NQ, sister ES) - written before the run, 2026-12-08
+**Hypothesis**: an hour of very tight trade in the middle of the day is a balance - both sides agree on price; the first
+close outside it shows which side gave up, and the move runs to the close.
+**Rule**: at each 5-min mark from 11:30 to 14:30, look at the last 60 minutes (so the window lies inside 10:30-14:30).
+The FIRST window whose whole range (high - low) is under 0.3 x the average RTH range of the previous 20 sessions is the
+box. From then until 15:30, the first clock-aligned 5-min close outside the box -> enter at that close in its direction.
+Stop = the other side of the box, filled 1 tick worse; flat at the 15:55 close. Boxes under 0.1 % of price are skipped
+(round 49). One trade a day.
+**Variants (1)**: none - the rule as written in the queue.
+**Control (T4)**: the same trades with the side reversed (stop = the near side's mirror: the same distance against).
+**late (T6)**: entry at the close one minute after the 5-min close, same stop (skipped if already beyond it).
+**Costs**: NQ 1.0 pt, ES 0.5 pt. **Sister**: ES, same settings. **Gates**: loop/battery.py (round 0). Years 2012-26.
+
+### Round 6 result (2026-12-08) -> **DEAD**
+2012-19 (NQ, the one variant): 1,768 trades, -2.5 bp, t -2.97, win 42 %.
+Battery, 2012-26: 3,301 trades (220 / yr), -0.5 bp, win 44 %, **t -0.69**, shuffle p 0.086 (T1 fail); 6/15 years (T2 fail);
+2012-19 -2.5 bp, 2020-26 +1.7 bp t +1.28 (T3 fail); reversed side -2.8 bp vs -0.5 bp (T4 pass - both lose, the
+cost eats both directions); ES -1.5 bp t -2.40 (T5 fail); costs x2 -2.1 bp, 1 min late -0.7 bp (T6 fail);
+bootstrap 5th -1.7 bp (T7 fail).
+Reading: the break of a midday balance has no direction on NQ - with and against it both lose after cost. Also noted
+after the run: "60 minutes under 0.3 x the 20-day range" happens on about 9 days in 10, so as written this is not a
+rare balance but nearly every lunch hour. Output: loop/r6_balance_results.txt.
