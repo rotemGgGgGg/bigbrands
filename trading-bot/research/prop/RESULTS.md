@@ -678,3 +678,10 @@ R58 on ES. Weights and scaling as 71b.
 CONFIRMED (replaces the bootstrap check of round 72) only if BOOK-ES beats OLD-ES on Sharpe in 2012-22 AND in 2023-26,
 its max drawdown is no deeper, and at doubled costs its 2012-26 Sharpe is still higher. If CONFIRMED: the round 72 book
 becomes The Algo (rounds 72 J1-J3 on NQ + this on ES). If not: the 2027-06 paper rule stands.
+
+### Round 73 result (2026-12-09) -> NOT confirmed (costs x2 1.07 vs 1.08) - 3 of 4 on ES
+ES 2011-26. OLD-ES 2012-22 1.48 | 2023-26 0.91 | 2012-26 1.32 | 15.0 %/yr | DD -20.7 % | costs x2 1.08.
+BOOK-ES 1.80 | 1.34 | 1.68 | 20.5 %/yr | DD -11.1 % | costs x2 1.07. Every leg positive on ES over 2012-26.
+Reading: on data the choice never saw the book wins both periods and halves the drawdown; at doubled costs it only
+ties OLD (its extra edge is paid for by cheap execution - NB and R31 trade often). The open question is therefore
+execution cost, which live trading measures directly. The 2027-06 paper rule stands; costs must be measured on it.
