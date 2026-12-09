@@ -21,7 +21,18 @@ O4 OPENING DRIVE DELTA: delta 09:30-09:45 in its top / bottom 20 % (20-session w
 O5 TRAPPED BREAKOUT: a break of the overnight high (low) with that minute's large-lot delta in its top 5 % that is back
    inside the overnight range within 15 minutes -> reverse; stop beyond the breakout extreme; target the overnight
    midpoint. Control: breakouts that fail without the large-lot burst.
-PLACEBO for all five: the same rule with the side of every trade flipped at random (keeps volume, removes who
+O6 BIG TRADES AT VALUE (added 2026-12-09, still before any order-flow data exists; the user's description of a
+   trader's method: "big trades and value areas". His exact rules are not known, so this is our own fixed version):
+   value area = the previous RTH session's 70 % volume area from its 1-minute volume (VAH, VAL, POC).
+   09:45-15:30, the FIRST touch of VAH or VAL that day. Signal: in the touch minute and the 2 minutes after it,
+   large-lot volume (lots >= 10) AGAINST the move dominates: at VAL lbuy - lsell >= 2 x its 20-session median of
+   |lbuy - lsell| (mirror at VAH) -> fade back into value at the next minute's open; stop 10 pt beyond the level;
+   target the POC; flat 15:55. One trade per level per day.
+   Variants (chosen on the first half only): lot size >= 10 or >= 20; window 1 or 3 minutes -> 4 variants.
+   Controls: (a) the same first touches with no large-lot condition (is it just value-area mean reversion? That was
+   already tested on 1-minute bars and died); (b) touches where the large lots go WITH the move.
+   If his real rules turn up (video, screenshots), they are written here as O7 before they are run; O6 is not edited.
+PLACEBO for all six: the same rule with the side of every trade flipped at random (keeps volume, removes who
 aggressed). If the placebo works as well, order flow added nothing.
-A hypothesis is kept only if it passes its gates AND beats its placebo. Five tries -> expect ~0.25 false passes at
+A hypothesis is kept only if it passes its gates AND beats its placebo. Six tries -> expect ~0.3 false passes at
 p 0.05; the bar is the loop battery (t >= 3), not p 0.05.
