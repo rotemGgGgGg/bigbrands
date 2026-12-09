@@ -1252,3 +1252,30 @@ open. One variant. Control = low-q sessions whose night rose, same short.
 variant. Control = every other overnight (15:59 -> next 09:30).
 Multiple-testing note written now: with 58 rounds behind it, one CANDIDATE here is still more likely luck than not
 until it also holds on data the loop has never seen (forward paper from 2027).
+
+### Rounds 54-58 results (2026-12-09, real data on the user's PC)
+- **54 long the week after opex -> DEAD** (5 of 7 fail on T1 t 2.83 / T3 2020-26 t 1.70 / T4). +53.7 bp a week, 12/15
+  years, ES t 2.20 - but other weeks +27.2 bp, so half of it is NQ's beta; not 2x beta.
+- **55 weekend premium -> DEAD.** every weekend +3.9 bp, t 1.07; weekday nights +2.7 bp. No weekend premium visible.
+- **56 high-VXN Asia leg 18:00 -> 03:00 long -> CANDIDATE (all 7).** 1,255 trades (90/yr), +6.3 bp, win 55 %, t +3.06,
+  shuffle p 0.001; 11/14 years; 2012-19 +4.9 bp, 2020-26 +7.5 bp (t 2.20); low-VXN Asia +0.2 bp; ES +4.3 bp (t 2.44);
+  costs x2 +5.0 bp, 1 min late +5.3 bp; bootstrap 5th +3.6 bp, without 2020 +4.7 bp.
+  Reading: same n and the same +6.3 bp as round 47's 18:00 -> 09:30, so on high-vol nights the whole overnight premium is
+  earned 18:00 -> 03:00 and Europe -> the NY open adds ~0 (matches prop rounds 59-60, where the plain Asia hold failed ES
+  and the 2.0-pt cost gate). The VXN filter is what changed: ES now passes and the per-trade edge is larger.
+  HONEST FLAGS: (1) it refines a near-miss (47) with prior knowledge (prop 59-60) - the forward test is the clean one;
+  (2) long only, no stop, held through the night: crash risk is the cost of the premium.
+- **57 short the open after a high-VXN night that rose -> DEAD.** -0.3 bp, t -0.11. The open does not give it back.
+- **58 month-end overnight -> DEAD** (T1 t 1.94, T2 10/15, T3 2020-26 t 1.22). +11.1 bp vs +2.5 bp other nights, ES t 2.02
+  - real-looking but 12 a year cannot reach t 3.
+
+## Round 56b - stress tests of the round 56 CANDIDATE (r56_deep.py) - written before the run, 2026-12-09
+Not a choice: the rule stays exactly as round 56 (VXN pct > 67 %, long 18:00 open -> 03:00 open, no stop, 1 pt). These
+checks can only REMOVE it. KEEP only if all four pass:
+  P1 threshold plateau: VXN pct > 60 / 67 / 75 / 80 % all positive 2012-26, and t >= 2 in at least 3 of the 4.
+  P2 exit plateau: exits 01:00 / 02:00 / 03:00 / 04:00 all positive.
+  P3 execution: entry 18:05 open with 2.0 pts round trip -> t >= 2.
+  P4 disaster stop: stop at entry - 1.5 x the average 18:00-03:00 range of the previous 20 sessions, filled 1 tick worse
+     -> t >= 2.5.
+Reported, not gated: per-year table, $ per 1 MNQ, max drawdown, the 10 worst nights, the plain (unfiltered) Asia hold,
+exits 00:00 and 09:30, thresholds 50 % and 90 %, ES. Trades -> loop/r56_trades.csv.

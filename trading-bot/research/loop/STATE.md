@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 53 (NQ-only scope) | variants tested: 133 | DEAD 53 | LEAD 0 | CANDIDATE 0
+Rounds done: 58 (NQ-only scope) | DEAD 57 | LEAD 0 | CANDIDATE 1 (round 56: long NQ 18:00 -> 03:00 when VXN pct > 67 %; t 3.06, all 7) -> stress tests 56b (r56_deep.py) before anything else
 Best so far: round 47 overnight long when VXN in its top third - DEAD on T1 (t 2.15) / T3 (2020-26 t 1.44), passes T2 + T4-T7
 (low-VXN nights +0.8 bp vs +6.3 bp; ES t 1.96); round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
@@ -125,6 +125,7 @@ S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 prema
    first sessions -> long 15:59 -> 09:30 that night (halts skipped). Control: all other overnights.
 
 ## DONE (newest first)
+- Rounds 54-58: 56 CANDIDATE (high-VXN Asia leg, all 7); 54 / 55 / 57 / 58 DEAD (54: +53.7 bp/week but half is beta; 58: t 1.94).
 - Round 53 short the week after opex (NQ / ES): DEAD. -56.8 bp, t -2.99 vs -30.3 bp other weeks - the week after is strong.
 - Round 52 long the opex week (NQ / ES): DEAD. +18.8 bp vs +37.6 bp on other weeks.
 - Round 51 RTH long on high-VXN days (NQ / ES): DEAD. +3.3 bp, t 0.85; low-VXN days +2.6 bp - the vol premium (round 47)
