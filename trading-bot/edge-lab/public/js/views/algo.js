@@ -29,10 +29,10 @@ const LOGO = {
 const logo = (key, cls = "") => `<span class="al-logo ${cls}">${LOGO[key] || ""}</span>`;
 
 // ------------------------------------------------------------------ hero: the book's months as a 3D heat surface
-function surface(canvas, months) {
+function surface(canvas, months, mono = false) {
   const ys = Object.keys(months).sort(), R = ys.length, C = 12;
   const raw = ys.map((y) => months[y]); const flat = raw.flat(), mx = Math.max(...flat.map(Math.abs), 1);
-  const up = 4, NR = (R - 1) * up + 1, NC = (C - 1) * up + 1;                         // bilinear upsampling = a smooth surface
+  const up = mono ? 6 : 4, NR = (R - 1) * up + 1, NC = (C - 1) * up + 1;                         // bilinear upsampling = a smooth surface
   const Z = Array.from({ length: NR }, (_, i) => Array.from({ length: NC }, (_, j) => {
     const a = i / up, b = j / up, i0 = Math.floor(a), j0 = Math.floor(b), i1 = Math.min(R - 1, i0 + 1), j1 = Math.min(C - 1, j0 + 1), fa = a - i0, fb = b - j0;
     return ((raw[i0][j0] * (1 - fb) + raw[i0][j1] * fb) * (1 - fa) + (raw[i1][j0] * (1 - fb) + raw[i1][j1] * fb) * fa) / mx;
@@ -57,7 +57,7 @@ function surface(canvas, months) {
     cam.ty = -0.7 + t * 0.06 + (mouse.on ? mouse.x * 0.9 : 0); cam.tp = 0.62 + (mouse.on ? mouse.y * 0.35 : Math.sin(t * 0.4) * 0.05);
     cam.yaw += (cam.ty - cam.yaw) * 0.06; cam.pitch += (cam.tp - cam.pitch) * 0.06;
     const cy_ = Math.cos(cam.yaw), sy_ = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-    const S = 10, HZ = 1.7, D = 30, F = Math.min(W, Hh * 2.4) * 1.05;
+    const S = 10, HZ = mono ? 1.05 : 1.7, D = 30, F = Math.min(W, Hh * 2.4) * 1.05;
     const scan = ((t * 0.12) % 1.3) - 0.15;                                  // a light that sweeps through the years
     const hgt = (i, j) => { const u = i / (NR - 1), w = j / (NC - 1); return Z[i][j] * HZ + Math.sin(u * 9 + w * 6 - t * 1.6) * 0.07 + Math.sin(w * 11 - t * 1.1) * 0.05; };
     const W3 = Array.from({ length: NR }, (_, i) => Array.from({ length: NC }, (_, j) => [(j / (NC - 1) - 0.5) * 2 * S, (i / (NR - 1) - 0.5) * 2 * S * 0.9, hgt(i, j)]));
@@ -80,14 +80,15 @@ function surface(canvas, months) {
       const v = Math.max(-1, Math.min(1, z * 1.4)), sweep = Math.exp(-((u - scan) ** 2) / 0.004) * 0.55;
       const lit = 0.35 + diff * 0.6 + sweep;
       let r, g, bl;
-      const C = v >= 0 ? GAIN : LOSS, k = Math.abs(v); r = 30 + (C[0] - 30) * k; g = 34 + (C[1] - 34) * k; bl = 40 + (C[2] - 40) * k;
-            r = Math.min(255, r * lit + spec * 255); g = Math.min(255, g * lit + spec * 255); bl = Math.min(255, bl * lit + spec * 255);
+      if (mono) { const k = 0.55 + 0.45 * v; r = 58 + 92 * k; g = 62 + 94 * k; bl = 70 + 98 * k; }   // a grey cloth, lit from above
+      else { const C = v >= 0 ? GAIN : LOSS, k = Math.abs(v); r = 30 + (C[0] - 30) * k; g = 34 + (C[1] - 34) * k; bl = 40 + (C[2] - 40) * k; }
+            const sp = mono ? spec * 0.3 : spec; r = Math.min(255, r * lit + sp * 255); g = Math.min(255, g * lit + sp * 255); bl = Math.min(255, bl * lit + sp * 255);
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath();
       ctx.fillStyle = `rgb(${r | 0},${g | 0},${bl | 0})`; ctx.fill();
-      ctx.strokeStyle = `rgba(255,255,255,${0.04 + sweep * 0.25})`; ctx.lineWidth = 0.5; ctx.stroke();
+      ctx.strokeStyle = `rgba(255,255,255,${(mono ? 0.13 : 0.04) + sweep * 0.25})`; ctx.lineWidth = 0.5; ctx.stroke();
     }
     ctx.globalCompositeOperation = "lighter";                                 // rising sparks off the peaks
-    for (const s of sparks) {
+    if (!mono) for (const s of sparks) {
       if (!still) s.s += s.v * 0.016; if (s.s > 1) { s.s = 0; s.i = Math.random() * (NR - 1); s.j = Math.random() * (NC - 1); }
       const i = Math.round(s.i), j = Math.round(s.j), base = W3[i][j]; if (Z[i][j] < 0.15) continue;
       const p = proj([base[0], base[1], base[2] + s.s * 3]), al = Math.sin(s.s * Math.PI) * 0.8, rr = 1.2 + (1 - s.s) * 1.5;
@@ -205,142 +206,164 @@ function heat2(months, years) {
 // risk levels: how much the book swings in a year (the book is built at 10 %; R scales with it)
 const LEVELS = [["Careful", 0.5], ["Normal", 1], ["Bold", 1.5], ["Aggressive", 2]];
 const LVL_KEY = "edge.algo.level";
+const SPLIT = 2023;                                                           // the book was judged on 2023-26 (round 72)
+const kfmt = (v) => { if (v == null || !Number.isFinite(v)) return NIL; const a = Math.abs(v), s = v < 0 ? "−" : "+"; return a >= 1000 ? `${s}$${(a / 1000).toFixed(a >= 100000 ? 0 : 1)}k` : `${s}$${Math.round(a)}`; };
+const ddOf = (pts) => { let pk = -Infinity, m = 0; for (const v of pts) { pk = Math.max(pk, v); m = Math.min(m, v - pk); } return m; };
 
 export default async function algo(main) {
   const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const J = (await get("data/algo_book.json")) || (await get("data/algo3.json"));
-  if (!J) { main.innerHTML = `<div class="al"><section class="al-hero"><h1>The Algo.</h1><p class="al-lede">The data file could not be loaded.</p></section></div>`; state.context = "The Algo page."; return; }
-  const S = J.stats || {}, MC = J.mc || {}, CK = J.checks || {}, V = CK.verdict || {}, P = J.periods || {}, U = J.r_unit || {};
-  const years = J.years || [], months = J.months || [], curve = J.curve || [], legs = J.legs || [];
-  const title = J.name || "The Algo", CMP = J.compare || {}, legName = Object.fromEntries(legs.map((l) => [l.id, l.name]));
-  const legLogo = (l) => logo(/JPY|GOTOBI|YEN/i.test(`${l.id} ${l.name}`) ? "fx" : "nq", "lg");
-  const cmpKeys = [...new Set(Object.values(CMP).flatMap((c) => Object.keys(c || {})))].filter((x) => /^s\d{4}_\d{2}$/.test(x));
-  const cmpLbl = (x) => x.slice(1).replace("_", "–");
-  const PCT = U.pct_of_account ?? 0.63;                                       // 1R as % of the account at the normal level
-  let account = stored(ACC_KEY, 50000, 1000), lvl = LEVELS.some(([n]) => n === (localStorage.getItem?.(LVL_KEY) || "")) ? localStorage.getItem(LVL_KEY) : "Normal", unitMode = "%";
+  if (!J) { main.innerHTML = `<div class="ax"><section class="ax-hero"><h1>The Algo.</h1><p class="ax-lede">The data file could not be loaded.</p></section></div>`; state.context = "The Algo page."; return; }
+  const S = J.stats || {}, MC = J.mc || {}, CK = J.checks || {}, V = CK.verdict || {}, U = J.r_unit || {};
+  const years = J.years || [], months = J.months || [], curve = J.curve || [], legs = J.legs || [], CMP = J.compare || {};
+  const PCT = U.pct_of_account ?? 0.63, y0 = years[0]?.year, y1 = years[years.length - 1]?.year;
+  let account = stored(ACC_KEY, 50000, 1000), lvl = "Normal";
+  try { const l = localStorage.getItem(LVL_KEY); if (LEVELS.some(([n]) => n === l)) lvl = l; } catch { /* private mode */ }
   const mult = () => (LEVELS.find(([n]) => n === lvl) || LEVELS[1])[1];
-  const pctOf = (r) => (r == null ? null : r * PCT * mult());                  // R -> % of the account
-  const usdOf = (r) => (r == null ? null : (r * PCT * mult() / 100) * account);
-  const span = years.length ? `${years[0].year}–${years[years.length - 1].year}` : "";
-  const yR = years.map((y) => y.R).filter((v) => v != null), best = years.reduce((a, y) => (a == null || y.R > a.R ? y : a), null), worst = years.reduce((a, y) => (a == null || y.R < a.R ? y : a), null);
-  const mR = months.map((m) => m.R).filter((v) => v != null), bestM = months.reduce((a, m) => (a == null || m.R > a.R ? m : a), null), worstM = months.reduce((a, m) => (a == null || m.R < a.R ? m : a), null);
-  const avgYR = yR.length ? yR.reduce((a, b) => a + b, 0) / yR.length : null;
-  // live numbers: <span data-r> -> dollars, <span data-p> -> percent of the account (both follow account + level)
-  const U$ = (r, sign = true) => (r == null ? NIL : `<span class="a2-usd" data-r="${r}" data-sign="${sign ? 1 : 0}"></span>`);
-  const UP = (r, sign = true) => (r == null ? NIL : `<span class="a2-pct" data-p="${r}" data-sign="${sign ? 1 : 0}"></span>`);
-  const big = (label, r, sub = "") => `<div class="ak-big"><span>${label}</span><b class="${tone(r)}">${U$(r)}</b><em>${UP(r)}${sub ? ` · ${sub}` : ""}</em></div>`;
-  const small = (label, html, cls = "") => `<div><b class="${cls}">${html}</b><span>${label}</span></div>`;
-  const MONTHS_L = MONTHS;
-  const checks = [["Walk-forward", CK.walk_forward, V.C1, "C1"], ["Costs ×2", CK.costs_2x, V.C2, "C2"], ["1 minute late", CK.late_1min, V.C3, "C3"], ["Bootstrap 5th pct", CK.bootstrap_p5, V.C4, "C4"], ["Without best year", CK.without_best_year, V.C4, "C4"]];
-  const mcRow = (label, key, isPct = false) => `<tr><td>${label}</td>${["recent", "longrun"].map((c) => { const v = MC[c]?.[key]; return `<td>${isPct ? (v == null ? NIL : pct(v, 1)) : `${UP(v)}<span class="a2-sub">${U$(v)}</span>`}</td>`; }).join("")}</tr>`;
+  const $of = (r) => (r == null ? null : (r * PCT * mult() / 100) * account);           // R -> dollars on this account
+  const IS = (y) => y < SPLIT;
+  const yIS = years.filter((y) => IS(y.year)), yOS = years.filter((y) => !IS(y.year));
+  const mIS = months.filter((m) => IS(m.y)), mOS = months.filter((m) => !IS(m.y));
+  const cIS = curve.filter((c) => +c[0].slice(0, 4) < SPLIT).map((c) => c[1]), cOS = curve.filter((c) => +c[0].slice(0, 4) >= SPLIT).map((c) => c[1]);
+  const sum = (a) => a.reduce((x, v) => x + (v ?? 0), 0);
+  const per = (ys, ms, cs, sharpe) => ({ net: sum(ys.map((y) => y.R)), avg: ys.length ? sum(ys.map((y) => y.R)) / ys.length : null, sharpe, dd: cs.length ? ddOf(cs) : null,
+    mpos: ms.length ? (ms.filter((m) => m.R > 0).length / ms.length) * 100 : null, best: ms.length ? Math.max(...ms.map((m) => m.R)) : null, worst: ms.length ? Math.min(...ms.map((m) => m.R)) : null,
+    ypos: ys.filter((y) => y.R > 0).length, yn: ys.length, n: ms.length });
+  const P_IS = per(yIS, mIS, cIS, J.periods?.["2012-22"] ?? null), P_OS = per(yOS, mOS, cOS, CMP.NEW?.s2023_26 ?? null);
+  const P_ALL = per(years, months, curve.map((c) => c[1]), S.sharpe ?? null); P_ALL.dd = S.maxdd_R ?? P_ALL.dd;
+  const worstOS = yOS.filter((y) => y.year !== y1).reduce((a, y) => (a == null || y.R < a.R ? y : a), null);          // the last year is partial
+  const legLogo = (l) => logo(/JPY|GOTOBI|YEN/i.test(`${l.id} ${l.name}`) ? "fx" : "nq", "lg");
+  const tag = (t) => `<span class="ax-tag">${t}</span>`;
+  const $ = (s) => main.querySelector(s);
 
   main.innerHTML = `
-  <div class="al a2">
-    <section class="al-hero">
-      <div class="al-glow" aria-hidden="true"></div>
-      <h1>${esc(title)}.</h1>
-      <p class="al-lede">${legs.length} strategies, one book. ${esc(J.status || "")}</p>
-      <div class="al-surface-wrap"><canvas class="al-surface" aria-label="The book's monthly returns ${span} as a 3D surface"></canvas>
-        <span class="al-surface-cap mono">monthly returns ${span} · height = profit</span></div>
-    </section>
-
-    <div class="a2-risk">
-      <label><span>Account size ($)</span><input id="a2-acc" type="number" inputmode="numeric" min="1000" step="1000" value="${account}"></label>
-      <div class="a2-lvl"><span>Risk level</span><div class="a2-toggle" role="group" aria-label="Risk level">${LEVELS.map(([n, m]) => `<button type="button" data-lvl="${n}" class="${n === lvl ? "on" : ""}">${n}<small>${Math.round(m * 10)}%/yr</small></button>`).join("")}</div></div>
-      <div class="a2-risk-txt"><b id="a2-hint"></b><small>Backtest ${span}, after costs. Expect about half of this with real money.</small></div>
-    </div>
-
-    <div class="ak-wrap">
-      <div class="ak-row3">${big("Average year", avgYR)}${big("Best year", best?.R, best ? String(best.year) : "")}${big("Worst year", worst?.R, worst ? String(worst.year) : "")}</div>
-      <div class="al-kpis ak-row">
-        ${small("max drawdown", U$(S.maxdd_R, false), "neg")}
-        ${small("best month", bestM ? `${U$(bestM.R)}` : NIL)}
-        ${small("worst month", worstM ? `${U$(worstM.R)}` : NIL, "neg")}
-        ${small("Sharpe", S.sharpe == null ? NIL : num(S.sharpe))}
-        ${small("years up", S.years_up == null ? NIL : `${S.years_up}/${S.years}`)}
-        ${small("months up", mR.length ? pct((mR.filter((v) => v > 0).length / mR.length) * 100, 0) : NIL)}
+  <div class="ax">
+    <section class="ax-hero">
+      <div class="ax-eyebrow">The Algo · ${legs.length} strategies · NQ futures + yen</div>
+      <h1>The Algo.</h1>
+      <p class="ax-lede">${legs.length} rules that barely move together, sized as one book. Here is how it did on ${y0 && y1 ? y1 - y0 + 1 : ""} years of data, and what that means on your account.</p>
+      <div class="ax-strip" id="ax-strip"></div>
+      <p class="ax-cap mono" id="ax-cap"></p>
+      <div class="ax-ctl">
+        <label class="ax-acc"><span class="mono">Account</span><input id="ax-acc" type="number" inputmode="numeric" min="1000" step="1000" value="${account}"></label>
+        <div class="ax-seg" role="group" aria-label="Risk level">${LEVELS.map(([n, m]) => `<button type="button" data-lvl="${n}" class="${n === lvl ? "on" : ""}">${n}<small>${Math.round(m * 10)}%</small></button>`).join("")}</div>
       </div>
-    </div>
-
-    <section class="al-sec">
-      ${pill("EQUITY")}<h2>${span ? `${years.length} years, one line.` : "The curve."}</h2>
-      <div class="al-card"><div class="a2-cap-row"><div class="al-cap">CUMULATIVE · NOT COMPOUNDED · DRAWDOWNS SHADED</div>
-        <div class="a2-toggle" role="group" aria-label="Chart units"><button type="button" data-unit="%" class="on">%</button><button type="button" data-unit="$">$</button></div></div>
-        <div id="a2-eq"></div></div>
+      <div class="ax-stage" aria-hidden="true"><div class="ax-floor"></div><canvas class="ax-surface"></canvas></div>
     </section>
 
-    <section class="al-sec">
-      ${pill("EVERY YEAR")}<h2>Year by year.</h2>
-      <div class="al-card"><div class="al-scroll"><table class="al-table a2-years"><thead><tr><th>YEAR</th><th>RETURN</th><th>$</th><th>MAX DD</th><th>SHARPE</th></tr></thead><tbody>
-        ${years.map((y) => `<tr><td>${y.year}</td><td class="a2-c ${tone(y.R)}">${UP(y.R)}</td><td class="a2-c ${tone(y.R)}">${U$(y.R)}</td><td class="a2-c ${tone(y.maxdd)}">${UP(y.maxdd, false)}</td><td>${y.sharpe == null ? NIL : num(y.sharpe)}</td></tr>`).join("")}
-        </tbody></table></div></div>
+    <section class="ax-sec">
+      ${tag("THE BACKTEST")}<h2>${y0 && y1 ? `${y1 - y0 + 1} years, split in two.` : "The backtest."}</h2>
+      <p class="ax-p">The book was put together on ${y0}–${SPLIT - 1}. ${SPLIT}–${y1} is where it was judged, against the old two-strategy book, on years the choice never used. ${worstOS ? `The weakest of those years was ${worstOS.year}.` : ""}</p>
+      <div class="ax-card"><div id="ax-bars"></div>
+        <div class="ax-legend"><span><i class="is"></i>${y0}–${SPLIT - 1}: book chosen here</span><span><i class="os"></i>${SPLIT}–${y1}: judged here</span><span>* ${y1} to date</span></div></div>
+      <div class="ax-card"><div class="ax-ch">EQUITY AND DRAWDOWN · <span id="ax-eqsub"></span></div><div id="ax-eq"></div>
+        <div class="ax-legend"><span><i class="is"></i>${y0}–${SPLIT - 1}</span><span><i class="os"></i>${SPLIT}–${y1}</span><span><i class="dd"></i>Drawdown: how far below its last high</span></div></div>
+      <div class="ax-card"><div class="ax-ch">EVERY MONTH, RED ONES INCLUDED</div><div id="ax-heat"></div>
+        <p class="ax-note" id="ax-heatnote"></p></div>
+      <div class="ax-card ax-tight"><div class="ax-scroll"><table class="ax-table" id="ax-years"></table></div></div>
+      <div class="ax-card ax-tight"><div class="ax-scroll"><table class="ax-table ax-sum" id="ax-sum"></table></div></div>
     </section>
 
-    <section class="al-sec">
-      ${pill("EVERY MONTH")}<h2>Red ones included.</h2>
-      <div class="al-card"><div id="a2-heat"></div><p class="al-note">${months.filter((m) => m.R < 0).length} red months of ${months.length}. Percent of the account · hover a cell for dollars.</p></div>
+    <section class="ax-sec">
+      ${tag("WHAT'S INSIDE")}<h2>${legs.length} legs, one book.</h2>
+      <p class="ax-p">Each leg gets the same share of the risk. They trade different hours, different days and, for Gotobi, a different market, so a bad month in one is rarely a bad month in all.</p>
+      <div class="ax-card ax-tight"><div class="ax-scroll"><table class="ax-table ax-legs"><thead><tr><th>LEG</th><th>MARKET</th><th>TRADES / YR</th><th>WON</th><th>RISK : REWARD</th></tr></thead><tbody>
+        ${legs.map((l) => `<tr><td><div class="ax-leg">${legLogo(l)}<div><b>${esc(l.name)}</b><small>${esc(l.rule || "")}</small></div></div></td><td>${esc(l.market || "")}</td><td>${l.trades_yr ?? NIL}</td><td>${l.win == null ? NIL : `${l.win}%`}</td><td>${l.rr == null ? NIL : `1 : ${l.rr}`}</td></tr>`).join("")}
+      </tbody></table></div></div>
     </section>
 
-    <section class="al-sec">
-      ${pill("THE LEGS")}<h2>${legs.length} legs, one book.</h2>
-      <div class="a2-legs">${legs.map((l) => `<div class="al-card a2-leg"><div class="al-leg-h">${legLogo(l)}<div><b>${esc(l.name)}</b><small>${esc(l.market || l.id)}${l.trades_yr == null ? "" : ` · ${l.trades_yr} trades/yr`}${l.win == null ? "" : ` · ${l.win}% win`}${l.rr == null ? "" : ` · 1:${l.rr}`}</small></div></div><p>${esc(l.rule || NIL)}</p></div>`).join("")}</div>
-      ${J.weights ? `<p class="al-note">${esc(J.weights)}</p>` : ""}
+    <section class="ax-sec">
+      ${tag("HOW WE TESTED IT")}<h2>The strict version.</h2>
+      <div class="ax-two">
+        <div class="ax-card"><ul class="ax-list">
+          <li>NQ futures on one-minute bars and the yen fix, ${y0} to ${y1}. Every leg pays 1 NQ point per round trip; Gotobi as recorded.</li>
+          <li>The book was chosen on ${y0}–${SPLIT - 1} out of 128 possible combinations, then run once on ${SPLIT}–${y1}.</li>
+          <li>The same book on ES, a market the choice never saw: better than the old book in both periods, with half the drawdown.</li>
+          <li>On paper since 1 December 2026. Real money only if it beats the old book over the same days.</li></ul></div>
+        <div class="ax-card"><div class="ax-ch">SHARPE UNDER STRESS</div><table class="ax-table ax-checks">
+          ${[["Walk-forward, choice from the past only", CK.walk_forward, V.C1], ["Costs ×2", CK.costs_2x, V.C2], ["Every entry 1 minute late", CK.late_1min, V.C3], ["Bootstrap, worst 5%", CK.bootstrap_p5, V.C4], ["Without the best year", CK.without_best_year, V.C4]]
+            .map(([n2, v, ok]) => `<tr><td>${n2}</td><td class="num">${v == null ? NIL : num(v)}</td><td class="ax-ok ${ok ? "y" : "n"}">${ok == null ? "" : ok ? "pass" : "fail"}</td></tr>`).join("")}
+        </table></div>
+      </div>
     </section>
 
-    <section class="al-sec">
-      ${pill("MONTE CARLO")}<h2>The next year, many times.</h2>
-      <div class="al-card"><div class="al-scroll"><table class="al-table a2-mc"><thead><tr><th></th><th>RECENT (${esc(MC.recent?.days || NIL)})</th><th>LONG-RUN (${esc(MC.longrun?.days || NIL)})</th></tr></thead><tbody>
-        ${mcRow("Median year", "median")}${mcRow("Bad year (p5)", "p5")}${mcRow("Good year (p95)", "p95")}${mcRow("Losing years", "losing_pct", true)}${mcRow("Median drawdown", "dd_median")}${mcRow("Bad drawdown", "dd_p5")}
-        </tbody></table></div>
-        <p class="al-note">Long-run is the realistic expectation.${MC.basis ? ` ${esc(MC.basis)}.` : ""}</p></div>
-    </section>
-
-    <section class="al-sec">
-      ${pill("PERIOD SHARPE")}<h2>Every era.</h2>
-      <div class="a2-periods">${Object.entries(P).map(([k2, v]) => `<div class="a2-period"><b class="${tone(v) === "neg" ? "neg" : ""}">${v == null ? NIL : num(v)}</b><span>${esc(k2.replace("-", "–"))}</span></div>`).join("")}</div>
-    </section>
-
-    <section class="al-sec">
-      ${pill("ROBUSTNESS")}<h2>${Object.values(V).length && Object.values(V).every(Boolean) ? "Every check passed." : "The checks."}</h2>
-      <div class="al-card a2-checks">${checks.map(([n2, v, ok, c]) => `<div class="a2-check"><small class="mono">${c}</small><span>${n2}</span><b class="${tone(v) === "neg" ? "neg" : ""}">${v == null ? NIL : num(v)}</b>${badge(ok)}</div>`).join("")}
-        <p class="al-note">Sharpe of the book under each stress.</p></div>
-    </section>
-
-    ${Object.keys(CMP).length ? `<section class="al-sec">
-      ${pill(J.compare_pill || "OLD VS NEW")}<h2>${Object.keys(CMP).length} books, side by side.</h2>
-      <div class="al-card a2-cmp"><div class="al-scroll"><table class="al-table"><thead><tr><th>BOOK</th><th>LEGS</th><th>SHARPE ${esc(span)}</th>${cmpKeys.map((x) => `<th>SHARPE ${cmpLbl(x)}</th>`).join("")}</tr></thead><tbody>
-        ${Object.entries(CMP).map(([n2, c]) => `<tr><td><b>${esc(n2)}</b></td><td class="a2-cmp-legs">${(c?.legs || []).map((id) => `<span>${esc(legName[id] || id)}</span>`).join("") || NIL}</td><td>${c?.sharpe == null ? NIL : num(c.sharpe)}</td>${cmpKeys.map((x) => `<td>${c?.[x] == null ? NIL : num(c[x])}</td>`).join("")}</tr>`).join("")}
-        </tbody></table></div>
-        ${J.compare_note ? `<p class="al-note">${esc(J.compare_note)}</p>` : ""}</div>
+    ${Object.keys(CMP).length ? `<section class="ax-sec">
+      ${tag("OLD VS NEW")}<h2>Two strategies, or eight.</h2>
+      <div class="ax-card ax-tight"><table class="ax-table"><thead><tr><th>BOOK</th><th>LEGS</th><th>SHARPE ${y0}–${y1}</th><th>SHARPE ${SPLIT}–${y1}</th></tr></thead><tbody>
+        ${Object.entries(CMP).map(([n2, c]) => `<tr><td><b>${esc(n2)}</b></td><td>${(c?.legs || []).length}</td><td class="num">${c?.sharpe == null ? NIL : num(c.sharpe)}</td><td class="num">${c?.s2023_26 == null ? NIL : num(c.s2023_26)}</td></tr>`).join("")}
+      </tbody></table>${J.compare_note ? `<p class="ax-note">${esc(J.compare_note)}</p>` : ""}</div>
     </section>` : ""}
 
-    <p class="al-foot mono">Generated ${esc(J.generated || NIL)}</p>
+    <section class="ax-sec">
+      ${tag("NEXT YEAR")}<h2>The next year, many times.</h2>
+      <div class="ax-card ax-tight"><table class="ax-table" id="ax-mc"></table><p class="ax-note">${esc(MC.basis || "")}. Long-run is the realistic expectation.</p></div>
+    </section>
+
+    <section class="ax-sec"><div class="ax-read"><div class="ax-ch">PLEASE READ</div>
+      <p>Backtested results are hypothetical. They were made with the benefit of hindsight, no money was traded, and they can't account for everything that affects real trading: real fills, outages, the pressure of real losses, or a market that changes. Expect live results to be weaker than this page. Past results don't predict future ones.</p>
+      <p>Trading futures is risky and you can lose more than you put in. This is research, not financial advice.</p></div></section>
+    <p class="ax-foot mono">Generated ${esc(J.generated || NIL)}</p>
   </div>`;
 
-  const $ = (s) => main.querySelector(s);
-  const heatPct = () => {
-    const ys = [...new Set(months.map((m) => m.y))].sort(), by = Object.fromEntries(months.map((m) => [`${m.y}-${m.m}`, m.R]));
-    const top = Math.max(...months.map((m) => Math.abs(m.R ?? 0)), 1), tot = Object.fromEntries(years.map((y) => [y.year, y.R]));
-    const fp = (r) => `${sg(pctOf(r), 1)}%`;
-    const cell = (y, m) => { const v = by[`${y}-${m}`]; return v == null ? `<td class="al-mc empty">${NIL}</td>`
-      : `<td class="al-mc ${v >= 0 ? "pos" : "neg"}" style="--a:${(Math.min(1, Math.abs(v) / top) * 0.6 + 0.07).toFixed(2)}" title="${MONTHS_L[m - 1]} ${y}: ${fp(v)} · ${usd(usdOf(v), true)}">${fp(v)}</td>`; };
-    return `<div class="al-scroll"><table class="al-mgrid"><thead><tr><th></th>${MONTHS_L.map((x) => `<th>${x}</th>`).join("")}<th>Year</th></tr></thead><tbody>
-      ${ys.map((y) => `<tr><th>${y}</th>${MONTHS_L.map((_, j) => cell(y, j + 1)).join("")}<td class="al-ytot ${tone(tot[y])}">${tot[y] == null ? NIL : fp(tot[y])}</td></tr>`).join("")}</tbody></table></div>`;
+  // ---- charts (dollars on the chosen account and level)
+  const bars = () => {
+    const W = 1000, H = 260, T = 30, B = 26, n = years.length, vals = years.map((y) => $of(y.R)), mx = Math.max(...vals, 1), mn = Math.min(0, ...vals);
+    const bw = Math.min(64, (W / n) * 0.52), X = (i) => (W / n) * (i + 0.5), Y = (v) => T + (1 - (v - mn) / (mx - mn || 1)) * (H - T - B);
+    return `<svg viewBox="0 0 ${W} ${H}" class="ax-svg">${years.map((y, i) => { const v = vals[i], top = Y(Math.max(0, v)), bot = Y(Math.min(0, v)), h = Math.max(2, bot - top);
+      return `<g><title>${y.year}: ${kfmt(v)}</title><path class="ax-bar ${IS(y.year) ? "is" : "os"}${v < 0 ? " neg" : ""}" d="M${X(i) - bw / 2},${top + h}V${top + 6}q0,-6 6,-6h${bw - 12}q6,0 6,6V${top + h}Z"/>
+        <text x="${X(i)}" y="${v >= 0 ? top - 8 : bot + 14}" text-anchor="middle" class="ax-bv">${kfmt(v)}</text><text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="ax-tick">${y.year}${y.year === y1 ? "*" : ""}</text></g>`; }).join("")}</svg>`;
   };
+  const eq = () => {
+    const W = 1000, H = 380, L = 62, R = 14, T = 14, mid = 252, B = 24, f = (PCT * mult() / 100) * account;
+    const pts = curve.map((c) => [new Date(c[0]).getTime(), c[1] * f]); let pk = -Infinity; const dd = pts.map((p) => { pk = Math.max(pk, p[1]); return p[1] - pk; });
+    const x0 = pts[0][0], x1 = pts[pts.length - 1][0], vmx = Math.max(...pts.map((p) => p[1]), 1), vmn = Math.min(0, ...pts.map((p) => p[1])), dmn = Math.min(...dd, -1);
+    const G = 30, X = (t) => L + ((t - x0) / (x1 - x0 || 1)) * (W - L - R), Y = (v) => T + (1 - (v - vmn) / (vmx - vmn)) * (mid - T), D = (v) => mid + G + (v / dmn) * (H - B - mid - G);
+    const xs = X(new Date(`${SPLIT}-01-01`).getTime());
+    const gl = nice(vmn, vmx, 5).map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="ax-grid"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="ax-tick">${kfmt(v).replace("+", "")}</text>`).join("");
+    const dl = [dmn / 2, dmn].map((v) => `<text x="${L - 8}" y="${D(v) + 4}" text-anchor="end" class="ax-tick">${kfmt(v)}</text>`).join("");
+    const yt = []; for (let y = y0; y <= y1; y += 2) yt.push(`<text x="${X(new Date(`${y}-01-01`).getTime())}" y="${H - 6}" text-anchor="middle" class="ax-tick">${y}</text>`);
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    const dda = `M${X(pts[0][0])},${D(0)}` + pts.map((p, i) => `L${X(p[0]).toFixed(1)},${D(dd[i]).toFixed(1)}`).join("") + `L${X(x1)},${D(0)}Z`;
+    const last = pts[pts.length - 1];
+    return `<svg viewBox="0 0 ${W} ${H}" class="ax-svg"><rect x="${xs}" y="${T}" width="${W - R - xs}" height="${H - B - T}" class="ax-os"/>
+      <text x="${L + 8}" y="${T + 14}" class="ax-zone">${y0}–${SPLIT - 1} · BOOK CHOSEN</text><text x="${xs + 8}" y="${T + 14}" class="ax-zone">${SPLIT}–${y1} · JUDGED</text>
+      ${gl}<line x1="${L}" x2="${W - R}" y1="${D(0)}" y2="${D(0)}" class="ax-grid"/>${dl}<text x="${L + 8}" y="${mid + G - 8}" class="ax-zone">DRAWDOWN FROM THE LAST HIGH</text>
+      <path d="${dda}" class="ax-dd"/><path d="${line}" class="ax-line"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3.5" class="ax-dot"/>${yt.join("")}</svg>`;
+  };
+  const heat = () => {
+    const ys = [...new Set(months.map((m) => m.y))].sort(), by = Object.fromEntries(months.map((m) => [`${m.y}-${m.m}`, m.R])), tot = Object.fromEntries(years.map((y) => [y.year, y.R]));
+    const top = Math.max(...months.map((m) => Math.abs(m.R ?? 0)), 1);
+    const cell = (y, m) => { const v = by[`${y}-${m}`]; if (v == null) return `<td></td>`; const a = (Math.min(1, Math.abs(v) / top) * 0.55 + 0.12).toFixed(2);
+      return `<td><span class="ax-mc ${v >= 0 ? "p" : "n"}" style="--a:${a}">${kfmt($of(v))}</span></td>`; };
+    return `<div class="ax-scroll"><table class="ax-heat"><thead><tr><th></th>${MONTHS.map((x) => `<th>${x}</th>`).join("")}<th>Year</th></tr></thead><tbody>
+      ${ys.map((y) => `<tr><th>${y}${y === y1 ? "*" : ""}</th>${MONTHS.map((_, j) => cell(y, j + 1)).join("")}<td class="ax-yt">${kfmt($of(tot[y]))}</td></tr>`).join("")}</tbody></table></div>`;
+  };
+  const yearsT = () => `<thead><tr><th>YEAR</th><th>DATA</th><th>NET</th><th>RETURN</th><th>SHARPE</th><th>DEEPEST DRAWDOWN</th></tr></thead><tbody>${years.map((y) => `<tr><td>${y.year}${y.year === y1 ? " (to date)" : ""}</td><td>${IS(y.year) ? "Book chosen" : "Judged"}</td>
+    <td class="num ${tone(y.R)}">${usd($of(y.R), true)}</td><td class="num">${sg(y.R * PCT * mult(), 1)}%</td><td class="num">${y.sharpe == null ? NIL : num(y.sharpe)}</td><td class="num neg">${usd($of(y.maxdd))}</td></tr>`).join("")}</tbody>`;
+  const sumT = () => { const c = (p, k, fmt) => (p[k] == null ? NIL : fmt(p[k]));
+    const rows = [["Net profit", "net", (v) => usd($of(v))], ["Average year", "avg", (v) => usd($of(v), true)], ["Sharpe (daily, annualised)", "sharpe", (v) => num(v)],
+      ["Deepest drawdown", "dd", (v) => usd($of(v))], ["Profitable months", "mpos", (v) => `${Math.round(v)}%`], ["Best / worst month", "best", null], ["Profitable years", "ypos", null]];
+    return `<thead><tr><th>${esc(usd(account))} · ${lvl.toUpperCase()}</th><th>${y0}–${SPLIT - 1}</th><th>${SPLIT}–${y1}</th><th>ALL ${y0}–${y1}</th></tr></thead><tbody>
+      ${rows.map(([lab, k, fmt]) => `<tr><td>${lab}</td>${[P_IS, P_OS, P_ALL].map((p, i) => `<td class="num${i === 1 ? " strong" : ""}">${k === "best" ? `${kfmt($of(p.best))} / ${kfmt($of(p.worst))}` : k === "ypos" ? `${p.ypos} of ${p.yn}` : c(p, k, fmt)}</td>`).join("")}</tr>`).join("")}</tbody>`; };
+  const mcT = () => { const r = (lab, k, isPct) => `<tr><td>${lab}</td>${["recent", "longrun"].map((c) => { const v = MC[c]?.[k]; return `<td class="num">${v == null ? NIL : isPct ? `${num(v, 1)}%` : usd($of(v), k !== "dd_median" && k !== "dd_p5")}</td>`; }).join("")}</tr>`;
+    return `<thead><tr><th>ONE YEAR, 5,000 TIMES</th><th>RECENT (${esc(MC.recent?.days || NIL)})</th><th>LONG-RUN (${esc(MC.longrun?.days || NIL)})</th></tr></thead><tbody>
+      ${r("Typical year", "median")}${r("Bad year (worst 5%)", "p5")}${r("Good year (best 5%)", "p95")}${r("Chance of a losing year", "losing_pct", true)}${r("Typical drawdown", "dd_median")}${r("Bad drawdown (worst 5%)", "dd_p5")}</tbody>`; };
+
   const paint = () => {
-    main.querySelectorAll(".a2-usd[data-r]").forEach((el) => { const v = usdOf(Number(el.dataset.r)); el.textContent = usd(v, el.dataset.sign === "1"); el.classList.toggle("neg", v < 0); });
-    main.querySelectorAll(".a2-pct[data-p]").forEach((el) => { const v = pctOf(Number(el.dataset.p)); el.textContent = `${el.dataset.sign === "1" ? sg(v, 1) : (v < 0 ? "−" : "") + Math.abs(v).toFixed(1)}%`; el.classList.toggle("neg", v < 0); });
-    $("#a2-hint").textContent = `${usd(account)} · ${lvl} · the book moves about ${Math.round(10 * mult())}% a year`;
-    $("#a2-heat").innerHTML = heatPct();
-    if (curve.length) $("#a2-eq").innerHTML = unitMode === "$" ? equity(curve, (PCT * mult() / 100) * account, (v) => usd(v)) : equity(curve, PCT * mult(), (v) => `${Math.round(v)}%`);
+    $("#ax-strip").innerHTML = [[usd($of(P_ALL.avg), true), `average year, ${y0}–${y1}`], [S.sharpe == null ? NIL : num(S.sharpe), "Sharpe, all years"], [usd($of(P_ALL.dd)), "deepest drawdown"]]
+      .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+    $("#ax-cap").textContent = `Backtest ${y0}–${y1}, after costs, ${usd(account)} account at the ${lvl.toLowerCase()} level (the book moves about ${Math.round(10 * mult())}% a year). Not compounded.`;
+    $("#ax-eqsub").textContent = `${usd(account)} ACCOUNT, NOT COMPOUNDED`;
+    $("#ax-bars").innerHTML = bars(); $("#ax-eq").innerHTML = curve.length ? eq() : ""; $("#ax-heat").innerHTML = heat();
+    $("#ax-heatnote").textContent = `${months.length} months, ${months.filter((m) => m.R < 0).length} of them red. Net per month on this account, after costs. * ${y1} to date.`;
+    $("#ax-years").innerHTML = yearsT(); $("#ax-sum").innerHTML = sumT(); $("#ax-mc").innerHTML = mcT();
   };
-  $("#a2-acc").addEventListener("input", (e) => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 1000) return; account = v; try { localStorage.setItem(ACC_KEY, String(v)); } catch { /* private mode */ } paint(); });
+  $("#ax-acc").addEventListener("input", (e) => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < 1000) return; account = v; try { localStorage.setItem(ACC_KEY, String(v)); } catch { /* private mode */ } paint(); });
   main.querySelectorAll("[data-lvl]").forEach((b) => b.addEventListener("click", () => { lvl = b.dataset.lvl; main.querySelectorAll("[data-lvl]").forEach((x) => x.classList.toggle("on", x === b)); try { localStorage.setItem(LVL_KEY, lvl); } catch { /* private mode */ } paint(); }));
-  main.querySelectorAll("[data-unit]").forEach((b) => b.addEventListener("click", () => { unitMode = b.dataset.unit; main.querySelectorAll("[data-unit]").forEach((x) => x.classList.toggle("on", x === b)); paint(); }));
   paint();
 
   const grid = {}; months.forEach((m) => { (grid[m.y] ||= Array(12).fill(0))[m.m - 1] = m.R ?? 0; });
-  const cv = $(".al-surface"), stop = cv && Object.keys(grid).length > 1 ? surface(cv, grid) : null;
-  state.context = `${title}: ${legs.map((l) => l.name).join(" + ")}, Sharpe ${S.sharpe}, ${S.years_up}/${S.years} years up, average year ${avgYR == null ? "-" : (avgYR * PCT).toFixed(1)}% at the normal level, max drawdown ${S.maxdd_R == null ? "-" : (S.maxdd_R * PCT).toFixed(1)}%.`;
+  const cv = $(".ax-surface"), stop = cv && Object.keys(grid).length > 1 ? surface(cv, grid, true) : null;
+  state.context = `${J.name || "The Algo"}: ${legs.map((l) => l.name).join(" + ")}, Sharpe ${S.sharpe}, ${S.years_up}/${S.years} years up, average year ${P_ALL.avg == null ? "-" : (P_ALL.avg * PCT).toFixed(1)}% at the normal level, deepest drawdown ${P_ALL.dd == null ? "-" : (P_ALL.dd * PCT).toFixed(1)}%.`;
   return () => stop?.();
 }
