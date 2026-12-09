@@ -670,3 +670,11 @@ and 10 of the top 10 beat OLD in 2023-26 (THAT adding legs helps is not). Caveat
 2012-26, so 2023-26 is not unseen for them.
 Forward rule (extends 71b, fixed now): on data to 2027-06-01, the round 72 book replaces OLD if over 2026-12-01 ..
 2027-06-01 its Sharpe and return beat OLD's and its drawdown is no deeper; if both it and ALL qualify, the round 72 book.
+
+## Round 73 - algo7.py: the round 72 book re-tested on ES (data the choice never saw) - written before the run, 2026-12-09
+User asked for a second test without the bootstrap. Same rules, every NQ leg run on ES instead (cost 0.5 pt per ES
+round trip, x2 = 1.0); Gotobi unchanged. OLD-ES = RDM-ES + GOTOBI. BOOK-ES = OLD-ES + NB + ASIA-VXN + R31 + R40 + R54 +
+R58 on ES. Weights and scaling as 71b.
+CONFIRMED (replaces the bootstrap check of round 72) only if BOOK-ES beats OLD-ES on Sharpe in 2012-22 AND in 2023-26,
+its max drawdown is no deeper, and at doubled costs its 2012-26 Sharpe is still higher. If CONFIRMED: the round 72 book
+becomes The Algo (rounds 72 J1-J3 on NQ + this on ES). If not: the 2027-06 paper rule stands.
