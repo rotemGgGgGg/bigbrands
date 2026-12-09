@@ -1279,3 +1279,21 @@ checks can only REMOVE it. KEEP only if all four pass:
      -> t >= 2.5.
 Reported, not gated: per-year table, $ per 1 MNQ, max drawdown, the 10 worst nights, the plain (unfiltered) Asia hold,
 exits 00:00 and 09:30, thresholds 50 % and 90 %, ES. Trades -> loop/r56_trades.csv.
+
+### Round 56b result (2026-12-09) -> **KEEP** (4 of 4)
+P1 thresholds 60 / 67 / 75 / 80 %: t +3.26 / +3.06 / +3.61 / +3.02, all positive (50 % +3.13, 90 % +2.30) - a plateau.
+P2 exits 01 / 02 / 03 / 04: +4.18 / +4.49 / +7.26 / +8.81 pts, all positive (t 1.47 / 1.55 / 3.06 / 3.08).
+P3 18:05 entry, 2 pts round trip: t +2.45 (3 pts: +1.76). P4 disaster stop 1.5 x Asia range: t +2.99, worst night -511 pts.
+Reported: +7.26 pts = +$14.51 per MNQ per night after 1 pt; 2020-26 +11.23 pts. 1 MNQ 2012-26 +$18,216, max drawdown
+-$2,568 (2026-06-18 -> 07-29). No trade in 2023 (VXN never in its top third). Plain Asia hold every night +3.47 pts, t 3.02.
+Flags read off the output (not gated): (1) concentration - 2020 + 2024 + 2026 = $13,158 of $18,216 (72 %);
+(2) tail - worst nights -770 (2024-08-05), -694, -560, -500 pts on 1 MNQ = up to -$1,540 in one night, 4 of the 10 worst
+in 2026: the tail grows with NQ's price; (3) 02:00 -> 03:00 alone adds ~2.8 pts (Frankfurt -> London open).
+
+## Round 56c - the book test (r56_book.py) - written before the run, 2026-12-09
+Question: does the round 56 leg (ASIA-VXN, no stop) improve the LIVE book (RDM + Gotobi, lab/trades.json)?
+Method exactly as lab/book_build.py: daily P&L per leg, equal risk (each leg scaled by its 2012-19 daily std), units
+normalised on 2012-19. ASIA-VXN daily P&L = net return per night on the session date (loop/r56_trades.csv, cost 1 pt).
+JOIN only if BOTH: (1) the book's Sharpe with the leg is higher than without it in 2012-19 AND in 2020-26;
+(2) the book's max drawdown with the leg is no deeper than without it (2012-26). Reported: correlations, years, the
+worst book days with and without the leg.
