@@ -694,3 +694,12 @@ same way (weights from the past only). The same procedure is repeated with costs
 CONFIRMS the upgrade only if the walk-forward book beats walk-forward OLD on Sharpe 2016-26 AND on 2023-26, with a max
 drawdown no deeper, AND at costs x2 its 2016-26 Sharpe is not below OLD's. Reported: the book chosen each year.
 Limit written now: this removes the hindsight in CHOOSING the combination, not in DEFINING the near-miss legs.
+
+### Round 74 result (2026-12-09) -> 3 of 4 again; fails only costs x2 (1.36 vs 1.42)
+Walk-forward 2016-26: OLD 1.53 | 1.53 | 1.53, 18.0 %/yr, DD -16.1 %; book 1.81 | 1.71 | 1.99, 22.8 %/yr, DD -13.7 %.
+Choice from the past only was STABLE: from 2020 on, every year picked OLD + NB + ASIA-VXN + R31 + R40 + R54 + R58 (the
+round 72 book; R44 added once, 2025).
+SYNTHESIS of rounds 72-74: three different tests (NQ 2023-26 unseen by the choice, ES unseen by everything, walk-forward
+with no hindsight in the choice) give the same answer - better Sharpe and a smaller drawdown at 1 pt, a tie or slightly
+worse at 2 pts. The upgrade is real if live execution costs stay near 1 pt per NQ round trip; that is now the only
+open question, and only live (demo -> small real size) fills can answer it.
