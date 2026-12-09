@@ -1321,3 +1321,10 @@ JUDGE on 2020-26 (the choice never sees it; it holds every one of the worst nigh
 chosen variant has BOTH a higher Sharpe and a max drawdown no deeper than the book without it, in 2020-26.
 Left out on purpose: a "skip crash nights" filter - the worst dates are already known (56b), so any such filter would
 be fitted to them.
+
+### Round 56d result (2026-12-09) -> **does NOT join the book - question closed**
+Book without: Sharpe 2012-19 2.26 | 2020-26 1.69, max DD -33.7 | -35.8. Chosen on 2012-19: nostop/flat/w0.5 (2.37, DD -24.7).
+Judge 2020-26: Sharpe 1.87 vs 1.69 PASS | max DD -42.8 vs -35.8 FAIL.
+Not a bad pick: NO variant keeps the 2020-26 drawdown (best nostop/vol/w0.5 -37.9; stop/vol/w0.5 -38.8). All four
+half-weight variants lift the 2020-26 Sharpe to 1.85-1.87 and deepen the drawdown 6-20 %. The leg trades return for
+tail: that is a risk-appetite decision for the owner, not a statistical pass. Status stays WATCH, paper only.
