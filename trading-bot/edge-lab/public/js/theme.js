@@ -39,7 +39,7 @@ export function themeEditor(host) {
     host.innerHTML = `<div class="card fade-in d1 th-ed"><div class="card-head"><span class="card-title">Appearance</span><span class="card-sub">every colour in Edge Lab</span>
         <div class="right"><button class="btn sm ghost" data-reset>Reset</button></div></div>
       <div class="card-body">
-        <div class="th-presets">${Object.keys(PRESETS).map((k) => { const p = { ...THEME_DEF, ...PRESETS[k] }; return `<button class="th-preset" data-p="${k}" style="--c:${p.accent};--b:${p.bg}"><i></i>${k}</button>`; }).join("")}</div>
+        <div class="th-presets">${Object.keys(PRESETS).map((k) => { const p = { ...THEME_DEF, ...PRESETS[k] }; return `<button class="th-preset${p.accent.toLowerCase() === String(t.accent).toLowerCase() && p.bg.toLowerCase() === String(t.bg).toLowerCase() ? " on" : ""}" aria-pressed="${p.accent.toLowerCase() === String(t.accent).toLowerCase() && p.bg.toLowerCase() === String(t.bg).toLowerCase()}" data-p="${k}" style="--c:${p.accent};--b:${p.bg}"><i></i>${k}</button>`; }).join("")}</div>
         <div class="th-fields">${FIELDS.map(([k, l]) => `<label class="th-field"><input type="color" data-k="${k}" value="${t[k]}"><span>${l}</span><code>${t[k]}</code></label>`).join("")}
           <label class="th-field th-range"><span>Background glow</span><input type="range" min="0" max="200" data-k="glow" value="${t.glow}"><code>${t.glow}%</code></label></div>
       </div></div>`;

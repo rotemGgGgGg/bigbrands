@@ -8,10 +8,10 @@ const dmy = (d) => { const [y, m, x] = d.split("-"); return `${x}.${m}.${y}`; };
 const CSS = `
 .jn{max-width:1080px;margin:0 auto;padding:48px 32px 140px;color:var(--fg,#ededef);overflow-x:clip}
 .jn *{box-sizing:border-box}
-.jn-eye{display:flex;align-items:center;gap:10px;font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.2em;color:#ef4b4b;text-transform:uppercase}
+.jn-eye{display:flex;align-items:center;gap:10px;font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
 .jn-eye img{width:18px;height:18px;border-radius:5px}
 .jn-hero{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:18px}
-.jn-hero:before{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(239,75,75,.16),transparent 65%);pointer-events:none}
+.jn-hero:before{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.16),transparent 65%);pointer-events:none}
 .jn h1{font-size:clamp(44px,7vw,72px);font-weight:600;letter-spacing:-.045em;margin:0;line-height:1}
 .jn-bal{text-align:right}
 .jn-bal b{display:block;font:600 clamp(34px,5vw,52px)/1 "Geist",Inter,system-ui,sans-serif;letter-spacing:-.03em}
@@ -20,7 +20,7 @@ const CSS = `
 .jn-h{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.18em;color:#8b8b95;text-transform:uppercase;margin:0 0 14px}
 .jn-card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px}
 .jn-bar{position:relative;height:10px;border-radius:6px;background:#1a1a20;margin:26px 0 10px;overflow:visible}
-.jn-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#b3323a,#ef4b4b);box-shadow:0 0 18px rgba(239,75,75,.45)}
+.jn-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--accent-2),var(--accent));box-shadow:0 0 18px rgba(var(--accent-rgb),.45)}
 .jn-bar u{position:absolute;top:-6px;bottom:-6px;width:2px;background:#3a3a44;text-decoration:none}
 .jn-bar u em{position:absolute;top:-20px;transform:translateX(-50%);font:11px "Geist Mono",ui-monospace,monospace;color:#8b8b95;font-style:normal;white-space:nowrap}
 .jn-ends{display:flex;justify-content:space-between;font:12px "Geist Mono",ui-monospace,monospace;color:#8b8b95}
@@ -29,10 +29,10 @@ const CSS = `
 .jn-ck{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);font-size:13px;color:#a1a1aa;line-height:1.4}
 .jn-ck b{display:block;color:#ededef;font-weight:500;font-size:14px;margin-bottom:2px}
 .jn-ck .d{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid #3a3a44;color:#6b6b73}
-.jn-ck.ok .d{border-color:rgba(95,211,154,.5);color:#5fd39a;background:rgba(95,211,154,.08)}
+.jn-ck.ok .d{border-color:rgba(95,211,154,.5);color:var(--pos-green);background:rgba(95,211,154,.08)}
 .jn-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .jn-k{padding:18px}.jn-k b{display:block;font:600 26px/1.1 "Geist",Inter,system-ui,sans-serif;letter-spacing:-.02em}.jn-k span{display:block;margin-top:6px;font-size:12.5px;color:#8b8b95}
-.jn-pos{color:#5fd39a}.jn-neg{color:#ef4b4b}
+.jn-pos{color:var(--pos-green)}.jn-neg{color:var(--neg)}
 .jn-chart svg{display:block;width:100%;height:auto}
 .jn-legend{display:flex;gap:18px;font:12px "Geist Mono",ui-monospace,monospace;color:#8b8b95;margin-top:10px}
 .jn-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
@@ -43,7 +43,7 @@ const CSS = `
 .jn-log .r{text-align:right}
 .jn-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .jn-rule{display:flex;gap:12px;align-items:center;padding:16px 18px}
-.jn-rule .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(239,75,75,.08);color:#ef4b4b;flex:none}
+.jn-rule .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.08);color:var(--accent);flex:none}
 .jn-rule b{display:block;font:600 18px "Geist",Inter,system-ui,sans-serif}.jn-rule span{font-size:12.5px;color:#8b8b95}
 .jn-foot{margin-top:40px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;text-align:center;font:12px "Geist Mono",ui-monospace,monospace;color:#55555d}
 @media (max-width:760px){.jn{padding:28px 16px 140px}.jn-checks,.jn-kpis{grid-template-columns:1fr 1fr}.jn-rules{grid-template-columns:1fr}.jn-bal{text-align:left}.jn-log th:nth-child(4),.jn-log td:nth-child(4){display:none}}
@@ -78,12 +78,12 @@ function chart(J, C) {
   const hl = (v, c, t) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="4 6" stroke-width="1"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6b6b73" font-family="ui-monospace,monospace">${t}</text>`;
   const area = `${line("bal")} L${x(pts.length - 1)} ${H - B} L${x(0)} ${H - B} Z`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Balance after each day, with the max-loss line and the payout line">
-    <defs><linearGradient id="jnA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ef4b4b" stop-opacity=".22"/><stop offset="1" stop-color="#ef4b4b" stop-opacity="0"/></linearGradient></defs>
-    ${hl(C.target, "#5fd39a", "$" + (C.target / 1000).toFixed(1) + "k")}${hl(A.start, "#3a3a44", "$" + (A.start / 1000).toFixed(1) + "k")}
+    <defs><linearGradient id="jnA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    ${hl(C.target, "var(--pos-green)", "$" + (C.target / 1000).toFixed(1) + "k")}${hl(A.start, "#3a3a44", "$" + (A.start / 1000).toFixed(1) + "k")}
     <path d="${area}" fill="url(#jnA)"/>
     <path d="${line("mll")}" fill="none" stroke="#8b8b95" stroke-width="1.5" stroke-dasharray="2 4"/>
-    <path d="${line("bal")}" fill="none" stroke="#ef4b4b" stroke-width="2.4" stroke-linejoin="round"/>
-    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.bal)}" r="${i === pts.length - 1 ? 5 : 3}" fill="${i === pts.length - 1 ? "#ef4b4b" : "#ededef"}"/>`).join("")}
+    <path d="${line("bal")}" fill="none" style="stroke:var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>
+    ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.bal)}" r="${i === pts.length - 1 ? 5 : 3}" style="fill:${i === pts.length - 1 ? "var(--accent)" : "var(--fg)"}"/>`).join("")}
   </svg>`;
 }
 
@@ -124,7 +124,7 @@ export default async function journal(main) {
 
     <div class="jn-sec"><p class="jn-h">Balance</p>
       <div class="jn-card jn-chart">${chart(J, C)}
-        <div class="jn-legend"><span><i style="background:#ef4b4b"></i>balance</span><span><i style="background:#8b8b95"></i>max loss</span><span><i style="background:#5fd39a"></i>payout line</span></div></div>
+        <div class="jn-legend"><span><i style="background:var(--accent)"></i>balance</span><span><i style="background:#8b8b95"></i>max loss</span><span><i style="background:var(--pos-green)"></i>payout line</span></div></div>
     </div>
 
     <div class="jn-sec"><p class="jn-h">Daily rules</p>

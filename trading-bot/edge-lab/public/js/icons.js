@@ -43,4 +43,5 @@ const P = {
   database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
 };
 export const icon = (name, size = 16, sw = 1.6) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
-export const logo = (size = 14) => `<img class="edge-logo" src="img/edge-lab-logo.png" width="${size}" height="${size}" alt="Edge Lab logo">`;
+// the mark is drawn in the theme accent (Settings -> Appearance): the PNG is only its shape
+export const logo = (size = 14) => `<span class="edge-logo edge-logo-tint" role="img" aria-label="Edge Lab logo" style="width:${size}px;height:${size}px"></span>`;

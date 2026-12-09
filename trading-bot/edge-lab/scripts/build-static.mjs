@@ -16,7 +16,7 @@ for (const f of ["stats.mjs", "enrich.mjs", "montecarlo.mjs", "portfolio.mjs"]) 
 fs.mkdirSync(path.join(OUT, "data"), { recursive: true });
 // The lab's fresh build wins over the copies in public/data, except the hand-written page data (same rule as the server).
 for (const f of ["data.json", "trades.json"]) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
-for (const f of ["algo.json", "algo3.json", "book.json"]) if (fs.existsSync(path.join(LAB, f))) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
+for (const f of ["algo.json", "algo3.json", "algo_book.json", "book.json"]) if (fs.existsSync(path.join(LAB, f))) fs.copyFileSync(path.join(LAB, f), path.join(OUT, "data", f));
 
 let commits = [];
 try {

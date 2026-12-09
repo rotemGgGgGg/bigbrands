@@ -4,7 +4,7 @@ import { api } from "../api.js";
 import { $, $$, esc, fmt, signCls, skeleton, debounce } from "../util.js";
 import { icon } from "../icons.js";
 import { state } from "../state.js";
-import { lineChart, heatmap, histChart, fanChart } from "../charts.js";
+import { lineChart, heatmap, histChart, fanChart, neg } from "../charts.js";
 
 let weights = null;
 const PRESETS = { "Gotobi + RDM": { gotobi: 1, rdm: 1 }, "All live": null, "Equal (all)": "all" };
@@ -47,7 +47,7 @@ export default async function portfolio(main) {
       $("#kpis", main).innerHTML = `<div class="kpis" style="--n:6">${k("Total", fmt.rr(m.totalR, 1), "", signCls(m.totalR))}${k("Per year", fmt.rr(m.annualR, 1), "average", signCls(m.annualR))}${k("Sharpe", fmt.n(m.sharpe, 2), "annualised, daily")}${k("Max drawdown", `${fmt.n(m.maxDD, 1)}R`)}${k("Positive years", `${m.posYears}/${m.nYears}`)}${k("Positive months", fmt.pct(m.posMonths, 0))}</div>`;
       $("#period", main).textContent = `${fmt.date(p.period.start)} – ${fmt.date(p.period.end)} · ${fmt.n(p.period.days)} trading days`;
       lineChart($("#eq", main), { height: 240, series: [{ name: "Portfolio R", points: p.curve }], shadeFrom: "2020-01-01" });
-      lineChart($("#dd", main), { height: 100, series: [{ name: "Drawdown", points: p.drawdown, color: "#a92e35", fillColor: "#e74747", fillOpacity: 0.18, endDot: false }], animate: false });
+      lineChart($("#dd", main), { height: 100, series: [{ name: "Drawdown", points: p.drawdown, color: neg(), fillColor: neg(), fillOpacity: 0.18, endDot: false }], animate: false });
       heatmap($("#corr", main), p.correlation.ids.map((id) => names[id]), p.correlation.matrix);
       $("#rc", main).innerHTML = p.riskContribution.map((r) => `<div class="bar-h"><span title="${esc(names[r.id])}">${esc(names[r.id])}</span><span class="track"><b style="left:0;width:${Math.max(0, Math.min(100, r.pct ?? 0))}%"></b></span><span>${fmt.pct(r.pct, 0)}</span></div>`).join("");
       histChart($("#hist", main), p.monthly, { xFmt: (v) => fmt.r(v, 1) });

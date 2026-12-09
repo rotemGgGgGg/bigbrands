@@ -4,7 +4,7 @@ import { $, $$, esc, fmt, signCls, skeleton, emptyState, debounce } from "../uti
 import { icon } from "../icons.js";
 import { marketIcons, marketBadge } from "../markets.js";
 import { state } from "../state.js";
-import { sparkline, lineChart, barChart, fanChart } from "../charts.js";
+import { sparkline, lineChart, barChart, fanChart, neg } from "../charts.js";
 
 const COLS = [
   ["name", "Strategy", "l"], ["status", "Status", "l"], ["n", "Trades"], ["winRate", "Win %"], ["expectancy", "Avg R"], ["payoff", "Payoff"],
@@ -126,7 +126,7 @@ async function inspector(main, id) {
   $("#ask", main).onclick = () => import("../app.js").then((m) => m.openPanel({ text: `Give me a short research brief on ${s.name} (id ${s.id}): what drives it, its weakest point, and one test worth running next.` }));
   if (!has) return;
   lineChart($("#eq", main), { height: 230, series: [{ name: "Cumulative R", points: s.curve }], shadeFrom: "2020-01-01" });
-  lineChart($("#dd", main), { height: 110, series: [{ name: "Drawdown", points: s.drawdown, color: "#a92e35", fillColor: "#e74747", fillOpacity: 0.18, endDot: false }], zero: true, animate: false });
+  lineChart($("#dd", main), { height: 110, series: [{ name: "Drawdown", points: s.drawdown, color: neg(), fillColor: neg(), fillOpacity: 0.18, endDot: false }], zero: true, animate: false });
   barChart($("#yr", main), Object.entries(s.years).map(([y, v]) => ({ label: `'${y.slice(2)}`, value: v, sub: s.yearsN[y] })));
   const capital = 50000;
   api.montecarlo({ strategy: s.id, sims: 5000, capital, riskPct: 1 }).then((mc) => {

@@ -2,7 +2,9 @@
 // Every chart re-renders on resize and shows a tooltip on hover. Colours come from the design tokens.
 import { esc, fmt } from "./util.js";
 
-const C = { fg: "#f5f5f5", fg2: "#888888", muted: "#555555", grid: "#161616", line: "#e8e8e8", red: "#e74747", red2: "#a92e35" };
+const cssVar = (n, d) => { try { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d; } catch { return d; } };
+export const neg = () => cssVar("--neg", "#e74747");            // the theme's loss colour (Settings -> Appearance -> Losses)
+const C = { fg: "#f5f5f5", fg2: "#888888", muted: "#555555", grid: "#161616", line: "#e8e8e8", get red() { return neg(); }, get red2() { return neg(); } };
 const NS = "http://www.w3.org/2000/svg";
 const ro = new ResizeObserver((entries) => { for (const e of entries) { const el = e.target; if (el._w !== Math.round(e.contentRect.width) && el._render) { el._w = Math.round(e.contentRect.width); el._render(); } } });
 

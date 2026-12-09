@@ -125,21 +125,19 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
  .mcgrid{grid-template-columns:1fr 1fr}.mcgrid div:nth-child(2){border-right:0}.mcgrid div:nth-child(-n+2){border-bottom:1px solid var(--line)}.top nav{display:none}.book{grid-template-columns:1fr 1fr}.book>div:nth-child(odd){border-right:1px solid var(--line)}.book>div:nth-child(even){border-right:0}}
 /* THE ALGO v2 - one deliberate dark stage (Flow look) inside the monochrome page; every colour set here */
 #algo{border-top:0;padding-block:8px 36px}
-.alg{--a-bg:#07080d;--a-bg2:#0d0f18;--a-card:rgba(255,255,255,.045);--a-line:rgba(255,255,255,.09);--a-fg:#eef1f7;--a-mut:#8a93a6;--a-dim:#596175;
-  --a-new:#c6ff3d;--a-old:#8b7bff;--a-up:#3ddc97;--a-dn:#ff5d73;--a-he:"Heebo",var(--sans);
-  position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(900px 420px at 85% -10%,rgba(198,255,61,.13),transparent 60%),
-  radial-gradient(700px 400px at 0% 110%,rgba(139,123,255,.16),transparent 60%),linear-gradient(180deg,var(--a-bg2),var(--a-bg));
-  color:var(--a-fg);font-family:var(--a-he);padding:clamp(18px,3.2vw,36px);display:grid;gap:18px;color-scheme:dark}
+.alg{--a-card:var(--panel);--a-line:var(--line);--a-fg:var(--fg);--a-mut:var(--muted);--a-dim:var(--faint);
+  --a-new:var(--fg);--a-old:var(--faint);--a-up:var(--fg);--a-dn:#d4343c;--a-he:"Heebo",var(--sans);
+  position:relative;border:1px solid var(--line);background:var(--bg);color:var(--a-fg);font-family:var(--a-he);padding:clamp(18px,3.2vw,32px);display:grid;gap:18px}
 .alg *{min-width:0}
 .alg .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .alg-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.alg-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(198,255,61,.35);background:rgba(198,255,61,.08);color:var(--a-new);
+.alg-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--fg);
   border-radius:999px;padding:4px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
-.alg-pill i{width:7px;height:7px;border-radius:50%;background:var(--a-new);box-shadow:0 0 10px var(--a-new);animation:p 2s infinite}
+.alg-pill i{width:7px;height:7px;border-radius:50%;background:var(--a-new);animation:p 2s infinite}
 .alg h2{font-size:clamp(28px,4.6vw,46px);line-height:1.02;letter-spacing:-.02em;font-weight:800;margin:0;color:var(--a-fg);text-wrap:balance}
-.alg h2 em{font-style:normal;background:linear-gradient(90deg,var(--a-new),#7dffb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.alg h2 em{font-style:normal;color:var(--muted)}
 .alg .lede{color:var(--a-mut);margin:0;max-width:62ch;font-size:15px}
-.alg-card{background:var(--a-card);border:1px solid var(--a-line);border-radius:18px;padding:18px;backdrop-filter:blur(10px)}
+.alg-card{background:var(--a-card);border:1px solid var(--a-line);padding:18px}
 .alg-card h3{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--a-fg)}
 .alg-card .cap{margin:0 0 12px;color:var(--a-mut);font-size:13px}
 .alg-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:stretch}
@@ -147,19 +145,19 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
 .alg-ctl{display:grid;gap:14px;align-content:start}
 .alg-lab{font-size:12px;color:var(--a-mut);margin-bottom:6px;display:block}
 .alg-chips{display:flex;flex-wrap:wrap;gap:6px}
-.alg-chips button{font:inherit;font-size:14px;color:var(--a-fg);background:rgba(255,255,255,.05);border:1px solid var(--a-line);border-radius:12px;
+.alg-chips button{font:inherit;font-size:14px;color:var(--a-fg);background:var(--bg);border:1px solid var(--a-line);border-radius:12px;
   padding:8px 13px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
 .alg-chips button:hover{border-color:rgba(255,255,255,.25)}
-.alg-chips button[aria-pressed="true"]{background:var(--a-new);color:#0b0f02;border-color:var(--a-new);box-shadow:0 0 22px rgba(198,255,61,.35);font-weight:700}
+.alg-chips button[aria-pressed="true"]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
 .alg-chips button:focus-visible,.alg input:focus-visible{outline:2px solid var(--a-new);outline-offset:2px}
 .alg-chips small{display:block;font-size:11px;opacity:.75;font-weight:400}
-.alg input[type=number]{font:inherit;font-family:var(--mono);width:9.5em;background:rgba(0,0,0,.35);color:var(--a-fg);border:1px solid var(--a-line);border-radius:12px;padding:8px 12px}
-.alg-out{display:grid;gap:14px;align-content:center;padding:20px;border-radius:18px;background:linear-gradient(160deg,rgba(198,255,61,.10),rgba(198,255,61,.02) 55%,rgba(139,123,255,.06));border:1px solid rgba(198,255,61,.22)}
-.alg-big{font-family:var(--mono);font-size:clamp(38px,7vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--a-new);text-shadow:0 0 34px rgba(198,255,61,.35);direction:ltr;text-align:right}
+.alg input[type=number]{font:inherit;font-family:var(--mono);width:9.5em;background:var(--bg);color:var(--a-fg);border:1px solid var(--a-line);border-radius:12px;padding:8px 12px}
+.alg-out{display:grid;gap:14px;align-content:center;padding:20px;background:var(--bg);border:1px solid var(--line)}
+.alg-big{font-family:var(--mono);font-size:clamp(38px,7vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--fg);direction:ltr;text-align:right}
 .alg-bigl{color:var(--a-mut);font-size:14px;margin-top:-6px}
 .alg-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:560px){.alg-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.alg-mini div{background:rgba(0,0,0,.28);border:1px solid var(--a-line);border-radius:12px;padding:10px}
+.alg-mini div{background:var(--panel);border:1px solid var(--a-line);padding:10px}
 .alg-mini b{display:block;font-family:var(--mono);font-size:17px;font-weight:500;direction:ltr;text-align:right}
 .alg-mini span{font-size:11.5px;color:var(--a-mut)}
 .alg-note{font-size:12.5px;color:var(--a-mut);border-right:2px solid var(--a-old);padding-right:10px;margin:0}
@@ -176,7 +174,7 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
 .alg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-left:6px;vertical-align:middle}
 .alg-svg{width:100%;height:auto;display:block;direction:ltr;touch-action:pan-y}
 .alg-svg text{font-family:var(--mono);font-size:10.5px;fill:var(--a-dim)}
-.alg-tip{position:absolute;pointer-events:none;background:rgba(8,10,16,.92);border:1px solid var(--a-line);border-radius:10px;padding:8px 10px;font-size:12px;
+.alg-tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--a-line);border-radius:10px;padding:8px 10px;font-size:12px;
   color:var(--a-fg);white-space:nowrap;direction:rtl;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:3}
 .alg-tip b{font-family:var(--mono);font-weight:500}
 .alg-rel{position:relative}
@@ -184,17 +182,17 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
 @media (max-width:980px){.alg-legs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.alg-legs{grid-template-columns:minmax(0,1fr)}}
 .alg-lc{background:var(--a-card);border:1px solid var(--a-line);border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start}
-.alg-lc.new{border-color:rgba(198,255,61,.25)}
+.alg-lc.new{border-color:var(--line)}
 .alg-lc header{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .alg-lc h4{margin:0;font-size:15px;font-weight:700}
 .alg-lc .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;border-radius:999px;padding:2px 8px;border:1px solid var(--a-line);color:var(--a-mut)}
-.alg-lc.new .tag{color:var(--a-new);border-color:rgba(198,255,61,.4)}
+.alg-lc.new .tag{color:var(--fg);border-color:var(--fg)}
 .alg-lc p{margin:0;font-size:12.5px;color:var(--a-mut);line-height:1.45}
 .alg-lc dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0}
 .alg-lc dt{font-size:10.5px;color:var(--a-dim)}.alg-lc dd{margin:0;font-family:var(--mono);font-size:13px;direction:ltr;text-align:right}
 .alg-heat{overflow-x:auto}
 .alg-heat table{border-collapse:separate;border-spacing:3px;direction:ltr;font-family:var(--mono);font-size:10.5px;color:var(--a-dim);min-width:520px;width:100%}
-.alg-heat td{height:20px;border-radius:4px;min-width:26px}
+.alg-heat td{height:20px;border-radius:2px;min-width:26px}
 .alg-heat th{font-weight:400;color:var(--a-dim);padding:0 4px;text-align:center}
 .alg-tests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:760px){.alg-tests{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -202,8 +200,8 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
 .alg-tests b{font-size:14px}.alg-tests span{font-size:12px;color:var(--a-mut)}
 .alg-tests .ok b::before{content:"✓ ";color:var(--a-up)}.alg-tests .tie b::before{content:"≈ ";color:#ffc857}
 .alg-paper{display:grid;gap:8px}
-.alg-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
-.alg-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a-old),var(--a-new));border-radius:999px;box-shadow:0 0 18px rgba(198,255,61,.4)}
+.alg-bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.alg-bar i{display:block;height:100%;background:var(--fg);border-radius:999px}
 .alg .up{color:var(--a-up)}.alg .dn{color:var(--a-dn)}
 .alg-empty{color:var(--a-mut);font-size:14px}
 @media (prefers-reduced-motion:reduce){.alg-pill i{animation:none}.alg-chips button{transition:none}}
@@ -228,7 +226,7 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
 
 <section id="algo">
 <div class="alg" dir="rtl">
-  <div class="alg-top"><span class="alg-pill"><i></i>THE ALGO v2 · על נייר מ-1.12.2026</span><span class="alg-pill" style="color:#8a93a6;border-color:rgba(255,255,255,.12);background:transparent" id="alg-span">טוען…</span></div>
+  <div class="alg-top"><span class="alg-pill"><i></i>THE ALGO v2 · על נייר מ-1.12.2026</span><span class="alg-pill" style="color:var(--muted)" id="alg-span">טוען…</span></div>
   <h2>8 אסטרטגיות. <em>תיק אחד.</em></h2>
   <p class="lede">RDM ו-Gotobi מהאלגו הישן, ועוד 6 אסטרטגיות שכמעט לא תלויות זו בזו. בחר כמה כסף יש לך וכמה סיכון אתה רוצה, ותראה מה היה קורה ב-15 השנים האחרונות.</p>
 
@@ -250,10 +248,10 @@ table.vt{min-width:720px}table.vt td:last-child,table.vt th:last-child{text-alig
 
   <div class="alg-two">
     <div class="alg-card"><h3>החשבון לאורך זמן</h3><p class="cap" id="alg-eqcap">התיק החדש מול האלגו הישן. סקאלה לוגריתמית, כדי שכל שנה תיראה בגודל אמיתי.</p>
-      <div class="alg-leg"><span><i style="background:#c6ff3d"></i>התיק החדש</span><span><i style="background:#8b7bff"></i>האלגו הישן (RDM + Gotobi)</span></div>
+      <div class="alg-leg"><span><i style="background:var(--fg)"></i>התיק החדש</span><span><i style="background:var(--faint)"></i>האלגו הישן (RDM + Gotobi)</span></div>
       <div class="alg-rel" id="alg-eq"></div></div>
     <div class="alg-card"><h3>שנה אחרי שנה</h3><p class="cap">תשואה באחוזים בכל שנה, ברמת הסיכון שבחרת.</p>
-      <div class="alg-leg"><span><i style="background:#c6ff3d"></i>חדש</span><span><i style="background:#8b7bff"></i>ישן</span></div>
+      <div class="alg-leg"><span><i style="background:var(--fg)"></i>חדש</span><span><i style="background:var(--faint)"></i>ישן</span></div>
       <div class="alg-rel" id="alg-yr"></div></div>
   </div>
 
@@ -337,6 +335,7 @@ fetch("data.json").then((r) => r.json()).then((d) => mountLearn(document.getElem
 </script>
 <script>
 (()=>{const q=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const cv=(n,d)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d,INK=()=>cv("--fg","#0a0a0a"),GREY=()=>cv("--faint","#a3a3a3"),LINE=()=>cv("--line","#e7e7e7");
 const ACC=[10000,25000,50000,100000];let A=null,acc=25000,lv="normal";
 try{const s=JSON.parse(localStorage.getItem("alg-pref")||"{}");if(s.acc)acc=s.acc;if(s.lv)lv=s.lv}catch(e){}
 const save=()=>{try{localStorage.setItem("alg-pref",JSON.stringify({acc,lv}))}catch(e){}};
@@ -371,21 +370,21 @@ function equity(l){
   const s=el("svg",{viewBox:`0 0 ${W} ${H}`,class:"alg-svg",role:"img","aria-label":"גרף החשבון לאורך זמן"});
   let ticks=[];const tk=ks=>{const o=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(const k of ks){const v=k*10**e;if(v>=lo&&v<=hi)o.push(v)}return o};
   ticks=tk([1,2,5]);if(ticks.length<3)ticks=tk([1,1.5,2,3,4,5,6,8]);
-  ticks.forEach(v=>{el("line",{x1:P.l,x2:W-P.r,y1:Y(v),y2:Y(v),stroke:"rgba(255,255,255,.07)"},s);const t=el("text",{x:P.l-8,y:Y(v)+3.5,"text-anchor":"end"},s);t.textContent=v>=1e6?"$"+(v/1e6)+"M":"$"+(v/1e3)+"K"});
+  ticks.forEach(v=>{el("line",{x1:P.l,x2:W-P.r,y1:Y(v),y2:Y(v),stroke:LINE()},s);const t=el("text",{x:P.l-8,y:Y(v)+3.5,"text-anchor":"end"},s);t.textContent=v>=1e6?"$"+(v/1e6)+"M":"$"+(v/1e3)+"K"});
   let py=null;A.dates.forEach((d,i)=>{const y=d.slice(0,4);if(y!==py&&+y%2===0){const t=el("text",{x:X(i),y:H-6,"text-anchor":"middle"},s);t.textContent=y}py=y});
   const path=(arr)=>arr.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("");
-  const g=el("linearGradient",{id:"algfill",x1:0,y1:0,x2:0,y2:1},el("defs",{},s));el("stop",{offset:"0","stop-color":"#c6ff3d","stop-opacity":".25"},g);el("stop",{offset:"1","stop-color":"#c6ff3d","stop-opacity":"0"},g);
+  const g=el("linearGradient",{id:"algfill",x1:0,y1:0,x2:0,y2:1},el("defs",{},s));el("stop",{offset:"0","stop-color":INK(),"stop-opacity":".10"},g);el("stop",{offset:"1","stop-color":INK(),"stop-opacity":"0"},g);
   el("path",{d:path(N)+`L${X(n-1)},${H-P.b}L${X(0)},${H-P.b}Z`,fill:"url(#algfill)"},s);
-  el("path",{d:path(O),fill:"none",stroke:"#8b7bff","stroke-width":2,"stroke-linejoin":"round"},s);
-  el("path",{d:path(N),fill:"none",stroke:"#c6ff3d","stroke-width":2.2,"stroke-linejoin":"round",style:"filter:drop-shadow(0 0 6px rgba(198,255,61,.55))"},s);
-  el("circle",{cx:X(n-1),cy:Y(N[n-1]),r:4.5,fill:"#c6ff3d",stroke:"#07080d","stroke-width":2},s);
-  const vl=el("line",{y1:P.t,y2:H-P.b,stroke:"rgba(255,255,255,.35)","stroke-dasharray":"3 3",visibility:"hidden"},s);
-  const dn=el("circle",{r:4,fill:"#c6ff3d",visibility:"hidden"},s),do_=el("circle",{r:4,fill:"#8b7bff",visibility:"hidden"},s);
+  el("path",{d:path(O),fill:"none",stroke:GREY(),"stroke-width":1.6,"stroke-dasharray":"4 3","stroke-linejoin":"round"},s);
+  el("path",{d:path(N),fill:"none",stroke:INK(),"stroke-width":2,"stroke-linejoin":"round"},s);
+  el("circle",{cx:X(n-1),cy:Y(N[n-1]),r:4,fill:INK()},s);
+  const vl=el("line",{y1:P.t,y2:H-P.b,stroke:GREY(),"stroke-dasharray":"3 3",visibility:"hidden"},s);
+  const dn=el("circle",{r:4,fill:INK(),visibility:"hidden"},s),do_=el("circle",{r:4,fill:GREY(),visibility:"hidden"},s);
   const hit=el("rect",{x:P.l,y:0,width:W-P.l-P.r,height:H,fill:"transparent"},s);box.prepend(s);const t=tip(box);
   const mv=e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((x-P.l)/(W-P.l-P.r)*(n-1))));
     [vl].forEach(z=>{z.setAttribute("x1",X(i));z.setAttribute("x2",X(i));z.setAttribute("visibility","visible")});
     dn.setAttribute("cx",X(i));dn.setAttribute("cy",Y(N[i]));do_.setAttribute("cx",X(i));do_.setAttribute("cy",Y(O[i]));dn.setAttribute("visibility","visible");do_.setAttribute("visibility","visible");
-    t.innerHTML=`${A.dates[i]}<br><span style="color:#c6ff3d">חדש</span> <b>${usd(N[i])}</b><br><span style="color:#8b7bff">ישן</span> <b>${usd(O[i])}</b><br><span style="color:#8a93a6">מתחת לשיא</span> <b>${pct(l.ddc[i],false)}</b>`;
+    t.innerHTML=`${A.dates[i]}<br><span>חדש</span> <b>${usd(N[i])}</b><br><span style="opacity:.6">ישן</span> <b>${usd(O[i])}</b><br><span style="opacity:.6">מתחת לשיא</span> <b>${pct(l.ddc[i],false)}</b>`;
     t.hidden=false;const bx=box.getBoundingClientRect(),px=e.clientX-bx.left;t.style.left=Math.min(Math.max(px+14,0),bx.width-t.offsetWidth)+"px";t.style.top="8px"};
   hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);
   hit.addEventListener("pointerleave",()=>{t.hidden=true;[vl,dn,do_].forEach(z=>z.setAttribute("visibility","hidden"))});
@@ -395,9 +394,9 @@ function years(l){
   const Y0=A.year_list,n=Y0.length,W=420,H=300,P={l:40,r:8,t:12,b:24},v=[...l.years,...l.old_years],mx=Math.max(.05,...v),mn=Math.min(0,...v);
   const X=i=>P.l+(W-P.l-P.r)*i/n,bw=(W-P.l-P.r)/n,Yv=x=>P.t+(H-P.t-P.b)*(mx-x)/(mx-mn);
   const s=el("svg",{viewBox:`0 0 ${W} ${H}`,class:"alg-svg",role:"img","aria-label":"תשואה לפי שנה"});
-  const st=(mx-mn)>.8?.2:(mx-mn)>.4?.1:.05;for(let g=Math.ceil(mn/st)*st;g<=mx+1e-9;g+=st){el("line",{x1:P.l,x2:W-P.r,y1:Yv(g),y2:Yv(g),stroke:Math.abs(g)<1e-9?"rgba(255,255,255,.3)":"rgba(255,255,255,.07)"},s);const t=el("text",{x:P.l-6,y:Yv(g)+3.5,"text-anchor":"end"},s);t.textContent=Math.round(g*100)+"%"}
+  const st=(mx-mn)>.8?.2:(mx-mn)>.4?.1:.05;for(let g=Math.ceil(mn/st)*st;g<=mx+1e-9;g+=st){el("line",{x1:P.l,x2:W-P.r,y1:Yv(g),y2:Yv(g),stroke:Math.abs(g)<1e-9?GREY():LINE()},s);const t=el("text",{x:P.l-6,y:Yv(g)+3.5,"text-anchor":"end"},s);t.textContent=Math.round(g*100)+"%"}
   const t=tip(box);
-  Y0.forEach((y,i)=>{const w=(bw-4)/2;[[l.years[i],"#c6ff3d",0,"חדש"],[l.old_years[i],"#8b7bff",1,"ישן"]].forEach(([x,c,k,nm])=>{
+  Y0.forEach((y,i)=>{const w=(bw-4)/2;[[l.years[i],INK(),0,"חדש"],[l.old_years[i],GREY(),1,"ישן"]].forEach(([x,c,k,nm])=>{
       const y1=Yv(Math.max(0,x)),h=Math.max(1.5,Math.abs(Yv(x)-Yv(0)));
       const r=el("rect",{x:X(i)+2+k*w,y:x>=0?y1:Yv(0),width:w-1,height:h,rx:2,fill:c,opacity:k?.85:1},s);
       r.addEventListener("pointerenter",e=>{t.innerHTML=`${y} · ${nm} <b>${pct(x,true)}</b><br>${usd(acc*x,true)}`;t.hidden=false;const bx=box.getBoundingClientRect();t.style.left=Math.min(e.clientX-bx.left+10,bx.width-t.offsetWidth)+"px";t.style.top="8px"});
@@ -408,7 +407,7 @@ function years(l){
 function legs(){q("#alg-legs").innerHTML=A.legs.map(g=>`<article class="alg-lc${g.new?" new":""}"><header><h4>${g.name}</h4><span class="tag">${g.new?"חדש":g.market}</span></header><p>${g.desc}</p>
   <dl><div><dt>בשנה</dt><dd>${g.trades_yr}</dd></div><div><dt>ניצחון</dt><dd>${g.win}%</dd></div><div><dt>סיכון:סיכוי</dt><dd>1:${g.rr}</dd></div><div><dt>Sharpe</dt><dd>${g.sharpe}</dd></div></dl></article>`).join("")}
 function heat(){const M="ינו פבר מרץ אפר מאי יונ יול אוג ספט אוק נוב דצמ".split(" ");const ys=Object.keys(A.months);
-  const c=v=>v==null?"rgba(255,255,255,.03)":v>=0?`rgba(61,220,151,${.15+.85*Math.min(1,v/.08)})`:`rgba(255,93,115,${.15+.85*Math.min(1,-v/.05)})`;
+  const c=v=>v==null?"transparent":v>=0?`rgba(46,160,100,${.12+.78*Math.min(1,v/.08)})`:`rgba(212,52,60,${.12+.78*Math.min(1,-v/.05)})`;
   q("#alg-heat").innerHTML=`<table><thead><tr><th></th>${M.map(m=>`<th>${m}</th>`).join("")}</tr></thead><tbody>${ys.map(y=>`<tr><th>${y}</th>${A.months[y].map((v,i)=>`<td style="background:${c(v)}" title="${M[i]} ${y}: ${v==null?"—":pct(v,true)}"></td>`).join("")}</tr>`).join("")}</tbody></table>`}
 function kpis(){const b=A.book,o=A.old;q("#alg-kpis").innerHTML=[[b.sharpe,"Sharpe",`ישן ${o.sharpe}`],[b.win_days+"%","ימים ברווח",""],["1:"+b.rr,"סיכון:סיכוי ליום",""],[b.win_months+"%","חודשים ברווח",""],[b.years_pos+"/"+A.n_years,"שנים ברווח",`ישן ${o.years_pos}/${A.n_years}`],[b.trades_yr,"עסקאות בשנה","כ-"+(b.trades_yr/252).toFixed(1)+" ביום"]]
   .map(([a,l,s])=>`<div><b>${a}</b><span>${l}</span>${s?`<s>${s}</s>`:""}</div>`).join("")}
