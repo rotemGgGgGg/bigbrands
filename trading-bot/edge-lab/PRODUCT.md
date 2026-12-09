@@ -1,0 +1,38 @@
+# Edge Lab: product notes
+
+register: product
+
+## Who uses it
+Rotem and Yarik, two futures traders who build and run their own strategies on the Nasdaq-100 future (NQ) and the yen.
+One of them opens it at a trading desk at night, on a large monitor next to NinjaTrader, to see where the book stands,
+to check what the markets are doing, and to jump into Flow (the live order-flow chart). They also show it to other
+traders: the first page has to make the results look as good as they honestly are.
+
+## What it is for
+- Home: the book's results at a glance, and the two markets it trades. The front door and the page they show people.
+- Flow: the live order-flow terminal (its own full-screen app in `public/flow/`). They like it as it is: do not redesign it.
+- The rest: the research behind the book (strategies, tests, Monte Carlo, journal, lessons, the research agent).
+
+## How it should feel
+A trading terminal behind clear glass, out in space. Bloomberg's seriousness and density of fact, Apple's restraint and
+materials. Black sky with slowly drifting stars, glass slabs with lit rims, white type, one accent colour.
+Few things on a page, each of them real and each of them doing something when touched.
+
+## What they have rejected (do not repeat)
+- Anything that "looks AI": glow gradients, glowing cards, gradient text, "LIVE" pills, pulsing orbs.
+- Jargon status lines in small uppercase mono with dots between them ("BOOK v2 · 8 LEGS · PAPER SINCE ..."). Say it in
+  plain words or leave it out.
+- A made-up logo. The real lockup is `public/img/edge-lab-mark.png`.
+- A stylised or tinted world map. The map is a satellite photo with real daylight.
+- Wide tables. Four columns at most, only the ones that matter.
+- Long explanations and hint lines under charts.
+
+## What they have asked for
+- Every chart can be zoomed, dragged and opened to fill the window.
+- The colour themes in Settings must really apply everywhere (gold is gold), the logo's red included.
+- Numbers must be true: everything on screen comes from the research files, and a backtest is called a backtest.
+
+## References they gave
+- A glass sidebar over a colourful liquid background: almost clear glass, a bright lit rim, nested glass chips.
+- alloresearch.app/algo for the Algo page (clean, monochrome, generous).
+- A Mixkit video of a night sky for the background.

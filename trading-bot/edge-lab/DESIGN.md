@@ -1,0 +1,62 @@
+# Edge Lab: design system (v3, "glass over a night sky")
+
+The app is being moved to this system one page at a time. Done: the shell (sky, sidebar) and Home.
+Still on the old styles in `public/css/app.css`: every other page. Flow is separate and stays as it is.
+New styles live in `public/css/glass.css`, loaded after `app.css`.
+
+## The scene
+A trader at a desk at night, a big monitor, NinjaTrader next to it. Dark is the only answer. The page is a window:
+space outside (the star video), instruments on clear glass in front of it.
+
+## Layers
+1. **Sky**: `media/sky.mp4`, fixed behind everything (`.sky`). Black with drifting stars. `js/glass.js` pauses it when the
+   tab is hidden, when the viewer prefers reduced motion, and when Settings turns "Moving sky" off.
+2. **Glass slabs** (`.lg`): the sidebar and each panel of a page. Almost clear (white 3 to 8 %), a 5px blur so stars
+   turn soft behind text, a lit rim (brightest top-left and bottom-right), a soft glow just inside the rim.
+   In Chromium the rim also bends what is behind it (`refract(el)` in `js/glass.js`: an SVG displacement map used as
+   the backdrop-filter). Other browsers keep the plain blur. It switches itself off if frames get slow.
+3. **Glass chips** (`.lg-chip`): glass inside glass, with no backdrop of its own: the selected row, a field, a small card,
+   the thumb of a segmented control.
+4. **Content that is not glass**: a photo (the Earth), a chart line. It sits in a rounded frame with the same rim.
+
+Do not put a `.lg` inside a `.lg` (a nested backdrop sees nothing). Use `.lg-chip` inside.
+Do not wrap everything in a slab: one slab per idea, two or three per page.
+
+## Type
+- Family: `var(--ui)` = the system font on Apple devices, Inter elsewhere. No mono in the new pages.
+- Numbers: class `num` inside a v3 page: tabular figures, Inter's open digits (`"ss01"`).
+- Scale: hero number 40 to 70px / 600 / -0.045em. Title 16px / 600. Body 13.5 to 15px. Small 12 to 13px.
+- Sentence case everywhere. No uppercase labels, no letter-spacing, no dots as separators.
+
+## Colour
+Only the theme's variables (Settings, `js/theme.js`): `--fg` for type, `--accent` for the one accent (active row icon,
+map markers, the chart's cursor), `--pos-green` / `--neg` for gain and loss, `--flow` for the Flow button.
+Greys are `--ink-2`, `--ink-3`, `--ink-4`: the text colour at 68, 44 and 26 %. Hairlines are `--hair`.
+Chart lines are white, not the accent: a red line would read as a loss.
+The logo is the real lockup; with a non-default accent its red part is recoloured (`html[data-logo-tint]`).
+
+## Words
+Plain and short. Say what the thing is ("Deepest drawdown", "Winning months", "Built before 2023, tested after").
+No internal names (legs, v2, round numbers). No hint lines: if a control needs explaining, redesign it.
+A backtest is called a backtest, in the line right under the number.
+
+## Motion
+Ease out, no bounce: `var(--out)`. Slabs rise 10px and fade in once. A chart draws itself once. A range change glides.
+Nothing loops except the sky and the small ring on a map marker.
+
+## Building blocks
+- `js/timechart.js`: the one interactive chart. Wheel or pinch zooms, drag pans, double-click resets, keys work.
+  It reports the window in view and the point under the pointer, so a number next to it can read the chart out.
+- `js/earth.js`: the satellite map (NASA Blue Marble by day, city lights by night, the real terminator). Drag, zoom, fly-to.
+- `js/sessions.js`: what the two markets are doing now, from the calendar (US and Japanese holidays by rule).
+- `js/book.js`: the book's numbers in dollars on the viewer's account and risk level.
+- `.seg` segmented control, `.gbtn` round glass button, `.hx-facts` label / value list.
+- A slab or the map can fill the window (`.is-full`), closed with Esc.
+
+## Layout
+Home is one screen with no scrolling on a desktop: sidebar, a centre column (the book above, the world below), and a
+side slab (markets, numbers). Wide slabs put the big number beside the chart so the curve keeps its slope.
+Under 1180px the side slab drops below; under 860px everything stacks and the sidebar becomes a drawer.
+
+## Credits
+Sky video: Mixkit (free licence). Earth photos: NASA Visible Earth (public domain), 4096x2048.

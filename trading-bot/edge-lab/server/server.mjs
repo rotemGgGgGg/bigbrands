@@ -83,7 +83,7 @@ const SECURITY_HEADERS = {
 };
 const isHttps = (req) => req.headers["x-forwarded-proto"] === "https" || !!req.socket.encrypted;
 
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4" };
 const PUB_DATA = new Set(["avp.json", "grind.json", "journal.json"]);
 function serveStatic(req, res, pathname) {
   const pub = path.join(ROOT, "public");
@@ -98,7 +98,22 @@ function serveStatic(req, res, pathname) {
   if (!f.startsWith(pub)) return fail(res, 403, "Forbidden");
   if (dm && !fs.existsSync(f)) return fail(res, 404, "Not found");
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(pub, "index.html");
-  res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "cache-control": "no-cache" });
+  const type = MIME[path.extname(f)] || "application/octet-stream";
+  // The sky video and the satellite photos are large and never edited in place: let the browser keep them and fetch them in
+  // byte ranges (a looping <video> seeks). Everything else stays no-cache so an edit shows on the next reload.
+  if (/^\/(media|img\/earth)\//.test(pathname)) {
+    const st = fs.statSync(f), rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    const base = { "content-type": type, "cache-control": "public, max-age=86400", "accept-ranges": "bytes", "last-modified": st.mtime.toUTCString() };
+    if (rg && (rg[1] || rg[2])) {
+      const start = rg[1] ? Number(rg[1]) : Math.max(0, st.size - Number(rg[2])), end = rg[1] && rg[2] ? Math.min(Number(rg[2]), st.size - 1) : st.size - 1;
+      if (start >= st.size || start > end) { res.writeHead(416, { "content-range": `bytes */${st.size}` }); return res.end(); }
+      res.writeHead(206, { ...base, "content-range": `bytes ${start}-${end}/${st.size}`, "content-length": end - start + 1 });
+      return fs.createReadStream(f, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { ...base, "content-length": st.size });
+    return fs.createReadStream(f).pipe(res);
+  }
+  res.writeHead(200, { "content-type": type, "cache-control": "no-cache" });
   fs.createReadStream(f).pipe(res);
 }
 

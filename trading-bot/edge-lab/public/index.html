@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edge Lab</title>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#060607">
+<meta name="theme-color" content="#030304">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,11 +15,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..700&display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/glass.css">
 </head>
 <body class="booting">
-  <div class="atmosphere" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+  <div class="sky" aria-hidden="true"><video id="sky" muted loop playsinline preload="auto" poster="media/sky.jpg"><source src="media/sky.mp4" type="video/mp4"></video></div>
+  <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs id="lg-defs"></defs></svg>
   <div id="app"></div>
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
   <script src="js/intro.js"></script>

@@ -1,5 +1,7 @@
 // Edge Lab theme: every system colour is a CSS variable; this file applies the saved palette (localStorage) and draws
 // the Appearance editor used in Settings. Flow (flow/app.js) reads the same "edge.theme" key for its default accent.
+// Two switches ride along in the same object: "motion" (the moving sky) and "refract" (glass edges that bend light, js/glass.js).
+import { refractionState } from "./glass.js";
 export const THEME_KEY = "edge.theme";
 export const THEME_DEF = { accent: "#ef4b4b", accent2: "#b3323a", bg: "#060607", card: "#111113", border: "#232327", fg: "#f4f4f5", fg2: "#a1a1aa", gain: "#8fb89a", neg: "#e74747", glow: 100, flow: "#9b6bff" };
 export const PRESETS = {
@@ -29,6 +31,10 @@ export function applyTheme(t = get()) {
   v("--fg", t.fg); v("--fg-2", t.fg2); v("--muted", mix(t.fg2, t.bg, 0.38));
   v("--pos-green", t.gain); v("--gain-rgb", rgb(t.gain)); v("--neg", t.neg); v("--neg-rgb", rgb(t.neg)); v("--flow", t.flow); v("--flow-rgb", rgb(t.flow)); v("--glow", t.glow / 100);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t.bg);
+  const root = document.documentElement;
+  root.toggleAttribute("data-logo-tint", String(t.accent).toLowerCase() !== THEME_DEF.accent);   // default red: the logo file as drawn; any other accent recolours its red part
+  root.toggleAttribute("data-sky-boost", t.glow > 100);
+  dispatchEvent(new Event("edge:theme"));
   return t;
 }
 
@@ -36,22 +42,28 @@ export function applyTheme(t = get()) {
 export function themeEditor(host) {
   let t = get();
   const paint = () => {
+    const rs = refractionState();
     host.innerHTML = `<div class="card fade-in d1 th-ed"><div class="card-head"><span class="card-title">Appearance</span><span class="card-sub">every colour in Edge Lab</span>
         <div class="right"><button class="btn sm ghost" data-reset>Reset</button></div></div>
       <div class="card-body">
         <div class="th-presets">${Object.keys(PRESETS).map((k) => { const p = { ...THEME_DEF, ...PRESETS[k] }; return `<button class="th-preset${p.accent.toLowerCase() === String(t.accent).toLowerCase() && p.bg.toLowerCase() === String(t.bg).toLowerCase() ? " on" : ""}" aria-pressed="${p.accent.toLowerCase() === String(t.accent).toLowerCase() && p.bg.toLowerCase() === String(t.bg).toLowerCase()}" data-p="${k}" style="--c:${p.accent};--b:${p.bg}"><i></i>${k}</button>`; }).join("")}</div>
         <div class="th-fields">${FIELDS.map(([k, l]) => `<label class="th-field"><input type="color" data-k="${k}" value="${t[k]}"><span>${l}</span><code>${t[k]}</code></label>`).join("")}
-          <label class="th-field th-range"><span>Background glow</span><input type="range" min="0" max="200" data-k="glow" value="${t.glow}"><code>${t.glow}%</code></label></div>
+          <label class="th-field th-range"><span>Sky brightness</span><input type="range" min="0" max="200" data-k="glow" value="${t.glow}"><code>${t.glow}%</code></label></div>
+        <div class="th-switches">
+          <label class="th-switch"><input type="checkbox" data-t="motion" ${t.motion !== false ? "checked" : ""}><span><b>Moving sky</b><small>The stars drift behind every page. Off: a still sky.</small></span></label>
+          <label class="th-switch"><input type="checkbox" data-t="refract" ${rs === "on" ? "checked" : ""} ${rs === "unsupported" ? "disabled" : ""}><span><b>Glass edges bend light</b><small>${rs === "unsupported" ? "Needs Chrome or Edge. This browser shows plain glass." : rs === "slow" ? "Switched itself off: it was slowing this computer down. Tick to force it on." : "The rim of each panel refracts what is behind it."}</small></span></label>
+        </div>
       </div></div>`;
   };
   paint();
   host.addEventListener("input", (e) => {
+    const sw = e.target.dataset.t; if (sw) { t[sw] = e.target.checked; put(t); applyTheme(t); paint(); return; }
     const k = e.target.dataset.k; if (!k) return;
     t[k] = e.target.type === "range" ? +e.target.value : e.target.value; put(t); applyTheme(t);
     const c = e.target.closest(".th-field")?.querySelector("code"); if (c) c.textContent = k === "glow" ? `${t.glow}%` : t[k];
   });
   host.addEventListener("click", (e) => {
-    const p = e.target.closest("[data-p]"); if (p) { t = { ...THEME_DEF, flow: t.flow, ...PRESETS[p.dataset.p] }; put(t); applyTheme(t); paint(); return; }
+    const p = e.target.closest("[data-p]"); if (p) { t = { ...THEME_DEF, flow: t.flow, motion: t.motion, refract: t.refract, ...PRESETS[p.dataset.p] }; put(t); applyTheme(t); paint(); return; }
     if (e.target.closest("[data-reset]")) { t = { ...THEME_DEF }; put(t); applyTheme(t); paint(); }
   });
 }

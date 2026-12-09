@@ -22,16 +22,19 @@ import journal from "./views/journal.js";
 import prop from "./views/prop.js";
 import avp from "./views/avp.js";
 import { applyTheme } from "./theme.js";
+import { sky, refract } from "./glass.js";
 applyTheme();
+sky();
 
 // Flow (the order-flow chart) is its own full-screen app in flow/; it reads NinjaTrader on this PC (ws://127.0.0.1:8765).
 const flow = () => { location.href = "flow/index.html"; };
 const VIEWS = { welcome, research, home, algo, prop, avp, overview, strategies, montecarlo, portfolio, history, graveyard, settings, learn, theories, grind, journal, flow };
+// The sidebar, grouped the way a desk is used: the book, the trading day, the research behind both.
 const NAV = [
-  ["overview", "Overview", "overview"], ["algo", "The Algo", "gauge"], ["prop", "Prop Hunt", "shield"], ["strategies", "Strategies", "strategies"],
-  ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"], ["journal", "Journal", "edit"], ["grind", "Grind", "history"],
-  ["learn", "Learn", "book"], ["theories", "Theory Board", "flask"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"],
-  ["avp", "AVP Pierce", "pin"],
+  { items: [["home", "Home", "home"]] },
+  { title: "Book", items: [["algo", "The Algo", "gauge"], ["strategies", "Strategies", "strategies"], ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"]] },
+  { title: "Desk", items: [["journal", "Journal", "edit"], ["prop", "Prop Hunt", "shield"], ["grind", "Grind", "flame"]] },
+  { title: "Research", items: [["overview", "Overview", "overview"], ["learn", "Learn", "book"], ["theories", "Theory Board", "flask"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"], ["avp", "AVP Pierce", "pin"]] },
 ];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
@@ -41,13 +44,13 @@ function shell() {
   const collapsed = store.get("edge.sidebar.collapsed", false);
   $("#app").innerHTML = `
     <div class="app ${collapsed ? "collapsed" : ""}">
-      <aside class="sidebar" aria-label="Main navigation">
-        <div class="brand"><a class="brand-mark" href="#welcome" aria-label="Back to welcome" title="Back to welcome">${logo(14)}</a><a class="brand-name" href="#welcome">Edge Lab</a>
+      <aside class="sidebar lg" aria-label="Main navigation">
+        <div class="brand"><a class="brand-lockup" href="#home" aria-label="Edge Lab, home" title="Home"><span class="lockup"></span></a>
           <button class="icon-btn" id="collapse" title="Collapse sidebar ([)" aria-label="Collapse sidebar">${icon("sidebar", 16)}</button></div>
         <nav class="nav">
-          <a class="nav-item flow-btn" href="flow/index.html" title="Flow: the order-flow chart (NinjaTrader on this PC)"><span class="flow-orb" aria-hidden="true"></span>${icon("compare", 16)}<span class="nav-label">Flow</span><span class="nav-label flow-tag">LIVE</span></a>
-          <a class="nav-item new" href="#research/new">${icon("plus", 15)}<span class="nav-label">New Research</span><span class="kbd nav-label">⌘K</span></a>
-          ${NAV.map(([r, label, ic]) => `<a class="nav-item" data-route="${r}" href="#${r}">${icon(ic, 16)}<span class="nav-label">${label}</span></a>`).join("")}
+          <a class="nav-item ask" href="#research/new" title="Ask the research agent">${icon("search", 15)}<span class="nav-label">Ask the agent</span><span class="kbd nav-label">⌘K</span></a>
+          <a class="nav-item flow-btn" href="flow/index.html" title="Flow: the order-flow chart, live from NinjaTrader on this PC">${icon("compare", 16)}<span class="nav-label">Flow</span><span class="nav-label flow-go">${icon("arrowUpRight", 14)}</span></a>
+          ${NAV.map((g) => `${g.title ? `<div class="nav-section">${g.title}</div>` : ""}${g.items.map(([r, label, ic]) => `<a class="nav-item" data-route="${r}" href="#${r}" title="${label}">${icon(ic, 16)}<span class="nav-label">${label}</span></a>`).join("")}`).join("")}
           <div class="nav-section">Conversations</div>
           <div id="nav-convs"></div>
         </nav>
@@ -55,7 +58,7 @@ function shell() {
           <a class="foot-row" href="#settings" id="agent-row" title="Agent connection">
             <span class="status-dot" id="agent-dot"></span><span class="txt"><span id="agent-title">Agent</span><small id="agent-sub">Connecting…</small></span></a>
           <a class="foot-row" href="#settings" title="Settings">${icon("settings", 15)}<span class="txt"><span>Settings</span><small id="env-sub">Research workspace</small></span></a>
-          <div class="foot-row"><span class="avatar">R</span><span class="txt"><span>Rotem</span><small>Personal workspace</small></span></div>
+          <div class="foot-row me lg-chip"><span class="avatar">R</span><span class="txt"><span>Rotem</span><small>Personal workspace</small></span></div>
         </div>
       </aside>
       <main class="main" id="main" tabindex="-1"></main>
@@ -73,6 +76,7 @@ function shell() {
     </aside>`;
   document.body.classList.toggle("sb-collapsed", collapsed);
   $("#collapse").onclick = toggleSidebar;
+  refract($(".sidebar"), { bezel: 20, depth: 12 });
   $("#mobile-menu").onclick = () => document.body.classList.toggle("sb-open");
   $(".sidebar").addEventListener("click", (e) => { if (e.target.closest("a")) document.body.classList.remove("sb-open"); });
 
@@ -124,11 +128,12 @@ export async function refreshHealth() {
 }
 
 async function route() {
-  const [name = "welcome", ...rest] = location.hash.replace(/^#/, "").split("/").filter(Boolean);
-  const view = VIEWS[name] ? name : "welcome";
+  const [name = "home", ...rest] = location.hash.replace(/^#/, "").split("/").filter(Boolean);   // the book's page is the front door
+  const view = VIEWS[name] ? name : "home";
   cleanup?.(); cleanup = null; state.context = "";
   document.body.classList.toggle("welcome", view === "welcome");
   document.body.classList.toggle("route-research", view === "research");
+  document.body.classList.toggle("route-home", view === "home");
   $$(".nav-item[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === view));
   const main = $("#main"); main.scrollTop = 0;
   try { cleanup = (await VIEWS[view](main, rest.map(decodeURIComponent), { openPanel, refreshHealth, loadConvNav })) || null; }
@@ -141,7 +146,9 @@ document.addEventListener("keydown", (e) => {
   if (mod && e.key.toLowerCase() === "k") {
     e.preventDefault();
     if (document.body.classList.contains("welcome") || document.body.classList.contains("route-research")) { $("#main textarea")?.focus(); return; }
-    if (document.body.classList.contains("panel-open")) panelThread.bar.focus(); else dock.focus();
+    if (document.body.classList.contains("panel-open")) panelThread.bar.focus();
+    else if (document.body.classList.contains("route-home")) openPanel();                            // Home has no dock: the agent opens in its panel
+    else dock.focus();
   }
   if (e.key === "Escape" && document.body.classList.contains("panel-open")) closePanel();
   if (e.key === "[" && !e.target.closest("input, textarea, select") && !document.body.classList.contains("welcome")) toggleSidebar();

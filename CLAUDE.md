@@ -10,6 +10,11 @@ update by themselves; check the prose around them still matches.
 
 After a registry change: run `python3 build.py`, then republish the Edge Lab page with `data.json` and `learn.js`.
 
+## Edge Lab · design
+Before any UI work in `trading-bot/edge-lab`, read `PRODUCT.md` and `DESIGN.md` there: what the app is for, what the
+user has rejected, and the glass system new pages are built with (`public/css/glass.css`). Pages are being moved to it
+one at a time and each one is agreed with the user first. Flow (`public/flow/`) is not to be redesigned.
+
 ## Answer format when the user writes /rotem (or /רותם)
 Hebrew, no prose: one line "what was checked", then a table (version | win rate | avg per trade + $ per MNQ |
 risk : reward | good / not good), then one line "bottom line". Nothing else.
