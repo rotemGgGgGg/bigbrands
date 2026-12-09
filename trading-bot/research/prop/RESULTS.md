@@ -660,3 +660,13 @@ J3 costs x2: Sharpe 2012-26 above OLD's at doubled costs | J4 paired block boots
 Also reported: does the 2012-22 ranking predict 2023-26 (rank correlation over the 128; share of the top 10 by 2012-22
 that beat OLD in 2023-26)? If the ranking does not carry forward, choosing a combination is choosing noise.
 Caveat written now: the near-miss legs were defined on 2012-26 data, so 2023-26 is not fully unseen for them.
+
+### Round 72 result (2026-12-09) -> The Algo stays OLD (J4 88 % < 90 %) - the closest any upgrade has come
+OLD: 2012-22 1.60 | 2023-26 1.54 | DD -15.7 % | costs x2 1.42.
+Chosen on 2012-22: OLD + NB + ASIA-VXN + R31 + R40 + R54 + R58 (2.25) -> 2023-26 2.04 PASS | DD -8.0 % PASS | costs x2
+1.79 PASS | bootstrap 2023-26 88 % FAIL.
+Carry-forward: rank correlation 2012-22 vs 2023-26 +0.15 (WHICH combination wins is mostly noise) but 98 of 128 books
+and 10 of the top 10 beat OLD in 2023-26 (THAT adding legs helps is not). Caveat: the near-miss legs were defined on
+2012-26, so 2023-26 is not unseen for them.
+Forward rule (extends 71b, fixed now): on data to 2027-06-01, the round 72 book replaces OLD if over 2026-12-01 ..
+2027-06-01 its Sharpe and return beat OLD's and its drawdown is no deeper; if both it and ALL qualify, the round 72 book.
