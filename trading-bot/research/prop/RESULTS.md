@@ -626,3 +626,14 @@ GATE vs OLD (as round 70): G1 Sharpe above OLD in each of 2012-22, 2023-24, 2025
 Reported, not gated: OLD + each single leg (what each one adds), correlations, year by year.
 Expectation written now: round 70 failed NB on 2025-26 and on doubled costs; P will likely fail the same way. The
 near-misses are each more likely noise than not - ALL is the overfit trap this gate is built to catch.
+
+### Round 71 result (2026-12-09) -> VOID: a weighting bug, found in the output, fixed before any verdict
+Real run printed costs x2 Sharpe +0.26 for P, ALL and OLD+ASIA-VXN alike (OLD +1.42) - three books cannot share one
+number unless one day dominates them. Cause (confirmed on fake data): the pre-registered rolling 252-day leg vol is ~0
+after a quiet spell (ASIA-VXN had no trade in 2023), so its weight jumped up to 176 x its median and single nights
+drove whole books. Every book number in that run is contaminated; none is used.
+## Round 71b - the same books and the same gate, weights fixed (equal risk = 1 / each leg's 2012-19 daily std, as
+## lab/book_build.py; book at 10 % on previous-60-day vol). Written before the re-run; its decision is final.
+Seen before the fix and stated so the reader can weigh it: in the void run ALL looked best overall (Sharpe 1.97, DD
+-11.0 %) but lost 2025-26 (1.32 vs 2.01); single legs that looked useful: NB (DD -17.7 -> -11.0 %), R54. The fix is to
+the weighting only - legs, books, periods and gates are unchanged. The output now prints each book's biggest day.
