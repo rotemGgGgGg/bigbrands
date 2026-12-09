@@ -3,7 +3,7 @@ Writes research/lab/algo_v2.json for the Edge Lab "The Algo" section. Same legs,
     cd C:\\Users\\User\\bigbrands\\trading-bot\\research
     git pull
     python lab\\algo_v2_build.py
-    git add lab\\algo_v2.json
+    git add lab\\algo_v2.json ..\\edge-lab\\public\\data\\algo_v2.json
     git commit -m "algo v2 data"
     git push
 """
@@ -69,6 +69,7 @@ if __name__ == "__main__":
         months={str(y): [r2(mo.get((y, m), np.nan), 4) for m in range(1, 13)] for y in sorted(set(idx.year))},
         year_list=[int(y) for y in yn.index], dates=[d.strftime("%Y-%m-%d") for d in wkx],
     )
-    json.dump(out, open(os.path.join(H, "algo_v2.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    for f in (os.path.join(H, "algo_v2.json"), os.path.join(H, "..", "..", "edge-lab", "public", "data", "algo_v2.json")):   # the page + the local app
+        json.dump(out, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"algo_v2.json: {yrs} years, NEW Sharpe {out['book']['sharpe']} / OLD {out['old']['sharpe']}, {len(wkx)} weekly points")
-    print("next:  git add lab\\algo_v2.json  &&  git commit -m \"algo v2 data\"  &&  git push")
+    print("next:  git add lab\\algo_v2.json ..\\edge-lab\\public\\data\\algo_v2.json  &&  git commit -m \"algo v2 data\"  &&  git push")

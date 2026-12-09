@@ -3,6 +3,7 @@
 import { api } from "../api.js";
 import { esc } from "../util.js";
 import { state } from "../state.js";
+import { mountAlgoV2 } from "./algo2.js";
 
 const usd = (v, sign = false) => (v == null ? "—" : `${v < 0 ? "−" : sign && v > 0 ? "+" : ""}$${Math.abs(Math.round(v)).toLocaleString("en-US")}`);
 const k = (v) => (v == null ? "" : `${v < 0 ? "−" : "+"}$${Math.abs(v) < 1000 ? Math.round(Math.abs(v)) : (Math.abs(v) / 1000).toFixed(Math.abs(v) >= 100000 ? 0 : 1) + "k"}`);
@@ -202,7 +203,7 @@ function heat2(months, years) {
 // ------------------------------------------------------------------ page
 export default async function algo(main) {
   let J = null; try { const r = await fetch("data/algo3.json"); J = r.ok ? await r.json() : null; } catch { J = null; }
-  if (!J) { main.innerHTML = `<div class="al"><section class="al-hero"><h1>The Algo.</h1><p class="al-lede">The data file could not be loaded.</p></section></div>`; state.context = "The Algo page."; return; }
+  if (!J) { main.innerHTML = `<div id="alg-v2"></div><div class="al"><section class="al-hero"><h1>The Algo.</h1><p class="al-lede">The data file could not be loaded.</p></section></div>`; mountAlgoV2(main.querySelector("#alg-v2")); state.context = "The Algo page."; return; }
   const S = J.stats || {}, MC = J.mc || {}, CK = J.checks || {}, V = CK.verdict || {}, P = J.periods || {}, U = J.r_unit || {};
   const years = J.years || [], months = J.months || [], curve = J.curve || [], legs = J.legs || [];
   const title = J.name || "The Algo", CMP = J.compare || {}, legName = Object.fromEntries(legs.map((l) => [l.id, l.name]));
@@ -217,6 +218,8 @@ export default async function algo(main) {
   const checks = [["Walk-forward", CK.walk_forward, V.C1, "C1"], ["Costs ×2", CK.costs_2x, V.C2, "C2"], ["1 minute late", CK.late_1min, V.C3, "C3"], ["Bootstrap 5th pct", CK.bootstrap_p5, V.C4, "C4"], ["Without best year", CK.without_best_year, V.C4, "C4"]];
 
   main.innerHTML = `
+  <div id="alg-v2"></div>
+  <div class="al-live-sep" dir="rtl" style="display:flex;align-items:center;gap:12px;margin:8px 0 4px;color:var(--muted);font-size:12.5px"><span style="flex:1;height:1px;background:var(--border)"></span>מתחת: האלגו החי היום (RDM + Gotobi), כמו שהיה<span style="flex:1;height:1px;background:var(--border)"></span></div>
   <div class="al a2">
     <section class="al-hero">
       <div class="al-glow" aria-hidden="true"></div>
@@ -295,6 +298,7 @@ export default async function algo(main) {
 
     <p class="al-foot mono">Generated ${esc(J.generated || NIL)}</p>
   </div>`;
+  mountAlgoV2(main.querySelector("#alg-v2"));
 
   const $ = (s) => main.querySelector(s);
   const paint = () => {
