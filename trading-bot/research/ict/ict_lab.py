@@ -47,6 +47,15 @@ NOT TESTABLE (no data / stated as judgement): GEX, COT, open interest, rates, fo
     cd C:\\Users\\User\\bigbrands\\trading-bot\\research
     git pull
     python ict\\ict_lab.py      (~20-60 min) -> ict\\ict_lab_results.txt + ict\\ict_trades_<T|C|S|Q|W|P>.csv
+
+RECENT MODE (asked 2026-12-09: "not those years, closer years") - fixed before any run:
+    python ict\\ict_lab.py recent     -> ict\\ict_lab_recent_results.txt
+  the same strategies and grids; CHOICE on 2020-2023 (n >= 60, weekly 30), JUDGE on 2024-2026, which the choice never
+  sees. Verdict on 2020-26 only, the same bars as the battery where they apply:
+    R1 judge years 2024-26 > 0 with t >= 1.75, and the choice years > 0     R2 >= 70% of the years 2020-26 up
+    R3 control < half of the real average       R4 ES same sign, t >= 1.5    R5 costs x2 > 0 and 1 minute late > 0
+  CANDIDATE = all five | LEAD = R1 only | DEAD = R1 fails.  Three judge years are few: a pass here is a lead to
+  follow on paper, not the RDM standard.
 """
 import os, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
@@ -55,6 +64,28 @@ import battery as B
 from ote_lab2 import J, bars, TICK
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
+RECENT = len(sys.argv) > 1 and sys.argv[1].lower() == "recent"
+CH, JD = ((2020, 2023), (2024, 2026)) if RECENT else ((2012, 2019), (2020, 2026))
+
+
+def recent_battery(name, make, sister, say):
+    f = lambda rows: np.array([g - c for d, g, c in rows if d.year >= 2020]); yr = lambda rows: np.array([d.year for d, g, c in rows if d.year >= 2020])
+    t_ = lambda v: v.mean() / v.std(ddof=1) * np.sqrt(len(v)) if len(v) > 2 and v.std() > 0 else 0.0
+    R = make(); net, y = f(R), yr(R)
+    if len(net) < 30: say(f"{name}: only {len(net)} trades in 2020-26 -> DEAD"); return "DEAD"
+    a, b = net[y <= 2023], net[y >= 2024]; ys = sorted(set(y)); up = sum(net[y == k].sum() > 0 for k in ys)
+    ctl = f(make(control=True)); c2 = f(make(cost_mult=2.0)); lt = f(make(late=1)); sis = f(make(data="sister")) if sister else np.array([])
+    r1 = len(a) > 10 and len(b) > 10 and a.mean() > 0 and b.mean() > 0 and t_(b) >= 1.75; r2 = up / len(ys) >= 0.7
+    r3 = (ctl.mean() if len(ctl) else 0.0) < 0.5 * net.mean(); r4 = len(sis) > 30 and np.sign(sis.mean()) == np.sign(net.mean()) and t_(sis) >= 1.5
+    r5 = len(c2) > 0 and c2.mean() > 0 and len(lt) > 0 and lt.mean() > 0; bp = lambda v: f"{1e4 * v.mean():+.1f} bp" if len(v) else "-"
+    v = "CANDIDATE" if all((r1, r2, r3, r4, r5)) else "LEAD" if r1 else "DEAD"; ok = lambda z: "PASS" if z else "fail"
+    say(f"{name}: {len(net)} trades 2020-26 | avg {bp(net)} | win {100 * np.mean(net > 0):.0f}% | t {t_(net):+.2f}")
+    say(f"  R1 judge      2020-23 {bp(a)} | 2024-26 {bp(b)} (t {t_(b):+.2f}, n {len(b)})      {ok(r1)}")
+    say(f"  R2 years      {up}/{len(ys)} up                                         {ok(r2)}")
+    say(f"  R3 control    {bp(ctl)} vs real {bp(net)}                         {ok(r3)}")
+    say(f"  R4 sister ES  {bp(sis)} (t {t_(sis):+.2f})                              {ok(r4)}")
+    say(f"  R5 execution  costs x2 {bp(c2)} | 1 min late {bp(lt)}             {ok(r5)}")
+    say(f"  -> {v}"); return v
 END, M930, MID = J(16, 55), J(9, 30), J(0, 0)
 
 
@@ -420,15 +451,16 @@ def line(nm, x): return f"  {nm:30} n {x['n']:5d} | win {x['win']:4.1f}% | avg {
 
 def block(code, name, fn, cells, D, minn=100):
     S, I, SE, IE, oN, oE = D
-    say(f"=== {code}  {name} ===\nCHOICE on 2012-19 (highest t, n >= {minn}):"); res = {}
+    if RECENT: minn = 30 if minn == 50 else 60
+    say(f"=== {code}  {name} ===\nCHOICE on {CH[0]}-{CH[1]} (highest t, n >= {minn}):"); res = {}
     for c in cells:
-        T = fn(S, I, c, 1.0, other=oE); res[c] = (st(T, 2012, 2019), T); say(line(" / ".join(map(str, c)), res[c][0]))
+        T = fn(S, I, c, 1.0, other=oE); res[c] = (st(T, *CH), T); say(line(" / ".join(map(str, c)), res[c][0]))
     ok = {k: v for k, v in res.items() if v[0]["n"] >= minn and np.isfinite(v[0]["t"])}
-    if not ok: say(f"  no cell with {minn} trades in 2012-19 -> DEAD\n"); return "DEAD", []
+    if not ok: say(f"  no cell with {minn} trades in {CH[0]}-{CH[1]} -> DEAD\n"); return "DEAD", []
     pick = max(ok, key=lambda k: ok[k][0]["t"]); T = res[pick][1]
     say(f"\nCHOSEN: {' / '.join(map(str, pick))}")
-    say(line("2012-19 (choice)", st(T, 2012, 2019))); say(line("2020-26 (judge)", st(T, 2020, 2026))); say(line("2012-26", st(T)))
-    for y in (2024, 2025, 2026): say(line(str(y), st(T, y, y)))
+    say(line(f"{CH[0]}-{CH[1]} (choice)", st(T, *CH))); say(line(f"{JD[0]}-{JD[1]} (judge)", st(T, *JD))); say(line("2012-26 (all)", st(T)))
+    for y in (2020, 2021, 2022, 2023, 2024, 2025, 2026) if RECENT else (2024, 2025, 2026): say(line(str(y), st(T, y, y)))
     for sd, nm in ((1, "longs"), (-1, "shorts")): say(line(nm, st([t for t in T if t[6] == sd])))
     C = fn(S, I, pick, 1.0, control=True, other=oE); say(line("CONTROL (no ICT ingredient)", st(C)))
     hm = lambda m: f"{(m + 18 * 60) // 60 % 24:02d}:{m % 60:02d}"
@@ -442,7 +474,8 @@ def block(code, name, fn, cells, D, minn=100):
         SS, II, c, oth = (S, I, 1.0, oE) if data == "main" else (SE, IE, 0.5, oN)
         if SS is None: return []
         return [(t[0], t[1], t[2]) for t in fn(SS, II, pick, c * cost_mult, late=late, control=control, other=oth)]
-    say("\nBATTERY (the RDM standard):"); v = B.run(f"{code} {'/'.join(map(str, pick))}", make, sister=SE is not None, say=say); say("")
+    if RECENT: say("\nRECENT VERDICT (2020-26 only):"); v = recent_battery(f"{code} {'/'.join(map(str, pick))}", make, SE is not None, say); say("")
+    else: say("\nBATTERY (the RDM standard):"); v = B.run(f"{code} {'/'.join(map(str, pick))}", make, sister=SE is not None, say=say); say("")
     return v, T
 
 
@@ -454,7 +487,7 @@ if __name__ == "__main__":
     except Exception as ex: say(f"(ES not available: {type(ex).__name__} - SMT and the sister test are skipped)")
     dfr_zones.SYMBOL = "NQ"
     oN = {s["d"]: s for s in S}; oE = {s["d"]: s for s in SE} if SE else None
-    say(f"ICT LAB - NQ {S[0]['d'].date()} .. {S[-1]['d'].date()} | cost 1 pt | sources: notes/SOURCES.md\n")
+    say(f"ICT LAB{' - RECENT MODE (choice 2020-23, judge 2024-26)' if RECENT else ''} - NQ {S[0]['d'].date()} .. {S[-1]['d'].date()} | cost 1 pt | sources: notes/SOURCES.md\n")
     claims(S, I)
     D = (S, I, SE, IE, oN, oE); V = {}
     V["T"] = block("T", "ICT 2022 MODEL (liquidity run -> MSS + FVG)", s_T, [(m, sm, b) for m in (2, 5) for sm in ("FVGC", "SWP") for b in ("none", "D20", "P3")], D)
@@ -465,8 +498,8 @@ if __name__ == "__main__":
     V["P"] = block("P", "PM SESSION (lunch stop run)", s_P, [(tg, b) for tg in ("AM", "CLS") for b in ("DAY", "ANY")], D)
     say("=== THE BOOK: every strategy's chosen version together (one unit each) ===")
     allT = [t for k in V for t in V[k][1]]
-    if allT: say(line("all strategies", st(allT))); say(line("  2012-19", st(allT, 2012, 2019))); say(line("  2020-26", st(allT, 2020, 2026)))
+    if allT: say(line("all strategies", st(allT))); say(line(f"  {CH[0]}-{CH[1]}", st(allT, *CH))); say(line(f"  {JD[0]}-{JD[1]}", st(allT, *JD)))
     say("VERDICTS: " + " | ".join(f"{k} {V[k][0]}" for k in V))
     keep = [k for k in V if V[k][0] in ("CANDIDATE", "LEAD")]
-    say("TO THE BOT: " + (", ".join(keep) if keep else "nothing - no strategy cleared T1 and T3, so there is nothing a bot should trade"))
-    open(os.path.join(H, "ict_lab_results.txt"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    say("TO THE BOT: " + (", ".join(keep) if keep else "nothing - no strategy cleared the first gate, so there is nothing a bot should trade"))
+    open(os.path.join(H, "ict_lab_recent_results.txt" if RECENT else "ict_lab_results.txt"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
