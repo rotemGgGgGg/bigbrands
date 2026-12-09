@@ -637,3 +637,17 @@ drove whole books. Every book number in that run is contaminated; none is used.
 Seen before the fix and stated so the reader can weigh it: in the void run ALL looked best overall (Sharpe 1.97, DD
 -11.0 %) but lost 2025-26 (1.32 vs 2.01); single legs that looked useful: NB (DD -17.7 -> -11.0 %), R54. The fix is to
 the weighting only - legs, books, periods and gates are unchanged. The output now prints each book's biggest day.
+
+### Round 71b result (2026-12-09) -> The Algo stays OLD; ALL becomes the paper candidate
+Clean run (biggest book day 8.0-8.1 % on 2025-04-09 in all three books - no leg dominates).
+Sharpe 2012-22 | 2023-24 | 2025-26 | 2012-26 | %/yr | max DD | costs x2:
+  OLD +1.60 | +1.04 | +1.99 | +1.58 | +18.4 | -15.7 % | +1.42
+  P   +1.85 | +1.70 | +1.77 | +1.82 | +22.2 | -10.0 % | +1.40  -> fail (G1 2025-26, G3 costs x2; bootstrap 92 %)
+  ALL +2.20 | +2.73 | +1.61 | +2.19 | +27.8 | -10.3 % | +1.80  -> fail ONLY on G1: 2025-26 1.61 < 1.99 (bootstrap 100 %)
+ALL beats OLD in 10 of 15 years but not in 2025 or 2026; R54 (-0.06) and R58 (-0.41) are negative in 2025-26.
+Single legs on OLD: NB cuts the drawdown most (-15.7 -> -11.0 %), R40 -11.5 %, R54 -13.1 %; ASIA-VXN adds return, not
+safety (-16.3 %).
+Reading: the gate did its job - the 9-leg book is better over 15 years and worse in the newest two, which is exactly
+the pattern of legs picked on the full history. FORWARD RULE (as rounds 44 / 70, fixed now): re-run algo5.py on data
+to 2027-06-01; ALL replaces OLD only if, over 2026-12-01 .. 2027-06-01, ALL's Sharpe and its return both beat OLD's
+AND its drawdown is no deeper. Six months is a weak test; it can only add to 15 years, not replace them.
