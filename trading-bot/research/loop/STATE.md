@@ -80,6 +80,14 @@ round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes 
 ## The loop never stops for missing data or a dry spell - it parks the idea and goes on. It writes new NQ ideas itself.
 
 ## QUEUE (top = next)
+S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 premarket, "eval trade"): the 03:00-04:30 NY
+    impulse leg (swing low -> swing high) is retraced into a zone where >= 3 of 5 levels sit within 6 pts of each other:
+    OTE 0.705 of the leg (band 0.62-0.79) | session VWAP from 18:00 | yesterday's RTH POC | the -2..-2.5
+    std-dev projection of the leg | (GEX call wall: NO 15-year data -> left out, say so). Timing: the touch happens in the
+    first 15-30 min of a new NY hour that opened ABOVE the zone (the hour's low is made early = "OLCH"). Entry: limit at the
+    zone, stop 1 tick below the 0.79 level, target the Asia high (18:00-03:00) / 2R / 15:55. Windows 03:00-11:00 NY.
+    Variants: >= 3 vs >= 4 levels, target. Control (T4): the same touch with only 0-1 levels in the zone (confluence must
+    beat no-confluence). Sister ES. Mirror for shorts. 1-min bars: stop must be >= 0.1 % of price (round 49).
 ## SETUP LAB (user, 08.12.2026: "a real strategy with logic - e.g. touch the POC, then an IFVG") - FIRST, in this order
 ## Shared definitions (fixed for every S-idea; write them into each pre-registration):
 ##   bars: 5-min RTH bars built from 1-min data (a 1-min variant only if its stop is >= 0.1 % of price - round 49).
