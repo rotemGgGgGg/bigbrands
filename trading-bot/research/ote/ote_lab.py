@@ -129,7 +129,7 @@ def run(S, info, pda, tgt, cost, late=0, control=False, use_bias=True, use_valid
             lev = {f: Hh - side * f * abs(Hh - L) for f in FIBS}
             if conf_mode:
                 refs = [I["poc"], float(I["vwap"][max(0, conf - 1)]), I["ph"], I["pl"]]
-                al = [f for f in FIBS if sum(abs(lev[f] - r) <= 6 for r in refs) >= 2]
+                al = [f for f in FIBS if sum(abs(lev[f] - r) <= 0.015 * I["rng"] for r in refs) >= 2]   # 6 pts at a ~400-pt 2026 range, scaled
             else:
                 zones = [z for k in (("FVG15", "FVG60", "OB15") if pda == "ANY" else (pda,)) for z in Z[k]
                          if g["iL"] <= z[2] <= g["iH"] + 5]
