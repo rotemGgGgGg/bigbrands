@@ -1,7 +1,10 @@
 # Edge Lab: design system (v3, "glass over a night sky")
 
 The app is being moved to this system one page at a time. Done: the shell (sky, sidebar) and Home.
-Still on the old styles in `public/css/app.css`: every other page. Flow is separate and stays as it is.
+Still on the old styles in `public/css/app.css`: The Algo, Strategies (with AVP Pierce under it), Monte Carlo,
+Prop Hunt, Grind, Overview, Learn, Research History, Graveyard, Settings, the research agent.
+Removed on 9 Dec 2026 at the user's request: Journal, Theory Board, Portfolio Lab (their old styles are still in
+`app.css` and go when that file is retired). Flow is separate and stays as it is.
 New styles live in `public/css/glass.css`, loaded after `app.css`.
 
 ## The scene
@@ -29,16 +32,21 @@ Do not wrap everything in a slab: one slab per idea, two or three per page.
 - Sentence case everywhere. No uppercase labels, no letter-spacing, no dots as separators.
 
 ## Colour
-Only the theme's variables (Settings, `js/theme.js`): `--fg` for type, `--accent` for the one accent (active row icon,
-map markers, the chart's cursor), `--pos-green` / `--neg` for gain and loss, `--flow` for the Flow button.
+Only the theme's variables (Settings, `js/theme.js`): `--fg` for type, `--accent` for the one accent, `--pos-green` /
+`--neg` for gain and loss.
+The accent is the colour of the glass itself: every lit rim (slabs, chips, the map frame, pills, fields) is drawn with
+`--rim` (= the accent) and `--rim-hi` (the accent lifted toward white, where the light lands). It is also the active
+row icon, the map markers, the chart's cursor and the Flow button (Flow no longer has a colour of its own).
+Pick a colour in Settings and the whole shell follows; the Mono preset gives white glass.
 Greys are `--ink-2`, `--ink-3`, `--ink-4`: the text colour at 68, 44 and 26 %. Hairlines are `--hair`.
 Chart lines are white, not the accent: a red line would read as a loss.
 The logo is the real lockup; with a non-default accent its red part is recoloured (`html[data-logo-tint]`).
+Flags and instrument marks (`js/marks.js`) keep their own colours.
 
 ## Words
 Plain and short. Say what the thing is ("Deepest drawdown", "Winning months", "Built before 2023, tested after").
 No internal names (legs, v2, round numbers). No hint lines: if a control needs explaining, redesign it.
-A backtest is called a backtest, in the line right under the number.
+A backtest is called a backtest: once, small, in the header of "The book" on Home (not under the big number).
 
 ## Motion
 Ease out, no bounce: `var(--out)`. Slabs rise 10px and fade in once. A chart draws itself once. A range change glides.

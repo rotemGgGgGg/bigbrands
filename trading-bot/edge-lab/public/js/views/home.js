@@ -11,6 +11,7 @@ import { timechart } from "../timechart.js";
 import { earth } from "../earth.js";
 import { refract } from "../glass.js";
 import { chicago, tokyo, clock, left, when, HERE } from "../sessions.js";
+import { flag, instrument } from "../marks.js";
 
 const PLACES = [
   { id: "chi", city: "Chicago", what: "Nasdaq-100 futures", tz: "America/Chicago", lon: -87.63, lat: 41.88 },
@@ -38,7 +39,10 @@ export default async function home(main) {
   let peak = -Infinity; for (const p of pts) { peak = Math.max(peak, p.v); p.dd = p.v - peak; }
   const first = pts[0], lastPt = pts[pts.length - 1];
   const status = String(J.status || "").replace(/(\d{4})-(\d{4})/, "$1–$2");
-  const row = (label, value, note = "", cls = "", drop = "") => `<div class="${drop}"><dt>${label}</dt><dd class="num ${cls}">${value}${note ? `<small>${note}</small>` : ""}</dd></div>`;   // drop: which rows a short window lets go of first
+  const cell = (value, label, cls = "", drop = "") => `<div class="${drop}"><b class="num ${cls}">${value}</b><span>${label}</span></div>`;   // drop: which cells a short window lets go of first
+  const years = (J.years || []).map((y) => ({ year: y.year, v: (y.R ?? 0) * f }));
+  const top = Math.max(1, ...years.map((y) => y.v)), low = Math.min(0, ...years.map((y) => y.v)), span = top - low;
+  const rest = F.best && F.worst ? `Worst year ${usd(F.worst.R * f, true)}, best ${usd(F.best.R * f, true)}` : "";
 
   main.innerHTML = `
   <div class="hx">
@@ -57,7 +61,7 @@ export default async function home(main) {
 
     <section class="hx-map" aria-label="Where the book trades">
       <canvas class="hx-earth" id="hx-earth" tabindex="0" role="img" aria-label="Satellite map of the Earth with daylight as it is right now. Arrow keys move the map, plus and minus zoom, zero resets it."></canvas>
-      <div class="hx-mks" id="hx-mks">${PLACES.map((p) => `<a class="mk" data-m="${p.id}" href="flow/index.html" aria-label="${p.city}, ${p.what}. Open Flow."><span class="mk-dot"></span><span class="mk-tag lg"><i class="st"></i>${p.city}<time></time><span class="go">${icon("arrowUpRight", 13, 2)}</span></span></a>`).join("")}</div>
+      <div class="hx-mks" id="hx-mks">${PLACES.map((p) => `<a class="mk" data-m="${p.id}" href="flow/index.html" aria-label="${p.city}, ${p.what}. Open Flow."><span class="mk-dot"></span><span class="mk-tag lg"><i class="st"></i>${flag(p.id)}${p.city}<time></time><span class="go">${icon("arrowUpRight", 13, 2)}</span></span></a>`).join("")}</div>
       <div class="hx-mapcap lg">Sunlight right now</div>
       <div class="hx-mapctl">
         <div class="pair lg"><button class="gbtn" type="button" data-z="out" aria-label="Zoom out">${icon("minus", 15, 2)}</button><button class="gbtn" type="button" data-z="in" aria-label="Zoom in">${icon("plus", 15, 2)}</button></div>
@@ -69,24 +73,26 @@ export default async function home(main) {
       <div class="hx-sec">
         <h2>Markets</h2>
         ${PLACES.map((p) => `<div class="hx-mkt lg-chip" data-m="${p.id}" role="button" tabindex="0" aria-label="Show ${p.city} on the map">
-          <div class="r1"><b>${p.city}</b><span class="tm num"></span></div>
-          <div class="now"><i></i><span></span><em>${p.what}</em><a class="hx-flow" href="flow/index.html" aria-label="Open Flow for ${p.city}">Flow ${icon("arrowUpRight", 13, 2)}</a></div>
+          <div class="r1"><span class="who">${flag(p.id)}<b>${p.city}</b></span><span class="tm num"></span></div>
+          <div class="now"><i></i><span></span><em>${instrument(p.id)}${p.what}</em><a class="hx-flow" href="flow/index.html" aria-label="Open Flow for ${p.city}">Flow ${icon("arrowUpRight", 13, 2)}</a></div>
           <div class="next"></div>
         </div>`).join("")}
       </div>
-      <div class="hx-sec">
-        <h2>The book</h2>
-        <dl class="hx-facts">
-          ${row("Average year", usd(F.avgYear * f, true))}
-          ${F.best ? row("Best year", usd(F.best.R * f, true), F.best.year, "", "p2") : ""}
-          ${F.worst ? row(F.lastYear === F.worst.year ? "Worst year" : "Worst full year", usd(F.worst.R * f, true), F.worst.year) : ""}
-          ${F.maxdd != null ? row("Deepest drawdown", usd(F.maxdd * f), `${Math.abs((F.maxdd * f / Z.account) * 100).toFixed(1)}%`, "neg") : ""}
-          ${row("Winning years", `${F.yearsUp} of ${F.years}`)}
-          ${F.months ? row("Winning months", `${F.monthsUp} of ${F.months}`, "", "", "p3") : ""}
-          ${F.sharpe != null ? row("Sharpe", F.sharpe.toFixed(2)) : ""}
-          ${F.unseen != null ? row(`Sharpe, ${SPLIT} onward`, F.unseen.toFixed(2)) : ""}
-          ${F.trades ? row("Trades a year", Math.round(F.trades).toLocaleString("en-US"), "", "", "p1") : ""}
-        </dl>
+      <div class="hx-sec bk">
+        <h2>The book<small title="${esc(status)} After costs, not compounded.">${esc(status.split(";")[0])}</small></h2>
+        <div class="bk-avg"><b class="num">${usd(F.avgYear * f, true)}</b><span>a year, on average</span></div>
+        <div class="bk-years" id="bk-years" role="img" aria-label="Profit in each year from ${years[0]?.year} to ${years[years.length - 1]?.year}. ${esc(rest)}.">
+          ${years.map((y, i) => `<i class="${y.v < 0 ? "dn" : ""}${i === years.length - 1 && years.length > 1 ? " part" : ""}"><span style="height:${(Math.abs(y.v) / span * 100).toFixed(1)}%;${y.v < 0 ? "top" : "bottom"}:${((y.v < 0 ? top : -low) / span * 100).toFixed(1)}%"></span></i>`).join("")}
+        </div>
+        <div class="bk-axis"><span>${years[0]?.year ?? ""}</span><em id="bk-tip">${rest}</em><span>${years[years.length - 1]?.year ?? ""}</span></div>
+        <div class="bk-grid">
+          ${cell(`${F.yearsUp} of ${F.years}`, "winning years")}
+          ${F.maxdd != null ? cell(`${usd(F.maxdd * f)}<small>${Math.abs((F.maxdd * f / Z.account) * 100).toFixed(1)}%</small>`, "deepest drawdown", "neg") : ""}
+          ${F.sharpe != null ? cell(F.sharpe.toFixed(2), "Sharpe", "", "p2") : ""}
+          ${F.unseen != null ? cell(F.unseen.toFixed(2), `Sharpe from ${SPLIT}`, "", "p2") : ""}
+          ${F.months ? cell(`${F.monthsUp} of ${F.months}`, "winning months", "", "p1") : ""}
+          ${F.trades ? cell(Math.round(F.trades).toLocaleString("en-US"), "trades a year", "", "p1") : ""}
+        </div>
       </div>
       <div class="hx-sec push"><a class="hx-more" href="#algo"><span>Every test and every month</span>${icon("arrowRight", 15)}</a></div>
     </aside>
@@ -110,7 +116,7 @@ export default async function home(main) {
     } else if (view.all) {
       big(usd(lastPt.v, true));
       text(capEl, `Since ${esc(monthYear(first.t))} on a ${usd(Z.account)} account${Z.level === "Normal" ? "" : `, ${Z.level.toLowerCase()} risk`}`);
-      text(subEl, `${esc(status)} After costs, not compounded.`);
+      text(subEl, "");
     } else {
       big(usd(view.to.v - base, true));
       text(capEl, `${shortDate(view.from.t)} to ${shortDate(view.to.t)}`);
@@ -130,6 +136,15 @@ export default async function home(main) {
   });
   off.push(() => chart.destroy());
   seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) chart.setRange(+b.dataset.y || null); });
+
+  // ---- the year bars: point at one and the line under them names it
+  const bars = $("#bk-years"), tip = $("#bk-tip");
+  if (bars && years.length) {
+    const cols = [...bars.children];
+    const show = (i) => { cols.forEach((c, j) => c.classList.toggle("on", j === i)); text(tip, i < 0 ? rest : `${years[i].year}${i === years.length - 1 && years.length > 1 ? " so far" : ""}: ${usd(years[i].v, true)}`); };
+    bars.addEventListener("pointermove", (e) => { const r = bars.getBoundingClientRect(); show(Math.max(0, Math.min(cols.length - 1, Math.floor(((e.clientX - r.left) / r.width) * cols.length)))); });
+    bars.addEventListener("pointerleave", () => show(-1));
+  }
 
   // ---- the world
   const marks = PLACES.map((p) => ({ ...p, el: $(`.mk[data-m="${p.id}"]`), card: $(`.hx-mkt[data-m="${p.id}"]`) }));

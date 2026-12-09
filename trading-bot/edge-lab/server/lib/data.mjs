@@ -20,7 +20,7 @@ export class ResearchData {
     const reg = JSON.parse(fs.readFileSync(this.files.registry, "utf8"));
     const trades = fs.existsSync(this.files.trades) ? JSON.parse(fs.readFileSync(this.files.trades, "utf8")) : {};
     const strategies = reg.strategies.map((s) => enrich(s, trades[s.id] || (s.series && trades[s.series])));
-    this.cache = { meta: { updated: reg.updated, theoriesTested: reg.theories_tested, book: reg.book, files: this.fileInfo() }, strategies, sp: reg.sp || null, trades };
+    this.cache = { meta: { updated: reg.updated, theoriesTested: reg.theories_tested, rounds: reg.rounds || null, book: reg.book, files: this.fileInfo() }, strategies, sp: reg.sp || null, trades };
     this.stamp = st;
     return this.cache;
   }

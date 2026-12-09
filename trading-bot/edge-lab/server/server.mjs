@@ -84,7 +84,7 @@ const SECURITY_HEADERS = {
 const isHttps = (req) => req.headers["x-forwarded-proto"] === "https" || !!req.socket.encrypted;
 
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4" };
-const PUB_DATA = new Set(["avp.json", "grind.json", "journal.json"]);
+const PUB_DATA = new Set(["avp.json", "grind.json"]);
 function serveStatic(req, res, pathname) {
   const pub = path.join(ROOT, "public");
   // data/*.json: the research lab's fresh build first (research/lab), then the copies kept in public/data. Hand-written
@@ -290,7 +290,7 @@ route("GET", "/api/overview", async (req, res) => {
   const best = [...live].filter((s) => s.oosT != null).sort((a, b) => b.oosT - a.oosT)[0];
   const exps = store.read("experiments", []);
   send(res, 200, {
-    updated: d.meta.updated, theoriesTested: d.meta.theoriesTested, book: d.meta.book,
+    updated: d.meta.updated, theoriesTested: d.meta.theoriesTested, rounds: d.meta.rounds, book: d.meta.book,
     counts: { total: S.length, live: live.length, watch: S.filter((s) => s.status === "WATCH").length, dead: S.filter((s) => s.status === "DEAD").length, experiments: exps.length },
     best: best ? summary(best) : null,
     liveExpectancy: live.length ? live.reduce((a, s) => a + (s.expectancy ?? 0), 0) / live.length : null,

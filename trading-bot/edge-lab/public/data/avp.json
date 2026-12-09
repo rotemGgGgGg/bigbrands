@@ -2,8 +2,8 @@
   "id": "avppierce",
   "name": "AVP Pierce",
   "market": "NQ",
-  "status": "Research gates passed · paper proof next",
-  "updated": "2026-12-04",
+  "status": "Not proven before 2023 · paper only",
+  "updated": "2026-12-07",
   "hero": {
     "trades": 540,
     "avgR": 0.23,
@@ -81,13 +81,14 @@
     ["02–03 Dec", "BOT NQ", "21 story trades verified on minute and second data. The break-of-range fingerprint appeared in 13/21 (p 2e-8), but 11 loops could not reproduce the trade selection; ceiling 10/21."],
     ["04 Dec", "Prop, rounds 19–30", "Manipulation, POC and AVP Learn failed or stayed at the coin line. Four Lucid accounts and a nine-check audit showed the zero-edge structure returns about 1.4×, depending on volatility. The prop direction was stopped."],
     ["04 Dec", "ACE", "sp_vol / sp_levels beat a random walk, but the levels were not special: a general pullback explained the result."],
-    ["04 Dec", "AVP Pierce, rounds 31–37", "The first strategy in this search to pass every research gate. Pine signals, alerts and Replay trade lists are ready; paper proof comes next."]
+    ["04 Dec", "AVP Pierce, rounds 31–37", "The first strategy in this search to pass every research gate. Pine signals, alerts and Replay trade lists are ready; paper proof comes next."],
+    ["07 Dec", "The proof, round 38", "Pass and fail were fixed before the run. Execution with slippage passed. The years before 2023 and the ladder width failed. Verdict: not proven, paper only."]
   ],
   "next": [
-    ["01", "Why before 2023 = 0", "Explain the regime dependence instead of hiding it."],
-    ["02", "Seconds + slippage", "Re-test on second-level execution. Fail below +0.10R."],
-    ["03", "Parameter stress", "Move every parameter by ±20%; the edge must survive."],
-    ["04", "Paper trade 60 signals", "Fail if average R ≤ 0 or equity drops 15R. These criteria are fixed."]
+    ["01", "Before 2023: failed", "2011–22 nets −0.13R a trade on 1,584 trades (t −4.1). Costs do not explain it, and neither does the volatility regime."],
+    ["02", "Seconds + slippage: passed", "One tick through the limit, one tick of stop slip and 0.5 pt: +0.21R (t 3.8). With four ticks, two of slip and 1 pt: +0.12R."],
+    ["03", "Parameter stress: failed", "Ladder width ×0.8 gives +0.00R and ×1.2 gives +0.03R. Every other parameter moved ±20% holds at +0.135R or more."],
+    ["04", "Paper trade 60 signals: open", "Fail if average R ≤ 0 or equity drops 15R. These criteria are fixed. No real money before it."]
   ],
   "artifacts": ["avp_pierce.pine", "BUY / SELL signals", "SL / TP and alerts", "TradingView Replay lists"]
 }

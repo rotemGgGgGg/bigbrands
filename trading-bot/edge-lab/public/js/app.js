@@ -9,16 +9,13 @@ import research from "./views/research.js";
 import overview from "./views/overview.js";
 import strategies from "./views/strategies.js";
 import montecarlo from "./views/montecarlo.js";
-import portfolio from "./views/portfolio.js";
 import history from "./views/history.js";
 import graveyard from "./views/graveyard.js";
 import settings from "./views/settings.js";
 import learn from "./views/learn.js";
-import theories from "./views/theories.js";
 import algo from "./views/algo.js";
 import home from "./views/home.js";
 import grind from "./views/grind.js";
-import journal from "./views/journal.js";
 import prop from "./views/prop.js";
 import avp from "./views/avp.js";
 import { applyTheme } from "./theme.js";
@@ -28,13 +25,14 @@ sky();
 
 // Flow (the order-flow chart) is its own full-screen app in flow/; it reads NinjaTrader on this PC (ws://127.0.0.1:8765).
 const flow = () => { location.href = "flow/index.html"; };
-const VIEWS = { welcome, research, home, algo, prop, avp, overview, strategies, montecarlo, portfolio, history, graveyard, settings, learn, theories, grind, journal, flow };
+const VIEWS = { welcome, research, home, algo, prop, avp, overview, strategies, montecarlo, history, graveyard, settings, learn, grind, flow };
+const UNDER = { avp: "strategies" };                                          // pages with no row of their own light up their parent
 // The sidebar, grouped the way a desk is used: the book, the trading day, the research behind both.
 const NAV = [
   { items: [["home", "Home", "home"]] },
-  { title: "Book", items: [["algo", "The Algo", "gauge"], ["strategies", "Strategies", "strategies"], ["portfolio", "Portfolio Lab", "layers"], ["montecarlo", "Monte Carlo", "dice"]] },
-  { title: "Desk", items: [["journal", "Journal", "edit"], ["prop", "Prop Hunt", "shield"], ["grind", "Grind", "flame"]] },
-  { title: "Research", items: [["overview", "Overview", "overview"], ["learn", "Learn", "book"], ["theories", "Theory Board", "flask"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"], ["avp", "AVP Pierce", "pin"]] },
+  { title: "Book", items: [["algo", "The Algo", "gauge"], ["strategies", "Strategies", "strategies"], ["montecarlo", "Monte Carlo", "dice"]] },
+  { title: "Desk", items: [["prop", "Prop Hunt", "shield"], ["grind", "Grind", "flame"]] },
+  { title: "Research", items: [["overview", "Overview", "overview"], ["learn", "Learn", "book"], ["history", "Research History", "history"], ["graveyard", "Graveyard", "grave"]] },
 ];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
@@ -134,7 +132,7 @@ async function route() {
   document.body.classList.toggle("welcome", view === "welcome");
   document.body.classList.toggle("route-research", view === "research");
   document.body.classList.toggle("route-home", view === "home");
-  $$(".nav-item[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === view));
+  $$(".nav-item[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === (UNDER[view] || view)));
   const main = $("#main"); main.scrollTop = 0;
   try { cleanup = (await VIEWS[view](main, rest.map(decodeURIComponent), { openPanel, refreshHealth, loadConvNav })) || null; }
   catch (e) { console.error(e); main.innerHTML = `<div class="page"><div class="err-box"><b>This page could not load</b><div>${esc(e.message)}</div></div></div>`; }

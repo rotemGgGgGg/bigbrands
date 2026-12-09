@@ -1,4 +1,4 @@
-// Monte Carlo Lab: configurable bootstrap of a strategy's own trades (or the current portfolio), large fan chart.
+// Monte Carlo Lab: configurable bootstrap of a strategy's own trades, large fan chart.
 import { api } from "../api.js";
 import { $, esc, fmt, signCls, skeleton, toast } from "../util.js";
 import { icon } from "../icons.js";

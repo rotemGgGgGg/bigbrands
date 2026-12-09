@@ -1,9 +1,10 @@
 // Edge Lab theme: every system colour is a CSS variable; this file applies the saved palette (localStorage) and draws
 // the Appearance editor used in Settings. Flow (flow/app.js) reads the same "edge.theme" key for its default accent.
 // Two switches ride along in the same object: "motion" (the moving sky) and "refract" (glass edges that bend light, js/glass.js).
+// The accent is also the colour of every glass rim and of the Flow button: one colour choice recolours the whole shell.
 import { refractionState } from "./glass.js";
 export const THEME_KEY = "edge.theme";
-export const THEME_DEF = { accent: "#ef4b4b", accent2: "#b3323a", bg: "#060607", card: "#111113", border: "#232327", fg: "#f4f4f5", fg2: "#a1a1aa", gain: "#8fb89a", neg: "#e74747", glow: 100, flow: "#9b6bff" };
+export const THEME_DEF = { accent: "#ef4b4b", accent2: "#b3323a", bg: "#060607", card: "#111113", border: "#232327", fg: "#f4f4f5", fg2: "#a1a1aa", gain: "#8fb89a", neg: "#e74747", glow: 100 };
 export const PRESETS = {
   Red: {},
   Purple: { accent: "#9b6bff", accent2: "#6a3fd6", bg: "#07060b", card: "#111019", border: "#252233" },
@@ -13,7 +14,7 @@ export const PRESETS = {
   Mono: { accent: "#e5e5e5", accent2: "#8a8a8a", glow: 40 },
 };
 export const FIELDS = [
-  ["accent", "Accent"], ["accent2", "Accent (deep)"], ["flow", "Flow button"], ["bg", "Background"], ["card", "Cards"], ["border", "Borders"],
+  ["accent", "Accent"], ["accent2", "Accent (deep)"], ["bg", "Background"], ["card", "Cards"], ["border", "Borders"],
   ["fg", "Text"], ["fg2", "Secondary text"], ["gain", "Gains"], ["neg", "Losses"],
 ];
 
@@ -29,7 +30,7 @@ export function applyTheme(t = get()) {
   v("--bg", t.bg); v("--bg-2", mix(t.bg, "#ffffff", 0.02)); v("--card", t.card); v("--card-2", mix(t.card, "#ffffff", 0.03));
   v("--border", t.border); v("--border-soft", mix(t.border, t.bg, 0.35)); v("--border-strong", mix(t.border, "#ffffff", 0.07));
   v("--fg", t.fg); v("--fg-2", t.fg2); v("--muted", mix(t.fg2, t.bg, 0.38));
-  v("--pos-green", t.gain); v("--gain-rgb", rgb(t.gain)); v("--neg", t.neg); v("--neg-rgb", rgb(t.neg)); v("--flow", t.flow); v("--flow-rgb", rgb(t.flow)); v("--glow", t.glow / 100);
+  v("--pos-green", t.gain); v("--gain-rgb", rgb(t.gain)); v("--neg", t.neg); v("--neg-rgb", rgb(t.neg)); v("--flow", t.accent); v("--flow-rgb", rgb(t.accent)); v("--glow", t.glow / 100);   // Flow follows the accent (it used to have its own colour)
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t.bg);
   const root = document.documentElement;
   root.toggleAttribute("data-logo-tint", String(t.accent).toLowerCase() !== THEME_DEF.accent);   // default red: the logo file as drawn; any other accent recolours its red part
@@ -63,7 +64,7 @@ export function themeEditor(host) {
     const c = e.target.closest(".th-field")?.querySelector("code"); if (c) c.textContent = k === "glow" ? `${t.glow}%` : t[k];
   });
   host.addEventListener("click", (e) => {
-    const p = e.target.closest("[data-p]"); if (p) { t = { ...THEME_DEF, flow: t.flow, motion: t.motion, refract: t.refract, ...PRESETS[p.dataset.p] }; put(t); applyTheme(t); paint(); return; }
+    const p = e.target.closest("[data-p]"); if (p) { t = { ...THEME_DEF, motion: t.motion, refract: t.refract, ...PRESETS[p.dataset.p] }; put(t); applyTheme(t); paint(); return; }
     if (e.target.closest("[data-reset]")) { t = { ...THEME_DEF }; put(t); applyTheme(t); paint(); }
   });
 }
