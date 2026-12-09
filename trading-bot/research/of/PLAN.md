@@ -32,7 +32,21 @@ O6 BIG TRADES AT VALUE (added 2026-12-09, still before any order-flow data exist
    Controls: (a) the same first touches with no large-lot condition (is it just value-area mean reversion? That was
    already tested on 1-minute bars and died); (b) touches where the large lots go WITH the move.
    If his real rules turn up (video, screenshots), they are written here as O7 before they are run; O6 is not edited.
-PLACEBO for all six: the same rule with the side of every trade flipped at random (keeps volume, removes who
+O7 VALUE-AREA EDGE, ABSORPTION, THEN THE PUSH (added 2026-12-09; the method as the user described it on his first
+   Replay trade: "VAH / VAL zones and absorption": price came down to VAL, sellers hit it with big lots (60, 30, 40
+   contracts) and price did not go lower, then a push up, entry on the push, add on the retest of VAL, out near the high).
+   Value area as in O6 (previous RTH session; on his chart it is drawn by hand over a chosen range: that choice is
+   discretion and is not tested here). 09:30-15:30, VAL (mirror at VAH):
+   - zone: price trades within 2 pt of VAL; the absorption window is the 5 minutes from that first touch;
+   - absorption: large-lot SELL volume in the window >= 2 x its 20-session median for 5 minutes, AND the window's
+     low is no more than 2 pt below VAL (they sold big and price did not go);
+   - trigger: the first minute in the next 30 that closes above the window's high -> long at the next minute's open;
+   - stop 1 pt below the window's low; target the opposite edge (VAH); flat 15:55. One trade per edge per day.
+   Variants (first half only): lot size >= 10 or >= 20; target VAH or POC -> 4 variants.
+   Not tested: adding on the retest and "strong price action, so more contracts" (his discretion; judged by a trade log).
+   Controls: (a) the same touch + push with no absorption condition; (b) the trade with the side of every print
+   flipped at random (placebo, as for all).
+PLACEBO for all seven: the same rule with the side of every trade flipped at random (keeps volume, removes who
 aggressed). If the placebo works as well, order flow added nothing.
-A hypothesis is kept only if it passes its gates AND beats its placebo. Six tries -> expect ~0.3 false passes at
+A hypothesis is kept only if it passes its gates AND beats its placebo. Seven tries -> expect ~0.35 false passes at
 p 0.05; the bar is the loop battery (t >= 3), not p 0.05.
