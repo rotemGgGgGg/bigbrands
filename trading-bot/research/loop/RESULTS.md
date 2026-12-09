@@ -1297,3 +1297,12 @@ normalised on 2012-19. ASIA-VXN daily P&L = net return per night on the session 
 JOIN only if BOTH: (1) the book's Sharpe with the leg is higher than without it in 2012-19 AND in 2020-26;
 (2) the book's max drawdown with the leg is no deeper than without it (2012-26). Reported: correlations, years, the
 worst book days with and without the leg.
+
+### Round 56c result (2026-12-09) -> **does NOT join the book** (gate 2 fails)
+Correlation with RDM -0.003, with Gotobi +0.013. Book Sharpe without | with: 2012-19 2.26 | 2.27, 2020-26 1.68 | 1.73,
+all 1.95 | 1.93. Max drawdown -35.8 -> -43.1 book R (fail). Worst book day -10.3 -> -19.4 (2024-08-05); four of the
+five worst book days are now ASIA-VXN nights (2020-03-09/12/18, 2024-08-05, 2025-04-07). Alone: Sharpe 0.78-0.82 in
+both halves, 11/15 years.
+Reading: a real, uncorrelated edge whose equal-risk weight adds tail, not quality - the Sharpe gain is ~0. A smaller
+weight is a NEW question (not re-tested on this data): it can only be judged forward. Status: WATCH - paper signal
+(r56_signal.py, log r56_paper_log.csv) from 2026-12-09; no real money.

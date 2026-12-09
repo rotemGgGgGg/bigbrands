@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 58 (NQ-only scope) | DEAD 57 | LEAD 0 | CANDIDATE 1 (round 56: long NQ 18:00 -> 03:00 when VXN pct > 67 %; t 3.06, all 7) -> stress tests 56b (r56_deep.py) before anything else
+Rounds done: 58 (NQ-only scope) | DEAD 57 | CANDIDATE 1 -> round 56 (long NQ 18:00 -> 03:00 when VXN pct > 67 %): passes all 7 + stress 56b, FAILS the book gate 56c (max DD -35.8 -> -43.1) -> WATCH, paper only (r56_signal.py)
 Best so far: round 47 overnight long when VXN in its top third - DEAD on T1 (t 2.15) / T3 (2020-26 t 1.44), passes T2 + T4-T7
 (low-VXN nights +0.8 bp vs +6.3 bp; ES t 1.96); round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
