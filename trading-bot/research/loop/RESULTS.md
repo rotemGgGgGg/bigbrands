@@ -1306,3 +1306,18 @@ both halves, 11/15 years.
 Reading: a real, uncorrelated edge whose equal-risk weight adds tail, not quality - the Sharpe gain is ~0. A smaller
 weight is a NEW question (not re-tested on this data): it can only be judged forward. Status: WATCH - paper signal
 (r56_signal.py, log r56_paper_log.csv) from 2026-12-09; no real money.
+
+## Round 56d - can the tail be fixed so ASIA-VXN fits the book? (r56_fix.py) - written before the run, 2026-12-09
+Asked by the user after 56c failed. ONE round, then the question is closed whatever comes out.
+Rule kept: VXN pct > 67 %, long 18:00 -> 03:00, 1 pt. Three knobs that address the tail (the reason 56c failed):
+  stop:   none | disaster stop 1.5 x the 20-session average 18:00-03:00 range (as 56b)
+  sizing: flat | vol-sized (position x the 2012-19 median of R / R, R = the previous 20 sessions' average 18:00-03:00
+          range in % of price - smaller when the night has been wild; standard volatility targeting)
+  weight: the book's equal-risk weight x 1 | x 0.5
+-> 8 variants. Book method as lab/book_build.py (scaling fixed on 2012-19).
+CHOICE on 2012-19 only: the variant with the highest book Sharpe among those whose 2012-19 book max drawdown is no
+deeper than the book without it (if none qualifies: the highest Sharpe).
+JUDGE on 2020-26 (the choice never sees it; it holds every one of the worst nights): JOIN only if the book with the
+chosen variant has BOTH a higher Sharpe and a max drawdown no deeper than the book without it, in 2020-26.
+Left out on purpose: a "skip crash nights" filter - the worst dates are already known (56b), so any such filter would
+be fitted to them.
