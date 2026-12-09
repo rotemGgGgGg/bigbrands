@@ -685,3 +685,12 @@ BOOK-ES 1.80 | 1.34 | 1.68 | 20.5 %/yr | DD -11.1 % | costs x2 1.07. Every leg p
 Reading: on data the choice never saw the book wins both periods and halves the drawdown; at doubled costs it only
 ties OLD (its extra edge is paid for by cheap execution - NB and R31 trade often). The open question is therefore
 execution cost, which live trading measures directly. The 2027-06 paper rule stands; costs must be measured on it.
+
+## Round 74 - algo8.py: walk-forward - choose the combination only from the past, year by year (user, 2026-12-09)
+Written before the run. Legs and costs as 71b (NQ). Each year Y = 2016 .. 2026: leg weights = 1 / each leg's daily std
+over 2012 .. Y-1 (nothing from Y or later); among the 128 books (OLD + any subset of the 7 extra legs) take the one with
+the highest Sharpe over 2012 .. Y-1; trade it in Y. The years Y are chained into one walk-forward book. OLD is run the
+same way (weights from the past only). The same procedure is repeated with costs x2 (choice and trading at x2).
+CONFIRMS the upgrade only if the walk-forward book beats walk-forward OLD on Sharpe 2016-26 AND on 2023-26, with a max
+drawdown no deeper, AND at costs x2 its 2016-26 Sharpe is not below OLD's. Reported: the book chosen each year.
+Limit written now: this removes the hindsight in CHOOSING the combination, not in DEFINING the near-miss legs.
