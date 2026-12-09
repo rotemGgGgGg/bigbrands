@@ -1,7 +1,7 @@
 # Edge Lab — quant research workspace
 
 A local web app for the NQ / JPY strategy research in `trading-bot/research`: strategy explorer, Monte Carlo lab,
-portfolio lab, experiment lifecycle, research history, graveyard, and a research agent that runs **Claude Code** inside
+experiment lifecycle, research history, graveyard, and a research agent that runs **Claude Code** inside
 the research folder.
 
 ```bash
@@ -57,7 +57,7 @@ If a page says `Host "…" is not allowed`, put exactly that name in `ALLOWED_HO
 ## Phase 1 — audit of the previous Edge Lab (research/lab)
 | Piece | Where | What it held |
 |---|---|---|
-| Registry | `research/lab/build.py` → `data.json` | 17 strategies: id, name, market, status LIVE/WATCH/DEAD, family, rule, target R:R, random-twin p, note; book figures; theories screened; SP deep-dive (`sp.json`) |
+| Registry | `research/lab/build.py` → `data.json` | One row per strategy or line of research: id, name, market, status LIVE/WATCH/DEAD, family, rule, target R:R, random-twin p, note; book figures; variants scored; research rounds (counted from `prop/RESULTS.md` and `loop/STATE.md`); SP deep-dive (`sp.json`) |
 | Series | `series.json` (inline script) | per strategy: trades/yr, win %, avg R, 2012–19 / 2020–26 avg and t, R by year, positive years, downsampled curve, Monte Carlo (5,000 one-year bootstrap paths: P(year>0), median, 5th pct, 95th pct drawdown, fan) |
 | Page | `research/lab/index.html` | KPI strip, leaderboard + inspector (equity, MC fan, yearly bars), SP Model section (two London windows, by scenario/side/hour, fix attempts), book, graveyard, method (4 gates) |
 
@@ -102,4 +102,4 @@ to Claude Code with the research gates; the result and its metrics are saved bac
 ## Known limits
 - Monte Carlo draws trades independently: streaks and regime changes are not preserved.
 - Strategies rejected from summary statistics only (CRT, macro events, …) have no trade series, so they show a verdict, not charts.
-- The "book" numbers on Overview come from the original research run; the Portfolio Lab recomputes its own from trades.
+- The "book" numbers on Overview come from the original research run.

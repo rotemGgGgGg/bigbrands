@@ -32,13 +32,14 @@ export default async function avp(main) {
   const D = await response.json(), H = D.hero, clean = D.versions.find((v) => v.id === "clean");
 
   main.innerHTML = `<div class="al avp">
+    <a class="crumb avp-crumb" href="#strategies">${icon("arrowLeft", 13)} Strategies</a>
     <section class="al-hero avp-hero">
       <div class="al-glow" aria-hidden="true"></div>
-      <div class="avp-title-row"><div><h1>AVP Pierce.</h1><p class="al-lede">Pierce the zone. Fade the return. Every research gate passed.</p></div>${market()}</div>
-      <div class="avp-status"><span class="status-dot on"></span>${esc(D.status)}<i></i><span>rounds 31–37 · 04 Dec 2026</span></div>
+      <div class="avp-title-row"><div><h1>AVP Pierce.</h1><p class="al-lede">Pierce the zone. Fade the return. It works since 2023, and it is not proven before.</p></div>${market()}</div>
+      <div class="avp-status"><span class="status-dot"></span>${esc(D.status)}<i></i><span>rounds 31–38 · 07 Dec 2026</span></div>
       ${kpis([[fmt.n(H.trades), "trades in v1"], [sg(H.avgR, 2, "R"), "average per trade", "pos-g"], [sg(H.totalR, 0, "R"), "total v1", "pos-g"], [`${H.positiveMonths}%`, "green months"]], "al-kpis4 al-hero-kpis")}
       ${schematic()}
-      <div class="avp-warning">${icon("alert", 17)}<div><b>The warning stays on the page.</b><span>Before 2023 the result is approximately zero. NQ only. Paper trading is the next proof, not a live deployment.</span></div></div>
+      <div class="avp-warning">${icon("alert", 17)}<div><b>The warning stays on the page.</b><span>The proof run failed two of its three tests: from 2011 to 2022 the rule loses 0.13R a trade, and it only works at the exact ladder width. NQ only. Paper trading, no real money.</span></div></div>
     </section>
 
     <section class="al-sec">
@@ -76,12 +77,12 @@ export default async function avp(main) {
     </section>
 
     <section class="al-sec">
-      ${pill("02–04 DECEMBER")}<h2>The road to this one.</h2>
+      ${pill("02–07 DECEMBER")}<h2>The road to this one.</h2>
       <div class="avp-journey">${D.journey.map(([date, title, body], i) => `<article class="avp-journey-row"><div class="avp-journey-index mono">${String(i + 1).padStart(2, "0")}</div><div class="avp-journey-date mono">${esc(date)}</div><div><h3>${esc(title)}</h3><p>${esc(body)}</p></div></article>`).join("")}</div>
     </section>
 
     <section class="al-sec">
-      ${pill("THE NEXT PROOF")}<h2>The criteria cannot move.</h2>
+      ${pill("THE PROOF")}<h2>The criteria did not move. Two of them failed.</h2>
       <div class="avp-next-grid">${D.next.map(([n, title, body]) => `<article class="al-card avp-next"><span class="mono">${esc(n)}</span><h3>${esc(title)}</h3><p>${esc(body)}</p></article>`).join("")}</div>
       <div class="avp-artifacts al-card"><div><span class="al-cap">READY FOR REPLAY</span><h3>Pine v1 and alerts.</h3></div><div class="avp-artifact-list">${D.artifacts.map((x) => `<span>${icon("check", 13)}${esc(x)}</span>`).join("")}</div></div>
     </section>

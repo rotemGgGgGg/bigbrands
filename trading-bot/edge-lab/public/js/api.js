@@ -43,7 +43,6 @@ const httpApi = {
   strategy: (id) => req("GET", `/api/strategies/${encodeURIComponent(id)}`),
   sp: () => req("GET", "/api/sp"),
   montecarlo: (body) => req("POST", "/api/montecarlo", body),
-  portfolio: (body) => req("POST", "/api/portfolio", body),
   conversations: () => req("GET", "/api/conversations"),
   conversation: (id) => req("GET", `/api/conversations/${encodeURIComponent(id)}`),
   updateConversation: (id, body) => req("PATCH", `/api/conversations/${encodeURIComponent(id)}`, body),

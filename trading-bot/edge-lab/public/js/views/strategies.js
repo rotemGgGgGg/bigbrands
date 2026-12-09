@@ -88,7 +88,8 @@ async function paintCompare(all) {
 }
 
 async function inspector(main, id) {
-  if (id === "avppierce") { location.hash = "#avp"; return; }
+  if (id === "avppierce") { location.hash = "#avp"; return; }              // these two have a full page of their own
+  if (id === "book8") { location.hash = "#algo"; return; }
   main.innerHTML = skeleton([40, 120, 320, 220]);
   const s = await api.strategy(id);
   state.context = `Viewing strategy "${s.name}" (id ${s.id}, ${s.status}, ${s.market}).`;

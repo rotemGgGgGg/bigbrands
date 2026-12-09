@@ -483,10 +483,10 @@ function inspect(id){cur=id;const r=D.strategies.find(x=>x.id===id);
 }
 
 function render(){
-  $("#upd").textContent="updated "+D.updated;$("#ft").textContent=D.strategies.length+" strategies · data "+D.updated;
+  $("#upd").textContent="updated "+D.updated;$("#ft").textContent=D.strategies.length+" lines of research · data "+D.updated;
   const S=D.strategies,live=S.filter(x=>x.status==="LIVE").length;
-  $("#kpis").innerHTML=`<div class="kpi"><b>${(D.theories_tested/1e6).toFixed(2)}M</b><span>theories screened</span></div>
-   <div class="kpi"><b>${S.length}</b><span>strategies fully tested</span></div><div class="kpi"><b>${live}</b><span>survived every gate</span></div>
+  $("#kpis").innerHTML=`<div class="kpi"><b>${(D.theories_tested/1e6).toFixed(2)}M</b><span>variants scored</span></div>
+   <div class="kpi"><b>${S.length}</b><span>lines of research tested</span></div><div class="kpi"><b>${live}</b><span>survived every gate</span></div>
    <div class="kpi"><b>${D.book.sharpe}</b><span>book Sharpe, out-of-sample</span></div>`;
   const tb=$("#rows");tb.innerHTML="";
   const ord={LIVE:0,WATCH:1,DEAD:2};

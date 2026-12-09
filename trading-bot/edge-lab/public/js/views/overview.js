@@ -14,12 +14,13 @@ export default async function overview(main) {
     <div class="page-head fade-in"><div><h1>Overview</h1><p>Research data updated ${esc(o.updated || "—")}</p></div>
       <div class="actions"><a class="btn sm" href="#strategies">${icon("strategies", 14)} Strategies</a><a class="btn sm primary" href="#algo">${icon("gauge", 14)} The Algo</a></div></div>
 
-    <div class="kpis fade-in d1" style="--n:5">
-      ${kpi("Strategies tested", o.counts.total, "registry entries")}
+    <div class="kpis fade-in d1" style="--n:${o.rounds ? 6 : 5}">
+      ${o.rounds ? kpi("Research rounds", (o.rounds.prop || 0) + (o.rounds.loop || 0), `${o.rounds.prop} prop hunt, ${o.rounds.loop} loop`) : ""}
+      ${kpi("Lines of research", o.counts.total, "registry entries")}
       ${kpi("Live", o.counts.live, "passed every gate")}
       ${kpi("Watching", o.counts.watch, "promising, not proven")}
       ${kpi("Rejected", o.counts.dead, "in the graveyard")}
-      ${kpi("Theories screened", o.theoriesTested ? `${(o.theoriesTested / 1e6).toFixed(2)}M` : "—", "factories, all variants")}
+      ${kpi("Variants scored", o.theoriesTested ? `${(o.theoriesTested / 1e6).toFixed(2)}M` : "—", "factories and grids, a floor")}
     </div>
 
     <div class="grid g-21" style="margin-top:16px">

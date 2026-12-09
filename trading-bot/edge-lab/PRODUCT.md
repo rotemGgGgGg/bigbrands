@@ -11,7 +11,7 @@ traders: the first page has to make the results look as good as they honestly ar
 ## What it is for
 - Home: the book's results at a glance, and the two markets it trades. The front door and the page they show people.
 - Flow: the live order-flow terminal (its own full-screen app in `public/flow/`). They like it as it is: do not redesign it.
-- The rest: the research behind the book (strategies, tests, Monte Carlo, journal, lessons, the research agent).
+- The rest: the research behind the book (strategies, tests, Monte Carlo, lessons, the research agent).
 
 ## How it should feel
 A trading terminal behind clear glass, out in space. Bloomberg's seriousness and density of fact, Apple's restraint and
@@ -29,8 +29,13 @@ Few things on a page, each of them real and each of them doing something when to
 
 ## What they have asked for
 - Every chart can be zoomed, dragged and opened to fill the window.
-- The colour themes in Settings must really apply everywhere (gold is gold), the logo's red included.
-- Numbers must be true: everything on screen comes from the research files, and a backtest is called a backtest.
+- The colour themes in Settings must really apply everywhere (gold is gold): the logo's red, the lit rims of the
+  glass and the Flow button all take the chosen colour.
+- Logos and flags where they name something real (the Chicago flag and the Nasdaq mark, the Japanese flag and the yen).
+- Numbers that look good: large figures, small visuals (year bars), not a long label / value list.
+- Under the big number on Home only "Since ... on a $... account" (the backtest sentence was removed at their request;
+  the word "Backtest" stays once, small, in the header of "The book").
+- Numbers must be true: everything on screen comes from the research files.
 
 ## References they gave
 - A glass sidebar over a colourful liquid background: almost clear glass, a bright lit rim, nested glass chips.

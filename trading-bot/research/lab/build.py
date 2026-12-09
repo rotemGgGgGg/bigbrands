@@ -67,6 +67,57 @@ REG = [
       rule="PSP = NQ and ES 5-min candles close in opposite colours (ES = free HistData S&P 500). v1: 2 PSP at AVP zones (120 settings). Factory: 5 locations (AVP, 1h swing, PDH/PDL, Asia range, any) x 1/2/no PSP x MSS/EMA x windows x targets (405).", rr=None, p="0.85",
       note="v1 best 2020-23 t 0.38 -> 2024-25 -0.08R. Factory best t 1.69 vs fake-PSP best t 2.14. Its two leads tested fixed on unseen 2012-19: -0.11R (t -2.15, worse than without PSP, p 0.85) and -0.06R (p 0.35)."),
  dict(id="multi", name="8-Market Portfolio", market="DAX · Gold · JPN · Oil …", status="DEAD", family="Portfolio", rule="Same sleeves on non-US markets.", rr=None, p="n.s.", note="Non-US sleeves fail OOS."),
+ # ---- December 2026: everything tested after the first registry. Sources: prop/RESULTS.md (rounds 1-74), loop/STATE.md and
+ # loop/RESULTS.md (rounds 1-58), ote/notes/VERDICT.md, ict/notes/VERDICT.md, botnq/. Grouped by line of research, one row each.
+ dict(id="noiseband", name="Noise Band", market="NQ", status="WATCH", family="Intraday momentum",
+      rule="Zarattini noise area: checks at 10:00, 10:30 .. 15:30; enter when price leaves the day's normal noise band and VWAP agrees; exit back inside; flat 15:55.", rr=1.72, p="—",
+      note="Prop rounds 39-44 and 64-69. Positive across 2011-26 and through every pre-set robustness test; passes the Lucid prop gate against 20 coin twins. Misses the pre-set gate against RDM + Gotobi on 2025-26, and the edge needs the fill inside the first minute after the half-hour check. A leg of the 8-leg paper book."),
+ dict(id="avppierce", name="AVP Pierce", market="NQ", status="WATCH", family="Volume profile",
+      rule="First touch of an AVP zone 09:45-10:05 New York, pierced within 30 minutes: limit at the far edge against the pierce, stop 0.4 S, target 1.5x, 90 minutes at most.", rr=1.5, p="—",
+      note="Prop rounds 31-38 and 53. Passed the research gates on 2023-26 (540 trades, +0.23R; moving the zones kills it), then failed the pre-set proof (round 38): 2011-22 is -0.13R a trade on 1,584 trades, and the result needs the exact ladder width (x0.8 or x1.2 gives about zero). Execution held (+0.21R with slippage). No real money: paper only."),
+ dict(id="asiavxn", name="Asia VXN", market="NQ", status="WATCH", family="Volatility premium",
+      rule="When the VXN closes above 67 % of its last year, long NQ from the 18:00 open to the 03:00 open.", rr=1.06, p="—",
+      note="Loop round 56, grown from the overnight and Asia hold of prop rounds 55-62. Passes all 7 battery checks (t 3.06, 1,255 trades, +6.3 bp) and its stress tests; fails the book drawdown gate twice (56c, 56d). The plain Asia hold failed the execution gate at 2 points of cost (round 61). On paper (loop/r56_signal.py)."),
+ dict(id="book8", name="The Algo v2 · 8-leg book", market="NQ · USDJPY · EURJPY · GBPJPY", status="WATCH", family="Portfolio",
+      rule="RDM, Gotobi, Noise Band, Asia VXN, overnight fade, margin-call open, post-opex week and month-end night at fixed equal risk; the book scaled to 10 % a year.", rr=None, p="—",
+      note="Prop rounds 70-74. Chosen from all 128 combinations on 2012-22; on 2023-26 Sharpe 2.04 against 1.54 for the old two-leg book, drawdown -8.0 % against -15.7 %. Passes 3 of 4 pre-set tests each time (NQ 2023-26, ES, walk-forward); at doubled costs on ES and walk-forward it only ties the old book. On paper from 1 Dec 2026; it replaces the old book only if it beats it over the same days to June 2027."),
+ dict(id="loop58", name="Research loop · 58 NQ ideas", market="NQ", status="DEAD", family="Forced flows",
+      rule="One pre-registered idea a round (value area, AVP, opening range, calendar and options flows, VXN regimes, overnight inventory), its version chosen on 2012-19, then the 7-check RDM battery with ES as the sister market.", rr=None, p="n.s.",
+      note="Rounds 1-58, 8-9 Dec 2026: 57 dead, 1 candidate (Asia VXN, listed on its own). Closest misses: overnight exhaustion fade (5 of 7 checks, t 2.09), VXN-scaled overnight (5 of 7), margin-call open (4 of 7, t 2.11)."),
+ dict(id="prophunt", name="Prop Hunt · entries against the coin", market="NQ", status="DEAD", family="Prop account",
+      rule="Setups, edge maps, a London model, Alligator, breakouts, scalps and RDM itself, each run through the Lucid account rules and compared with a coin-flip entry under the same rules.", rr=None, p="n.s.",
+      note="Prop rounds 1-30, 4 Dec 2026. Nothing beat a random-side entry (10 setups, an edge map of 253,470 samples, 51 scalp variants, 20 side predictors at 09:31). What a prop account pays comes from its rules, not from these entries."),
+ dict(id="killzone", name="Kill-zone wall · Asia fib", market="NQ", status="DEAD", family="Session levels",
+      rule="Lunch kill zone (12:00-12:45 New York) same-weekday levels as a wall, +20 / -100; Asia fib zones with an AVP filter, +20 / -60.", rr=None, p="n.s.",
+      note="Prop rounds 13-17, 23, 50-51. The levels beat placebo levels on NQ and held in unseen NQ years, but not on ES and never reached t 2. More kill zones added trades, not edge; no tool (VWAP, FVG, SMT, fib, AVP) added a proven edge; with the signal side an account did no better than with a coin. A lead that was never proven."),
+ dict(id="candle30", name="30-point candle rules", market="NQ", status="DEAD", family="Momentum",
+      rule="A 1-minute candle that moves 30 points: go with it or fade it; target 10 and up, 13 stops, a trailing version, a 15:00-17:00 Israel version.", rr=None, p="n.s.",
+      note="Prop rounds 45-49, each chosen on 2023-24 and judged once on 2025-26 with random-side twins. All dead (the rule itself -3.67 pts a trade, t -3.57). The tight-stop profit is a 1-minute-bar artefact: a random walk gives the same."),
+ dict(id="eliav", name="BOT NQ · Eliav's breakouts", market="NQ", status="DEAD", family="Reverse engineering",
+      rule="21 published trades of a signal bot rebuilt on 1-minute and 1-second data: fresh breaks of the prior 30 / 60-minute range; then the decoded entry with 14 context filters.", rr=None, p="n.s.",
+      note="2-3 Dec 2026 and prop round 52. The break-of-range fingerprint is real (13 of 21 entries, p 2e-8), but 11 loops and 386 rules could not reproduce which breaks he takes (ceiling 10 of 21), and the decoded entry is dead with every one of the 14 filters."),
+ dict(id="avpopenfail", name="AVP open-fail", market="NQ", status="DEAD", family="Volume profile",
+      rule="The 1 Dec 2026 trade as a fixed rule: the open fails at an AVP zone. Then a 1,728-setting factory, entry and stop placement (972), and a quarterly-theory FVG trigger (2,916).", rr=None, p="0.20",
+      note="5,626 settings in four families, each chosen on 2012-19 and judged on 2020-26 against a null over the whole search: no edge (family p 0.20 to 0.95; best in-sample t 1.40)."),
+ dict(id="otedecode", name="Golden OTE · decoded and searched", market="NQ", status="DEAD", family="ICT / retracement",
+      rule="Every rule from 12 transcripts made mechanical: news data-sweep OTE, Golden OTE v2, the NY-open draw, the CONG confluence chart; then 184,000 versions of the model ranked on 2012-19 and judged on 2020-26.", rr=None, p="n.s.",
+      note="9 Dec 2026, 16 years of NQ. His claims counted: the 80 % news sweep is true and meaningless (94 % on quiet days), the 3-candle bias is false, win rates 17-25 % against the 37 % claimed. Every strategy dead; Golden OTE v2 is significantly negative (t -3.07). In the search the best of 184,000 versions reached only t 1.61 on 2012-19."),
+ dict(id="ictlab", name="ICT 2022 model · six strategies", market="NQ", status="DEAD", family="ICT / SMT",
+      rule="Ten ICT claims counted on data, and six strategies: the 2022 model, CISD, SMT, quarterly AMDX, weekly profile, the PM stop run. Chosen on 2012-19, then the RDM battery.", rr=None, p="n.s.",
+      note="9 Dec 2026, 16 years of NQ. All six dead (the book of all six: 8,610 trades, -1.1 bp, t -2.64). The control without the ICT ingredient matched or beat it: FVG + shift with no liquidity run made +3.9 bp against +2.2 bp for the model."),
+ dict(id="ictqt", name="ICT Quarterly Theory spec", market="NQ · ES", status="DEAD", family="Time & price",
+      rule="The quarterly-theory spec as its own protocol: H-02 with a control, the 8.1 cells, gates, door, compass, PSP, H-01, liquidity targets, a random-ES null.", rr=None, p="n.s.",
+      note="7 Dec 2026: H-02 and H-01 dead, baseline SMT negative, no book alive; G-01 has the right sign only."),
+ dict(id="userideas", name="Session ideas · fib, 369, POC, wick ladder", market="NQ", status="DEAD", family="Time & price",
+      rule="Ideas tested as fixed rules: the AVP zone at 01:00, the 09:30-candle magnet, VWAP x 369, the Asia wick ladder, manipulation into the value area, a POC touch with two confirming closes, AVP learn, the 10:42 fib leg and its 369 reading.", rr=None, p="n.s.",
+      note="Prop rounds 12, 16, 18-21, 56-57, each with its control. None passed; 369 minutes do no better than any other minute. Two weak leads (the 09:30 magnet, the POC reversed) were never proven."),
+ dict(id="anomalies", name="Documented anomalies · hour map", market="NQ · ES", status="DEAD", family="Calendar",
+      rule="Six documented effects with fixed rules (overnight hold, turn of month, gap fade, the NQ / ES pair), and the data-mined 10:00 / 11:00 / 16:00 hours judged on ES.", rr=None, p="n.s.",
+      note="Prop rounds 55, 58, 63. The overnight hold survived (t 2.96, positive in all four blocks) and became the Asia leg; the gap fade stayed a lead (t 1.55); turn of month, the NQ / ES pair and the hour map are dead."),
+ dict(id="creative", name="Creative Lab · 12 time theories", market="NQ", status="DEAD", family="Time & price",
+      rule="Twelve original time-based theories, each with its own null, in one run.", rr=None, p="n.s.", note="30 Nov 2026: all 12 dead, one kept on watch."),
+ dict(id="turtle", name="C28 Donchian / Turtle", market="NQ · crypto", status="DEAD", family="Breakout",
+      rule="The exact Donchian / Turtle rules from the reel.", rr=None, p="0.68", note="No edge on NQ against shuffled twins (p 0.68)."),
 ]
 SPEC = {
  "gotobi": dict(entry="Long USDJPY, EURJPY and GBPJPY at 03:00 Tokyo on gotobi days (5th, 10th, 15th, 20th, 25th, last day; moved to the previous Japanese bank day).",
@@ -101,6 +152,24 @@ for r in REG:
     elif r.get("series") in TR: r.update(trade_stats(TR[r["series"]]["r"]))
     r.update(SPEC.get(r["id"], {}))
 SPD = json.load(open("sp.json"))
+# Every variant that was actually run and scored. The first line is the Nov 2026 registry (the big factories); the rest are the
+# December counts as written in the result files and commit messages. A study with no logged count adds nothing, so this is a floor.
+THEORIES = [
+    ("first registry: theory factory, layers, CRT, AVP grid and the rest", 2480000 + 1850000 + 31716 + 540 + 13271040 + 830),
+    ("Creative Lab: 12 theories and 8 follow-up questions", 12 + 8),
+    ("AVP open-fail: fixed rule, 1:2 only, factory, stops, QT FVG trigger", 9 + 1 + 1728 + 972 + 2916),
+    ("BOT NQ: rule matcher v2 and the loop-1 grid", 224 + 162),
+    ("Prop Hunt rounds 1-74, the variants with a logged count", 10 + 36 + 40 + 80 + 20 + 51 + 768 + 18 + 39 + 16 + 208 + 384 + 224 + 14 + 120 + 12 + 8 + 128),
+    ("research loop: one idea a round", 58),
+    ("OTE search: versions tested (ote_search.py run of 9 Dec 2026)", 184000),
+    ("ICT lab and OTE decode: strategies", 6 + 3),
+]
+# Rounds are counted from the logs themselves, so this number moves when a round is written down.
+import re
+def _rounds():
+    prop = max([int(x) for x in re.findall(r"^## Round (\d+)", open("../prop/RESULTS.md", encoding="utf-8").read(), re.M)] or [0])
+    m = re.search(r"Rounds done: (\d+)", open("../loop/STATE.md", encoding="utf-8").read())
+    return dict(prop=prop, loop=int(m.group(1)) if m else 0)
 json.dump(dict(sp=SPD, updated=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), book=BOOK, strategies=REG,
-               theories_tested=2480000 + 1850000 + 31716 + 540 + 13271040 + 830), open("data.json", "w"))
+               theories_tested=sum(n for _, n in THEORIES), rounds=_rounds()), open("data.json", "w"))
 print("ok", len(REG))

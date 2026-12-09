@@ -3,7 +3,6 @@
 // it needs Claude Code on your own computer, so chat and experiment runs explain that instead of failing silently.
 import { enrich, summary } from "./engine/enrich.mjs";
 import { simulate } from "./engine/montecarlo.mjs";
-import { portfolio as runPortfolio } from "./engine/portfolio.mjs";
 
 const AGENT_MSG = "The research agent runs on your computer. Start Edge Lab there and connect it in Settings → Connect your computer. Everything else works here.";
 let cache = null;
@@ -58,7 +57,7 @@ export const api = {
     const exps = ls.get("edge.experiments", []);
     const activity = [...ls.get("edge.events", []).slice(0, 8), ...c.commits.slice(0, 8)].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
     return {
-      updated: c.reg.updated, theoriesTested: c.reg.theories_tested, book: c.reg.book,
+      updated: c.reg.updated, theoriesTested: c.reg.theories_tested, rounds: c.reg.rounds || null, book: c.reg.book,
       counts: { total: S.length, live: live.length, watch: S.filter((s) => s.status === "WATCH").length, dead: S.filter((s) => s.status === "DEAD").length, experiments: exps.length },
       best: best ? summary(best) : null, liveExpectancy: live.length ? live.reduce((a, s) => a + (s.expectancy ?? 0), 0) / live.length : null,
       live: live.map(summary), recentExperiments: exps.slice(0, 5), activity,
@@ -75,12 +74,10 @@ export const api = {
   sp: async () => (await load()).reg.sp || {},
   async montecarlo(b) {
     const c = await load(), d = dataApi(c);
-    if (b.weights) return { ...runPortfolio(d, b.weights, {}).montecarlo, label: "Portfolio" };
     const s = d.series(b.strategy); if (!s) fail("No trade series for that strategy");
     const st = c.strategies.find((x) => x.id === b.strategy);
     return { ...simulate(s.r, { ...b, horizon: b.horizon || Math.round(st.perYear) }), label: b.strategy, units: s.units };
   },
-  async portfolio(b) { return runPortfolio(dataApi(await load()), b.weights || {}, b); },
 
   conversations: async () => [], conversation: async () => fail("Conversations live in the local Edge Lab app."), deleteConversation: async () => ({ ok: true }), updateConversation: async () => fail("Conversations live in the local Edge Lab app."), usage: async () => ({ limits: null, today: { runs: 0, costUsd: 0 } }),
   chat: async () => fail(AGENT_MSG), cancel: async () => ({ ok: true }),
