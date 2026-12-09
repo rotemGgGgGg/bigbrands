@@ -46,7 +46,18 @@ O7 VALUE-AREA EDGE, ABSORPTION, THEN THE PUSH (added 2026-12-09; the method as t
    Not tested: adding on the retest and "strong price action, so more contracts" (his discretion; judged by a trade log).
    Controls: (a) the same touch + push with no absorption condition; (b) the trade with the side of every print
    flipped at random (placebo, as for all).
-PLACEBO for all seven: the same rule with the side of every trade flipped at random (keeps volume, removes who
+O8 KOPPEL ABSORPTION ENTRY (added 2026-12-09 from his two videos, see KOPPEL.md; still before any order-flow data).
+   Needs tick prints, not minute bars. 09:50-11:00 New York only. Long (mirror for short):
+   - big sell print: sell-aggressor volume >= B contracts at one price within one second;
+   - absorption: within 60 s after it, price trades >= 3 pt above the big print's price, and never trades more than
+     1 tick below it before that -> long at the next print + 1 tick;
+   - stop 10 pt; moved to breakeven once +5 pt; target = the next multiple of 50 at least 20 pt above entry; flat 11:30;
+   - at most 3 stops a day; no new trade while one is open.
+   Variants (first half only): B = 20 or 30; location filter on (the big print at or below the previous session's
+   VAL, at or above VAH for shorts) or off -> 4 variants.
+   Controls: (a) the same 3-point reversals after a one-second window of NORMAL sell volume (does the big print add
+   anything?); (b) placebo (sides flipped at random). His claim to check: win 35-40 %, winners 5-7 R.
+PLACEBO for all eight: the same rule with the side of every trade flipped at random (keeps volume, removes who
 aggressed). If the placebo works as well, order flow added nothing.
-A hypothesis is kept only if it passes its gates AND beats its placebo. Seven tries -> expect ~0.35 false passes at
+A hypothesis is kept only if it passes its gates AND beats its placebo. Eight tries -> expect ~0.4 false passes at
 p 0.05; the bar is the loop battery (t >= 3), not p 0.05.
