@@ -651,3 +651,12 @@ Reading: the gate did its job - the 9-leg book is better over 15 years and worse
 the pattern of legs picked on the full history. FORWARD RULE (as rounds 44 / 70, fixed now): re-run algo5.py on data
 to 2027-06-01; ALL replaces OLD only if, over 2026-12-01 .. 2027-06-01, ALL's Sharpe and its return both beat OLD's
 AND its drawdown is no deeper. Six months is a weak test; it can only add to 15 years, not replace them.
+
+## Round 72 - algo6.py: every combination OLD + any subset of the 7 extra legs (user, 2026-12-09) - written before the run
+128 books (OLD + each subset of NB, ASIA-VXN, R31, R40, R44, R54, R58), weights and costs exactly as 71b.
+CHOICE on 2012-22 only: the book with the highest 2012-22 Sharpe. JUDGE on 2023-26 (four years the choice never saw):
+it replaces OLD only if ALL hold: J1 Sharpe 2023-26 above OLD's | J2 max drawdown 2012-26 no deeper than OLD's |
+J3 costs x2: Sharpe 2012-26 above OLD's at doubled costs | J4 paired block bootstrap 2023-26: beats OLD in >= 90 %.
+Also reported: does the 2012-22 ranking predict 2023-26 (rank correlation over the 128; share of the top 10 by 2012-22
+that beat OLD in 2023-26)? If the ranking does not carry forward, choosing a combination is choosing noise.
+Caveat written now: the near-miss legs were defined on 2012-26 data, so 2023-26 is not fully unseen for them.
