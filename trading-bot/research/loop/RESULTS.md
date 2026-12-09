@@ -1227,3 +1227,28 @@ ES -37.6 bp t -2.43 (T5 fail); costs x2 -58.4 bp, 1 min late -57.7 bp (T6 fail);
 Reading: the week after opex is not weak on NQ - shorting it loses almost twice as much as shorting an ordinary week,
 in both halves and on ES. Noted after the run (NOT a result): the week after opex looks STRONGER than other weeks.
 That mirror is queued as a separate idea with the same honest flag round 11 used. Output: loop/r53_postopex_results.txt.
+
+## Rounds 54-58 - queue items 54-58 (sister ES) - all five written before any of them is run, 2026-12-09
+(Ideas written by the loop after round 53 - STATE.md queue 54-58. One script: loop/r54_58.py.)
+Shared: q = the percentile of the last VXN close before the session (or before the Friday / month-end session for an
+overnight that starts there) within the previous 252 VXN closes (as round 47); "high" q > 67 %, "low" q < 33 %.
+Overnight holds (55, 58 and their controls) run from a session's 15:59 close to the next session's 09:30 open and
+INCLUDE the 17:00-18:00 halt / weekend gap - CHANGE from the queue text "halts skipped", made before any run: for the
+weekend premium the gap IS the thing being priced, so skipping it would test the wrong hold. To keep a contract switch
+out, every overnight that starts or ends in a quarterly roll week or expiration week (Mar / Jun / Sep / Dec, as round
+48) is skipped, and consecutive sessions more than 4 days apart are skipped. No stop anywhere. Costs NQ 1.0 / ES 0.5 pt.
+late (T6) = entry and exit one minute later. Gates: loop/battery.py. Years 2012-26.
+**Round 54 - LONG the week after monthly opex.** HONEST FLAG: comes from round 53's failure (the mirror). Hold as round
+52 (first session 09:30 -> last session 15:55, chained intra-session). One variant. Control = every other week; it
+must stay under half the real average, i.e. beat plain beta by 2 x.
+**Round 55 - the weekend premium.** Long Friday 15:59 -> Monday 09:30. Variants (2): every weekend / only when q is
+high. Chosen on 2012-19 by the highest t (n >= 100). Control = weekday overnights (Mon-Thu 15:59 -> next 09:30) with the
+same VXN filter as the chosen variant.
+**Round 56 - where the vol premium sits.** On high-q sessions long the Asia leg only: 18:00 open -> 03:00 open. One
+variant. Control = the same leg on low-q sessions.
+**Round 57 - the open gives the premium back.** On high-q sessions whose 18:00 -> 09:30 rose, SHORT 09:30 open -> 10:30
+open. One variant. Control = low-q sessions whose night rose, same short.
+**Round 58 - month-end overnight.** Long the month's last session 15:59 -> the next month's first session 09:30. One
+variant. Control = every other overnight (15:59 -> next 09:30).
+Multiple-testing note written now: with 58 rounds behind it, one CANDIDATE here is still more likely luck than not
+until it also holds on data the loop has never seen (forward paper from 2027).
