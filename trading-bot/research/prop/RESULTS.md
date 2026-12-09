@@ -607,3 +607,22 @@ Gate: all three lose 2025-26 to OLD and lose at costs x2; bootstrap 19 / 68 / 78
 Round 59's CORE + ASIA 2.01 used 0.5-pt costs and the market-entry Asia leg; at realistic costs the gain disappears.
 What the candidates DO give: max drawdown -16.6 % -> -8.9..-11.8 %. Not a passed test (the gate was set on Sharpe);
 B / C stay paper candidates (round 44 rule: join after 6 months of live paper if they beat OLD over the same days).
+
+## Round 71 - algo5.py: everything reasonable into The Algo? (user, 2026-12-09) - written before the run
+User: "put every good / reasonable strategy into the Algo". Rounds 54 (megabook) and 70 (algo4) already said no for
+NB and the Asia limit leg; this round adds what the loop found since and decides once.
+LEGS (realistic costs; x2 for G3): RDM-NQ (live) | GOTOBI (live, lab/trades.json) | NB-NQ (final rule, 1.0 pt) |
+  ASIA-VXN (loop round 56: long 18:00 -> 03:00 when VXN pct > 67 %, 1.0 pt, all 7 checks) |
+  near-misses, each its loop rule and chosen variant untouched (5 of 7 checks or close): R31 overnight exhaustion fade,
+  R40 margin-call open (k 2, fell), R44 week-below-1-sigma Monday (k 1), R54 long the week after opex (booked on the
+  week's last session), R58 month-end overnight.
+BOOKS: OLD = RDM + GOTOBI | P = OLD + NB + ASIA-VXN (legs that passed a full test) | ALL = P + R31 R40 R44 R54 R58.
+WEIGHTS: risk parity on each leg's PREVIOUS 252-day vol (not 60: the sparse legs trade 5-12 times a year and would
+  have no vol in a 60-day window), book scaled to 10 % a year on its previous 60-day vol. OLD is rebuilt the same way,
+  so every book is compared on one method.
+GATE vs OLD (as round 70): G1 Sharpe above OLD in each of 2012-22, 2023-24, 2025-26 | G2 max drawdown not deeper |
+  G3 costs x2 on every NQ leg: Sharpe 2012-26 above OLD at doubled costs | G4 paired 20-day block bootstrap: the book
+  beats OLD in >= 90 % of 1,000 draws. ALL is chosen over P only if both pass and ALL's 2012-26 Sharpe is >= 0.10 higher.
+Reported, not gated: OLD + each single leg (what each one adds), correlations, year by year.
+Expectation written now: round 70 failed NB on 2025-26 and on doubled costs; P will likely fail the same way. The
+near-misses are each more likely noise than not - ALL is the overfit trap this gate is built to catch.
