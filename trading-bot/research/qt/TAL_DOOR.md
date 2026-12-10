@@ -20,3 +20,20 @@ Undefined in the transcript, filled here and owned: month quarters by the week's
 week quarter, the 90-min cycle's quarters are 22.5 min, a quarter's "high taken" is on wicks.
 Random-walk check (fake NQ / ES, 2020-26): DEAD as it should be (book -0.150 R vs control -0.163 R, nulls about the same);
 the door chains were checked by hand, e.g. quarters (1, 2, 1, 4, 1) -> day, session, 90 min chained through Q4 / Q1.
+
+## v1 result (real data, PC, commit 1e432c7) - DEAD
+LIQ target chosen on 2012-19. Book 2012-19 -0.292 R (t -8.07, n 5,999) | 2020-26 -0.031 R (t -0.76, n 5,516). Control
+(no door) -0.320 R | -0.079 R. The door helps a little (+0.028 / +0.048 R) but under the 0.05 R bar in 2012-19.
+The only pass: the real book beat all 10 random-ES nulls (-0.07..-0.12 R) -> the SSMT key carries information; the cost
+on tiny stops (0.5 pt) is what sinks it.
+
+## v2 (pre-registered 10 Dec 2026, before its run) - entry menu, new years only, minimum stop
+User: "Tal's entries change between PSP, QT FVG and more" and "only the new years". Changes, all in qt/tal_door.py:
+- Entry menu (6): MKT | PSP (NQ / ES close opposite colours) | FVG limit at the near edge | IFVG close-through | CISD |
+  FIRST of the four. Window 30 min after the setup; a setup whose stop is hit first is void. x 3 targets = 18 variants.
+- Years: CHOOSE 2023-24 (highest t, n >= 100), JUDGE once on 2025-26, 2012-22 information only.
+- Minimum stop 0.1 % of price (loop round 49 house rule).
+- Null: each of the 10 random-ES runs PICKS ITS OWN best of the 18 the same way; the real 2025-26 must beat 9.
+HONEST FLAGS: 2025-26 was seen inside v1's 2020-26 aggregate (-0.031 R); the min-stop rule was added after v1. With 18
+variants, the selection-aware null is the guard.
+Random-walk check: DEAD (FVG|3R chosen, 2025-26 +0.047 R t 0.58, nulls -0.06..+0.15 R).

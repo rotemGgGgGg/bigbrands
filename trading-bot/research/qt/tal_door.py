@@ -15,12 +15,17 @@ Everything below is fixed BEFORE any real run. NQ is traded; ES is the correlate
     SHORT only if NQ is above >= 2 of the 5 true opens; LONG only if below >= 2.
   TRADE: NQ, next 5-min open; stop 1 tick beyond NQ's extreme of the current quarter of that cycle; flat 15:55; no new
     entries after 15:45; risk >= 0.02 % of price. Cost 0.5 pt (x2 tested). Results in R.
-  TARGET (the only choice, on 2012-19 by t): 2R | 3R | LIQ = the other side of the same previous quarter (no trade if
-    it is < 1R away).
+  TARGET: 2R | 3R | LIQ = the other side of the same previous quarter (no trade if < 1R away). Entry x target chosen
+    together on 2023-24 by t (n >= 100).
   BOOK = door AND key AND compass.  CONTROL = key AND compass with that cycle NOT in a door (the claim: the door matters).
   Week / month signals are skipped in roll and expiry weeks (contract switch inside the range).
-PASS (all): 2020-26 avg R > 0 with t >= 2 | 2012-19 avg R > 0 | the book beats the control by >= 0.05 R in BOTH periods
-  | costs x2 still > 0 on 2020-26 | NULL: ES taken from a random other day (10 runs) - the real 2020-26 avg R beats >= 9.
+YEARS (user, 10 Dec 2026: only the new years): CHOOSE on 2023-24, JUDGE once on 2025-26; 2012-22 printed as information.
+PASS (all): 2025-26 avg R > 0 with t >= 2 | 2023-24 avg R > 0 | the book beats the no-door control by >= 0.05 R in both
+  | costs x2 still > 0 on 2025-26 | NULL: ES from a random other day (10 runs), each null PICKS ITS OWN best variant the
+  same way - the real 2025-26 avg R must beat >= 9 of them.
+MIN STOP (v2): the risk of every entry >= 0.1 % of price - the house rule from loop round 49 (1-min stops under it are
+  eaten by the cost). Added after v1 showed ~ -0.3 R a trade from costs on tiny stops; owned as a v2 change.
+ENTRY MENU (the user: Tal's entries change between PSP, QT FVG and more): see entries(); 6 entries x 3 targets = 18 variants.
     python qt\\tal_door.py [--check]   -> qt\\tal_door_results.txt
 """
 import os, sys, math, datetime as dt, numpy as np, pandas as pd
@@ -58,6 +63,8 @@ class Mk:
         self.h = np.concatenate([s["h"][:N] for s in S]).astype(float); self.l = np.concatenate([s["l"][:N] for s in S]).astype(float)
         self.o = np.concatenate([s["o"][:N] for s in S]).astype(float); self.c = np.concatenate([s["c"][:N] for s in S]).astype(float)
         self.dh = self.h.reshape(-1, N).max(1); self.dl = self.l.reshape(-1, N).min(1)
+        self.H5 = self.h.reshape(-1, 5).max(1); self.L5 = self.l.reshape(-1, 5).min(1)
+        self.O5 = self.o[0::5].copy(); self.C5 = self.c[4::5].copy()
 
 
 def build(days):
@@ -144,12 +151,83 @@ def run(days, NQ, ES, detail=False, book_only=False):
                     liq = pnl if side == -1 else pnh; lok = (liq - e) * side >= risk
                     comp = (above >= 2) if side == -1 else (below >= 2)
                     if book_only and not comp: continue
+                    E = entries(NQ, ES, g, side, stp, g0 + LAST)
                     R = {}
-                    for tg, tv in (("2R", e + side * 2 * risk), ("3R", e + side * 3 * risk), ("LIQ", liq if lok else None)):
-                        R[tg] = path(NQ, g + 5, g0 + FLAT, side, e, stp, tv) if tv is not None else None
-                    sigs.append(dict(d=days[i], lv=lv, side=side, door=k in door, comp=comp, risk=risk, e=e, **R,
+                    for en, v in E.items():
+                        if v is None: R[en] = None; continue
+                        a0, ee, sp = v; rk = abs(ee - sp); lk = (liq - ee) * side >= rk
+                        for tg, tv in (("2R", ee + side * 2 * rk), ("3R", ee + side * 3 * rk), ("LIQ", liq if lk else None)):
+                            R[en + "|" + tg] = path(NQ, a0, g0 + FLAT, side, ee, sp, tv) if (tv is not None and rk >= 0.001 * ee) else None
+                    sigs.append(dict(d=days[i], lv=lv, side=side, door=k in door, comp=comp, risk=risk, e=e, R=R,
                                      **({"q": tuple(q), "m": m} if detail else {})))
     return sigs
+
+
+ENTRIES = ["MKT", "PSP", "FVG", "IFVG", "CISD", "FIRST"]
+TARGETS = ["2R", "3R", "LIQ"]
+VARIANTS = [e + "|" + t for e in ENTRIES for t in TARGETS]
+WIN = 6                                                                      # bars (30 min) after the setup bar
+
+
+def entries(NQ, ES, g, side, stp0, last):
+    """Entry menu after a setup (door + key + compass) closed at 5-min bar B = g // 5. Each -> (first 1-min of the trade,
+    entry price, stop) or None. Stop = 1 tick beyond NQ's extreme since the quarter began, updated by the bars before the
+    entry. A setup whose stop is hit before the entry is void for that entry.
+      MKT   next 5-min open after the setup bar
+      PSP   the first bar in the window where NQ and ES close in opposite colours -> next open
+      FVG   the first 5-min FVG in the trade direction in the window (bars from the setup bar on); limit at its near edge
+            (short: the third bar's high; long: its low), filled if price comes back inside the window
+      IFVG  the first FVG AGAINST the trade (made in the 6 bars up to the setup or in the window) that a bar CLOSES through
+            -> next open
+      CISD  short: a close below the open of the run of up-closing bars that ended at or before the setup bar (long: the
+            mirror) -> next open
+      FIRST whichever of PSP / FVG / IFVG / CISD comes first"""
+    B = g // 5; out = {"MKT": (g + 5, NQ.o[g + 5], stp0)}; ext = stp0
+    def tick_ext(j):
+        return (NQ.H5[j] + TICK) if side == -1 else (NQ.L5[j] - TICK)
+    col = lambda M, j: np.sign(M.C5[j] - M.O5[j])
+    # CISD level: the run of bars against the trade ending at the setup bar
+    j = B; lvl = None
+    while j > B - 12 and ((col(NQ, j) > 0) if side == -1 else (col(NQ, j) < 0)): lvl = NQ.O5[j]; j -= 1
+    if lvl is None:                                                         # setup bar itself was with the trade: use the last run before it
+        j = B - 1
+        while j > B - 12 and not ((col(NQ, j) > 0) if side == -1 else (col(NQ, j) < 0)): j -= 1
+        while j > B - 12 and ((col(NQ, j) > 0) if side == -1 else (col(NQ, j) < 0)): lvl = NQ.O5[j]; j -= 1
+    # IFVG candidates: FVGs against the trade in bars B-6 .. now
+    ifv = []
+    def fvg_against(z):                                                     # gap edge to close through, or None
+        x = z - 2
+        if side == -1 and NQ.L5[z] > NQ.H5[x]: return NQ.H5[x]               # bullish FVG, short when a close < its low (x.high)
+        if side == 1 and NQ.H5[z] < NQ.L5[x]: return NQ.L5[x]                # bearish FVG, long when a close > its high (x.low)
+        return None
+    for z in range(B - 4, B + 1):
+        v = fvg_against(z)
+        if v is not None: ifv.append(v)
+    got = {k: None for k in ("PSP", "FVG", "IFVG", "CISD")}; lim = None
+    for w in range(1, WIN + 1):
+        j = B + w
+        if 5 * j + 5 > last: break
+        a = 5 * j
+        # limit fill of a pending FVG order inside this bar (stop checked by the path from the fill minute)
+        if lim is not None and got["FVG"] is None:
+            hit = np.where((NQ.h[a:a + 5] >= lim) if side == -1 else (NQ.l[a:a + 5] <= lim))[0]
+            if len(hit): got["FVG"] = (a + int(hit[0]), lim, ext)
+        if (NQ.H5[j] >= ext) if side == -1 else (NQ.L5[j] <= ext): break       # stop taken before any later entry
+        nxt = a + 5
+        if got["PSP"] is None and col(NQ, j) * col(ES, j) < 0: got["PSP"] = (nxt, NQ.o[nxt], ext)
+        if got["CISD"] is None and lvl is not None and ((NQ.C5[j] < lvl) if side == -1 else (NQ.C5[j] > lvl)): got["CISD"] = (nxt, NQ.o[nxt], ext)
+        if got["IFVG"] is None and any((NQ.C5[j] < v) if side == -1 else (NQ.C5[j] > v) for v in ifv): got["IFVG"] = (nxt, NQ.o[nxt], ext)
+        v = fvg_against(j)
+        if v is not None: ifv.append(v)
+        if lim is None and j - 2 >= B:
+            if side == -1 and NQ.H5[j] < NQ.L5[j - 2]: lim = NQ.H5[j]
+            if side == 1 and NQ.L5[j] > NQ.H5[j - 2]: lim = NQ.L5[j]
+            if lim is not None and (lim - NQ.o[nxt]) * side >= 0: lim = None   # price already through the edge: no order
+        ext = max(ext, tick_ext(j)) if side == -1 else min(ext, tick_ext(j))
+    out.update(got)
+    fs = [v for v in got.values() if v is not None]
+    out["FIRST"] = min(fs, key=lambda v: v[0]) if fs else None
+    return out
 
 
 def path(M, a, end, side, e, stp, tgt):
@@ -162,10 +240,10 @@ def path(M, a, end, side, e, stp, tgt):
     return (-1.0, risk) if i_s <= i_t else (abs(tgt - e) / risk, risk)
 
 
-def rs(T, tg, cm=1.0):
+def rs(T, var, cm=1.0):
     out = []
     for s in T:
-        v = s[tg]
+        v = s["R"].get(var)
         if v is None: continue
         out.append((s["d"].year, v[0] - COST * cm / v[1]))
     return out
@@ -177,10 +255,22 @@ def st(x):
     return len(x), x.mean(), x.mean() / x.std(ddof=1) * np.sqrt(len(x))
 
 
-def cell(T, tg, y0, y1, cm=1.0): return st([r for y, r in rs(T, tg, cm) if y0 <= y <= y1])
+def cell(T, var, y0, y1, cm=1.0): return st([r for y, r in rs(T, var, cm) if y0 <= y <= y1])
 
 
 def fmt(c): return f"n {c[0]:5d} avg {c[1]:+.3f}R t {c[2]:+5.2f}"
+
+
+IN, CH, JU = (2012, 2022), (2023, 2024), (2025, 2026)                    # info | choose | judge
+
+
+def pick(T):
+    """the variant with the highest t on the CHOICE years 2023-24 (n >= 100)."""
+    best = None
+    for v in VARIANTS:
+        c = cell(T, v, *CH)
+        if c[0] >= 100 and (best is None or c[2] > best[1]): best = (v, c[2])
+    return best[0] if best else None
 
 
 if __name__ == "__main__":
@@ -189,36 +279,38 @@ if __name__ == "__main__":
     A = {s["d"].normalize(): s for s in SN}; Bm = {s["d"].normalize(): s for s in SE}
     days = [d for d in sorted(set(A) & set(Bm)) if d.year >= 2011]
     NQ, ES = Mk([A[d] for d in days]), Mk([Bm[d] for d in days])
-    say(f"TAL DOOR + KEY + COMPASS - NQ traded, ES pair, {days[0]:%Y-%m-%d} .. {days[-1]:%Y-%m-%d} ({len(days)} sessions)")
+    say(f"TAL DOOR + KEY + COMPASS + ENTRY MENU - NQ traded, ES pair, {days[0]:%Y-%m-%d} .. {days[-1]:%Y-%m-%d} ({len(days)} sessions)")
     if "--check" in sys.argv:
         T = run(days[:60], NQ, ES, detail=True)
         say(f"check: {len(T)} signals in the first 60 sessions; door {sum(s['door'] for s in T)}, compass {sum(s['comp'] for s in T)}")
-        for s in [x for x in T if x["door"]][:6]:
-            say(f"  {s['d']:%Y-%m-%d %a} m {s['m']:4d} q {s['q']} lv {s['lv']:7} side {s['side']:+d} comp {s['comp']} 2R {s['2R']}")
+        for en in ENTRIES: say(f"  entry {en:5}: fills on {sum(s['R'].get(en + '|2R') is not None for s in T)} of {len(T)}")
+        for s in [x for x in T if x["door"] and x["comp"]][:4]:
+            say(f"  {s['d']:%Y-%m-%d %a} m {s['m']:4d} q {s['q']} lv {s['lv']:7} side {s['side']:+d} | " +
+                " ".join(f"{en} {s['R'][en + '|2R'][0]:+.2f}" if s['R'].get(en + '|2R') else f"{en} -" for en in ENTRIES))
         sys.exit()
     T = run(days, NQ, ES); T = [s for s in T if s["d"].year >= 2012]
-    say(f"{len(T)} key signals 2012-26 (door {sum(s['door'] for s in T)}, compass {sum(s['comp'] for s in T)})")
-    groups = [("KEY only", lambda s: True), ("KEY + COMPASS", lambda s: s["comp"]), ("KEY + DOOR", lambda s: s["door"]),
-              ("BOOK: DOOR + KEY + COMPASS", lambda s: s["door"] and s["comp"]), ("CONTROL: KEY + COMPASS, NO DOOR", lambda s: s["comp"] and not s["door"])]
-    for tg in ("2R", "3R", "LIQ"):
-        say(f"\n## target {tg}            2012-19                         | 2020-26")
-        for nm, f in groups:
-            X = [s for s in T if f(s)]; say(f"  {nm:34} {fmt(cell(X, tg, 2012, 2019))} | {fmt(cell(X, tg, 2020, 2026))}")
     BK = [s for s in T if s["door"] and s["comp"]]; CT = [s for s in T if s["comp"] and not s["door"]]
-    tg = max(("2R", "3R", "LIQ"), key=lambda t: cell(BK, t, 2012, 2019)[2]); say(f"\nCHOSEN target on 2012-19: {tg}")
-    say("\n## the book by cycle (2020-26)")
-    for lv in LV: say(f"  {lv:8} {fmt(cell([s for s in BK if s['lv'] == lv], tg, 2020, 2026))}")
-    a, b = cell(BK, tg, 2012, 2019), cell(BK, tg, 2020, 2026); ca, cb = cell(CT, tg, 2012, 2019), cell(CT, tg, 2020, 2026)
-    c2 = cell(BK, tg, 2020, 2026, 2.0)
+    say(f"{len(T)} key signals 2012-26 | book (door + key + compass) {len(BK)} | control (no door) {len(CT)}")
+    say("\n## every entry x target - BOOK   info 2012-22                    | CHOOSE 2023-24                  | JUDGE 2025-26")
+    for v in VARIANTS: say(f"  {v:11} {fmt(cell(BK, v, *IN))} | {fmt(cell(BK, v, *CH))} | {fmt(cell(BK, v, *JU))}")
+    say("\n## the same - KEY + COMPASS, NO DOOR (control)")
+    for v in VARIANTS: say(f"  {v:11} {fmt(cell(CT, v, *IN))} | {fmt(cell(CT, v, *CH))} | {fmt(cell(CT, v, *JU))}")
+    v = pick(BK); say(f"\nCHOSEN on 2023-24 (highest t, n >= 100): {v}")
+    if v is None: say("VERDICT: DEAD (no variant with 100 trades)"); sys.exit()
+    say("\n## the chosen variant by cycle (CHOOSE 2023-24 | JUDGE 2025-26)")
+    for lv in LV: X = [s for s in BK if s["lv"] == lv]; say(f"  {lv:8} {fmt(cell(X, v, *CH))} | {fmt(cell(X, v, *JU))}")
+    a, b = cell(BK, v, *CH), cell(BK, v, *JU); ca, cb = cell(CT, v, *CH), cell(CT, v, *JU)
+    c2 = cell(BK, v, *JU, 2.0)
     rng_ = np.random.default_rng(7); nulls = []
     for k in range(10):
         perm = rng_.permutation(len(days)); ESx = Mk([Bm[days[j]] for j in perm])
-        TN = [s for s in run(days, NQ, ESx, book_only=True) if s["d"].year >= 2020 and s["door"] and s["comp"]]
-        nulls.append(cell(TN, tg, 2020, 2026)[1]); say(f"  null {k + 1}: {nulls[-1]:+.3f}R")
-    P = {"2020-26 avg > 0, t >= 2": b[1] > 0 and b[2] >= 2, "2012-19 avg > 0": a[1] > 0,
-         "beats control by 0.05R in both": a[1] - ca[1] >= 0.05 and b[1] - cb[1] >= 0.05, "costs x2 > 0": c2[1] > 0,
-         "beats >= 9 of 10 nulls": sum(b[1] > x for x in nulls) >= 9}
+        TN = [s for s in run(days, NQ, ESx, book_only=True) if s["d"].year >= 2012]
+        vn = pick(TN); nulls.append(cell(TN, vn, *JU)[1] if vn else -9.0)
+        say(f"  null {k + 1}: picks {vn} -> 2025-26 {nulls[-1]:+.3f}R")
+    P = {"JUDGE 2025-26 avg > 0, t >= 2": b[1] > 0 and b[2] >= 2, "CHOOSE 2023-24 avg > 0": a[1] > 0,
+         "beats the no-door control by 0.05R in both": a[1] - ca[1] >= 0.05 and b[1] - cb[1] >= 0.05, "costs x2 > 0": c2[1] > 0,
+         "beats >= 9 of 10 nulls (each null picks its own best variant)": sum(b[1] > x for x in nulls) >= 9}
     say("\n## PASS / FAIL (fixed before the run)")
-    for k, v in P.items(): say(f"  {'PASS' if v else 'fail'}  {k}")
-    say(f"\nVERDICT: {'ALIVE' if all(P.values()) else 'DEAD'}  (book {fmt(b)} vs control {fmt(cb)} on 2020-26)")
+    for k, x in P.items(): say(f"  {'PASS' if x else 'fail'}  {k}")
+    say(f"\nVERDICT: {'ALIVE' if all(P.values()) else 'DEAD'}  ({v}: book {fmt(b)} vs control {fmt(cb)} on 2025-26)")
     open(os.path.join(H, "tal_door_results.txt"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
