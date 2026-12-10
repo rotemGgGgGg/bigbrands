@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 62 (NQ-only scope) | DEAD 61 | CANDIDATE 1 -> round 56 ASIA-VXN: all 7 + stress 56b; FAILS the book gate twice (56c, 56d: no variant keeps the 2020-26 drawdown) -> closed, WATCH on paper (r56_signal.py)
+Rounds done: 64 (NQ-only scope) | DEAD 63 | CANDIDATE 1 -> round 56 ASIA-VXN: all 7 + stress 56b; FAILS the book gate twice (56c, 56d: no variant keeps the 2020-26 drawdown) -> closed, WATCH on paper (r56_signal.py)
 Best so far: round 47 overnight long when VXN in its top third - DEAD on T1 (t 2.15) / T3 (2020-26 t 1.44), passes T2 + T4-T7
 (low-VXN nights +0.8 bp vs +6.3 bp; ES t 1.96); round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
@@ -137,6 +137,8 @@ S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 prema
 64. NQ - long 3 / 5 sessions after the curve turns back below 1 (after >= 3 inverted closes). Control: the mirror event.
 
 ## DONE (newest first)
+- Rounds 63-64 (VIX / VIX3M): both DEAD. 63 long RTH while inverted (> 1.0) 4 of 7: +20.9 bp, t 1.72, 2012-19 +12.6 / 2020-26
+  +29.5 bp (t 1.46), control -1.8 bp, ES +12.5 bp (t 1.21). 64 only 15 events on 2012-19 (n >= 30 rule) -> DEAD before the battery.
 - Rounds 61-62 (CFTC TFF positioning, weekly): both DEAD. 61 against crowded leveraged funds (pct 0.9) 2 of 7: +24.5 bp, t 1.38,
   2012-19 +35.0 / 2020-26 +12.5 bp (t 0.39), ES t 0.80. 62 with big asset-manager flows (pct 0.8) 3 of 7: +29.6 bp, t 1.50, but
   2012-19 +1.3 bp then 2020-26 +67.9 bp and the control +17.8 bp - NQ's drift, not the flow.
