@@ -107,7 +107,7 @@ REG = [
       note="9 Dec 2026, 16 years of NQ. All six dead (the book of all six: 8,610 trades, -1.1 bp, t -2.64). The control without the ICT ingredient matched or beat it: FVG + shift with no liquidity run made +3.9 bp against +2.2 bp for the model."),
  dict(id="ictqt", name="ICT Quarterly Theory spec", market="NQ · ES", status="DEAD", family="Time & price",
       rule="The quarterly-theory spec as its own protocol: H-02 with a control, the 8.1 cells, gates, door, compass, PSP, H-01, liquidity targets, a random-ES null.", rr=None, p="n.s.",
-      note="7 Dec 2026: H-02 and H-01 dead, baseline SMT negative, no book alive; G-01 has the right sign only."),
+      note="Tal's door + key + compass (10 Dec 2026, qt/TAL_DOOR.md): v1 market entry, 2012-19 -0.292R / 2020-26 -0.031R; the SSMT key beat all 10 random-ES nulls (information is real) but costs on tiny stops sink it. v2 entry menu (MKT/PSP/FVG/IFVG/CISD/FIRST x 3 targets), min stop 0.1 %, chosen FVG 3R on 2023-24 (+0.189R) lost on 2025-26 (-0.222R); the door HURT: the same entries without the door made +0.12..+0.20R on 2025-26 (CISD 3R t 3.14) but were negative in 2012-22 and 2023-24 - found after the fact, forward paper only. 7 Dec 2026: H-02 and H-01 dead, baseline SMT negative, no book alive; G-01 has the right sign only."),
  dict(id="userideas", name="Session ideas · fib, 369, POC, wick ladder", market="NQ", status="DEAD", family="Time & price",
       rule="Ideas tested as fixed rules: the AVP zone at 01:00, the 09:30-candle magnet, VWAP x 369, the Asia wick ladder, manipulation into the value area, a POC touch with two confirming closes, AVP learn, the 10:42 fib leg and its 369 reading.", rr=None, p="n.s.",
       note="Prop rounds 12, 16, 18-21, 56-57, each with its control. None passed; 369 minutes do no better than any other minute. Two weak leads (the 09:30 magnet, the POC reversed) were never proven."),
@@ -178,6 +178,7 @@ THEORIES = [
     ("research loop: one idea a round (variants chosen in rounds 59-64 counted)", 58 + 4 + 4 + 4),
     ("OTE search: versions tested (ote_search.py run of 9 Dec 2026)", 184000),
     ("ICT lab and OTE decode: strategies", 6 + 3),
+    ("Tal door v1 (3 targets) and v2 (6 entries x 3 targets)", 3 + 18),
     ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360 + 1 + 15 + 1 + 3 + 12),
 ]
 # Rounds are counted from the logs themselves, so this number moves when a round is written down.
