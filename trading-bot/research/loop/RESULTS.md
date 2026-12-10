@@ -1364,3 +1364,21 @@ weeks with |change| below the median, same side rule.
 HONEST FLAGS: ~10-20 trades a year each, so T1 (t >= 3) is hard; published COT results are mixed and mostly weak.
 Random-walk check (fake data, 2026-12-10): both DEAD; dates checked by hand (report Tue 2018-01-02 -> traded the week
 ending Fri 2018-01-12).
+
+## Rounds 63-64 - the VIX term structure for NQ (sister ES) - both written before either is run, 2026-12-10
+(New information: FRED VIXCLS / VXVCLS -> ratio VIX / VIX3M, loop/fred/. > 1 = inverted: one-month protection costs more
+than three-month, i.e. hedgers are paying up now (6.8 % of days since 2012). A session only uses closes dated before it.
+Rounds 47-56 used the VXN LEVEL; this is the SHAPE of the curve. One script: loop/r63_64.py. Gates: loop/battery.py.
+Costs NQ 1.0 / ES 0.5 pt. Years 2012-26.)
+**Round 63 - long RTH while the curve is inverted.** Mechanism: an inverted curve means forced hedging demand; whoever
+sells that protection (dealers, vol sellers) is paid to warehouse the risk, and the stock side of that premium is
+earned as the panic is absorbed. LONG 09:30 open -> 15:55 close when the ratio before the session > X. Variants (2):
+X = 0.95 / 1.0, chosen on 2012-19 by t (n >= 30). Control (T4) = the same long when the ratio < 0.85 (calm, steep curve).
+HONEST FLAG: round 51 (RTH long on high-VXN days) is DEAD, +3.3 bp; the shape is correlated with the level.
+**Round 64 - long after the curve turns back to normal.** Event: the ratio closes below 1 after >= 3 closes in a row
+above 1. Mechanism: the end of hedging pressure - vol sellers come back, dealers' short-gamma hedges unwind into buying.
+LONG from the first session after the event (09:30) for H sessions (chained inside each session, rolls never enter; the
+session must come within 5 days of the event; no overlapping events). Variants (2): H = 3 / 5, chosen on 2012-19 by t
+(n >= 30; may well fail that - then DEAD). Control (T4) = the mirror event (the curve turns inverted), same long hold.
+Random-walk check (fake data, 2026-12-10): both DEAD. It caught one bug before any real run: an event from before the
+NQ data (2008) was matched to the first session of the file; fixed by the 5-day rule above.

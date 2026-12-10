@@ -132,6 +132,10 @@ S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 prema
 61. NQ - against crowded leveraged funds (TFF net long percentile, 3 years), weekly hold. Control: middle weeks.
 62. NQ - with big weekly asset-manager flows, weekly hold. Control: small-change weeks.
 
+(After round 62 -> 2 NQ ideas on NEW information, the VIX term structure (FRED VIX / VIX3M), IDEA RULES applied.)
+63. NQ - long RTH while VIX / VIX3M > 0.95 / 1.0. Control: ratio < 0.85.
+64. NQ - long 3 / 5 sessions after the curve turns back below 1 (after >= 3 inverted closes). Control: the mirror event.
+
 ## DONE (newest first)
 - Rounds 61-62 (CFTC TFF positioning, weekly): both DEAD. 61 against crowded leveraged funds (pct 0.9) 2 of 7: +24.5 bp, t 1.38,
   2012-19 +35.0 / 2020-26 +12.5 bp (t 0.39), ES t 0.80. 62 with big asset-manager flows (pct 0.8) 3 of 7: +29.6 bp, t 1.50, but
