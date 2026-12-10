@@ -78,3 +78,9 @@ quarter extreme: HOLD = the stop never touched before 15:55; REACH3 = 3R before 
 all 10 nulls in BOTH 2023-24 and 2025-26 (n >= 50 each); chance ~1/121 per group; family binomial p < 0.01 = information.
 Tal's claim in this language: door + compass groups flagged, no-door groups not; pooled door vs no-door hold rates shown.
 Random-walk check: 1 of 68 usable groups flagged, p 0.43 -> no more than chance, as it should be.
+
+## v4 result (real data, PC, commit 42e7be5) - DEAD
+Pick chain >= 3, Q1, key any, wick, compass >= 3, MSS 3R: 2023-24 +0.193R t 1.42 n 144 -> 2025-26 +0.042R t 0.33 n 153;
+2016-22 -0.068R. Beat 9 of 10 null picks, but family 17 vs null families 18-116: random ES gives MORE variants that hold
+in both periods than the real ES. Medians: LIQ target -0.239R on 2023-24 then +0.256R on 2025-26 (a regime flip, not an
+edge); MSS / MSSFVG entries no better than the 5-min ones; Q2 chains (the "manipulation") the worst on 2025-26 (-0.133R).
