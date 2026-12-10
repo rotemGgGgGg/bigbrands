@@ -57,3 +57,25 @@ Judged on all of silver 2012 - end (none of it was looked at). Gates: the combin
 costs, >= 60 % of years up, time placebo p < 0.05 (both legs moved to random hours of the same length).
 Each leg is also reported alone. If it passes, the gold version goes on paper from the next business day; nothing
 gets real money from this alone.
+
+## Gold batch G5-G10 (added 2026-12-10, before any of these was run; same data, costs $0.40 a round trip)
+Each has a reason specific to gold. Choice (side, variant) on 2012-19 only; judged once on 2020-end.
+Gates: t >= 2.0 after costs, > 0 at 2x costs, >= 60 % of judged years up, side placebo p < 0.05, and its control
+beaten. Six ideas, 15 variants: expect ~0.3 false passes, so a lone pass is a lead, not a strategy.
+G5 SHANGHAI OPEN: the Shanghai Gold Exchange opens 09:00 Beijing (01:00 UTC); Chinese physical demand. Trade
+   00:45 UTC -> E UTC every business day, side chosen on 2012-19. E = 02:00 or 03:00. Control: the same length
+   window ending at 00:45 UTC.
+G6 WEEKEND GAP FADE: |Sunday open (first minute after Friday's close) / Friday's last close - 1| >= X -> fade the gap
+   from 5 minutes after the open to 08:00 London Monday. X = 0.1 % or 0.3 %. Control: the same window, always long.
+G7 ONE-HOUR SHOCK: at each New York full hour 09:00-15:00, if the last 60 minutes moved more than k x the standard
+   deviation of 60-minute moves over the previous 20 days, trade the next 60 minutes; follow or fade chosen on
+   2012-19. k = 2 or 3. Control: the same hours with no shock (all hours, same side rule = always the chosen side).
+G8 TIME-SERIES MOMENTUM (daily, documented in commodities): at 17:00 New York, long if the last L days' return > 0,
+   short if < 0; hold to the next 17:00. L = 20, 60 or 120. Control: always long (the bull market); must beat it.
+G9 RISK-OFF NIGHT: if the S&P 500 fell more than D between 09:30 and 16:00 New York, long gold 16:00 New York ->
+   08:00 London next day. D = 1 % or 2 %. Control: the same night window on all days.
+G10 LONDON RANGE BREAK: the 07:00-08:00 London range; the first 1-minute close outside it before 12:00 London ->
+   follow or fade (chosen on 2012-19), stop at the other side of the range (fade: one range beyond the entry; written
+   before any real-data run, after a random-walk check showed the fade stop had landed on the wrong side), target 1R
+   or 2R, out 12:00 London.
+   Control: the same entries with a random side.
