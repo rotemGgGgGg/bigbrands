@@ -1,51 +1,70 @@
-TAL DOOR + KEY + COMPASS - NQ traded, ES pair, 2011-01-06 .. 2026-11-27 (4087 sessions)
-90457 key signals 2012-26 (door 16048, compass 74200)
+TAL DOOR + KEY + COMPASS + ENTRY MENU - NQ traded, ES pair, 2011-01-06 .. 2026-11-27 (4087 sessions)
+90457 key signals 2012-26 | book (door + key + compass) 13184 | control (no door) 61016
 
-## target 2R            2012-19                         | 2020-26
-  KEY only                           n 47266 avg -0.307R t -47.03 | n 43191 avg -0.098R t -14.47
-  KEY + COMPASS                      n 38806 avg -0.320R t -44.59 | n 35394 avg -0.104R t -14.00
-  KEY + DOOR                         n  8470 avg -0.287R t -18.59 | n  7578 avg -0.079R t -4.90
-  BOOK: DOOR + KEY + COMPASS         n  6954 avg -0.300R t -17.68 | n  6230 avg -0.102R t -5.73
-  CONTROL: KEY + COMPASS, NO DOOR    n 31852 avg -0.325R t -40.96 | n 29164 avg -0.105R t -12.77
+## every entry x target - BOOK   info 2012-22                    | CHOOSE 2023-24                  | JUDGE 2025-26
+  MKT|2R      n  1868 avg -0.012R t -0.38 | n   343 avg +0.024R t +0.31 | n   301 avg +0.021R t +0.26
+  MKT|3R      n  1868 avg -0.003R t -0.07 | n   343 avg +0.037R t +0.40 | n   301 avg +0.007R t +0.07
+  MKT|LIQ     n  1386 avg +0.003R t +0.05 | n   254 avg -0.227R t -2.15 | n   237 avg +0.319R t +1.56
+  PSP|2R      n   983 avg -0.088R t -2.11 | n   170 avg -0.190R t -2.00 | n   176 avg +0.028R t +0.28
+  PSP|3R      n   983 avg -0.106R t -2.17 | n   170 avg -0.306R t -2.99 | n   176 avg +0.119R t +0.98
+  PSP|LIQ     n   496 avg -0.047R t -0.49 | n    87 avg -0.507R t -4.35 | n    93 avg +0.424R t +1.31
+  FVG|2R      n   669 avg -0.085R t -1.66 | n   109 avg +0.113R t +0.84 | n   115 avg -0.190R t -1.61
+  FVG|3R      n   669 avg -0.103R t -1.75 | n   109 avg +0.189R t +1.16 | n   115 avg -0.222R t -1.63
+  FVG|LIQ     n   302 avg -0.034R t -0.34 | n    52 avg +0.224R t +0.72 | n    51 avg +0.033R t +0.14
+  IFVG|2R     n  1206 avg -0.102R t -2.69 | n   186 avg -0.046R t -0.49 | n   187 avg +0.115R t +1.14
+  IFVG|3R     n  1206 avg -0.133R t -3.03 | n   186 avg -0.109R t -1.04 | n   187 avg +0.258R t +2.04
+  IFVG|LIQ    n   581 avg -0.074R t -1.18 | n    83 avg -0.343R t -2.50 | n    90 avg +0.514R t +1.92
+  CISD|2R     n  1839 avg -0.088R t -2.86 | n   295 avg -0.016R t -0.20 | n   296 avg -0.016R t -0.21
+  CISD|3R     n  1839 avg -0.118R t -3.38 | n   295 avg -0.077R t -0.88 | n   296 avg -0.015R t -0.17
+  CISD|LIQ    n   643 avg -0.165R t -2.89 | n   115 avg -0.271R t -1.99 | n   100 avg +0.361R t +1.42
+  FIRST|2R    n  2335 avg -0.086R t -3.10 | n   390 avg -0.012R t -0.18 | n   387 avg -0.018R t -0.27
+  FIRST|3R    n  2335 avg -0.114R t -3.55 | n   390 avg -0.117R t -1.55 | n   387 avg +0.064R t +0.78
+  FIRST|LIQ   n  1101 avg -0.076R t -1.37 | n   195 avg -0.237R t -2.12 | n   182 avg +0.290R t +1.51
 
-## target 3R            2012-19                         | 2020-26
-  KEY only                           n 47266 avg -0.302R t -38.10 | n 43191 avg -0.066R t -8.00
-  KEY + COMPASS                      n 38806 avg -0.316R t -36.16 | n 35394 avg -0.073R t -8.02
-  KEY + DOOR                         n  8470 avg -0.287R t -15.32 | n  7578 avg -0.042R t -2.10
-  BOOK: DOOR + KEY + COMPASS         n  6954 avg -0.307R t -14.94 | n  6230 avg -0.068R t -3.10
-  CONTROL: KEY + COMPASS, NO DOOR    n 31852 avg -0.318R t -32.93 | n 29164 avg -0.075R t -7.41
+## the same - KEY + COMPASS, NO DOOR (control)
+  MKT|2R      n  5850 avg -0.113R t -6.32 | n   956 avg -0.097R t -2.21 | n  1080 avg +0.007R t +0.15
+  MKT|3R      n  5850 avg -0.124R t -5.79 | n   956 avg -0.127R t -2.48 | n  1080 avg -0.007R t -0.14
+  MKT|LIQ     n  4018 avg -0.152R t -5.24 | n   612 avg -0.148R t -2.28 | n   762 avg -0.063R t -0.99
+  PSP|2R      n  3515 avg -0.058R t -2.58 | n   660 avg -0.069R t -1.35 | n   632 avg -0.006R t -0.11
+  PSP|3R      n  3515 avg -0.054R t -2.06 | n   660 avg -0.101R t -1.71 | n   632 avg +0.020R t +0.32
+  PSP|LIQ     n  1323 avg -0.090R t -1.81 | n   246 avg -0.056R t -0.57 | n   222 avg +0.037R t +0.30
+  FVG|2R      n  2816 avg -0.053R t -2.07 | n   454 avg +0.027R t +0.42 | n   552 avg +0.112R t +1.88
+  FVG|3R      n  2816 avg -0.045R t -1.50 | n   454 avg +0.002R t +0.02 | n   552 avg +0.203R t +2.75
+  FVG|LIQ     n   997 avg +0.029R t +0.50 | n   158 avg +0.159R t +1.38 | n   203 avg +0.047R t +0.43
+  IFVG|2R     n  4868 avg -0.019R t -0.97 | n   777 avg -0.033R t -0.70 | n   869 avg -0.014R t -0.31
+  IFVG|3R     n  4868 avg -0.016R t -0.69 | n   777 avg -0.048R t -0.85 | n   869 avg +0.011R t +0.20
+  IFVG|LIQ    n  1603 avg -0.071R t -1.92 | n   270 avg -0.009R t -0.11 | n   299 avg -0.100R t -1.33
+  CISD|2R     n  8142 avg -0.056R t -3.81 | n  1362 avg -0.006R t -0.18 | n  1461 avg +0.082R t +2.29
+  CISD|3R     n  8142 avg -0.038R t -2.16 | n  1362 avg -0.029R t -0.69 | n  1461 avg +0.137R t +3.14
+  CISD|LIQ    n  1774 avg -0.121R t -3.53 | n   316 avg +0.118R t +1.38 | n   352 avg +0.044R t +0.54
+  FIRST|2R    n  9352 avg -0.063R t -4.57 | n  1574 avg -0.039R t -1.16 | n  1653 avg +0.061R t +1.80
+  FIRST|3R    n  9352 avg -0.048R t -2.90 | n  1574 avg -0.075R t -1.92 | n  1653 avg +0.120R t +2.91
+  FIRST|LIQ   n  3198 avg -0.087R t -3.03 | n   539 avg +0.038R t +0.58 | n   562 avg +0.022R t +0.31
 
-## target LIQ            2012-19                         | 2020-26
-  KEY only                           n 39165 avg -0.316R t -26.27 | n 36455 avg -0.069R t -5.06
-  KEY + COMPASS                      n 33602 avg -0.315R t -23.49 | n 31184 avg -0.070R t -4.62
-  KEY + DOOR                         n  6951 avg -0.296R t -9.14 | n  6378 avg -0.034R t -0.91
-  BOOK: DOOR + KEY + COMPASS         n  5999 avg -0.292R t -8.07 | n  5516 avg -0.031R t -0.76
-  CONTROL: KEY + COMPASS, NO DOOR    n 27603 avg -0.320R t -22.37 | n 25668 avg -0.079R t -4.86
+CHOSEN on 2023-24 (highest t, n >= 100): FVG|3R
 
-CHOSEN target on 2012-19: LIQ
-
-## the book by cycle (2020-26)
-  month    n    45 avg +0.112R t +0.23
-  week     n   196 avg -0.245R t -0.93
-  day      n  1225 avg +0.004R t +0.04
-  session  n  1718 avg -0.135R t -1.87
-  m90      n  2332 avg +0.042R t +0.79
-  null 1: -0.106R
-  null 2: -0.096R
-  null 3: -0.106R
-  null 4: -0.071R
-  null 5: -0.099R
-  null 6: -0.071R
-  null 7: -0.096R
-  null 8: -0.116R
-  null 9: -0.088R
-  null 10: -0.095R
+## the chosen variant by cycle (CHOOSE 2023-24 | JUDGE 2025-26)
+  month    n     0 avg +0.000R t +0.00 | n     1 avg +0.000R t +0.00
+  week     n     4 avg +1.273R t +1.26 | n     4 avg -1.010R t -533.76
+  day      n    28 avg +0.086R t +0.28 | n    20 avg +0.093R t +0.27
+  session  n    28 avg -0.026R t -0.08 | n    37 avg -0.233R t -0.97
+  m90      n    49 avg +0.283R t +1.11 | n    53 avg -0.258R t -1.26
+  null 1: picks MKT|3R -> 2025-26 +0.050R
+  null 2: picks MKT|3R -> 2025-26 +0.056R
+  null 3: picks IFVG|2R -> 2025-26 +0.033R
+  null 4: picks MKT|LIQ -> 2025-26 +0.015R
+  null 5: picks MKT|LIQ -> 2025-26 +0.000R
+  null 6: picks MKT|3R -> 2025-26 +0.032R
+  null 7: picks MKT|3R -> 2025-26 -0.009R
+  null 8: picks IFVG|2R -> 2025-26 +0.004R
+  null 9: picks MKT|3R -> 2025-26 -0.008R
+  null 10: picks FVG|3R -> 2025-26 -0.306R
 
 ## PASS / FAIL (fixed before the run)
-  fail  2020-26 avg > 0, t >= 2
-  fail  2012-19 avg > 0
-  fail  beats control by 0.05R in both
+  fail  JUDGE 2025-26 avg > 0, t >= 2
+  PASS  CHOOSE 2023-24 avg > 0
+  fail  beats the no-door control by 0.05R in both
   fail  costs x2 > 0
-  PASS  beats >= 9 of 10 nulls
+  fail  beats >= 9 of 10 nulls (each null picks its own best variant)
 
-VERDICT: DEAD  (book n  5516 avg -0.031R t -0.76 vs control n 25668 avg -0.079R t -4.86 on 2020-26)
+VERDICT: DEAD  (FVG|3R: book n   115 avg -0.222R t -1.63 vs control n   552 avg +0.203R t +2.75 on 2025-26)
