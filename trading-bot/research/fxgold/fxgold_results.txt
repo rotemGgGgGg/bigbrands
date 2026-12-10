@@ -1,5 +1,35 @@
 Pound and gold, pre-registered (fxgold/PLAN.md). Data C:\Users\User/edge-data\duka. Choice 2012-19, judged 2020-end. Returns after costs.
 
 F1 GBPUSD month-end 16:00 London fix, sign = S&P 500 month to date
-  skipped: missing C:\Users\User/edge-data\duka\GBPUSD.npz: run python trading-bot/research/multi/duka.py GBPUSD
-  skipped: missing C:\Users\User/edge-data\duka\XAUUSD.npz: run python trading-bot/research/multi/duka.py XAUUSD
+  entry 10:00 London                 2012-19   n   88  mean  +10.520  t +2.91  win 60.2%  years+  88% bp
+  entry 10:00 London                 2020-end  n   73  mean   -1.175  t -0.27  win 57.5%  years+  43% bp
+  entry 13:00 London                 2012-19   n   88  mean   +6.836  t +2.34  win 63.6%  years+  75% bp
+  entry 13:00 London                 2020-end  n   73  mean   -1.706  t -0.47  win 60.3%  years+  43% bp
+  entry 15:00 London                 2012-19   n   88  mean   +4.505  t +2.30  win 58.0%  years+  88% bp
+  entry 15:00 London                 2020-end  n   74  mean   -1.198  t -0.46  win 48.6%  years+  43% bp
+  chosen on 2012-19: entry 10:00
+  control, 10 days before month-end  n  758  mean   +0.874  t +0.70  win 51.3%  years+  71% bp
+  JUDGED 2020-end: n   73  mean   -1.175  t -0.27  win 57.5%  years+  43% bp | 2x costs -2.337 bp | time placebo p 0.372 | side placebo p 0.498
+  F1 (entry 10:00): t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, time placebo p < 0.05 FAIL, side placebo p < 0.05 FAIL  ->  DEAD
+
+G1 gold, the window before the London fix (side chosen on 2012-19)
+  AM 09:30-10:30 (short)             2012-19   n 2059  mean   -2.067  t -5.56  win 43.2%  years+  25% bp
+  AM 09:30-10:30 (short)             2020-end  n 1756  mean   -1.196  t -2.35  win 46.6%  years+  29% bp
+  PM 14:00-15:00 (short)             2012-19   n 2062  mean   -2.617  t -3.67  win 46.6%  years+  12% bp
+  PM 14:00-15:00 (short)             2020-end  n 1760  mean   -1.316  t -1.47  win 46.9%  years+  29% bp
+  both                               2012-19   n 4121  mean   -2.342  t -5.82  win 44.9%  years+  12% bp
+  both                               2020-end  n 3516  mean   -1.256  t -2.44  win 46.8%  years+  14% bp
+  chosen on 2012-19: PM 14:00-15:00
+  JUDGED 2020-end: n 1760  mean   -1.316  t -1.47  win 46.9%  years+  29% bp | 2x costs -3.124 bp | time placebo p 0.211 | side placebo p 0.292
+  G1 (PM 14:00-15:00): t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, time placebo p < 0.05 FAIL, side placebo p < 0.05 FAIL  ->  DEAD
+
+G2 gold night, 18:00 New York -> next day London (side chosen on 2012-19)
+  to 03:00 London (long)             2012-19   n 1556  mean   -0.945  t -1.54  win 46.5%  years+  25% bp
+  to 03:00 London (long)             2020-end  n 1545  mean   +2.372  t +2.44  win 52.0%  years+  71% bp
+  to 08:00 London (long)             2012-19   n 1557  mean   -0.210  t -0.21  win 49.2%  years+  38% bp
+  to 08:00 London (long)             2020-end  n 1544  mean   +3.034  t +2.17  win 51.6%  years+  86% bp
+  control: US hours 09:30-16:00 NY, long 2012-19   n 2002  mean   -3.164  t -2.30  win 46.9%  years+  25% bp
+  control: US hours 09:30-16:00 NY, long 2020-end  n 1666  mean   -1.600  t -0.92  win 49.6%  years+  29% bp
+  chosen on 2012-19: to 08:00 London
+  JUDGED 2020-end: n 1544  mean   +3.034  t +2.17  win 51.6%  years+  86% bp | 2x costs +1.229 bp | time placebo p 0.000 | side placebo p 0.001
+  G2 (to 08:00 London): t >= 2.0 OK, > 0 at 2x costs OK, years+ >= 60% OK, time placebo p < 0.05 OK, side placebo p < 0.05 OK  ->  PASS
