@@ -1,0 +1,72 @@
+TAL FACTORY - 1296 variants, NQ traded, ES pair, 2022-09-01 .. 2026-11-27; choose 2023-24, judge 2025-26
+2713 events 2023-26
+
+## top 25 on the CHOOSE years 2023-24 (n >= 100)            choose 2023-24                 | judge 2025-26
+  link A chain>=4 key any   wick  compass 3     MKT|3R | n  102 +0.414R t +2.33 | n  124 -0.030R t -0.21
+  link A chain>=3 key any   wick  compass chain IFVG|2R | n  151 +0.206R t +1.93 | n  103 -0.072R t -0.56
+  link A chain>=3 key large wick  compass 2     MKT|2R | n  103 +0.231R t +1.66 | n   91 -0.220R t -1.65
+  link A chain>=4 key any   wick  compass 3     MKT|2R | n  102 +0.208R t +1.49 | n  124 +0.038R t +0.30
+  link A chain>=3 key any   wick  compass 2     FVG|3R | n  146 +0.202R t +1.45 | n  143 -0.258R t -2.20
+  link A chain>=4 key any   wick  compass 2     MKT|3R | n  124 +0.227R t +1.45 | n  142 +0.043R t +0.31
+  link A chain>=3 key any   wick  compass 3     MKT|3R | n  351 +0.134R t +1.43 | n  316 -0.135R t -1.52
+  link A chain>=3 key any   wick  compass 3     FVG|2R | n  112 +0.193R t +1.42 | n  118 -0.317R t -2.92
+  link A chain>=3 key any   wick  compass 3     FVG|3R | n  112 +0.211R t +1.30 | n  118 -0.307R t -2.42
+  link A chain>=3 key large wick  compass 2     MKT|3R | n  103 +0.212R t +1.24 | n   91 -0.158R t -1.00
+  link A chain>=3 key any   wick  compass 2     FVG|2R | n  146 +0.141R t +1.22 | n  143 -0.247R t -2.42
+  link A chain>=3 key any   close compass 2     FVG|2R | n  103 +0.158R t +1.15 | n  100 -0.032R t -0.25
+  link A chain>=3 key any   close compass 2     FVG|3R | n  103 +0.182R t +1.08 | n  100 -0.148R t -1.05
+  link A chain>=4 key any   wick  compass 2     MKT|2R | n  124 +0.135R t +1.07 | n  142 +0.086R t +0.72
+  link B chain>=3 key any   close compass 3     FIRST|2R | n  220 +0.098R t +1.05 | n  170 -0.043R t -0.42
+  link B chain>=3 key any   close compass 2     FIRST|2R | n  261 +0.084R t +0.98 | n  208 -0.063R t -0.68
+  link B chain>=3 key any   wick  compass 2     MKT|2R | n  304 +0.073R t +0.91 | n  274 -0.089R t -1.08
+  link A chain>=3 key any   wick  compass 3     MKT|2R | n  351 +0.064R t +0.85 | n  316 -0.077R t -1.00
+  link A chain>=3 key any   wick  compass chain IFVG|3R | n  151 +0.099R t +0.83 | n  103 +0.040R t +0.26
+  link B chain>=3 key small close compass 2     FIRST|2R | n  117 +0.109R t +0.83 | n   79 +0.000R t +0.00
+  link A chain>=3 key any   wick  compass 2     MKT|3R | n  450 +0.067R t +0.83 | n  404 -0.004R t -0.04
+  link B chain>=3 key any   wick  compass 3     MKT|3R | n  229 +0.097R t +0.83 | n  213 -0.306R t -3.06
+  link A chain>=3 key small close compass 3     FIRST|2R | n  147 +0.095R t +0.82 | n  118 -0.086R t -0.70
+  link B chain>=3 key any   close compass 2     FIRST|3R | n  261 +0.077R t +0.76 | n  208 +0.010R t +0.09
+  link B chain>=3 key any   wick  compass chain MKT|3R | n  115 +0.127R t +0.75 | n  102 -0.309R t -2.08
+
+## each choice on its own: median 2025-26 avg R over the variants that use it
+  D1 A     : median -0.025R over 355 variants
+  D1 B     : median -0.043R over 222 variants
+  D2 3     : median -0.046R over 449 variants
+  D2 4     : median +0.043R over 128 variants
+  D3 any   : median -0.002R over 308 variants
+  D3 small : median -0.049R over 156 variants
+  D3 large : median -0.088R over 113 variants
+  D4 wick  : median -0.045R over 302 variants
+  D4 close : median -0.021R over 275 variants
+  D5 2     : median -0.001R over 234 variants
+  D5 3     : median -0.031R over 214 variants
+  D5 chain : median -0.103R over 129 variants
+  D6 MKT   : median -0.142R over 144 variants
+  D6 PSP   : median +0.050R over 72 variants
+  D6 FVG   : median -0.159R over 44 variants
+  D6 IFVG  : median +0.088R over 78 variants
+  D6 CISD  : median -0.031R over 110 variants
+  D6 FIRST : median +0.000R over 129 variants
+
+CHOSEN: link A chain>=4 key any   wick  compass 3     MKT|3R
+  choose +0.414R t +2.33 n 102 | judge -0.030R t -0.21 n 124 | costs x2 -0.043R
+  family (positive with t >= 1 in both periods): 6 of 1296
+  null 1: picks link A chain>=4 key any   wick  compass 3     MKT|3R -> judge +0.157R | family 14
+  null 2: picks link A chain>=3 key any   close compass 2     MKT|3R -> judge -0.039R | family 6
+  null 3: picks link A chain>=4 key any   wick  compass chain PSP|2R -> judge +0.176R | family 19
+  null 4: picks link A chain>=4 key any   wick  compass 3     MKT|2R -> judge +0.172R | family 19
+  null 5: picks link A chain>=4 key any   wick  compass 3     IFVG|2R -> judge +0.182R | family 26
+  null 6: picks link B chain>=4 key any   wick  compass 3     PSP|2R -> judge +0.141R | family 9
+  null 7: picks link A chain>=4 key any   wick  compass 3     MKT|2R -> judge +0.069R | family 4
+  null 8: picks link A chain>=4 key any   close compass 3     MKT|2R -> judge +0.117R | family 9
+  null 9: picks link A chain>=4 key any   wick  compass 3     MKT|3R -> judge +0.035R | family 17
+  null 10: picks link A chain>=4 key any   wick  compass 3     MKT|3R -> judge +0.163R | family 30
+
+## PASS / FAIL (fixed before the run)
+  fail  judge 2025-26 avg > 0, t >= 2
+  PASS  choose 2023-24 avg > 0
+  fail  costs x2 > 0
+  fail  pick beats >= 9 of 10 null picks
+  fail  family beats >= 9 of 10 null families
+
+VERDICT: DEAD
