@@ -1,0 +1,20 @@
+Gold FVG wick rejection (fxgold/PLAN.md G13). 5,215,199 minutes. Choice 2012-19, judged 2020-end. R after $0.4 costs.
+  tf  5m: 62,711 rejections, 168,574 limit fills
+    all day      2R  rejection 2012-19 n 31102  -0.736R  t -77.41  win 34.2%  years+   0%   2020-end n 31521  -0.478R  t -57.72  win 33.6%  years+   0%   | limit 2020-end n 76093  -1.323R  t -210.03  win 24.7%  years+   0%
+    all day      3R  rejection 2012-19 n 31102  -0.708R  t -63.73  win 27.0%  years+   0%   2020-end n 31521  -0.470R  t -47.13  win 25.8%  years+   0%   | limit 2020-end n 76093  -1.353R  t -193.63  win 19.3%  years+   0%
+    NY AM 08-11  2R  rejection 2012-19 n  4977  -0.530R  t -25.46  win 35.7%  years+   0%   2020-end n  4717  -0.370R  t -16.32  win 33.3%  years+   0%   | limit 2020-end n 10477  -0.992R  t -59.84  win 28.4%  years+   0%
+    NY AM 08-11  3R  rejection 2012-19 n  4977  -0.488R  t -19.08  win 28.3%  years+   0%   2020-end n  4717  -0.362R  t -13.50  win 25.5%  years+   0%   | limit 2020-end n 10477  -1.023R  t -54.85  win 21.4%  years+   0%
+  tf 15m: 23,198 rejections, 52,515 limit fills
+    all day      2R  rejection 2012-19 n 12098  -0.498R  t -38.39  win 35.2%  years+   0%   2020-end n 11045  -0.334R  t -24.84  win 33.7%  years+   0%   | limit 2020-end n 23824  -0.976R  t -89.82  win 27.7%  years+   0%
+    all day      3R  rejection 2012-19 n 12098  -0.492R  t -31.84  win 28.4%  years+   0%   2020-end n 11045  -0.332R  t -20.73  win 26.9%  years+   0%   | limit 2020-end n 23824  -0.991R  t -80.97  win 21.7%  years+   0%
+    NY AM 08-11  2R  rejection 2012-19 n  2063  -0.342R  t -10.87  win 36.2%  years+   0%   2020-end n  1761  -0.252R  t -7.65  win 34.1%  years+   0%   | limit 2020-end n  3709  -0.782R  t -29.27  win 28.8%  years+   0%
+    NY AM 08-11  3R  rejection 2012-19 n  2063  -0.301R  t -7.86  win 29.9%  years+  12%   2020-end n  1761  -0.222R  t -5.55  win 28.1%  years+  14%   | limit 2020-end n  3709  -0.810R  t -26.76  win 21.8%  years+   0%
+  tf 60m:  6,264 rejections, 12,408 limit fills
+    all day      2R  rejection 2012-19 n  3324  -0.294R  t -13.25  win 36.3%  years+   0%   2020-end n  2924  -0.142R  t -5.95  win 38.1%  years+   0%   | limit 2020-end n  5641  -0.579R  t -27.95  win 32.2%  years+   0%
+    all day      3R  rejection 2012-19 n  3324  -0.293R  t -11.63  win 32.6%  years+   0%   2020-end n  2924  -0.134R  t -4.87  win 34.0%  years+   0%   | limit 2020-end n  5641  -0.595R  t -25.28  win 26.2%  years+   0%
+    NY AM 08-11  2R  rejection 2012-19 n   722  -0.209R  t -4.37  win 36.8%  years+   0%   2020-end n   598  -0.082R  t -1.54  win 38.0%  years+  14%   | limit 2020-end n  1213  -0.523R  t -11.80  win 31.8%  years+   0%
+    NY AM 08-11  3R  rejection 2012-19 n   722  -0.227R  t -4.19  win 32.5%  years+  25%   2020-end n   598  -0.053R  t -0.85  win 33.6%  years+  29%   | limit 2020-end n  1213  -0.507R  t -9.86  win 26.3%  years+   0%
+
+chosen on 2012-19: 60m, NY AM 08-11, 3R
+JUDGED 2020-end n   598  -0.053R  t -0.85  win 33.6%  years+  29% | 2x costs -0.186R | twin p 0.030 | far-edge limit -0.507R
+G13: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, twin p < 0.05 OK, beats the far-edge limit OK  ->  DEAD
