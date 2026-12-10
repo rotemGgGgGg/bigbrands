@@ -81,9 +81,9 @@ REG = [
  dict(id="book8", name="The Algo v2 · 8-leg book", market="NQ · USDJPY · EURJPY · GBPJPY", status="WATCH", family="Portfolio",
       rule="RDM, Gotobi, Noise Band, Asia VXN, overnight fade, margin-call open, post-opex week and month-end night at fixed equal risk; the book scaled to 10 % a year.", rr=None, p="—",
       note="Prop rounds 70-74. Chosen from all 128 combinations on 2012-22; on 2023-26 Sharpe 2.04 against 1.54 for the old two-leg book, drawdown -8.0 % against -15.7 %. Passes 3 of 4 pre-set tests each time (NQ 2023-26, ES, walk-forward); at doubled costs on ES and walk-forward it only ties the old book. On paper from 1 Dec 2026; it replaces the old book only if it beats it over the same days to June 2027."),
- dict(id="loop58", name="Research loop · 58 NQ ideas", market="NQ", status="DEAD", family="Forced flows",
+ dict(id="loop58", name="Research loop · 60 NQ ideas", market="NQ", status="DEAD", family="Forced flows",
       rule="One pre-registered idea a round (value area, AVP, opening range, calendar and options flows, VXN regimes, overnight inventory), its version chosen on 2012-19, then the 7-check RDM battery with ES as the sister market.", rr=None, p="n.s.",
-      note="Rounds 1-58, 8-9 Dec 2026: 57 dead, 1 candidate (Asia VXN, listed on its own). Closest misses: overnight exhaustion fade (5 of 7 checks, t 2.09), VXN-scaled overnight (5 of 7), margin-call open (4 of 7, t 2.11)."),
+      note="Rounds 1-60, 8-10 Dec 2026: 59 dead, 1 candidate (Asia VXN, listed on its own). Rounds 59-60 added bond yields (FRED DGS10): pension rebalancing against stocks-minus-bonds in the last 2 sessions of the month passed 5 of 7 (+21.1 bp, t 1.74, 12 trades a year; ES t 2.71; mid-month control -21.6 bp) but failed significance and 2020-26 t (0.88); shorting high bond-vol days lost (-13.1 bp, NQ rises on them). Closest misses: overnight exhaustion fade (5 of 7 checks, t 2.09), VXN-scaled overnight (5 of 7), margin-call open (4 of 7, t 2.11)."),
  dict(id="prophunt", name="Prop Hunt · entries against the coin", market="NQ", status="DEAD", family="Prop account",
       rule="Setups, edge maps, a London model, Alligator, breakouts, scalps and RDM itself, each run through the Lucid account rules and compared with a coin-flip entry under the same rules.", rr=None, p="n.s.",
       note="Prop rounds 1-30, 4 Dec 2026. Nothing beat a random-side entry (10 setups, an edge map of 253,470 samples, 51 scalp variants, 20 side predictors at 09:31). What a prop account pays comes from its rules, not from these entries."),
@@ -124,7 +124,7 @@ REG = [
       note="10 Dec 2026, pre-registered (fxgold/PLAN.md F1, G1). The month-end fix looked strong on 2012-19 (t 2.9) and lost on 2020-26 (-1.2 bp); the gold fix drift is gone (-1.3 bp)."),
  dict(id="goldfvg", name="Gold FVG, far-edge limit", market="XAUUSD", status="DEAD", family="ICT / retracement",
       rule="A limit at the far edge of a fair-value gap: 6 timeframes x 5 windows x gap size x stop x target (360 versions), with the touch and the 0.5 as controls.", rr=None, p="0.48",
-      note="10 Dec 2026, pre-registered search (fxgold/PLAN.md G3). The best 2012-19 version lost on 2020-26 (-0.16R); none of the 20 best versions was positive on 2020-26; the far edge was no better than the touch or the 0.5."),
+      note="10 Dec 2026, pre-registered search (fxgold/PLAN.md G3). The best 2012-19 version lost on 2020-26 (-0.16R); none of the 20 best versions was positive on 2020-26; the far edge was no better than the touch or the 0.5. G13, the wick-rejection entry (a candle wicks past the far edge and closes back inside; 12 versions): chosen 60-min NY AM 3R lost -0.053R on 2020-26 (598 trades, t -0.85); all 12 lost in both periods; it only lost less than the limit (-0.507R)."),
  dict(id="goldbatch", name="Gold batch · six native ideas", market="XAUUSD", status="DEAD", family="Session effect",
       rule="Shanghai open, weekend gap fade, one-hour shock, time-series momentum, long night after an S&P fall, London 07:00-08:00 range break (fxgold/PLAN.md G5-G10).", rr=None, p="n.s.",
       note="10 Dec 2026, pre-registered, 15 variants, chosen on 2012-19, judged on 2020-26: all six dead. Closest: long gold overnight after the S&P fell 1 % (+8.9 bp, t 1.71, 153 trades), flat on 2012-19: the same 2020-26 bull market as the gold night."),
@@ -175,10 +175,10 @@ THEORIES = [
     ("AVP open-fail: fixed rule, 1:2 only, factory, stops, QT FVG trigger", 9 + 1 + 1728 + 972 + 2916),
     ("BOT NQ: rule matcher v2 and the loop-1 grid", 224 + 162),
     ("Prop Hunt rounds 1-74, the variants with a logged count", 10 + 36 + 40 + 80 + 20 + 51 + 768 + 18 + 39 + 16 + 208 + 384 + 224 + 14 + 120 + 12 + 8 + 128),
-    ("research loop: one idea a round", 58),
+    ("research loop: one idea a round (variants chosen in rounds 59-60 counted)", 58 + 4),
     ("OTE search: versions tested (ote_search.py run of 9 Dec 2026)", 184000),
     ("ICT lab and OTE decode: strategies", 6 + 3),
-    ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360 + 1 + 15 + 1 + 3),
+    ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360 + 1 + 15 + 1 + 3 + 12),
 ]
 # Rounds are counted from the logs themselves, so this number moves when a round is written down.
 import re
