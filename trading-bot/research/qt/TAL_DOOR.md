@@ -69,3 +69,12 @@ previous-quarter level of ANY cycle >= 2R away. 2,880 variants (details in the d
 confirm 2016-22 (information). Same selection-aware null and five checks as v3.
 Dropped after v3 (owned): MKT and FVG entries and the strict link - the worst in v3.
 Random-walk check (fake NQ / ES): DEAD (pick judge -0.136R; nulls' picks -0.19..+0.17R).
+
+## v5 event study (pre-registered 10 Dec 2026, before its run) - qt/tal_events.py
+Question changed from "does a rule make money" to "does Tal's SSMT mark the turn" - what a trader in hindsight relies on.
+Every SSMT event (any cycle, wick / close, door or not, compass or not), from the next 5-min open with the stop beyond NQ's
+quarter extreme: HOLD = the stop never touched before 15:55; REACH3 = 3R before the stop. No costs (information only).
+160 groups = door x chain quarter 1-4 x cycle x wick / close x compass. 10 random-ES nulls. A group is flagged if it beats
+all 10 nulls in BOTH 2023-24 and 2025-26 (n >= 50 each); chance ~1/121 per group; family binomial p < 0.01 = information.
+Tal's claim in this language: door + compass groups flagged, no-door groups not; pooled door vs no-door hold rates shown.
+Random-walk check: 1 of 68 usable groups flagged, p 0.43 -> no more than chance, as it should be.
