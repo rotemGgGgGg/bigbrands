@@ -1,0 +1,8 @@
+Pound and gold, pre-registered (fxgold/PLAN.md). Data C:\Users\User/edge-data\duka. Choice 2012-19, judged 2020-end. Returns after costs.
+
+G4 XAGUSD: long 18:00 New York -> 08:00 London, and short 09:30 -> 16:00 New York (fixed, judged on all years)
+  night long   2012-end  n 2984  mean   -8.013  t -5.22  win 43.4%  years+  13% bp
+  day short    2012-end  n 3665  mean  -14.254  t -7.00  win 43.0%  years+   7% bp
+  both legs    2012-end  n 2932  mean  -22.223  t -8.47  win 41.8%  years+   7% bp
+  JUDGED 2012-end: n 2932  mean  -22.223  t -8.47  win 41.8%  years+   7% bp | 2x costs -49.722 bp | time placebo p 0.035
+  G4 XAGUSD: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, time placebo p < 0.05 OK  ->  DEAD
