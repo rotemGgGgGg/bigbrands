@@ -91,3 +91,15 @@ G12 REAL-YIELD MOMENTUM: gold is priced off US real yields (10-year TIPS, FRED D
    if it rose, short. L = 5, 20 or 60 (chosen on 2012-19), judged once on 2020-end.
    Control: gold's own L-day momentum (G8's rule) with the same L: the yield must add something.
    Gates as for G5-G10.
+
+## G13 GOLD FVG, WICK REJECTION AT THE FAR EDGE (added 2026-12-10, the user's follow-up to G3; before any run)
+G3 bought every touch of the far edge with a limit, so it also bought every time price ran straight through. This
+waits for proof: a candle of the same timeframe whose wick goes past the far edge (by >= $0.10) and that CLOSES back
+inside the gap (above the far edge for a bullish gap; mirror for bearish) -> enter at the next bar's open; stop $0.10
+beyond that candle's wick; target R x risk; out after 240 minutes; one trade per gap; the gap must still be open
+(no close beyond its far edge before) and the rejection must come within 20 bars of the gap.
+Variants (12): timeframe 5, 15 or 60 min | window all day or NY AM 08:00-11:00 | target 2R or 3R.
+Choice on 2012-19, judged once on 2020-end. Cost $0.40.
+Controls: (a) the G3-style limit at the far edge, same timeframe / window / target: the rejection must beat it;
+(b) random-time twins (same side and risk, random minute of the same window on a random judged day, 200 draws).
+Gates: t >= 2.0, > 0 at 2x costs, years+ >= 60 %, twin p < 0.05, beats control (a).
