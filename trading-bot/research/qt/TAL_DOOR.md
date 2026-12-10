@@ -93,3 +93,11 @@ the lift is +0.02..+0.06 in the 3R rate (about +0.1R gross a trade), and v2's no
 -0.029R after the 0.5 pt cost) show the cost on small stops eats it.
 Reading: the real SSMT comes before bigger moves (more 3R AND fewer clean holds) - volatility, not a reliable direction; the
 door adds nothing. CLOSED on data: Tal's words give a small, real but untradable signal. Reopen only with Tal's own trades.
+
+## v6 volatility bracket (pre-registered 10 Dec 2026, before its run) - qt/tal_vol.py
+Built on v5's one real finding: the real SSMT comes before bigger moves in BOTH directions. So trade the expansion, not a
+side: after the first wick SSMT of a quarter (day / session / 90-min cycle), a breakout bracket on NQ's last 15 / 30 / 60
+minutes (stop = the other side of the box), exit 1R / 2R / 60 minutes. 27 variants. Controls: the same bracket at the same
+minute of the previous session (no SSMT) must be beaten by 0.05R in both periods; 10 random-ES nulls pick their own best.
+Choose 2023-24, judge 2025-26, 2016-22 information. Cost 0.5 pt, box >= 0.1 % of price.
+Random-walk check: DEAD (chosen -0.065R on 2023-24; 4 of 5 checks fail).
