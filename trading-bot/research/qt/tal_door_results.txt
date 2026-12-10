@@ -1,0 +1,51 @@
+TAL DOOR + KEY + COMPASS - NQ traded, ES pair, 2011-01-06 .. 2026-11-27 (4087 sessions)
+90457 key signals 2012-26 (door 16048, compass 74200)
+
+## target 2R            2012-19                         | 2020-26
+  KEY only                           n 47266 avg -0.307R t -47.03 | n 43191 avg -0.098R t -14.47
+  KEY + COMPASS                      n 38806 avg -0.320R t -44.59 | n 35394 avg -0.104R t -14.00
+  KEY + DOOR                         n  8470 avg -0.287R t -18.59 | n  7578 avg -0.079R t -4.90
+  BOOK: DOOR + KEY + COMPASS         n  6954 avg -0.300R t -17.68 | n  6230 avg -0.102R t -5.73
+  CONTROL: KEY + COMPASS, NO DOOR    n 31852 avg -0.325R t -40.96 | n 29164 avg -0.105R t -12.77
+
+## target 3R            2012-19                         | 2020-26
+  KEY only                           n 47266 avg -0.302R t -38.10 | n 43191 avg -0.066R t -8.00
+  KEY + COMPASS                      n 38806 avg -0.316R t -36.16 | n 35394 avg -0.073R t -8.02
+  KEY + DOOR                         n  8470 avg -0.287R t -15.32 | n  7578 avg -0.042R t -2.10
+  BOOK: DOOR + KEY + COMPASS         n  6954 avg -0.307R t -14.94 | n  6230 avg -0.068R t -3.10
+  CONTROL: KEY + COMPASS, NO DOOR    n 31852 avg -0.318R t -32.93 | n 29164 avg -0.075R t -7.41
+
+## target LIQ            2012-19                         | 2020-26
+  KEY only                           n 39165 avg -0.316R t -26.27 | n 36455 avg -0.069R t -5.06
+  KEY + COMPASS                      n 33602 avg -0.315R t -23.49 | n 31184 avg -0.070R t -4.62
+  KEY + DOOR                         n  6951 avg -0.296R t -9.14 | n  6378 avg -0.034R t -0.91
+  BOOK: DOOR + KEY + COMPASS         n  5999 avg -0.292R t -8.07 | n  5516 avg -0.031R t -0.76
+  CONTROL: KEY + COMPASS, NO DOOR    n 27603 avg -0.320R t -22.37 | n 25668 avg -0.079R t -4.86
+
+CHOSEN target on 2012-19: LIQ
+
+## the book by cycle (2020-26)
+  month    n    45 avg +0.112R t +0.23
+  week     n   196 avg -0.245R t -0.93
+  day      n  1225 avg +0.004R t +0.04
+  session  n  1718 avg -0.135R t -1.87
+  m90      n  2332 avg +0.042R t +0.79
+  null 1: -0.106R
+  null 2: -0.096R
+  null 3: -0.106R
+  null 4: -0.071R
+  null 5: -0.099R
+  null 6: -0.071R
+  null 7: -0.096R
+  null 8: -0.116R
+  null 9: -0.088R
+  null 10: -0.095R
+
+## PASS / FAIL (fixed before the run)
+  fail  2020-26 avg > 0, t >= 2
+  fail  2012-19 avg > 0
+  fail  beats control by 0.05R in both
+  fail  costs x2 > 0
+  PASS  beats >= 9 of 10 nulls
+
+VERDICT: DEAD  (book n  5516 avg -0.031R t -0.76 vs control n 25668 avg -0.079R t -4.86 on 2020-26)
