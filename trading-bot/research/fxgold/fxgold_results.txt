@@ -1,0 +1,5 @@
+Pound and gold, pre-registered (fxgold/PLAN.md). Data C:\Users\User/edge-data\duka. Choice 2012-19, judged 2020-end. Returns after costs.
+
+F1 GBPUSD month-end 16:00 London fix, sign = S&P 500 month to date
+  skipped: missing C:\Users\User/edge-data\duka\GBPUSD.npz: run python trading-bot/research/multi/duka.py GBPUSD
+  skipped: missing C:\Users\User/edge-data\duka\XAUUSD.npz: run python trading-bot/research/multi/duka.py XAUUSD
