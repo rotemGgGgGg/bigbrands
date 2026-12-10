@@ -26,7 +26,7 @@ def at(T, C, when, tol=5):
 def days(T):
     d = np.unique((T // 1440).astype(np.int64))
     out = [dt.date(1970, 1, 1) + dt.timedelta(int(x)) for x in d]
-    return [x for x in out if x.weekday() < 5]
+    return [x for x in out if x.weekday() < 5 and x.year >= 2012]                 # the plan starts in 2012 (some files go back further)
 
 def local(d, hh, mm, tz): return dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz)
 

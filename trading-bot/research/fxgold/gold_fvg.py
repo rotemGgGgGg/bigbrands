@@ -17,6 +17,7 @@ def say(*a):
 f = os.path.join(DATA, "XAUUSD.npz")
 if not os.path.exists(f): sys.exit(f"missing {f}: run python trading-bot/research/multi/duka.py XAUUSD")
 z = np.load(f); o = np.argsort(z["t"]); T = z["t"].astype(np.int64)[o]; H = z["h"].astype(float)[o]; L = z["l"].astype(float)[o]; C = z["c"].astype(float)[o]
+k0 = T >= int(dt.datetime(2012, 1, 1, tzinfo=dt.timezone.utc).timestamp() // 60); T, H, L, C = T[k0], H[k0], L[k0], C[k0]   # the plan starts in 2012
 N = len(T)
 # New York minute of day and year for every 1-minute bar (zoneinfo per day, cached)
 day = T // 1440; uday, inv = np.unique(day, return_inverse=True)
