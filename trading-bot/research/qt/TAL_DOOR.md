@@ -59,3 +59,13 @@ Pick (link A, chain >= 4, key any, wick, compass 3, MKT 3R): 2023-24 +0.414R t 2
 Medians by setting on 2025-26: IFVG +0.088R, PSP +0.050R, chain >= 4 +0.043R; full-chain compass -0.103R, MKT -0.142R, FVG -0.159R.
 Verdict: no reading of door + key + compass from the transcript beats NQ with ES from random days. Closed unless Tal's own
 trades (date, time, side) become available - then reverse-engineer them as in botnq/.
+
+## v4 factory (pre-registered 10 Dec 2026, before its run) - qt/tal_factory2.py
+User: "make the code trade like a trader in hindsight; the secret is in the three things; search a lot". Three things v3
+never looked at: (1) the chain's QUARTER NUMBER (his example is Q3; QT: Q2 manipulation, Q3 distribution); (2) a trader's
+entry - a 1-min market-structure shift after the SSMT (close beyond the leg start before the SSMT extreme), market or a
+limit at the displacement's last 1-min FVG; (3) "liquidity says where" - target the nearest untaken opposite
+previous-quarter level of ANY cycle >= 2R away. 2,880 variants (details in the docstring). Choose 2023-24, judge 2025-26,
+confirm 2016-22 (information). Same selection-aware null and five checks as v3.
+Dropped after v3 (owned): MKT and FVG entries and the strict link - the worst in v3.
+Random-walk check (fake NQ / ES): DEAD (pick judge -0.136R; nulls' picks -0.19..+0.17R).
