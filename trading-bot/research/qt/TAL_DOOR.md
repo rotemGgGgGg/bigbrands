@@ -84,3 +84,12 @@ Pick chain >= 3, Q1, key any, wick, compass >= 3, MSS 3R: 2023-24 +0.193R t 1.42
 2016-22 -0.068R. Beat 9 of 10 null picks, but family 17 vs null families 18-116: random ES gives MORE variants that hold
 in both periods than the real ES. Medians: LIQ target -0.239R on 2023-24 then +0.256R on 2025-26 (a regime flip, not an
 edge); MSS / MSSFVG entries no better than the 5-min ones; Q2 chains (the "manipulation") the worst on 2025-26 (-0.133R).
+
+## v5 result (real data, PC, commit 4525d82)
+HOLD: 0 of 35 usable groups beat the nulls (p 1.0); pooled real hold rates sit BELOW the null means in every period, door or
+not (2025-26 door 0.135 / no door 0.122 vs nulls 0.150 / 0.145). REACH3: 8 of 35 groups beat all 10 nulls in both periods
+(chance ~0.3, p ~0) - real information - but 6 of the 8 are no-door groups, mostly the 90-min cycle; 2016-22 is mixed;
+the lift is +0.02..+0.06 in the 3R rate (about +0.1R gross a trade), and v2's no-door 3R rows (MKT 2023-24 -0.127R, CISD
+-0.029R after the 0.5 pt cost) show the cost on small stops eats it.
+Reading: the real SSMT comes before bigger moves (more 3R AND fewer clean holds) - volatility, not a reliable direction; the
+door adds nothing. CLOSED on data: Tal's words give a small, real but untradable signal. Reopen only with Tal's own trades.
