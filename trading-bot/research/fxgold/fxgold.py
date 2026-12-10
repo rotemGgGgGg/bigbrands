@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "duka")
 LON, NY, UTC = ZoneInfo("Europe/London"), ZoneInfo("America/New_York"), dt.timezone.utc
-COST = {"GBPUSD": 0.00015, "XAUUSD": 0.40}
+COST = {"GBPUSD": 0.00015, "XAUUSD": 0.40, "XAGUSD": 0.03}
 SPLIT = 2020
 OUT = []
 def say(*a):
@@ -172,6 +172,32 @@ def g():
     pt = placebo_time(T, C, [x[0] for x in oos], min(length, 13 * 60 - 1), lambda d, s_=sd: s_, cost, s["mean"], draws=300)
     verdict(f"G2 ({nm})", s, s2, pt, placebo_side(oos), 1e4, "bp")
 
+def g4(sym="XAGUSD"):
+    say(f"\nG4 {sym}: long 18:00 New York -> 08:00 London, and short 09:30 -> 16:00 New York (fixed, judged on all years)")
+    T, C = load(sym); ds = days(T); cost = COST[sym]
+    def night(d):
+        nxt = d + dt.timedelta(days=3 if d.weekday() == 4 else 1); return local(d, 18, 0, NY), local(nxt, 8, 0, LON)
+    nl = {x[0]: x for x in window_rows(T, C, ds, night, 1, cost)}
+    ds_ = {x[0]: x for x in window_rows(T, C, ds, lambda d: (local(d, 9, 30, NY), local(d, 16, 0, NY)), -1, cost)}
+    both = [(d, nl[d][1] + ds_[d][1], nl[d][2] + ds_[d][2]) for d in sorted(set(nl) & set(ds_))]
+    for nm, rows in (("night long", list(nl.values())), ("day short", list(ds_.values())), ("both legs", both)):
+        rows = sorted(rows, key=lambda x: x[0])
+        say(f"  {nm:12s} 2012-end  {fmt(stats([x[1] for x in rows], [x[0].year for x in rows]), 1e4)} bp")
+    s = stats([x[1] for x in both], [x[0].year for x in both]); s2 = stats([x[2] for x in both], [x[0].year for x in both])
+    # time placebo: both legs moved to random start hours, same lengths, same days
+    rng = np.random.default_rng(4); means = []; dl = [x[0] for x in both]
+    for _ in range(200):
+        a1, a2 = rng.integers(0, 24 * 60, 2); r = []
+        for d in dl:
+            s1 = local(d, 0, 0, NY) + dt.timedelta(minutes=int(a1)); s2_ = local(d, 0, 0, NY) + dt.timedelta(minutes=int(a2))
+            x1 = trade(T, C, s1, s1 + dt.timedelta(hours=9), 1, cost); x2 = trade(T, C, s2_, s2_ + dt.timedelta(minutes=390), -1, cost)
+            if x1 is not None and x2 is not None: r.append(x1 + x2)
+        if r: means.append(np.mean(r))
+    pt = float(np.mean(np.array(means) >= s["mean"])) if means else np.nan
+    gates = [("t >= 2.0", s["t"] >= 2.0), ("> 0 at 2x costs", s2["mean"] > 0), ("years+ >= 60%", s["yup"] >= 0.6), ("time placebo p < 0.05", pt < 0.05)]
+    say(f"  JUDGED 2012-end: {fmt(s, 1e4)} bp | 2x costs {s2['mean']*1e4:+.3f} bp | time placebo p {pt:.3f}")
+    say(f"  G4 {sym}: " + ", ".join(f"{g} {'OK' if ok else 'FAIL'}" for g, ok in gates) + f"  ->  {'PASS' if all(ok for _, ok in gates) else 'DEAD'}")
+
 def verdict(name, s, s2, pt, ps, unit, un):
     gates = [("t >= 2.0", s["t"] >= 2.0), ("> 0 at 2x costs", s2["mean"] > 0), ("years+ >= 60%", s["yup"] >= 0.6), ("time placebo p < 0.05", pt < 0.05), ("side placebo p < 0.05", ps < 0.05)]
     say(f"  JUDGED {SPLIT}-end: {fmt(s, unit)} {un} | 2x costs {s2['mean']*unit:+.3f} {un} | time placebo p {pt:.3f} | side placebo p {ps:.3f}")
@@ -179,7 +205,7 @@ def verdict(name, s, s2, pt, ps, unit, un):
 
 if __name__ == "__main__":
     say(f"Pound and gold, pre-registered (fxgold/PLAN.md). Data {DATA}. Choice 2012-19, judged {SPLIT}-end. Returns after costs.")
-    for fn in (f1, g):
+    for fn in ((g4,) if "--g4" in sys.argv else (f1, g)):
         try: fn()
         except SystemExit as e: say(f"  skipped: {e}")
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fxgold_results.txt"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "g4_results.txt" if "--g4" in sys.argv else "fxgold_results.txt"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")

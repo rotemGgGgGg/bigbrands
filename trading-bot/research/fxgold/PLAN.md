@@ -41,3 +41,19 @@ Null for the search: (a) how many of the 20 best 2012-19 variants are positive o
 2020-end day, same side and risk, 200 draws.
 Gates for the chosen variant on 2020-end: t >= 2.5 (it was chosen from 360), > 0 at 2x costs, years+ >= 60 %,
 twin p < 0.05, and the far edge beats both controls' best variant on 2020-end.
+
+## Results of F1, G1, G2, G3 (PC run, commit 74ec75c, HistData 2012 - 13 Nov 2026)
+F1 dead (2012-19 t 2.9, then -1.2 bp). G1 dead. G3 dead (0 of the 20 best variants positive on 2020-end).
+G2 passed its gates (+3.0 bp a night, t 2.17, 86 % of years up, both placebos p <= 0.001), BUT on 2012-19 the long
+night lost money after costs (-0.2 bp, t -0.2): the side was chosen on a negative number, and the gain is 2020-26,
+gold's bull market. What held in BOTH halves is the gap between night and day: long night minus long US day was
++2.9 bp on 2012-19 and +4.6 bp on 2020-end. That is a new idea, found after looking, so it is G4 and is judged on
+data that played no part: silver.
+
+## G4 GOLD-STYLE NIGHT vs DAY ON SILVER (added 2026-12-10, after G2's result; fixed before silver is downloaded)
+Every business day: long XAGUSD 18:00 New York -> 08:00 London, and short XAGUSD 09:30 -> 16:00 New York
+(both legs, fixed: no choice, no variants). Cost $0.03 a round trip per leg (doubled in the check).
+Judged on all of silver 2012 - end (none of it was looked at). Gates: the combined daily result t >= 2.0, > 0 at 2x
+costs, >= 60 % of years up, time placebo p < 0.05 (both legs moved to random hours of the same length).
+Each leg is also reported alone. If it passes, the gold version goes on paper from the next business day; nothing
+gets real money from this alone.

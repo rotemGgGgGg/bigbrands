@@ -116,6 +116,15 @@ REG = [
       note="Prop rounds 55, 58, 63. The overnight hold survived (t 2.96, positive in all four blocks) and became the Asia leg; the gap fade stayed a lead (t 1.55); turn of month, the NQ / ES pair and the hour map are dead."),
  dict(id="creative", name="Creative Lab · 12 time theories", market="NQ", status="DEAD", family="Time & price",
       rule="Twelve original time-based theories, each with its own null, in one run.", rr=None, p="n.s.", note="30 Nov 2026: all 12 dead, one kept on watch."),
+ dict(id="goldnight", name="Gold night", market="XAUUSD", status="WATCH", family="Session effect",
+      rule="Long gold from 18:00 New York to 08:00 London, every business day (fxgold/PLAN.md G2).", rr=None, p="0.001",
+      note="10 Dec 2026, HistData 2012 - Nov 2026. Passed every gate on 2020-26 (+3.0 bp a night after costs, t 2.17, 86 % of years up, time and side placebos p <= 0.001), but on 2012-19 it lost slightly (-0.2 bp): the gain is the 2020-26 bull market. What held in both halves is night minus US day (+2.9 and +4.6 bp); that is G4, judged on silver before it is used."),
+ dict(id="fxgold", name="Pound and gold fixes", market="GBPUSD · XAUUSD", status="DEAD", family="Forced flows",
+      rule="GBPUSD into the month-end London 16:00 fix in the direction of the S&P month to date; gold in the hour before the London AM / PM fix.", rr=None, p="0.37",
+      note="10 Dec 2026, pre-registered (fxgold/PLAN.md F1, G1). The month-end fix looked strong on 2012-19 (t 2.9) and lost on 2020-26 (-1.2 bp); the gold fix drift is gone (-1.3 bp)."),
+ dict(id="goldfvg", name="Gold FVG, far-edge limit", market="XAUUSD", status="DEAD", family="ICT / retracement",
+      rule="A limit at the far edge of a fair-value gap: 6 timeframes x 5 windows x gap size x stop x target (360 versions), with the touch and the 0.5 as controls.", rr=None, p="0.48",
+      note="10 Dec 2026, pre-registered search (fxgold/PLAN.md G3). The best 2012-19 version lost on 2020-26 (-0.16R); none of the 20 best versions was positive on 2020-26; the far edge was no better than the touch or the 0.5."),
  dict(id="turtle", name="C28 Donchian / Turtle", market="NQ · crypto", status="DEAD", family="Breakout",
       rule="The exact Donchian / Turtle rules from the reel.", rr=None, p="0.68", note="No edge on NQ against shuffled twins (p 0.68)."),
 ]
@@ -163,6 +172,7 @@ THEORIES = [
     ("research loop: one idea a round", 58),
     ("OTE search: versions tested (ote_search.py run of 9 Dec 2026)", 184000),
     ("ICT lab and OTE decode: strategies", 6 + 3),
+    ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360),
 ]
 # Rounds are counted from the logs themselves, so this number moves when a round is written down.
 import re
