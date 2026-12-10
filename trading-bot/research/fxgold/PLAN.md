@@ -23,3 +23,21 @@ G2 GOLD NIGHT. Gold's gains are said to come overnight (Asia), not in US hours. 
 Gates (all must hold, on 2020-end): t >= 2.0 after costs; > 0 at doubled costs; positive in >= 60 % of the years;
 time placebo p < 0.05 and side placebo p < 0.05 (share of placebo draws whose mean is >= the real one).
 Three hypotheses, 8 variants: expect about 0.15 false passes at p 0.05.
+
+## G3 GOLD FVG, LIMIT AT THE FAR EDGE (added 2026-12-10, the user's idea; like AVP Pierce: not at the touch, not at
+## the 0.5, but at the far edge of the gap). A search, so it is pre-registered as a whole and judged as a whole.
+FVG (3 bars of the timeframe): bullish when low[i] > high[i-2], gap = high[i-2] .. low[i] (bearish mirror).
+Entry: a limit at the FAR edge (bottom of a bullish gap, top of a bearish one), filled only when 1-minute price trades
+$0.10 through it (no free fills), within 20 bars of the timeframe after the gap formed; first fill only, one trade per gap.
+Stop: k x gap size beyond the far edge; target: R x risk; out after 240 minutes at the latest; stop first when a
+minute holds both. Cost $0.40 a round trip.
+Search grid (360 variants): timeframe 1, 3, 5, 15, 30, 60 min | fill window (New York time) Asia 19:00-00:00,
+London 02:00-05:00, NY AM 08:00-11:00, NY PM 13:00-16:00, all day | gap size any or >= 0.25 x ATR(14) of the
+timeframe | k = 0.5 or 1.0 | R = 1.5, 2 or 3.
+Choice: the variant with the best 2012-19 t (at least 150 trades). Judged once on 2020-end.
+Controls (same grid): entry at the NEAR edge (the touch) and at the 0.5. Is the far edge really better?
+Null for the search: (a) how many of the 20 best 2012-19 variants are positive on 2020-end (a real effect keeps most);
+(b) random-time twins for the chosen variant: each trade moved to a random minute of the same window on a random
+2020-end day, same side and risk, 200 draws.
+Gates for the chosen variant on 2020-end: t >= 2.5 (it was chosen from 360), > 0 at 2x costs, years+ >= 60 %,
+twin p < 0.05, and the far edge beats both controls' best variant on 2020-end.
