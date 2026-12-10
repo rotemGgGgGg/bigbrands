@@ -1,0 +1,23 @@
+NQ 2011-01-06 .. 2026-11-27 | ES 2011-01-06 .. 2026-12-01 | VIX/VIX3M 2007-12-04 .. 2026-12-08
+ratio > 1 on 6.8% of days since 2012
+
+=== ROUND 63 === choice on 2012-19 (highest t, n >= 30)
+  ratio > 0.95: n  335 | avg   +5.4 bp | t +0.79 | win 56%
+  ratio > 1.0: n  132 | avg  +12.6 bp | t +0.91 | win 58%
+CHOSEN: ratio > 1.0 (2012-19 t +0.91, n 132)
+r63 long RTH while the VIX curve is inverted (ratio > 1.0) NQ (sister ES): 259 trades (18/yr) | avg +20.9 bp | win 56% | t +1.72
+  T1 significant   t +1.72, shuffle p 0.043                         fail
+  T2 every year    11/14 years up                              PASS
+  T3 out of sample 2012-19 +12.6 bp | 2020-26 +29.5 bp (t +1.46)    fail
+  T4 control       signal-NO days -1.8 bp vs real +20.9 bp                PASS
+  T5 sister        +12.5 bp (t +1.21)                          fail
+  T6 execution     costs x2 +19.5 bp | 1 min late +16.5 bp            PASS
+  T7 luck          bootstrap 5th +9.2 bp | without 2020 +18.5 bp      PASS
+  -> DEAD
+VERDICT round 63: DEAD
+
+=== ROUND 64 === choice on 2012-19 (highest t, n >= 30)
+  hold sessions 3: n   15 | avg  +49.0 bp | t +0.72 | win 67%
+  hold sessions 5: n   15 | avg  +94.9 bp | t +1.26 | win 67%
+no variant with n >= 30 -> DEAD
+VERDICT round 64: DEAD
