@@ -1,0 +1,52 @@
+Gold batch G5-G10 (fxgold/PLAN.md). 5,215,199 minutes from 2012. Choice 2012-19, judged 2020-end, after $0.4 costs.
+
+G5 Shanghai open (00:45 UTC ->)
+  00:45 -> 02:00 UTC                 long  2012-19 n  2054    -2.34 bp  t -5.89  win 42.5%  years+   0%   2020-end n  1720    -0.74 bp  t -1.22  win 46.1%  years+  29%
+  00:45 -> 02:00 UTC                 short 2012-19 n  2054    -3.74 bp  t -9.43  win 37.3%  years+   0%   2020-end n  1720    -2.87 bp  t -4.74  win 44.2%  years+   0%
+  00:45 -> 03:00 UTC                 long  2012-19 n  2053    -1.81 bp  t -3.34  win 46.8%  years+  12%   2020-end n  1720    -0.72 bp  t -0.82  win 48.3%  years+  29%
+  00:45 -> 03:00 UTC                 short 2012-19 n  2053    -4.27 bp  t -7.92  win 39.9%  years+   0%   2020-end n  1720    -2.89 bp  t -3.32  win 45.6%  years+   0%
+  chosen on 2012-19: 00:45 -> 03:00 UTC, long
+  JUDGED 2020-end n  1720    -0.72 bp  t -0.82  win 48.3%  years+  29% | 2x costs -2.52 bp | side placebo p 0.108 | control -4.14 bp
+  G5: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, side placebo p < 0.05 FAIL, beats its control OK  ->  DEAD
+
+G6 weekend gap fade
+  717 weekends with data
+  |gap| >= 0.1%  2012-19 n   149    -4.45 bp  t -1.15  win 45.0%  years+  38%   2020-end n   137    -4.56 bp  t -0.63  win 48.9%  years+  57%
+  |gap| >= 0.3%  2012-19 n    33    -7.44 bp  t -0.68  win 45.5%  years+  43%   2020-end n    58   -17.97 bp  t -1.19  win 44.8%  years+  43%
+  chosen on 2012-19: |gap| >= 0.3%
+  JUDGED 2020-end n    58   -17.97 bp  t -1.19  win 44.8%  years+  43% | 2x costs -19.49 bp | side placebo p 0.854 | control -4.55 bp
+  G6: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, side placebo p < 0.05 FAIL, beats its control FAIL  ->  DEAD
+
+G7 one-hour shock (New York full hours 09:00-15:00)
+  k 2 follow  2012-19 n   815    -2.12 bp  t -1.69  win 42.5%  years+  12%   2020-end n   736    -3.29 bp  t -2.05  win 44.7%  years+   0%
+  k 2 fade    2012-19 n   815    -3.98 bp  t -3.16  win 48.6%  years+   0%   2020-end n   736    -0.32 bp  t -0.20  win 49.6%  years+  43%
+  k 3 follow  2012-19 n   268    -1.47 bp  t -0.59  win 44.0%  years+  38%   2020-end n   263    -2.69 bp  t -0.89  win 44.5%  years+  43%
+  k 3 fade    2012-19 n   268    -4.59 bp  t -1.85  win 47.4%  years+  12%   2020-end n   263    -0.91 bp  t -0.30  win 48.7%  years+  43%
+  chosen on 2012-19: k 3, follow
+  JUDGED 2020-end n   263    -2.69 bp  t -0.89  win 44.5%  years+  43% | 2x costs -4.49 bp | side placebo p 0.619 | control -2.31 bp
+  G7: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, side placebo p < 0.05 FAIL, beats its control FAIL  ->  DEAD
+
+G8 time-series momentum, daily at 17:00 New York
+   20 days  2012-19 n  1986    -4.22 bp  t -2.10  win 46.7%  years+   0%   2020-end n  1696    -2.54 bp  t -0.89  win 48.8%  years+  43%
+   60 days  2012-19 n  1946    -3.07 bp  t -1.52  win 47.4%  years+  62%   2020-end n  1696    +3.41 bp  t +1.20  win 53.0%  years+  71%
+  120 days  2012-19 n  1886    -1.18 bp  t -0.58  win 49.3%  years+  38%   2020-end n  1696    +3.71 bp  t +1.31  win 53.6%  years+  71%
+  chosen on 2012-19: 120 days
+  control always long 2012-19 n  1886    -2.85 bp  t -1.40  win 49.2%  years+  50%
+  JUDGED 2020-end n  1696    +3.71 bp  t +1.31  win 53.6%  years+  71% | 2x costs +1.90 bp | side placebo p 0.027 | control +4.42 bp
+  G8: t >= 2.0 FAIL, > 0 at 2x costs OK, years+ >= 60% OK, side placebo p < 0.05 OK, beats its control FAIL  ->  DEAD
+
+G9 risk-off night (S&P 500 down in US hours -> long gold 16:00 NY to 08:00 London)
+  S&P <= -1%  2012-19 n   107    +2.05 bp  t +0.50  win 45.8%  years+  50%   2020-end n   153    +8.94 bp  t +1.71  win 53.6%  years+  86%
+  S&P <= -2%  2012-19 n    10    -8.79 bp  t -0.79  win 30.0%  years+  25%   2020-end n    37   +16.54 bp  t +1.18  win 54.1%  years+  50%
+  chosen on 2012-19: S&P <= -1%
+  JUDGED 2020-end n   153    +8.94 bp  t +1.71  win 53.6%  years+  86% | 2x costs +6.96 bp | side placebo p 0.024 | control +2.44 bp
+  G9: t >= 2.0 FAIL, > 0 at 2x costs OK, years+ >= 60% OK, side placebo p < 0.05 OK, beats its control OK  ->  DEAD
+
+G10 London 07:00-08:00 range break, out 12:00 London
+  follow 1R  2012-19 n  2025    -2.55 bp  t -6.02  win 49.1%  years+   0%   2020-end n  1751    -1.57 bp  t -2.26  win 47.3%  years+  14%
+  follow 2R  2012-19 n  2025    -2.02 bp  t -3.94  win 41.3%  years+  12%   2020-end n  1751    -1.60 bp  t -2.05  win 41.1%  years+  29%
+  fade   1R  2012-19 n  2025    -3.82 bp  t -9.56  win 45.3%  years+   0%   2020-end n  1751    -1.92 bp  t -2.95  win 49.9%  years+   0%
+  fade   2R  2012-19 n  2025    -3.24 bp  t -6.77  win 38.4%  years+   0%   2020-end n  1751    -1.72 bp  t -2.35  win 42.9%  years+   0%
+  chosen on 2012-19: follow 2R
+  JUDGED 2020-end n  1751    -1.60 bp  t -2.05  win 41.1%  years+  29% | 2x costs -3.41 bp | side placebo p 0.403 | control -2.23 bp
+  G10: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, side placebo p < 0.05 FAIL, beats its control OK  ->  DEAD
