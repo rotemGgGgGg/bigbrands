@@ -1,0 +1,31 @@
+NQ 2011-01-06 .. 2026-11-27 | ES 2011-01-06 .. 2026-12-01 | DGS10 1962-01-02 .. 2026-12-08
+
+=== ROUND 59 === choice on 2012-19 (highest t, n >= 30)
+  hold sessions 2: n   96 | avg  +22.2 bp | t +1.87 | win 57%
+  hold sessions 4: n   96 | avg  +29.9 bp | t +1.60 | win 49%
+CHOSEN: hold sessions 2 (2012-19 t +1.87, n 96)
+r59 pension rebalancing, hold 2 NQ (sister ES): 178 trades (12/yr) | avg +21.1 bp | win 55% | t +1.74
+  T1 significant   t +1.74, shuffle p 0.040                         fail
+  T2 every year    11/15 years up                              PASS
+  T3 out of sample 2012-19 +22.2 bp | 2020-26 +19.8 bp (t +0.88)    fail
+  T4 control       signal-NO days -21.6 bp vs real +21.1 bp                PASS
+  T5 sister        +25.1 bp (t +2.71)                          PASS
+  T6 execution     costs x2 +19.5 bp | 1 min late +17.4 bp            PASS
+  T7 luck          bootstrap 5th +1.0 bp | without 2024 +14.9 bp      PASS
+  -> DEAD
+VERDICT round 59: DEAD
+
+=== ROUND 60 === choice on 2012-19 (highest t, n >= 30)
+  bond-vol pct > 0.8: n  435 | avg   -5.4 bp | t -1.40 | win 45%
+  bond-vol pct > 0.9: n  259 | avg   -5.6 bp | t -1.18 | win 45%
+CHOSEN: bond-vol pct > 0.9 (2012-19 t -1.18, n 259)
+r60 short RTH on high bond vol (> 0.9) NQ (sister ES): 472 trades (39/yr) | avg -13.1 bp | win 44% | t -2.09
+  T1 significant   t -2.09, shuffle p 0.962                         fail
+  T2 every year    3/12 years up                              fail
+  T3 out of sample 2012-19 -5.6 bp | 2020-26 -22.2 bp (t -1.76)    fail
+  T4 control       signal-NO days -4.4 bp vs real -13.1 bp                fail
+  T5 sister        -10.3 bp (t -1.99)                          fail
+  T6 execution     costs x2 -14.6 bp | 1 min late -12.1 bp            fail
+  T7 luck          bootstrap 5th -23.5 bp | without 2026 -17.6 bp      fail
+  -> DEAD
+VERDICT round 60: DEAD
