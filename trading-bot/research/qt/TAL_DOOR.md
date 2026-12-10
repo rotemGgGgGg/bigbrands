@@ -37,3 +37,18 @@ User: "Tal's entries change between PSP, QT FVG and more" and "only the new year
 HONEST FLAGS: 2025-26 was seen inside v1's 2020-26 aggregate (-0.031 R); the min-stop rule was added after v1. With 18
 variants, the selection-aware null is the guard.
 Random-walk check: DEAD (FVG|3R chosen, 2025-26 +0.047 R t 0.58, nulls -0.06..+0.15 R).
+
+## v2 result (real data, PC, commit f4e085e) - DEAD; the door HURT
+Chosen FVG 3R on 2023-24 (+0.189R, n 109) lost on 2025-26 (-0.222R, t -1.63); most nulls did better. Without the door the
+same entries made +0.12..+0.20R on 2025-26 (CISD 3R t 3.14) but lost in 2012-22 and 2023-24 - found after the fact.
+
+## v3 factory (pre-registered 10 Dec 2026, before its run) - qt/tal_factory.py
+User: "all 3 stages work; the question is how to find his method - keep sending huge tests". So: every reading the
+transcript leaves open, 1,296 variants = door link (Q4/Q1 or strict) x chain >= 3 / >= 4 x key on any / smallest / largest
+cycle in the chain x SSMT on wicks / closes x compass >= 2 / >= 3 / all the chain's true opens x 18 entry-targets.
+Choose 2023-24 (highest t, n >= 100), judge 2025-26. Guards: 10 random-ES nulls each run the WHOLE factory and pick their
+own best; the real pick must beat 9 of 10 AND the real count of variants positive (t >= 1) in both periods must beat 9 of
+10 null counts; costs x2 > 0; judge t >= 2.
+Random-walk check: DEAD (judge t 1.20, family 12 vs nulls 1-32). On noise a 73-trade pick passed 3 of 5 checks - so the
+minimum was raised from 60 to 100 trades before any real run, and every check must pass.
+HONEST FLAG: 2025-26 has been seen twice now (v1 aggregate, v2). Only a forward paper run from Dec 2026 is fully clean.
