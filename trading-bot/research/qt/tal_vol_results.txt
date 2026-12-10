@@ -1,0 +1,52 @@
+TAL VOL - SSMT then a breakout bracket, 27 variants, 2015-09-01 .. 2026-11-27
+106858 SSMT events 2016-26
+
+## every variant   SSMT: 2016-22 | 2023-24 | 2025-26      || ANY-TIME control: 2023-24 | 2025-26
+  day     box 15 min exit 1R -0.016 | n 1084 -0.006R t -0.19 | n 1048 +0.010R t +0.32 || -0.010 | +0.025
+  day     box 15 min exit 2R -0.024 | n 1084 -0.050R t -1.25 | n 1048 +0.042R t +1.00 || +0.005 | +0.006
+  day     box 15 min exit T60 -0.027 | n 1084 +0.007R t +0.22 | n 1048 +0.010R t +0.31 || +0.031 | -0.005
+  day     box 30 min exit 1R -0.012 | n 1204 -0.013R t -0.47 | n 1141 +0.044R t +1.57 || +0.019 | +0.030
+  day     box 30 min exit 2R -0.010 | n 1204 -0.031R t -0.84 | n 1141 +0.083R t +2.13 || +0.026 | +0.050
+  day     box 30 min exit T60 -0.022 | n 1204 +0.015R t +0.60 | n 1141 +0.062R t +2.30 || +0.042 | -0.034
+  day     box 60 min exit 1R -0.015 | n 1273 -0.014R t -0.52 | n 1179 +0.074R t +2.73 || -0.003 | +0.052
+  day     box 60 min exit 2R -0.028 | n 1273 -0.015R t -0.44 | n 1179 +0.119R t +3.17 || +0.012 | +0.076
+  day     box 60 min exit T60 -0.016 | n 1273 +0.005R t +0.25 | n 1179 +0.053R t +2.58 || +0.012 | -0.027
+  session box 15 min exit 1R -0.030 | n 2749 -0.011R t -0.61 | n 2939 -0.010R t -0.57 || -0.001 | -0.004
+  session box 15 min exit 2R -0.029 | n 2749 -0.006R t -0.23 | n 2939 +0.011R t +0.45 || +0.003 | -0.011
+  session box 15 min exit T60 -0.022 | n 2749 -0.022R t -1.02 | n 2939 -0.008R t -0.38 || +0.013 | -0.014
+  session box 30 min exit 1R -0.019 | n 3280 -0.000R t -0.02 | n 3390 -0.008R t -0.50 || +0.002 | -0.004
+  session box 30 min exit 2R -0.006 | n 3280 +0.001R t +0.06 | n 3390 +0.014R t +0.63 || +0.000 | +0.038
+  session box 30 min exit T60 -0.006 | n 3280 -0.003R t -0.17 | n 3390 +0.004R t +0.26 || +0.007 | -0.011
+  session box 60 min exit 1R -0.014 | n 3645 -0.008R t -0.54 | n 3596 +0.014R t +0.89 || +0.014 | +0.028
+  session box 60 min exit 2R -0.001 | n 3645 +0.004R t +0.18 | n 3596 +0.031R t +1.46 || +0.015 | +0.068
+  session box 60 min exit T60 -0.003 | n 3645 -0.011R t -0.80 | n 3596 +0.003R t +0.18 || +0.013 | +0.013
+  m90     box 15 min exit 1R -0.023 | n 6411 -0.020R t -1.63 | n 6795 -0.005R t -0.39 || +0.006 | -0.015
+  m90     box 15 min exit 2R -0.019 | n 6411 -0.002R t -0.09 | n 6795 +0.012R t +0.75 || +0.019 | -0.006
+  m90     box 15 min exit T60 -0.011 | n 6411 -0.008R t -0.50 | n 6795 +0.004R t +0.24 || +0.013 | -0.003
+  m90     box 30 min exit 1R -0.015 | n 8076 -0.007R t -0.70 | n 8352 +0.009R t +0.83 || -0.002 | -0.018
+  m90     box 30 min exit 2R -0.008 | n 8076 +0.012R t +0.84 | n 8352 +0.036R t +2.51 || +0.007 | -0.000
+  m90     box 30 min exit T60 -0.005 | n 8076 +0.003R t +0.25 | n 8352 +0.005R t +0.43 || -0.004 | -0.015
+  m90     box 60 min exit 1R -0.011 | n 9373 +0.007R t +0.72 | n 9127 +0.016R t +1.68 || +0.004 | +0.007
+  m90     box 60 min exit 2R -0.001 | n 9373 +0.035R t +2.66 | n 9127 +0.025R t +1.91 || +0.008 | +0.026
+  m90     box 60 min exit T60 -0.003 | n 9373 +0.003R t +0.39 | n 9127 +0.003R t +0.39 || -0.010 | -0.008
+
+CHOSEN: m90     box 60 min exit 2R | choose +0.035R t +2.66 | judge +0.025R t +1.91 n 9127 | x2 +0.017R | 2016-22 -0.001R | any-time +0.008 / +0.026
+  null 1: picks day     box 60 min exit 2R -> judge +0.051R
+  null 2: picks m90     box 60 min exit 2R -> judge +0.015R
+  null 3: picks m90     box 60 min exit 2R -> judge +0.015R
+  null 4: picks m90     box 60 min exit 2R -> judge +0.020R
+  null 5: picks day     box 60 min exit T60 -> judge +0.004R
+  null 6: picks day     box 60 min exit T60 -> judge +0.009R
+  null 7: picks day     box 60 min exit 2R -> judge +0.063R
+  null 8: picks day     box 60 min exit 1R -> judge +0.022R
+  null 9: picks day     box 60 min exit 2R -> judge +0.013R
+  null 10: picks m90     box 60 min exit 2R -> judge +0.031R
+
+## PASS / FAIL (fixed before the run)
+  fail  judge 2025-26 > 0, t >= 2
+  PASS  choose 2023-24 > 0
+  PASS  costs x2 > 0
+  fail  beats the any-time control by 0.05R in both
+  fail  beats >= 9 of 10 null picks
+
+VERDICT: DEAD
