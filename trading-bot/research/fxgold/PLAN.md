@@ -79,3 +79,15 @@ G10 LONDON RANGE BREAK: the 07:00-08:00 London range; the first 1-minute close o
    before any real-data run, after a random-walk check showed the fade stop had landed on the wrong side), target 1R
    or 2R, out 12:00 London.
    Control: the same entries with a random side.
+
+## Gold, daily: G11-G12 (added 2026-12-10, after G1-G10 died; different information, not more 1-minute patterns)
+G11 AUTUMN EFFECT (Baur 2013, "The autumn effect of gold", data 1981-2010: September and November are gold's
+   strong months). Fixed from the paper, so ALL of 2012-2026 is unseen: long gold from the last close of August to the
+   last close of September, and of October to the last close of November; flat otherwise. Cost $0.40 per trade.
+   Gates on 2012-end: mean > 0 after costs, t >= 2.0, >= 60 % of years up, and it beats the same months' always-long
+   share of the year (per-month mean of Sep + Nov > the mean month of the 10 other months).
+G12 REAL-YIELD MOMENTUM: gold is priced off US real yields (10-year TIPS, FRED DFII10, file fxgold/DFII10.csv, public).
+   At each New York 17:00 close: if the real yield fell over the last L business days, long gold to the next close;
+   if it rose, short. L = 5, 20 or 60 (chosen on 2012-19), judged once on 2020-end.
+   Control: gold's own L-day momentum (G8's rule) with the same L: the yield must add something.
+   Gates as for G5-G10.
