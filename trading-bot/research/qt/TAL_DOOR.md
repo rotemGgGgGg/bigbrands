@@ -52,3 +52,10 @@ own best; the real pick must beat 9 of 10 AND the real count of variants positiv
 Random-walk check: DEAD (judge t 1.20, family 12 vs nulls 1-32). On noise a 73-trade pick passed 3 of 5 checks - so the
 minimum was raised from 60 to 100 trades before any real run, and every check must pass.
 HONEST FLAG: 2025-26 has been seen twice now (v1 aggregate, v2). Only a forward paper run from Dec 2026 is fully clean.
+
+## v3 result (real data, PC, commit d92cfd7) - DEAD
+Pick (link A, chain >= 4, key any, wick, compass 3, MKT 3R): 2023-24 +0.414R t 2.33 n 102 -> 2025-26 -0.030R t -0.21 n 124.
+9 of 10 random-ES nulls' picks did better on 2025-26 (+0.04..+0.18R); family 6 vs nulls 4-30. 1 of 5 checks.
+Medians by setting on 2025-26: IFVG +0.088R, PSP +0.050R, chain >= 4 +0.043R; full-chain compass -0.103R, MKT -0.142R, FVG -0.159R.
+Verdict: no reading of door + key + compass from the transcript beats NQ with ES from random days. Closed unless Tal's own
+trades (date, time, side) become available - then reverse-engineer them as in botnq/.
