@@ -1346,3 +1346,21 @@ when bond vol jumps they cut both, and the stock selling lands in the following 
 -> 15:55 close when the percentile > X. Variants (2): X = 0.8 / 0.9, chosen on 2012-19 by t (n >= 30). Control (T4) =
 the same short when the percentile < 0.5. HONEST FLAG: round 34 (vol target on VXN) is DEAD; this uses bond vol only.
 Random-walk check (fake data, 2026-12-10): both DEAD, as they should be; the trade lists were checked by hand.
+
+## Rounds 61-62 - CFTC positioning (Traders in Financial Futures) for NQ (sister ES) - both written before either is run, 2026-12-10
+(New information for the loop: weekly CFTC TFF reports, Nasdaq mini 209742 / E-mini S&P 13874A, loop/cot/, from the CFTC
+public reporting API. Positions are as of Tuesday and published Friday 15:30 NY; a report is first used by the first
+session dated after that Friday. Hold = that week: the first session's 09:30 open -> the last session's 15:55 close,
+chained inside each session so contract rolls never enter. No stop. Percentiles over the previous 156 reports (3 years).
+One script: loop/r61_62.py. Gates: loop/battery.py. Costs NQ 1.0 / ES 0.5 pt. Years 2012-26.)
+**Round 61 - against crowded leveraged funds.** Mechanism: when hedge funds / CTAs hold an extreme net position, their
+exit is forced flow against it. Signal: leveraged-money net long / open interest as a percentile. SHORT the week when
+it is above X, LONG when below 1 - X. Variants (2): X = 0.8 / 0.9, chosen on 2012-19 by t (n >= 30). Control (T4) =
+weeks in the middle (0.4-0.6), same side rule.
+**Round 62 - with big asset-manager flows.** Mechanism: pension / mutual-fund money moves slowly and keeps moving the
+same way for weeks. Signal: the weekly change in asset-manager net long / open interest; trade its sign the next week
+when |change| is above its X percentile. Variants (2): X = 0.7 / 0.8, chosen on 2012-19 by t (n >= 30). Control (T4) =
+weeks with |change| below the median, same side rule.
+HONEST FLAGS: ~10-20 trades a year each, so T1 (t >= 3) is hard; published COT results are mixed and mostly weak.
+Random-walk check (fake data, 2026-12-10): both DEAD; dates checked by hand (report Tue 2018-01-02 -> traded the week
+ending Fri 2018-01-12).

@@ -128,6 +128,10 @@ S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 prema
 59. NQ - pension rebalancing: last 2 / 4 sessions of the month against stocks-minus-bonds month to date. Control mid-month.
 60. NQ - risk-parity de-leveraging: short RTH when 10-year yield vol is in its top fifth / tenth. Control: bottom half.
 
+(After round 60 -> 2 NQ ideas on NEW information, CFTC positioning, IDEA RULES applied.)
+61. NQ - against crowded leveraged funds (TFF net long percentile, 3 years), weekly hold. Control: middle weeks.
+62. NQ - with big weekly asset-manager flows, weekly hold. Control: small-change weeks.
+
 ## DONE (newest first)
 - Rounds 59-60 (bond yields, FRED DGS10): both DEAD. 59 pension rebalancing (hold 2) 5 of 7: +21.1 bp, t 1.74, 2012-19 +22.2 /
   2020-26 +19.8 bp (t 0.88), ES t 2.71, mid-month control -21.6 bp - steady but 12 a year cannot reach t 3; forward paper only.
