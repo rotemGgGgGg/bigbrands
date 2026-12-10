@@ -1,0 +1,84 @@
+TAL FACTORY v4 - 2880 variants, 2015-09-01 .. 2026-11-27; choose 2023-24, judge 2025-26, confirm 2016-22
+6831 events 2016-26
+
+## top 30 on CHOOSE 2023-24 (n >= 100)                      choose 2023-24          | judge 2025-26          | confirm 2016-22
+  chain>=3 Q1   key any   wick  compass>=3 MSS|3R            | n  144 +0.193R t +1.42 | n  153 +0.042R t +0.33 | n   525 -0.068R t -1.01
+  chain>=4 Qany key any   wick  compass>=3 MSS|2R            | n  125 +0.127R t +1.07 | n  126 -0.041R t -0.36 | n   459 +0.084R t +1.32
+  chain>=3 Q1   key any   wick  compass>=3 MSS|2R            | n  144 +0.121R t +1.07 | n  153 -0.080R t -0.77 | n   525 -0.023R t -0.39
+  chain>=3 Qany key small wick  compass>=3 MSS|2R            | n  176 +0.109R t +1.04 | n  159 -0.212R t -2.22 | n   633 -0.014R t -0.26
+  chain>=3 Qany key small wick  compass>=2 MSS|2R            | n  224 +0.083R t +0.90 | n  202 -0.084R t -0.93 | n   872 -0.063R t -1.41
+  chain>=3 Q1   key any   close compass>=2 FIRST|3R          | n  157 +0.119R t +0.89 | n  138 +0.087R t +0.62 | n   527 -0.040R t -0.57
+  chain>=3 Qany key small close compass>=2 MSS|2R            | n  160 +0.092R t +0.87 | n  143 -0.238R t -2.30 | n   554 -0.092R t -1.69
+  chain>=4 Qany key any   wick  compass>=2 MSS|2R            | n  156 +0.091R t +0.85 | n  146 +0.001R t +0.01 | n   575 +0.024R t +0.44
+  chain>=3 Q1   key any   wick  compass>=2 MSS|2R            | n  173 +0.087R t +0.84 | n  191 +0.044R t +0.46 | n   647 -0.049R t -0.93
+  chain>=3 Qany key small close compass>=3 FIRST|2R          | n  147 +0.095R t +0.82 | n  118 -0.086R t -0.70 | n   515 -0.038R t -0.62
+  chain>=3 Q1   key any   wick  compass>=2 MSS|3R            | n  173 +0.098R t +0.80 | n  191 +0.168R t +1.40 | n   647 -0.070R t -1.13
+  chain>=3 Qany key small wick  compass>=2 CISD|NEXT         | n  141 +0.136R t +0.79 | n  153 +0.045R t +0.29 | n   610 -0.076R t -1.12
+  chain>=3 Qany key small close compass>=2 MSS|3R            | n  160 +0.095R t +0.77 | n  143 -0.228R t -1.87 | n   554 -0.064R t -1.01
+  chain>=4 Qany key any   wick  compass>=3 MSS|3R            | n  125 +0.101R t +0.73 | n  126 +0.018R t +0.13 | n   459 +0.077R t +1.03
+  chain>=3 Qany key small close compass>=2 FIRST|2R          | n  182 +0.072R t +0.69 | n  147 -0.105R t -0.95 | n   627 -0.039R t -0.72
+  chain>=3 Qany key small wick  compass>=3 CISD|NEXT         | n  119 +0.127R t +0.67 | n  123 -0.085R t -0.53 | n   471 -0.064R t -0.84
+  chain>=4 Qany key any   wick  compass>=3 CISD|2R           | n  103 +0.084R t +0.67 | n  104 -0.027R t -0.22 | n   402 -0.045R t -0.69
+  chain>=3 Q1   key any   close compass>=3 FIRST|3R          | n  136 +0.093R t +0.65 | n  117 +0.045R t +0.30 | n   446 -0.002R t -0.02
+  chain>=4 Qany key any   close compass>=2 MSS|3R            | n  114 +0.089R t +0.61 | n  113 -0.085R t -0.59 | n   402 -0.024R t -0.32
+  chain>=3 Qany key small wick  compass>=3 CISD|2R           | n  144 +0.069R t +0.60 | n  140 -0.125R t -1.14 | n   570 -0.019R t -0.34
+  chain>=3 Qany key small wick  compass>=3 MSS|3R            | n  176 +0.071R t +0.59 | n  159 -0.126R t -1.09 | n   633 +0.024R t +0.38
+  chain>=3 Qany key small wick  compass>=3 CISD|3R           | n  144 +0.073R t +0.55 | n  140 -0.140R t -1.12 | n   570 -0.053R t -0.82
+  chain>=3 Q1   key any   wick  compass>=3 FIRST|NEXT        | n  121 +0.089R t +0.54 | n  160 +0.223R t +1.32 | n   543 -0.079R t -1.08
+  chain>=3 Qany key any   close compass>=3 FIRST|2R          | n  375 +0.037R t +0.53 | n  312 -0.040R t -0.54 | n  1307 -0.077R t -2.08
+  chain>=4 Qany key any   wick  compass>=2 CISD|2R           | n  122 +0.061R t +0.52 | n  120 +0.012R t +0.10 | n   514 -0.089R t -1.57
+  chain>=4 Qany key any   close compass>=3 FIRST|2R          | n  114 +0.064R t +0.52 | n  102 +0.036R t +0.28 | n   396 -0.004R t -0.05
+  chain>=3 Qany key small close compass>=2 MSS|NEXT          | n  117 +0.092R t +0.49 | n  114 -0.293R t -1.97 | n   415 -0.111R t -1.32
+  chain>=4 Qany key any   wick  compass>=3 MSS|NEXT          | n  112 +0.077R t +0.42 | n  117 +0.335R t +1.31 | n   401 +0.025R t +0.27
+  chain>=3 Qany key small wick  compass>=2 CISD|3R           | n  181 +0.047R t +0.40 | n  180 -0.071R t -0.63 | n   783 -0.053R t -0.95
+  chain>=3 Qany key any   close compass>=2 FIRST|2R          | n  439 +0.026R t +0.39 | n  369 -0.058R t -0.85 | n  1545 -0.064R t -1.88
+
+## each choice on its own: median avg R on 2023-24 / 2025-26 / 2016-22 over the variants that use it (n >= 30)
+  D1 3     : -0.068 / -0.006 / -0.043R  (623 variants)
+  D1 4     : -0.013 / +0.090 / -0.045R  (210 variants)
+  D2 any   : -0.059 / +0.018 / -0.028R  (386 variants)
+  D2 1     : -0.032 / +0.087 / -0.073R  (201 variants)
+  D2 2     : -0.008 / -0.133 / -0.039R  (16 variants)
+  D2 3     : -0.063 / +0.005 / -0.068R  (105 variants)
+  D2 4     : -0.088 / -0.077 / -0.036R  (125 variants)
+  D3 any   : -0.090 / +0.038 / -0.055R  (538 variants)
+  D3 small : +0.045 / -0.049 / -0.039R  (203 variants)
+  D3 large : -0.047 / +0.008 / +0.022R  (92 variants)
+  D4 wick  : -0.025 / +0.030 / -0.055R  (460 variants)
+  D4 close : -0.091 / -0.012 / -0.030R  (373 variants)
+  D5 2     : -0.064 / +0.027 / -0.053R  (445 variants)
+  D5 3     : -0.056 / -0.001 / -0.034R  (388 variants)
+  D6 PSP   : -0.161 / +0.105 / -0.022R  (96 variants)
+  D6 IFVG  : -0.112 / +0.109 / -0.009R  (109 variants)
+  D6 CISD  : -0.025 / +0.009 / -0.076R  (159 variants)
+  D6 FIRST : -0.032 / +0.014 / -0.038R  (187 variants)
+  D6 MSS   : -0.010 / -0.063 / -0.036R  (175 variants)
+  D6 MSSFVG: -0.163 / -0.075 / -0.062R  (107 variants)
+  D7 2R    : -0.006 / -0.045 / -0.042R  (247 variants)
+  D7 3R    : -0.030 / +0.016 / -0.043R  (247 variants)
+  D7 LIQ   : -0.239 / +0.256 / -0.033R  (124 variants)
+  D7 NEXT  : -0.081 / +0.018 / -0.056R  (215 variants)
+
+CHOSEN: chain>=3 Q1   key any   wick  compass>=3 MSS|3R
+  choose +0.193R t +1.42 n 144 | judge +0.042R t +0.33 n 153 | costs x2 +0.030R | confirm 2016-22 -0.068R t -1.01 n 525
+  family (positive, t >= 1, in both 2023-24 and 2025-26): 17 of 2880
+  null 1: picks chain>=3 Q1   key any   wick  compass>=3 IFVG|2R -> judge -0.085R | family 71
+  null 2: picks chain>=4 Qany key any   wick  compass>=2 MSSFVG|NEXT -> judge -0.013R | family 75
+  null 3: picks chain>=4 Qany key any   wick  compass>=2 FIRST|NEXT -> judge +0.362R | family 116
+  null 4: picks chain>=4 Qany key any   wick  compass>=3 MSSFVG|3R -> judge +0.031R | family 40
+  null 5: picks chain>=3 Q3   key any   close compass>=2 CISD|2R -> judge -0.086R | family 28
+  null 6: picks chain>=4 Qany key any   close compass>=3 MSSFVG|3R -> judge -0.049R | family 18
+  null 7: picks chain>=3 Q1   key any   close compass>=3 IFVG|2R -> judge -0.189R | family 19
+  null 8: picks chain>=3 Q1   key any   wick  compass>=3 IFVG|2R -> judge -0.051R | family 42
+  null 9: picks chain>=4 Qany key any   wick  compass>=2 MSSFVG|NEXT -> judge +0.017R | family 53
+  null 10: picks chain>=3 Q1   key any   wick  compass>=3 IFVG|2R -> judge -0.119R | family 25
+
+## PASS / FAIL (fixed before the run)
+  fail  judge 2025-26 avg > 0, t >= 2
+  PASS  choose 2023-24 avg > 0
+  PASS  costs x2 > 0
+  PASS  pick beats >= 9 of 10 null picks
+  fail  family beats >= 9 of 10 null families
+  (information) confirm 2016-22: -0.068R t -1.01 - an edge should not be negative there
+
+VERDICT: DEAD
