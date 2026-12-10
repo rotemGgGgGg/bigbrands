@@ -124,6 +124,10 @@ S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 prema
 58. NQ - month-end overnight: window dressing + month-start inflows meet over the night between the month's last and
    first sessions -> long 15:59 -> 09:30 that night (halts skipped). Control: all other overnights.
 
+(Queue empty after round 58 -> 2 NQ ideas that use NEW information, bond yields (FRED DGS10), IDEA RULES applied.)
+59. NQ - pension rebalancing: last 2 / 4 sessions of the month against stocks-minus-bonds month to date. Control mid-month.
+60. NQ - risk-parity de-leveraging: short RTH when 10-year yield vol is in its top fifth / tenth. Control: bottom half.
+
 ## DONE (newest first)
 - Rounds 54-58: 56 CANDIDATE (high-VXN Asia leg, all 7); 54 / 55 / 57 / 58 DEAD (54: +53.7 bp/week but half is beta; 58: t 1.94).
 - Round 53 short the week after opex (NQ / ES): DEAD. -56.8 bp, t -2.99 vs -30.3 bp other weeks - the week after is strong.

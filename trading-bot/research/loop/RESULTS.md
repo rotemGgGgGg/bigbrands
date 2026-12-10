@@ -1328,3 +1328,21 @@ Judge 2020-26: Sharpe 1.87 vs 1.69 PASS | max DD -42.8 vs -35.8 FAIL.
 Not a bad pick: NO variant keeps the 2020-26 drawdown (best nostop/vol/w0.5 -37.9; stop/vol/w0.5 -38.8). All four
 half-weight variants lift the 2020-26 Sharpe to 1.85-1.87 and deepen the drawdown 6-20 %. The leg trades return for
 tail: that is a risk-appetite decision for the owner, not a statistical pass. Status stays WATCH, paper only.
+
+## Rounds 59-60 - bond-market information for NQ (sister ES) - both written before either is run, 2026-12-10
+(New information for the loop: FRED DGS10, the 10-year Treasury yield, loop/fred/DGS10.csv. A session only uses yields
+dated BEFORE its own date. One script: loop/r59_60.py. Gates: loop/battery.py. Costs NQ 1.0 / ES 0.5 pt. Years 2012-26.)
+**Round 59 - pension rebalancing (Harvey, Mazzoleni & Melone 2025).** Mechanism: balanced funds and pensions with fixed
+stock / bond weights sell stocks near month end after stocks beat bonds, and buy after they lagged. Signal at session
+a = the month's last session - H: spread = NQ month to date (previous month-end 15:59 close -> a's 15:55) minus the bond
+month to date (-8 x the change in the 10-year yield, previous month end -> the day before a). Side = -sign(spread).
+Entry a's 15:59 close, exit the last session's 15:59 close. No stop. Variants (2): H = 2 / 4 sessions, chosen on 2012-19
+by the highest t (n >= 30). Control (T4) = the same trade placed 10 sessions earlier (mid-month, no rebalancing).
+HONEST FLAG: rounds 17 and 45 (against NQ's own month-to-date move) are DEAD; this differs only in using stocks MINUS
+bonds - the published signal. ~12 trades a year, so T1 (t >= 3) is hard to reach even if the effect is real.
+**Round 60 - risk-parity de-leveraging.** Mechanism: risk-parity and vol-target funds size by bond + stock volatility;
+when bond vol jumps they cut both, and the stock selling lands in the following sessions. Signal: the 20-day std of daily
+10-year yield changes (through the day before the session), as a percentile of its previous 252 values. SHORT 09:30 open
+-> 15:55 close when the percentile > X. Variants (2): X = 0.8 / 0.9, chosen on 2012-19 by t (n >= 30). Control (T4) =
+the same short when the percentile < 0.5. HONEST FLAG: round 34 (vol target on VXN) is DEAD; this uses bond vol only.
+Random-walk check (fake data, 2026-12-10): both DEAD, as they should be; the trade lists were checked by hand.
