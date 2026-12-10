@@ -125,6 +125,9 @@ REG = [
  dict(id="goldfvg", name="Gold FVG, far-edge limit", market="XAUUSD", status="DEAD", family="ICT / retracement",
       rule="A limit at the far edge of a fair-value gap: 6 timeframes x 5 windows x gap size x stop x target (360 versions), with the touch and the 0.5 as controls.", rr=None, p="0.48",
       note="10 Dec 2026, pre-registered search (fxgold/PLAN.md G3). The best 2012-19 version lost on 2020-26 (-0.16R); none of the 20 best versions was positive on 2020-26; the far edge was no better than the touch or the 0.5."),
+ dict(id="goldbatch", name="Gold batch · six native ideas", market="XAUUSD", status="DEAD", family="Session effect",
+      rule="Shanghai open, weekend gap fade, one-hour shock, time-series momentum, long night after an S&P fall, London 07:00-08:00 range break (fxgold/PLAN.md G5-G10).", rr=None, p="n.s.",
+      note="10 Dec 2026, pre-registered, 15 variants, chosen on 2012-19, judged on 2020-26: all six dead. Closest: long gold overnight after the S&P fell 1 % (+8.9 bp, t 1.71, 153 trades), flat on 2012-19: the same 2020-26 bull market as the gold night."),
  dict(id="turtle", name="C28 Donchian / Turtle", market="NQ · crypto", status="DEAD", family="Breakout",
       rule="The exact Donchian / Turtle rules from the reel.", rr=None, p="0.68", note="No edge on NQ against shuffled twins (p 0.68)."),
 ]
@@ -172,7 +175,7 @@ THEORIES = [
     ("research loop: one idea a round", 58),
     ("OTE search: versions tested (ote_search.py run of 9 Dec 2026)", 184000),
     ("ICT lab and OTE decode: strategies", 6 + 3),
-    ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360 + 1),
+    ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360 + 1 + 15),
 ]
 # Rounds are counted from the logs themselves, so this number moves when a round is written down.
 import re
