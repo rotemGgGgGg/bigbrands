@@ -1,6 +1,6 @@
 # Loop state
 
-Rounds done: 60 (NQ-only scope) | DEAD 59 | CANDIDATE 1 -> round 56 ASIA-VXN: all 7 + stress 56b; FAILS the book gate twice (56c, 56d: no variant keeps the 2020-26 drawdown) -> closed, WATCH on paper (r56_signal.py)
+Rounds done: 62 (NQ-only scope) | DEAD 61 | CANDIDATE 1 -> round 56 ASIA-VXN: all 7 + stress 56b; FAILS the book gate twice (56c, 56d: no variant keeps the 2020-26 drawdown) -> closed, WATCH on paper (r56_signal.py)
 Best so far: round 47 overnight long when VXN in its top third - DEAD on T1 (t 2.15) / T3 (2020-26 t 1.44), passes T2 + T4-T7
 (low-VXN nights +0.8 bp vs +6.3 bp; ES t 1.96); round 40 margin-call open - DEAD on T1 (t 2.11) / T2 / T3 (2020-26 t 1.21), passes T4-T7 + shuffle p 0.009;
 round 31 overnight exhaustion fade - DEAD on T1 (t 2.09) and T2 (10/15), passes T3-T7 (ES t 1.66, control -3.2 bp)
@@ -133,6 +133,9 @@ S9. CONFLUENCE LONG/SHORT (read off a user-sent chart, NQ1! 1m, 02.12.2026 prema
 62. NQ - with big weekly asset-manager flows, weekly hold. Control: small-change weeks.
 
 ## DONE (newest first)
+- Rounds 61-62 (CFTC TFF positioning, weekly): both DEAD. 61 against crowded leveraged funds (pct 0.9) 2 of 7: +24.5 bp, t 1.38,
+  2012-19 +35.0 / 2020-26 +12.5 bp (t 0.39), ES t 0.80. 62 with big asset-manager flows (pct 0.8) 3 of 7: +29.6 bp, t 1.50, but
+  2012-19 +1.3 bp then 2020-26 +67.9 bp and the control +17.8 bp - NQ's drift, not the flow.
 - Rounds 59-60 (bond yields, FRED DGS10): both DEAD. 59 pension rebalancing (hold 2) 5 of 7: +21.1 bp, t 1.74, 2012-19 +22.2 /
   2020-26 +19.8 bp (t 0.88), ES t 2.71, mid-month control -21.6 bp - steady but 12 a year cannot reach t 3; forward paper only.
   60 short on high bond vol: -13.1 bp, t -2.09 - NQ RISES on those days (the flipped side is post-hoc, not a finding).
