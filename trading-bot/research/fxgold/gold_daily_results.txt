@@ -1,0 +1,26 @@
+Gold daily (fxgold/PLAN.md G11-G12). 3703 closes 2012-01-03 .. 2026-11-13, real yield to 2026-12-08. Cost $0.4 a trade.
+
+G11 autumn effect: long September and November (fixed from Baur 2013; every year here is unseen)
+  Sep + Nov, long      n    30   -119.10 bp  t -1.39  win 36.7%  years+  27%
+  other 10 months      mean +90.5 bp a month (before costs), 148 months
+    Jan:  +380.3 bp, up  71% of 14 years
+    Feb:   +65.8 bp, up  47% of 15 years
+    Mar:   +45.6 bp, up  40% of 15 years
+    Apr:   +94.1 bp, up  53% of 15 years
+    May:   -97.5 bp, up  47% of 15 years
+    Jun:   -81.5 bp, up  40% of 15 years
+    Jul:  +131.5 bp, up  67% of 15 years
+    Aug:  +223.5 bp, up  67% of 15 years
+    Sep:  -127.3 bp, up  27% of 15 years
+    Oct:   +33.7 bp, up  47% of 15 years
+    Nov:  -105.9 bp, up  47% of 15 years
+    Dec:  +131.9 bp, up  57% of 14 years
+  G11: mean > 0 FAIL, t >= 2.0 FAIL, years+ >= 60% FAIL, beats the other months FAIL  ->  DEAD
+
+G12 real-yield momentum (10-year TIPS yield), daily, side chosen by the yield's last L days
+  L  5  2012-19 n  1839     +0.02 bp  t +0.01  win 48.6%  years+  62%   2020-end n  1615     -2.41 bp  t -0.83  win 49.8%  years+  43%
+  L 20  2012-19 n  1899     -1.34 bp  t -0.66  win 48.2%  years+  38%   2020-end n  1666     -1.47 bp  t -0.52  win 50.1%  years+  57%
+  L 60  2012-19 n  1912     -1.54 bp  t -0.76  win 48.4%  years+  50%   2020-end n  1678     -2.48 bp  t -0.87  win 49.4%  years+  43%
+  chosen on 2012-19: L 5
+  JUDGED 2020-end n  1615     -2.41 bp  t -0.83  win 49.8%  years+  43% | 2x costs -4.22 bp | side placebo p 0.604 | control (gold's own momentum) -0.03 bp
+  G12: t >= 2.0 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, side placebo p < 0.05 FAIL, beats its control FAIL  ->  DEAD
