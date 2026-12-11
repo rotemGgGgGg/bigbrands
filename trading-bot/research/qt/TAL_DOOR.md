@@ -101,3 +101,8 @@ minutes (stop = the other side of the box), exit 1R / 2R / 60 minutes. 27 varian
 minute of the previous session (no SSMT) must be beaten by 0.05R in both periods; 10 random-ES nulls pick their own best.
 Choose 2023-24, judge 2025-26, 2016-22 information. Cost 0.5 pt, box >= 0.1 % of price.
 Random-walk check: DEAD (chosen -0.065R on 2023-24; 4 of 5 checks fail).
+
+## v6 result (real data, PC, commit 77a8942) - DEAD
+Pick 90-min, box 60, 2R: 2023-24 +0.035R t 2.66 | 2025-26 +0.025R t 1.91 (9,127 trades) | 2016-22 -0.001R. The same bracket
+at the same minute with no SSMT: +0.008R / +0.026R - no difference on 2025-26; 4 of 10 nulls' picks did better. The v5
+volatility lift does not survive as a trade. Tal closed on data (v1-v6).
