@@ -41,3 +41,8 @@ New blocks are added to `blocks.py` when an idea needs one.
 ## Things to confirm
 `rules_lucidflex50k.json` lists which LucidFlex 50K rules are taken from the Chrysos page and which are assumed
 (payout share, cap, split, the trailing lock). Check them on Lucid's site and correct the file.
+
+## Power mode (`python pipe\run.py --long` -> out/report_long.md)
+First real run (11 Dec 2026, 1,314 variants on the Chrysos year): 0 passed. Only 2 passed stage 1 (NQ 09:30 30-min range fade) and
+both died on H2. Why that run cannot find a medium edge: RDM, an edge proven over 14 years, scored t 1.40 there - six months is
+too few trades. Power mode chooses on 2018-2023, judges on 2024-2025, and uses the Chrysos year only for the prop simulation.

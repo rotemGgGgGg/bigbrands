@@ -11,13 +11,20 @@ STAGE 5 VAULT    only for stage-3 passes: the vault's net must be > 0. (Stage 4,
 Everything is shown both ways: the H1 / H2 split and the full year (H1+H2) the Chrysos way.
     cd C:\\Users\\User\\bigbrands\\trading-bot\\research
     python pipe\\run.py [ideas.json]     -> pipe\\out\\report.md + results.json
+    python pipe\\run.py --long          -> POWER MODE: choose 2018-23, judge 2024-25, prop on the Chrysos year -> out\\report_long.md
 """
 import os, sys, json, datetime as dt, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from data import load, MK
 from blocks import variants, trades, dollars
 from prop import simulate, meets_bar
-P = dict(H1=("2025-12-12", "2026-06-18"), H2=("2026-06-19", "2026-10-14"), VAULT=("2026-10-15", "2027-12-31"))
+LONG = "--long" in sys.argv
+if LONG:   # power mode: choose on 2018-2023, judge on 2024-2025, the Chrysos year is only for the prop simulation, vault after
+    P = dict(H1=("2018-07-01", "2023-12-31"), H2=("2024-01-01", "2025-12-11"), VAULT=("2026-10-15", "2027-12-31"))
+    PROP = ("2025-12-12", "2026-10-14"); SINCE = "2018-06-01"
+else:
+    P = dict(H1=("2025-12-12", "2026-06-18"), H2=("2026-06-19", "2026-10-14"), VAULT=("2026-10-15", "2027-12-31"))
+    PROP = (P["H1"][0], P["H2"][1]); SINCE = "2025-06-01"
 FULL = (P["H1"][0], P["H2"][1]); NULLS = 200; SIZES = (1, 2, 3, 4, 6, 8, 10, 15, 20, 30, 40)
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
@@ -39,20 +46,17 @@ def daily(D, S, per):
 
 
 def run_idea(idea, rng):
-    V, grid = variants(idea); S = load(idea.get("market", "NQ")); mk = idea.get("market", "NQ")
+    V, grid = variants(idea); S = load(idea.get("market", "NQ"), since=SINCE); mk = idea.get("market", "NQ")
     T = {v["name"]: trades(S, v) for v in V}
     R = {}
     for v in V:
-        D = dollars(T[v["name"]], mk); R[v["name"]] = dict(v=v, D=D, h1=st(part(D, P["H1"])), h2=st(part(D, P["H2"])), full=st(part(D, FULL)))
+        D = dollars(T[v["name"]], mk); R[v["name"]] = dict(v=v, D=D, h1=st(part(D, P["H1"])), h2=st(part(D, P["H2"])), full=st(part(D, FULL)), year=st(part(D, PROP)))
     # stage 1: null = random sides on the same trades, the best variant each time
     h1T = {k: [t for t in T[k] if inp(t[0], P["H1"])] for k in T}
     nullmax = []
     for _ in range(NULLS):
-        best = -9.0
-        for k, tt in h1T.items():
-            if len(tt) < 30: continue
-            sd = rng.choice([1, -1], size=len(tt)); best = max(best, st([u for _, u in dollars(tt, mk, side_override=sd)])["t"])
-        nullmax.append(best)
+        ts = [st([u for _, u in dollars(tt, mk, side_override=rng.choice([1, -1], size=len(tt)))])["t"] for tt in h1T.values() if len(tt) >= 30]
+        if ts: nullmax.append(max(ts))   # no variant with 30+ trades -> no null, and nothing can pass
     bar1 = float(np.percentile(nullmax, 95)) if nullmax else 9.0
     for k, r in R.items():
         r["s1"] = r["h1"]["n"] >= 30 and r["h1"]["net"] > 0 and r["h1"]["t"] > bar1
@@ -71,7 +75,7 @@ def run_idea(idea, rng):
     # stage 3 + 5
     for k, r in R.items():
         if not r.get("s2"): continue
-        dl = daily(r["D"], S, FULL); M = [simulate(dl, z, seed=7) for z in SIZES]
+        dl = daily(r["D"], S, PROP); M = [simulate(dl, z, seed=7) for z in SIZES]
         r["prop"] = M; r["s3"] = any(meets_bar(m) for m in M)
         ok = [m for m in M if m["pass_rate"] > 0]
         r["presets"] = {"01 fastest pass": min(ok, key=lambda m: m["median_days"] or 1e9)["size"] if ok else None,
@@ -86,7 +90,7 @@ def fmt(s): return f"n {s['n']:3d} net ${s['net']:>8,.0f} avg ${s['avg']:>6,.1f}
 
 
 if __name__ == "__main__":
-    f = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, "ideas.json")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]; f = args[0] if args else os.path.join(H, "ideas.json")
     ideas = json.load(open(f)); rng = np.random.default_rng(11); allres = {}
     say(f"PIPELINE {dt.datetime.now():%Y-%m-%d %H:%M} | {len(ideas)} ideas | H1 {P['H1']} choose | H2 {P['H2']} judge | vault from {P['VAULT'][0]}")
     for idea in ideas:
@@ -94,7 +98,7 @@ if __name__ == "__main__":
         n1 = sum(r["s1"] for r in R.values()); n2 = sum(bool(r.get("s2")) for r in R.values()); n3 = sum(bool(r.get("s3")) for r in R.values()); n5 = sum(bool(r.get("s5")) for r in R.values())
         say(f"\n## {idea['name']} ({idea.get('market', 'NQ')}, {MK[idea.get('market', 'NQ')]['contract']}): {nv} variants | stage 1 bar t > {bar1:.2f} | passed: S1 {n1} -> S2 {n2} -> S3 {n3} -> vault {n5}")
         for k, r in sorted(R.items(), key=lambda kv: -kv[1]["h1"]["t"])[:5]:
-            say(f"  {k}\n     H1 {fmt(r['h1'])} | H2 {fmt(r['h2'])} | full {fmt(r['full'])}")
+            say(f"  {k}\n     H1 {fmt(r['h1'])} | H2 {fmt(r['h2'])} | full {fmt(r['full'])}" + (f" | Chrysos year {fmt(r['year'])}" if LONG else ""))
             stage = "S5 vault PASS" if r.get("s5") else "S3 bar met, vault fail" if r.get("s3") else "S2 pass, prop bar not met" if r.get("s2") else "S1 pass, S2 fail" if r["s1"] else "S1 fail"
             say(f"     -> {stage}" + (f" | S2 {r['s2_detail']}" if "s2_detail" in r else ""))
             if "prop" in r:
@@ -102,6 +106,6 @@ if __name__ == "__main__":
                     say(f"     prop {m['size']:2d}/{m['funded_size']} ct: pass {100 * m['pass_rate']:3.0f}% in {m['median_days'] or 0:4.0f} d | funded lost {100 * m['funded_lost']:3.0f}% | 5 payouts {100 * m['all_payouts']:3.0f}% | paid avg ${m['avg_paid']:,.0f} med ${m['median_paid']:,.0f} worst25 ${m['worst25_paid']:,.0f}{'  <- BAR' if meets_bar(m) else ''}")
                 say(f"     presets (size): {r['presets']}" + (f" | vault {fmt(r['vault'])}" if "vault" in r else ""))
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
-    open(os.path.join(H, "out", "report.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    open(os.path.join(H, "out", "report_long.md" if LONG else "report.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
     slim = {i: {k: {x: r[x] for x in r if x not in ("v", "D")} for k, r in R.items()} for i, R in allres.items()}
-    json.dump(slim, open(os.path.join(H, "out", "results.json"), "w"), indent=1, default=str)
+    json.dump(slim, open(os.path.join(H, "out", "results_long.json" if LONG else "results.json"), "w"), indent=1, default=str)
