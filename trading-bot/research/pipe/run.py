@@ -18,8 +18,11 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from data import load, MK
 from blocks import variants, trades, dollars
 from prop import simulate, meets_bar
-LONG = "--long" in sys.argv
-if LONG:   # power mode: choose on 2018-2023, judge on 2024-2025, the Chrysos year is only for the prop simulation, vault after
+LONG = "--long" in sys.argv or "--recent" in sys.argv
+if "--recent" in sys.argv:   # new years only: choose 2022 - mid 2024, judge mid 2024 - 2025, prop on the Chrysos year
+    P = dict(H1=("2022-01-01", "2024-06-30"), H2=("2024-07-01", "2025-12-11"), VAULT=("2026-10-15", "2027-12-31"))
+    PROP = ("2025-12-12", "2026-10-14"); SINCE = "2021-12-01"
+elif LONG:   # power mode: choose on 2018-2023, judge on 2024-2025, the Chrysos year is only for the prop simulation, vault after
     P = dict(H1=("2018-07-01", "2023-12-31"), H2=("2024-01-01", "2025-12-11"), VAULT=("2026-10-15", "2027-12-31"))
     PROP = ("2025-12-12", "2026-10-14"); SINCE = "2018-06-01"
 else:
@@ -106,6 +109,6 @@ if __name__ == "__main__":
                     say(f"     prop {m['size']:2d}/{m['funded_size']} ct: pass {100 * m['pass_rate']:3.0f}% in {m['median_days'] or 0:4.0f} d | funded lost {100 * m['funded_lost']:3.0f}% | 5 payouts {100 * m['all_payouts']:3.0f}% | paid avg ${m['avg_paid']:,.0f} med ${m['median_paid']:,.0f} worst25 ${m['worst25_paid']:,.0f}{'  <- BAR' if meets_bar(m) else ''}")
                 say(f"     presets (size): {r['presets']}" + (f" | vault {fmt(r['vault'])}" if "vault" in r else ""))
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
-    open(os.path.join(H, "out", "report_long.md" if LONG else "report.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    open(os.path.join(H, "out", ("report_recent.md" if "--recent" in sys.argv else "report_long.md") if LONG else "report.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
     slim = {i: {k: {x: r[x] for x in r if x not in ("v", "D")} for k, r in R.items()} for i, R in allres.items()}
-    json.dump(slim, open(os.path.join(H, "out", "results_long.json" if LONG else "results.json"), "w"), indent=1, default=str)
+    json.dump(slim, open(os.path.join(H, "out", ("results_recent.json" if "--recent" in sys.argv else "results_long.json") if LONG else "results.json"), "w"), indent=1, default=str)
