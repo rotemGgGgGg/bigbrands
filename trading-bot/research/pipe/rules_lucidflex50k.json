@@ -1,0 +1,27 @@
+{
+  "name": "LucidFlex 50K",
+  "source": "alloresearch Chrysos page (12 Dec 2026) + our Lucid 25K rules from Lucid support (prop/accounts.py). CONFIRM every 'assumed' value on Lucid's site.",
+  "eval": {
+    "price": 123.90,
+    "target": 3000,
+    "max_loss_eod_trailing": 2000,
+    "consistency_best_day_max": 0.40,
+    "max_days": 120,
+    "assumed": ["max_days"]
+  },
+  "funded": {
+    "max_loss_eod_trailing": 2000,
+    "trail_locks_at": 100,
+    "payout_green_days": 5,
+    "payout_green_day_min": 150,
+    "payout_share_of_profit": 0.50,
+    "payout_cap": 2000,
+    "payout_min": 500,
+    "trader_split": 0.90,
+    "max_payouts": 5,
+    "horizon_days": 250,
+    "assumed": ["trail_locks_at", "payout_share_of_profit", "payout_cap", "payout_min", "trader_split", "horizon_days"]
+  },
+  "bar": { "eval_pass_min": 0.85, "median_days_to_pass_max": 10, "funded_lost_max": 0.12,
+           "note": "Chrysos preset 01 level (full-year reshuffle: 86.8 % pass, 9 days, 11.4 % lost, ~$7,000 paid)" }
+}
