@@ -46,3 +46,8 @@ New blocks are added to `blocks.py` when an idea needs one.
 First real run (11 Dec 2026, 1,314 variants on the Chrysos year): 0 passed. Only 2 passed stage 1 (NQ 09:30 30-min range fade) and
 both died on H2. Why that run cannot find a medium edge: RDM, an edge proven over 14 years, scored t 1.40 there - six months is
 too few trades. Power mode chooses on 2018-2023, judges on 2024-2025, and uses the Chrysos year only for the prop simulation.
+
+First power run (12 Dec 2026, report_long.md): 0 of 1,308 passed stage 1. That run had a bug: stops, minimum stops and minimum
+gaps were fixed POINTS tuned to 2026 prices, so in 2018-2023 (NQ 7,000-16,000, gold 1,200-2,000) the FVG ideas barely traded
+(gold COMEX FVG: 1 trade in 5.5 years) and fixed stops were 2-3x wider in % terms. Now every point setting is scaled by
+k = the previous close / the Chrysos-year level (NQ 25,000, gold 4,000). Re-run --long and --recent.

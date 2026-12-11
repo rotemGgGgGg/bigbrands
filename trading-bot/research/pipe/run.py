@@ -108,6 +108,12 @@ if __name__ == "__main__":
                 for m in r["prop"]:
                     say(f"     prop {m['size']:2d}/{m['funded_size']} ct: pass {100 * m['pass_rate']:3.0f}% in {m['median_days'] or 0:4.0f} d | funded lost {100 * m['funded_lost']:3.0f}% | 5 payouts {100 * m['all_payouts']:3.0f}% | paid avg ${m['avg_paid']:,.0f} med ${m['median_paid']:,.0f} worst25 ${m['worst25_paid']:,.0f}{'  <- BAR' if meets_bar(m) else ''}")
                 say(f"     presets (size): {r['presets']}" + (f" | vault {fmt(r['vault'])}" if "vault" in r else ""))
+        if LONG and R:   # the idea's best on H1+H2 (2022/2018 -> 2025): when did it work, and did it break in the Chrysos year?
+            k, r = max(R.items(), key=lambda kv: kv[1]["full"]["t"]); q = {}
+            for d, u in r["D"]:
+                if d >= pd.Timestamp(P["H1"][0]): q.setdefault(f"{d.year}Q{(d.month - 1) // 3 + 1}", []).append(u)
+            say(f"  BEST ON H1+H2: {k} | full t {r['full']['t']:+.2f} | Chrysos year t {r['year']['t']:+.2f}")
+            say("     by quarter ($): " + " ".join(f"{x} {sum(v):+,.0f}" for x, v in sorted(q.items())))
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
     open(os.path.join(H, "out", ("report_recent.md" if "--recent" in sys.argv else "report_long.md") if LONG else "report.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
     slim = {i: {k: {x: r[x] for x in r if x not in ("v", "D")} for k, r in R.items()} for i, R in allres.items()}
