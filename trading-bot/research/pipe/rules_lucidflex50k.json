@@ -1,13 +1,15 @@
 {
   "name": "LucidFlex 50K",
-  "source": "alloresearch Chrysos page (12 Dec 2026) + our Lucid 25K rules from Lucid support (prop/accounts.py). CONFIRM every 'assumed' value on Lucid's site.",
+  "source": "Lucid support answer to the user (12 Dec 2026). 'assumed' = not in their answer yet; asked again.",
   "eval": {
     "price": 123.90,
     "target": 3000,
     "max_loss_eod_trailing": 2000,
     "consistency_best_day_max": 0.40,
-    "max_days": 120,
-    "assumed": ["max_days"]
+    "min_days": 3,
+    "max_days": 100000,
+    "max_micros": 40,
+    "assumed": ["price (from the Chrysos page)", "max loss is EOD trailing in the evaluation too", "breaking consistency means trading on, not failing"]
   },
   "funded": {
     "max_loss_eod_trailing": 2000,
@@ -20,8 +22,10 @@
     "trader_split": 0.90,
     "max_payouts": 5,
     "horizon_days": 250,
-    "assumed": ["trail_locks_at", "payout_share_of_profit", "payout_cap", "payout_min", "trader_split", "horizon_days"]
+    "max_micros": 40,
+    "assumed": ["trail_locks_at (where the EOD trailing stops)", "horizon_days (our simulation length)"]
   },
+  "flat_by": "16:45 ET",
   "bar": { "eval_pass_min": 0.85, "median_days_to_pass_max": 10, "funded_lost_max": 0.12,
            "note": "Chrysos preset 01 level (full-year reshuffle: 86.8 % pass, 9 days, 11.4 % lost, ~$7,000 paid)" }
 }

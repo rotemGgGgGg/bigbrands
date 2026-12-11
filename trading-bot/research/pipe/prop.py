@@ -10,7 +10,7 @@ def eval_run(p, E):
     for i, x in enumerate(p[:E["max_days"]]):
         bal += x; peak = max(peak, bal); best = max(best, x)
         if bal <= peak - E["max_loss_eod_trailing"]: return None
-        if bal >= E["target"] and best <= E["consistency_best_day_max"] * bal: return i + 1
+        if bal >= E["target"] and best <= E["consistency_best_day_max"] * bal and i + 1 >= E.get("min_days", 1): return i + 1
     return None
 
 
