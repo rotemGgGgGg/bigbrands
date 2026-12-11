@@ -58,7 +58,7 @@ namespace NinjaTrader.NinjaScript.Strategies
         private readonly List<double[]> nbHist = new List<double[]>();
         private double[] nbToday; private double nbCumPV, nbCumV, nbLastClose = double.NaN, nbPrevClose = double.NaN;
         // VXN
-        private List<KeyValuePair<DateTime, double>> vxn; private Task<List<KeyValuePair<DateTime, double>>> vxnTask;
+        private List<KeyValuePair<DateTime, double>> vxn; private string vxnSrc = "-"; private Task<List<KeyValuePair<DateTime, double>>> vxnTask;
         private DateTime r54Week = DateTime.MinValue;
 
         [NinjaScriptProperty, Display(Name = "Leg", Order = 1, GroupName = "AlgoBook")]
@@ -95,7 +95,12 @@ namespace NinjaTrader.NinjaScript.Strategies
             {
                 Print(string.Format("{0} loaded: {1} bars, first {2}, last {3}", Leg, BarsArray[0].Count,
                     BarsArray[0].Count > 0 ? BarsArray[0].GetTime(0).ToString("yyyy-MM-dd HH:mm") : "-", BarsArray[0].Count > 0 ? BarsArray[0].GetTime(BarsArray[0].Count - 1).ToString("yyyy-MM-dd HH:mm") : "-"));
-                if (Leg == AlgoLeg.ASIAVXN) vxnTask = Task.Run(() => LoadVxn());
+                if (Leg == AlgoLeg.ASIAVXN)
+                {
+                    vxn = LoadVxn();                                   // before the historical bars, so every past day has VXN
+                    Print(vxn.Count >= 300 ? string.Format("ASIAVXN VXN from {0}: {1} closes, last {2:yyyy-MM-dd} = {3}", vxnSrc, vxn.Count, vxn[vxn.Count - 1].Key, vxn[vxn.Count - 1].Value)
+                                           : "ASIAVXN VXN DOWNLOAD FAILED (CBOE and FRED) - this leg will not trade");
+                }
             }
             else if (State == State.Realtime)
                 Print(string.Format("{0} LIVE now: {1} past sessions in memory (R31 / R40 need 21, NB has {2} of 14 full RTH days){3}", Leg, done.Count, nbHist.Count,
@@ -148,6 +153,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 }
             }
             catch (Exception) { }
+            if (outp.Count >= 300) vxnSrc = "CBOE";
             if (outp.Count < 300)
             {
                 outp.Clear();
@@ -166,6 +172,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                     }
                 }
                 catch (Exception) { }
+                if (outp.Count >= 300) vxnSrc = "FRED";
             }
             return outp.OrderBy(x => x.Key).ToList();
         }
@@ -225,6 +232,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (m < 930) { cur.OnH = Math.Max(cur.OnH, High[0]); cur.OnL = Math.Min(cur.OnL, Low[0]); }
             if (m == 1319) cur.C1319 = Close[0];
             Sess prev = done.Count > 0 ? done[done.Count - 1] : null;
+            bool last = Bars.IsLastBarOfSession;                                                             // early closes (half days)
 
             switch (Leg)
             {
@@ -238,10 +246,10 @@ namespace NinjaTrader.NinjaScript.Strategies
                             if (ts_ > 0) GoLong(why, te); else GoShort(why, te);
                         }
                     }
-                    if (m == 1305) Flat("15:45", te);
+                    if (m == 1305 || last) Flat(last ? "session end (early close)" : "15:45", te);
                     break;
 
-                case AlgoLeg.NB: Nb(m, te); break;
+                case AlgoLeg.NB: Nb(m, te); if (last) Flat("session end (early close)", te); break;
 
                 case AlgoLeg.ASIAVXN:
                     if (m == 1374 && vxnTask == null) vxnTask = Task.Run(() => LoadVxn());          // 16:54: refresh after the 16:15 VXN close
@@ -266,7 +274,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                             if (side > 0) GoLong(why, te); else GoShort(why, te);
                         }
                     }
-                    if (m == 1079) Flat("12:00", te);
+                    if (m == 1079 || last) Flat(last ? "session end (early close)" : "12:00", te);
                     break;
 
                 case AlgoLeg.R40:
@@ -280,7 +288,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                             if (z < -2.0 && Close[0] < cur.O930) GoLong(string.Format(CultureInfo.InvariantCulture, "yesterday z {0:F2}, 10:00 below the open", z), te);
                         }
                     }
-                    if (m == 1314) Flat("15:55", te);
+                    if (m == 1314 || last) Flat(last ? "session end (early close)" : "15:55", te);
                     break;
 
                 case AlgoLeg.R54:
@@ -290,7 +298,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                         r54Week = Monday(cur.D);
                         if (n >= 3) GoLong("week after opex (" + n + " sessions)", te); else Say(te, "week after opex has " + n + " sessions - skipped");
                     }
-                    if (m == 1314 && Monday(NextTradingDay(cur.D)) != Monday(cur.D)) Flat("last session of the week, 15:55", te);
+                    if ((m == 1314 || last) && Monday(NextTradingDay(cur.D)) != Monday(cur.D)) Flat("last session of the week, " + (last ? "session end" : "15:55"), te);
                     break;
 
                 case AlgoLeg.R58:
