@@ -29,5 +29,18 @@ def load(market, since="2025-06-01"):
         r = g.reindex(pd.date_range(d - pd.Timedelta(hours=6), periods=N, freq="1min"))
         r["c"] = r.c.ffill().bfill()
         for k in "ohl": r[k] = r[k].fillna(r.c)
-        S.append(dict(d=d, o=r.o.values.astype(float), h=r.h.values.astype(float), l=r.l.values.astype(float), c=r.c.values.astype(float)))
+        r["v"] = r.v.fillna(0.0)
+        S.append(dict(d=d, o=r.o.values.astype(float), h=r.h.values.astype(float), l=r.l.values.astype(float), c=r.c.values.astype(float), v=r.v.values.astype(float)))
+    # AVP zones for each session from the session before (the decoding in dfr/dfr_zones.py): blue = the previous 17:00 close
+    # +/- 0.15 %; ladder L1-L3 = the previous session's VWAP to 16:00 +/- k x S (S = 1.10 x the mean of the last 3 sessions'
+    # volume-weighted std), each 0.2 x S tall
+    sig = []
+    for i, s in enumerate(S):
+        tp = (s["h"][:1320] + s["l"][:1320] + s["c"][:1320]) / 3; vv = s["v"][:1320] if s["v"][:1320].sum() > 0 else np.ones(1320)
+        vw = (tp * vv).sum() / vv.sum(); sg = np.sqrt((vv * (tp - vw) ** 2).sum() / vv.sum()); s["_vw"], s["_sg"] = vw, sg
+        if i >= 3:
+            p = S[i - 1]; C, M, Sx = p["c"][-1], p["_vw"], 1.10 * np.mean([S[j]["_sg"] for j in range(i - 3, i)])
+            z = {"blue": (C * (1 - 0.0015), C * (1 + 0.0015))}
+            for k in (1, 2, 3): z[f"L{k}+"] = (M + k * Sx - 0.1 * Sx, M + k * Sx + 0.1 * Sx); z[f"L{k}-"] = (M - k * Sx - 0.1 * Sx, M - k * Sx + 0.1 * Sx)
+            s["avp"] = z; s["avpS"] = Sx
     _C[market] = S; return S

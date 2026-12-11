@@ -79,6 +79,57 @@ def fvg_entry(s, E, X, tk):
     return None
 
 
+def avp_entry(s, E, X, tk):
+    """AVP zones (data.py): the first touch inside [t_from, t_to) that the filters allow.
+    zone   "blue" / "L1" / "L2" / "L3" / "any"       mode  "fade" (bounce) or "break" (through)
+    q      the quarter the touch happens in (level: 22.5m / 90m / Daily), "any" or 1-4 - the time question
+    speed  "any" / "fast" / "slow": the move of the 15 minutes before the touch vs speed_k x S (S = the ladder step)
+    touch  "first" / "second": the first or the second touch of that zone today
+    confirm "none" = a limit at the zone's near edge | "fvg" = after the touch, the first fvg_tf-minute gap in the trade's
+           direction within 30 minutes, a limit at its near edge
+    Stop = beyond the zone's far edge by stop_buf x the zone's height (break: back at the near edge). -> (m, price, dist, side)"""
+    if "avp" not in s: return None
+    a0, a1 = hm(E.get("t_from", "09:30")), hm(E.get("t_to", "12:00")); want = E.get("zone", "any"); Sx = s["avpS"]
+    dq = QLV[E.get("level", "90m")]; qf = E.get("q", "any"); spd = E.get("speed", "any"); nth = 1 if E.get("touch", "first") == "first" else 2
+    Z = [(k, lo, hi) for k, (lo, hi) in s["avp"].items() if want == "any" or k.startswith(want)]
+    seen = {k: 0 for k, _, _ in Z}; h, l, c, o = s["h"], s["l"], s["c"], s["o"]
+    for m in range(max(a0, 16), a1):
+        for k, lo, hi in Z:
+            above, below = c[m - 1] > hi, c[m - 1] < lo
+            if not ((above and l[m] <= hi) or (below and h[m] >= lo)): continue
+            seen[k] += 1
+            if seen[k] != nth: continue
+            if qf != "any" and q_at(m, dq) != int(qf): continue
+            mv = abs(c[m - 1] - c[m - 16])
+            if spd == "fast" and mv < E.get("speed_k", 1.0) * Sx: continue
+            if spd == "slow" and mv >= E.get("speed_k", 1.0) * Sx: continue
+            approach = -1 if above else 1                                   # price coming down into the zone -> -1
+            hgt = hi - lo; buf = max(tk, X.get("stop_buf", 0.5) * hgt)
+            if E.get("mode", "fade") == "fade":
+                sd = -approach; near = hi if above else lo; far = lo if above else hi
+                if E.get("confirm", "none") == "none":
+                    sp = far - sd * buf; return (m, near, (near - sp) * sd, sd)
+                tf = int(E.get("fvg_tf", 1))                                # wait for a gap in the trade's direction
+                for b in range(m + tf * 2, min(m + 30, a1 + 30), tf):
+                    if b + tf > len(h): break
+                    h3, l3 = h[b:b + tf].max(), l[b:b + tf].min(); h1, l1 = h[b - 2 * tf:b - tf].max(), l[b - 2 * tf:b - tf].min()
+                    if (l3 > h1) if sd == 1 else (h3 < l1):
+                        lvl = l3 if sd == 1 else h3; ext = l[m:b + tf].min() if sd == 1 else h[m:b + tf].max()
+                        sp = ext - sd * buf
+                        for u in range(b + tf, min(b + tf + 30, len(h))):
+                            if (l[u] <= sp) if sd == 1 else (h[u] >= sp): return None
+                            if (l[u] <= lvl) if sd == 1 else (h[u] >= lvl): return (u, lvl, (lvl - sp) * sd, sd)
+                        return None
+                return None
+            sd = approach; far = lo if above else hi                       # break: through the far edge, on a close
+            for u in range(m, min(m + 30, a1 + 30)):
+                if (c[u] < far) if sd == -1 else (c[u] > far):
+                    e = o[u + 1]; sp = (hi if above else lo) + (-sd) * buf * 0
+                    sp = (hi + buf) if sd == -1 else (lo - buf); return (u + 1, e, (e - sp) * sd, sd)
+            return None
+    return None
+
+
 def trades(S, v, late=0):
     """-> list of (day, side, pts if long, pts if short) for variant v."""
     E, F, X = v["entry"], v.get("filter", {}), v["exit"]
@@ -99,8 +150,8 @@ def trades(S, v, late=0):
                 if s["c"][m] > hi: side = 1; a = m + 1; break
                 if s["c"][m] < lo: side = -1; a = m + 1; break
             if E.get("dir", "break") == "fade": side = -side
-        elif E["type"] == "fvg":
-            r = fvg_entry(s, E, X, MK[v["market"]]["tick"])
+        elif E["type"] in ("fvg", "avp"):
+            r = (fvg_entry if E["type"] == "fvg" else avp_entry)(s, E, X, MK[v["market"]]["tick"])
             if r is None: continue
             m, e, dist, side = r
             if late: m += late; e = s["o"][m]                               # a late fill = market at the next minutes' open
