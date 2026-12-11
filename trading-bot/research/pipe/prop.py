@@ -14,10 +14,19 @@ def eval_run(p, E):
     return None
 
 
-def funded_run(p, F):
+def cap_at(bal, F):
+    """Lucid's funded scaling plan: the most micros allowed at this profit (set at the previous session's close)."""
+    c = F["scaling_micros"][0][1]
+    for lvl, n in F["scaling_micros"]:
+        if bal >= lvl: c = n
+    return c
+
+
+def funded_run(p, F, size=1):
+    """p = $ per contract per day; size = wanted contracts, cut to the scaling plan's limit each day."""
     bal = peak = 0.0; paid = 0.0; n = 0; green = 0
-    for i, x in enumerate(p[:F["horizon_days"]]):
-        bal += x; peak = max(peak, bal); floor = min(peak - F["max_loss_eod_trailing"], F["trail_locks_at"])
+    for i, x1 in enumerate(p[:F["horizon_days"]]):
+        x = x1 * min(size, cap_at(bal, F)); bal += x; peak = max(peak, bal); floor = min(peak - F["max_loss_eod_trailing"], F["trail_locks_at"])
         if bal <= floor: return paid, n, True, i + 1
         if x >= F["payout_green_day_min"]: green += 1
         if green >= F["payout_green_days"] and bal > 0:
@@ -36,7 +45,7 @@ def simulate(daily, size, R=2000, seed=0):
         p = d[rng.permutation(len(d))]
         k = eval_run(p * size, E); passed.append(k is not None)
         if k is not None: days.append(k)
-        a, n, l, _ = funded_run(p * fs, F); paid.append(a); npay.append(n); lost.append(l)
+        a, n, l, _ = funded_run(p, F, fs); paid.append(a); npay.append(n); lost.append(l)
     pr = np.mean(passed); paid = np.sort(np.array(paid))
     return dict(size=size, funded_size=fs, pass_rate=float(pr), median_days=float(np.median(days)) if days else None,
                 evals_per_funded=float(1 / pr) if pr else None, eval_cost_per_funded=float(E["price"] / pr) if pr else None,

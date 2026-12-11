@@ -5,7 +5,7 @@ STAGE 1 SCREEN   on H1: >= 30 trades, net > 0, and t beats 95 % of the null (the
                  null takes the BEST of all the idea's variants each time - so a big grid needs a bigger t.
 STAGE 2 ROBUST   H2 net > 0 and t >= 1 | H1+H2 at costs x2 > 0 | every entry 1 minute late > 0 | >= 2/3 of the grid
                  neighbours (one setting one step away) positive on H1+H2.
-STAGE 3 PROP     LucidFlex 50K, 2,000 reshuffles of H1+H2 days, sizes 1-10 contracts, the 4 Chrysos presets. PASS = some size
+STAGE 3 PROP     LucidFlex 50K, 2,000 reshuffles of H1+H2 days, sizes 1-40 micros (Lucid's max), the 4 Chrysos presets. PASS = some size
                  reaches the bar in rules_lucidflex50k.json (pass >= 85 %, median days <= 10, funded lost <= 12 %).
 STAGE 5 VAULT    only for stage-3 passes: the vault's net must be > 0. (Stage 4, ticks, joins when the tick data does.)
 Everything is shown both ways: the H1 / H2 split and the full year (H1+H2) the Chrysos way.
@@ -18,7 +18,7 @@ from data import load, MK
 from blocks import variants, trades, dollars
 from prop import simulate, meets_bar
 P = dict(H1=("2025-12-12", "2026-06-18"), H2=("2026-06-19", "2026-10-14"), VAULT=("2026-10-15", "2027-12-31"))
-FULL = (P["H1"][0], P["H2"][1]); NULLS = 200; SIZES = (1, 2, 3, 4, 6, 8, 10)
+FULL = (P["H1"][0], P["H2"][1]); NULLS = 200; SIZES = (1, 2, 3, 4, 6, 8, 10, 15, 20, 30, 40)
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 

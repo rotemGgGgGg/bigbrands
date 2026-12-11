@@ -1,31 +1,57 @@
 {
   "name": "LucidFlex 50K",
-  "source": "Lucid support answer to the user (12 Dec 2026). 'assumed' = not in their answer yet; asked again.",
+  "source": "Lucid support answers to the user (12 Dec 2026). Only the evaluation price is from the Chrysos page (Lucid did not list it).",
   "eval": {
-    "price": 123.90,
+    "price": 123.9,
     "target": 3000,
     "max_loss_eod_trailing": 2000,
-    "consistency_best_day_max": 0.40,
+    "consistency_best_day_max": 0.4,
     "min_days": 3,
     "max_days": 100000,
     "max_micros": 40,
-    "assumed": ["price (from the Chrysos page)", "max loss is EOD trailing in the evaluation too", "breaking consistency means trading on, not failing"]
+    "assumed": [
+      "price $123.90 (from the Chrysos page; check at checkout)"
+    ],
+    "consistency_note": "breaking 40 % does not fail the evaluation: keep trading until the best day is <= 40 % of total profit (Lucid)"
   },
   "funded": {
     "max_loss_eod_trailing": 2000,
     "trail_locks_at": 100,
     "payout_green_days": 5,
     "payout_green_day_min": 150,
-    "payout_share_of_profit": 0.50,
+    "payout_share_of_profit": 0.5,
     "payout_cap": 2000,
     "payout_min": 500,
-    "trader_split": 0.90,
+    "trader_split": 0.9,
     "max_payouts": 5,
     "horizon_days": 250,
     "max_micros": 40,
-    "assumed": ["trail_locks_at (where the EOD trailing stops)", "horizon_days (our simulation length)"]
+    "assumed": [
+      "horizon_days (our simulation length)"
+    ],
+    "trail_note": "EOD trailing $2,000 from the highest close until the account closes above $52,100, then locked at $50,100 (Lucid)",
+    "scaling_micros": [
+      [
+        0,
+        20
+      ],
+      [
+        1000,
+        30
+      ],
+      [
+        2000,
+        40
+      ]
+    ],
+    "scaling_note": "max size by simulated profit, updated at the end of each session: <$1,000 20 micros, $1,000-1,999 30, >=$2,000 40 (Lucid)"
   },
   "flat_by": "16:45 ET",
-  "bar": { "eval_pass_min": 0.85, "median_days_to_pass_max": 10, "funded_lost_max": 0.12,
-           "note": "Chrysos preset 01 level (full-year reshuffle: 86.8 % pass, 9 days, 11.4 % lost, ~$7,000 paid)" }
+  "bar": {
+    "eval_pass_min": 0.85,
+    "median_days_to_pass_max": 10,
+    "funded_lost_max": 0.12,
+    "note": "Chrysos preset 01 level (full-year reshuffle: 86.8 % pass, 9 days, 11.4 % lost, ~$7,000 paid)"
+  },
+  "automation": "allowed, evaluation and funded, with trade copiers (Lucid)"
 }
