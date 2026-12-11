@@ -102,6 +102,11 @@ if __name__ == "__main__":
         say(f"\n## {idea['name']} ({idea.get('market', 'NQ')}, {MK[idea.get('market', 'NQ')]['contract']}): {nv} variants | stage 1 bar t > {bar1:.2f} | passed: S1 {n1} -> S2 {n2} -> S3 {n3} -> vault {n5}")
         for k, r in sorted(R.items(), key=lambda kv: -kv[1]["h1"]["t"])[:5]:
             say(f"  {k}\n     H1 {fmt(r['h1'])} | H2 {fmt(r['h2'])} | full {fmt(r['full'])}" + (f" | Chrysos year {fmt(r['year'])}" if LONG else ""))
+            if LONG and r is max(R.values(), key=lambda x: x["full"]["t"]):   # the idea's best on H1+H2: when did it work?
+                q = {}
+                for d, u in r["D"]:
+                    if d >= pd.Timestamp(P["H1"][0]): q.setdefault(f"{d.year}Q{(d.month - 1) // 3 + 1}", []).append(u)
+                say("     by quarter ($): " + " ".join(f"{k} {sum(v):+,.0f}" for k, v in sorted(q.items())))
             stage = "S5 vault PASS" if r.get("s5") else "S3 bar met, vault fail" if r.get("s3") else "S2 pass, prop bar not met" if r.get("s2") else "S1 pass, S2 fail" if r["s1"] else "S1 fail"
             say(f"     -> {stage}" + (f" | S2 {r['s2_detail']}" if "s2_detail" in r else ""))
             if "prop" in r:
