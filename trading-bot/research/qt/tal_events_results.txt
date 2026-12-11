@@ -1,0 +1,28 @@
+TAL EVENTS - SSMT hold / reach-3R vs 10 random-ES nulls, 2015-09-01 .. 2026-11-27, 160 groups
+  null 1 done
+  null 2 done
+  null 3 done
+  null 4 done
+  null 5 done
+  null 6 done
+  null 7 done
+  null 8 done
+  null 9 done
+  null 10 done
+
+## HOLD: 0 of 35 usable groups beat all 10 nulls in BOTH 2023-24 and 2025-26 (chance ~0.3; p 1.0000) -> no more than chance
+
+## REACH3: 8 of 35 usable groups beat all 10 nulls in BOTH 2023-24 and 2025-26 (chance ~0.3; p 0.0000) -> INFORMATION
+  DOOR    Q1 m90     wick  compass | 2016-22 n  486 0.257 (nulls 0.244) | 2023-24 n  125 0.272 (nulls 0.227) | 2025-26 n  136 0.287 (nulls 0.235)
+  DOOR    Q4 day     wick  compass | 2016-22 n  291 0.210 (nulls 0.213) | 2023-24 n   94 0.245 (nulls 0.178) | 2025-26 n   67 0.284 (nulls 0.223)
+  no door Q1 m90     wick  compass | 2016-22 n 1802 0.230 (nulls 0.242) | 2023-24 n  440 0.248 (nulls 0.234) | 2025-26 n  472 0.265 (nulls 0.237)
+  no door Q2 session wick  compass | 2016-22 n  856 0.218 (nulls 0.238) | 2023-24 n  217 0.258 (nulls 0.210) | 2025-26 n  217 0.253 (nulls 0.225)
+  no door Q2 m90     wick  compass | 2016-22 n 2171 0.230 (nulls 0.239) | 2023-24 n  527 0.247 (nulls 0.230) | 2025-26 n  562 0.263 (nulls 0.227)
+  no door Q2 m90     close compass | 2016-22 n 1516 0.259 (nulls 0.239) | 2023-24 n  329 0.243 (nulls 0.218) | 2025-26 n  335 0.260 (nulls 0.225)
+  no door Q3 m90     close compass | 2016-22 n 1073 0.252 (nulls 0.243) | 2023-24 n  186 0.263 (nulls 0.232) | 2025-26 n  246 0.260 (nulls 0.231)
+  no door Q4 session close compass | 2016-22 n  555 0.240 (nulls 0.224) | 2023-24 n  122 0.270 (nulls 0.212) | 2025-26 n  123 0.276 (nulls 0.232)
+
+## Tal's claim, pooled: hold rate, door + compass vs no door + compass (real | null mean)
+  2016-22: door 0.120 | no door 0.118   ||   nulls: door 0.134 | no door 0.139
+  2023-24: door 0.114 | no door 0.129   ||   nulls: door 0.133 | no door 0.155
+  2025-26: door 0.135 | no door 0.122   ||   nulls: door 0.150 | no door 0.145

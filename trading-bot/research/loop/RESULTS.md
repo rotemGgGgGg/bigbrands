@@ -1328,3 +1328,57 @@ Judge 2020-26: Sharpe 1.87 vs 1.69 PASS | max DD -42.8 vs -35.8 FAIL.
 Not a bad pick: NO variant keeps the 2020-26 drawdown (best nostop/vol/w0.5 -37.9; stop/vol/w0.5 -38.8). All four
 half-weight variants lift the 2020-26 Sharpe to 1.85-1.87 and deepen the drawdown 6-20 %. The leg trades return for
 tail: that is a risk-appetite decision for the owner, not a statistical pass. Status stays WATCH, paper only.
+
+## Rounds 59-60 - bond-market information for NQ (sister ES) - both written before either is run, 2026-12-10
+(New information for the loop: FRED DGS10, the 10-year Treasury yield, loop/fred/DGS10.csv. A session only uses yields
+dated BEFORE its own date. One script: loop/r59_60.py. Gates: loop/battery.py. Costs NQ 1.0 / ES 0.5 pt. Years 2012-26.)
+**Round 59 - pension rebalancing (Harvey, Mazzoleni & Melone 2025).** Mechanism: balanced funds and pensions with fixed
+stock / bond weights sell stocks near month end after stocks beat bonds, and buy after they lagged. Signal at session
+a = the month's last session - H: spread = NQ month to date (previous month-end 15:59 close -> a's 15:55) minus the bond
+month to date (-8 x the change in the 10-year yield, previous month end -> the day before a). Side = -sign(spread).
+Entry a's 15:59 close, exit the last session's 15:59 close. No stop. Variants (2): H = 2 / 4 sessions, chosen on 2012-19
+by the highest t (n >= 30). Control (T4) = the same trade placed 10 sessions earlier (mid-month, no rebalancing).
+HONEST FLAG: rounds 17 and 45 (against NQ's own month-to-date move) are DEAD; this differs only in using stocks MINUS
+bonds - the published signal. ~12 trades a year, so T1 (t >= 3) is hard to reach even if the effect is real.
+**Round 60 - risk-parity de-leveraging.** Mechanism: risk-parity and vol-target funds size by bond + stock volatility;
+when bond vol jumps they cut both, and the stock selling lands in the following sessions. Signal: the 20-day std of daily
+10-year yield changes (through the day before the session), as a percentile of its previous 252 values. SHORT 09:30 open
+-> 15:55 close when the percentile > X. Variants (2): X = 0.8 / 0.9, chosen on 2012-19 by t (n >= 30). Control (T4) =
+the same short when the percentile < 0.5. HONEST FLAG: round 34 (vol target on VXN) is DEAD; this uses bond vol only.
+Random-walk check (fake data, 2026-12-10): both DEAD, as they should be; the trade lists were checked by hand.
+
+## Rounds 61-62 - CFTC positioning (Traders in Financial Futures) for NQ (sister ES) - both written before either is run, 2026-12-10
+(New information for the loop: weekly CFTC TFF reports, Nasdaq mini 209742 / E-mini S&P 13874A, loop/cot/, from the CFTC
+public reporting API. Positions are as of Tuesday and published Friday 15:30 NY; a report is first used by the first
+session dated after that Friday. Hold = that week: the first session's 09:30 open -> the last session's 15:55 close,
+chained inside each session so contract rolls never enter. No stop. Percentiles over the previous 156 reports (3 years).
+One script: loop/r61_62.py. Gates: loop/battery.py. Costs NQ 1.0 / ES 0.5 pt. Years 2012-26.)
+**Round 61 - against crowded leveraged funds.** Mechanism: when hedge funds / CTAs hold an extreme net position, their
+exit is forced flow against it. Signal: leveraged-money net long / open interest as a percentile. SHORT the week when
+it is above X, LONG when below 1 - X. Variants (2): X = 0.8 / 0.9, chosen on 2012-19 by t (n >= 30). Control (T4) =
+weeks in the middle (0.4-0.6), same side rule.
+**Round 62 - with big asset-manager flows.** Mechanism: pension / mutual-fund money moves slowly and keeps moving the
+same way for weeks. Signal: the weekly change in asset-manager net long / open interest; trade its sign the next week
+when |change| is above its X percentile. Variants (2): X = 0.7 / 0.8, chosen on 2012-19 by t (n >= 30). Control (T4) =
+weeks with |change| below the median, same side rule.
+HONEST FLAGS: ~10-20 trades a year each, so T1 (t >= 3) is hard; published COT results are mixed and mostly weak.
+Random-walk check (fake data, 2026-12-10): both DEAD; dates checked by hand (report Tue 2018-01-02 -> traded the week
+ending Fri 2018-01-12).
+
+## Rounds 63-64 - the VIX term structure for NQ (sister ES) - both written before either is run, 2026-12-10
+(New information: FRED VIXCLS / VXVCLS -> ratio VIX / VIX3M, loop/fred/. > 1 = inverted: one-month protection costs more
+than three-month, i.e. hedgers are paying up now (6.8 % of days since 2012). A session only uses closes dated before it.
+Rounds 47-56 used the VXN LEVEL; this is the SHAPE of the curve. One script: loop/r63_64.py. Gates: loop/battery.py.
+Costs NQ 1.0 / ES 0.5 pt. Years 2012-26.)
+**Round 63 - long RTH while the curve is inverted.** Mechanism: an inverted curve means forced hedging demand; whoever
+sells that protection (dealers, vol sellers) is paid to warehouse the risk, and the stock side of that premium is
+earned as the panic is absorbed. LONG 09:30 open -> 15:55 close when the ratio before the session > X. Variants (2):
+X = 0.95 / 1.0, chosen on 2012-19 by t (n >= 30). Control (T4) = the same long when the ratio < 0.85 (calm, steep curve).
+HONEST FLAG: round 51 (RTH long on high-VXN days) is DEAD, +3.3 bp; the shape is correlated with the level.
+**Round 64 - long after the curve turns back to normal.** Event: the ratio closes below 1 after >= 3 closes in a row
+above 1. Mechanism: the end of hedging pressure - vol sellers come back, dealers' short-gamma hedges unwind into buying.
+LONG from the first session after the event (09:30) for H sessions (chained inside each session, rolls never enter; the
+session must come within 5 days of the event; no overlapping events). Variants (2): H = 3 / 5, chosen on 2012-19 by t
+(n >= 30; may well fail that - then DEAD). Control (T4) = the mirror event (the curve turns inverted), same long hold.
+Random-walk check (fake data, 2026-12-10): both DEAD. It caught one bug before any real run: an event from before the
+NQ data (2008) was matched to the first session of the file; fixed by the 5-day rule above.

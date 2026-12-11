@@ -1,6 +1,7 @@
 // Edge Lab theme: every system colour is a CSS variable; this file applies the saved palette (localStorage) and draws
 // the Appearance editor used in Settings. Flow (flow/app.js) reads the same "edge.theme" key for its default accent.
-// Two switches ride along in the same object: "motion" (the moving sky) and "refract" (glass edges that bend light, js/glass.js).
+// Three switches ride along in the same object: "motion" (the moving sky), "refract" (glass edges that bend light, js/glass.js)
+// and "rims" (the coloured outline on the panels of a page; the sidebar keeps its own).
 // The accent is also the colour of every glass rim and of the Flow button: one colour choice recolours the whole shell.
 import { refractionState } from "./glass.js";
 export const THEME_KEY = "edge.theme";
@@ -35,6 +36,7 @@ export function applyTheme(t = get()) {
   const root = document.documentElement;
   root.toggleAttribute("data-logo-tint", String(t.accent).toLowerCase() !== THEME_DEF.accent);   // default red: the logo file as drawn; any other accent recolours its red part
   root.toggleAttribute("data-sky-boost", t.glow > 100);
+  root.toggleAttribute("data-plain", t.rims === false);
   dispatchEvent(new Event("edge:theme"));
   return t;
 }
@@ -52,6 +54,7 @@ export function themeEditor(host) {
           <label class="th-field th-range"><span>Sky brightness</span><input type="range" min="0" max="200" data-k="glow" value="${t.glow}"><code>${t.glow}%</code></label></div>
         <div class="th-switches">
           <label class="th-switch"><input type="checkbox" data-t="motion" ${t.motion !== false ? "checked" : ""}><span><b>Moving sky</b><small>The stars drift behind every page. Off: a still sky.</small></span></label>
+          <label class="th-switch"><input type="checkbox" data-t="rims" ${t.rims !== false ? "checked" : ""}><span><b>Coloured outlines on panels</b><small>Off: the panels of a page are clean glass. The sidebar keeps its outline.</small></span></label>
           <label class="th-switch"><input type="checkbox" data-t="refract" ${rs === "on" ? "checked" : ""} ${rs === "unsupported" ? "disabled" : ""}><span><b>Glass edges bend light</b><small>${rs === "unsupported" ? "Needs Chrome or Edge. This browser shows plain glass." : rs === "slow" ? "Switched itself off: it was slowing this computer down. Tick to force it on." : "The rim of each panel refracts what is behind it."}</small></span></label>
         </div>
       </div></div>`;
@@ -64,7 +67,7 @@ export function themeEditor(host) {
     const c = e.target.closest(".th-field")?.querySelector("code"); if (c) c.textContent = k === "glow" ? `${t.glow}%` : t[k];
   });
   host.addEventListener("click", (e) => {
-    const p = e.target.closest("[data-p]"); if (p) { t = { ...THEME_DEF, motion: t.motion, refract: t.refract, ...PRESETS[p.dataset.p] }; put(t); applyTheme(t); paint(); return; }
+    const p = e.target.closest("[data-p]"); if (p) { t = { ...THEME_DEF, motion: t.motion, refract: t.refract, rims: t.rims, ...PRESETS[p.dataset.p] }; put(t); applyTheme(t); paint(); return; }
     if (e.target.closest("[data-reset]")) { t = { ...THEME_DEF }; put(t); applyTheme(t); paint(); }
   });
 }

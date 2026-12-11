@@ -40,6 +40,8 @@ The accent is the colour of the glass itself: every lit rim (slabs, chips, the m
 `--rim` (= the accent) and `--rim-hi` (the accent lifted toward white, where the light lands). It is also the active
 row icon, the map markers, the chart's cursor and the Flow button (Flow no longer has a colour of its own).
 Pick a colour in Settings and the whole shell follows; the Mono preset gives white glass.
+Settings can switch the page panels' coloured outline off ("Coloured outlines on panels", `html[data-plain]`):
+the panels inside `.main` then keep only a faint white hairline; the sidebar keeps its outline.
 Greys are `--ink-2`, `--ink-3`, `--ink-4`: the text colour at 68, 44 and 26 %. Hairlines are `--hair`.
 Chart lines are white, not the accent: a red line would read as a loss.
 The logo is the real lockup; with a non-default accent its red part is recoloured (`html[data-logo-tint]`).

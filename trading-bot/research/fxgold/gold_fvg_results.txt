@@ -1,0 +1,54 @@
+Gold FVG, far-edge limit (fxgold/PLAN.md G3). 5,215,199 minutes, 2012-2026. Choice 2012-19, judged 2020-end. R after $0.4 costs.
+  far  tf  1m gap any       : 938,223 fills
+  far  tf  1m gap >=0.25 ATR: 559,049 fills
+  far  tf  3m gap any       : 290,842 fills
+  far  tf  3m gap >=0.25 ATR: 156,895 fills
+  far  tf  5m gap any       : 168,705 fills
+  far  tf  5m gap >=0.25 ATR:  87,381 fills
+  far  tf 15m gap any       :  52,571 fills
+  far  tf 15m gap >=0.25 ATR:  25,732 fills
+  far  tf 30m gap any       :  25,700 fills
+  far  tf 30m gap >=0.25 ATR:  12,195 fills
+  far  tf 60m gap any       :  12,450 fills
+  far  tf 60m gap >=0.25 ATR:   5,890 fills
+  mid  tf  1m gap any       : 1,009,122 fills
+  mid  tf  1m gap >=0.25 ATR: 623,392 fills
+  mid  tf  3m gap any       : 311,816 fills
+  mid  tf  3m gap >=0.25 ATR: 175,362 fills
+  mid  tf  5m gap any       : 180,492 fills
+  mid  tf  5m gap >=0.25 ATR:  97,581 fills
+  mid  tf 15m gap any       :  56,259 fills
+  mid  tf 15m gap >=0.25 ATR:  28,896 fills
+  mid  tf 30m gap any       :  27,453 fills
+  mid  tf 30m gap >=0.25 ATR:  13,686 fills
+  mid  tf 60m gap any       :  13,305 fills
+  mid  tf 60m gap >=0.25 ATR:   6,628 fills
+  near tf  1m gap any       : 1,090,026 fills
+  near tf  1m gap >=0.25 ATR: 695,318 fills
+  near tf  3m gap any       : 334,191 fills
+  near tf  3m gap >=0.25 ATR: 194,741 fills
+  near tf  5m gap any       : 193,036 fills
+  near tf  5m gap >=0.25 ATR: 108,390 fills
+  near tf 15m gap any       :  60,171 fills
+  near tf 15m gap >=0.25 ATR:  32,252 fills
+  near tf 30m gap any       :  29,342 fills
+  near tf 30m gap >=0.25 ATR:  15,296 fills
+  near tf 60m gap any       :  14,313 fills
+  near tf 60m gap >=0.25 ATR:   7,519 fills
+
+Best 2012-19 variant of each entry, and how it did on unseen years
+  far edge, 60m, NY PM 13-16, gap >=0.25ATR, stop 1.0x gap, target 3.0R
+     2012-19  n   275  -0.273R  t -3.14  win 32.0%  years+  12%
+     2020-end n   192  -0.157R  t -1.63  win 37.0%  years+  43%
+     of its 20 best 2012-19 variants, 0 are positive on 2020-end
+  mid edge, 60m, Asia 19-00, gap >=0.25ATR, stop 1.0x gap, target 3.0R
+     2012-19  n   618  -0.240R  t -4.39  win 34.1%  years+  12%
+     2020-end n   500  -0.132R  t -2.17  win 35.4%  years+  29%
+     of its 20 best 2012-19 variants, 0 are positive on 2020-end
+  near edge, 60m, Asia 19-00, gap >=0.25ATR, stop 1.0x gap, target 2.0R
+     2012-19  n   749  -0.246R  t -5.66  win 37.1%  years+  12%
+     2020-end n   608  -0.124R  t -2.57  win 39.1%  years+  14%
+     of its 20 best 2012-19 variants, 0 are positive on 2020-end
+
+JUDGED far edge, 60m, NY PM 13-16, gap >=0.25ATR, stop 1.0x gap, target 3.0R: n   192  -0.157R  t -1.63  win 37.0%  years+  43% | 2x costs -0.286R | twin p 0.480 | best control on 2020-end -0.124R
+  t >= 2.5 FAIL, > 0 at 2x costs FAIL, years+ >= 60% FAIL, twin p < 0.05 FAIL, beats near / 0.5 FAIL  ->  DEAD
