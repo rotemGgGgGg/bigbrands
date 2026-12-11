@@ -91,7 +91,15 @@ namespace NinjaTrader.NinjaScript.Strategies
                 if (Leg == AlgoLeg.RDM) { SetStopLoss(L, CalculationMode.Percent, 0.01, false); SetStopLoss(S, CalculationMode.Percent, 0.01, false); }
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             }
-            else if (State == State.DataLoaded && Leg == AlgoLeg.ASIAVXN) vxnTask = Task.Run(() => LoadVxn());
+            else if (State == State.DataLoaded)
+            {
+                Print(string.Format("{0} loaded: {1} bars, first {2}, last {3}", Leg, BarsArray[0].Count,
+                    BarsArray[0].Count > 0 ? BarsArray[0].GetTime(0).ToString("yyyy-MM-dd HH:mm") : "-", BarsArray[0].Count > 0 ? BarsArray[0].GetTime(BarsArray[0].Count - 1).ToString("yyyy-MM-dd HH:mm") : "-"));
+                if (Leg == AlgoLeg.ASIAVXN) vxnTask = Task.Run(() => LoadVxn());
+            }
+            else if (State == State.Realtime)
+                Print(string.Format("{0} LIVE now: {1} past sessions in memory (R31 / R40 need 21, NB has {2} of 14 full RTH days){3}", Leg, done.Count, nbHist.Count,
+                    Leg == AlgoLeg.ASIAVXN ? (vxn == null ? ", VXN not loaded yet" : ", VXN to " + vxn[vxn.Count - 1].Key.ToString("yyyy-MM-dd")) : ""));
         }
 
         // ---------- calendar ----------

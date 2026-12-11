@@ -24,8 +24,8 @@ if __name__ == "__main__":
     p = (X * w).sum(axis=1) / len(BOOK); pv = float(p.iloc[-60:].std())
     scale = (LEVEL[lvl] / np.sqrt(252)) / pv
     px = float(S[-1]["c"][1319])
-    print(f"account ${acc:,.0f} | level {lvl} ({100 * LEVEL[lvl]:.0f} % a year) | book vol last 60 days {pv * np.sqrt(252) * 100:.2f} % a year at 1x"
-          f" -> scale {scale:.2f} | NQ {px:,.2f} on {S[-1]['d']:%Y-%m-%d} (1 MNQ = ${2 * px:,.0f} notional)\n")
+    print(f"account ${acc:,.0f} | level {lvl} ({100 * LEVEL[lvl]:.0f} % a year) | book scale {scale:.4f} (from the last 60 days)"
+          f" | NQ {px:,.2f} on {S[-1]['d']:%Y-%m-%d} (1 MNQ = ${2 * px:,.0f} notional)\n")
     print(f"{'leg':10} {'NinjaTrader Leg':16} {'notional $':>12} {'MNQ exact':>10} {'contracts':>10}")
     for n in BOOK:
         notional = acc * scale * float(w[n]) / len(BOOK)
@@ -33,7 +33,7 @@ if __name__ == "__main__":
             k = notional / (2 * px)
             print(f"{n:10} {NT_NAME[n]:16} {notional:12,.0f} {k:10.2f} {max(1, int(round(k))):10d}")
         else:
-            print(f"{n:10} {'(not on NT)':16} {notional:12,.0f}")
+            print(f"{n:10} {'(not on NT)':16} {'-':>12}   Gotobi is in R units, not a return: its size is set separately")
     print("\nA leg rounded up from under 0.5 to 1 contract runs bigger than the book; that is fine for checking entries.")
     # research trades from 2026 for the entry check (one row per leg-day that traded)
     rows = [dict(day=d.date(), leg=NT_NAME[n], r=float(v)) for n in NQ_LEGS for d, v in F[n].items() if d.year >= 2026 and v != 0]
