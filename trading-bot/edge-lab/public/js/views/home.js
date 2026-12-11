@@ -32,7 +32,7 @@ function axis(v, step = 1000) {
 export default async function home(main) {
   const J = await loadBook();
   state.context = "Home: the book's equity curve, its numbers, and the two markets it trades.";
-  if (!J?.curve?.length) { main.innerHTML = `<div class="hx"><div class="hx-err lg">The book's data file could not be loaded.</div></div>`; return; }
+  if (!J?.curve?.length) { main.innerHTML = `<div class="gx hx"><div class="hx-err lg">The book's data file could not be loaded.</div></div>`; return; }
 
   const Z = sizing(J), F = bookFacts(J), f = Z.perR;
   const pts = J.curve.map(([d, r]) => ({ t: Date.parse(`${d}T00:00:00Z`), v: r * f }));
@@ -45,7 +45,7 @@ export default async function home(main) {
   const rest = F.best && F.worst ? `Worst year ${usd(F.worst.R * f, true)}, best ${usd(F.best.R * f, true)}` : "";
 
   main.innerHTML = `
-  <div class="hx">
+  <div class="gx hx">
     <section class="hx-eq lg" aria-label="The book"><div class="hx-eq-in">
       <div class="hx-read">
         <p class="hx-num num" id="hx-num"></p>

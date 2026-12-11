@@ -26,6 +26,7 @@ sky();
 // Flow (the order-flow chart) is its own full-screen app in flow/; it reads NinjaTrader on this PC (ws://127.0.0.1:8765).
 const flow = () => { location.href = "flow/index.html"; };
 const VIEWS = { welcome, research, home, algo, prop, avp, overview, strategies, montecarlo, history, graveyard, settings, learn, grind, flow };
+const GLASS = new Set(["home", "algo"]);                                      // pages built in the glass system: no floating dock, the agent opens in its panel
 const UNDER = { avp: "strategies" };                                          // pages with no row of their own light up their parent
 // The sidebar, grouped the way a desk is used: the book, the trading day, the research behind both.
 const NAV = [
@@ -131,7 +132,7 @@ async function route() {
   cleanup?.(); cleanup = null; state.context = "";
   document.body.classList.toggle("welcome", view === "welcome");
   document.body.classList.toggle("route-research", view === "research");
-  document.body.classList.toggle("route-home", view === "home");
+  document.body.classList.toggle("route-glass", GLASS.has(view));
   $$(".nav-item[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === (UNDER[view] || view)));
   const main = $("#main"); main.scrollTop = 0;
   try { cleanup = (await VIEWS[view](main, rest.map(decodeURIComponent), { openPanel, refreshHealth, loadConvNav })) || null; }
@@ -145,7 +146,7 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     if (document.body.classList.contains("welcome") || document.body.classList.contains("route-research")) { $("#main textarea")?.focus(); return; }
     if (document.body.classList.contains("panel-open")) panelThread.bar.focus();
-    else if (document.body.classList.contains("route-home")) openPanel();                            // Home has no dock: the agent opens in its panel
+    else if (document.body.classList.contains("route-glass")) openPanel();                           // no dock on these pages: the agent opens in its panel
     else dock.focus();
   }
   if (e.key === "Escape" && document.body.classList.contains("panel-open")) closePanel();

@@ -11,6 +11,8 @@ traders: the first page has to make the results look as good as they honestly ar
 ## What it is for
 - Home: the book's results at a glance, and the two markets it trades. The front door and the page they show people.
 - Flow: the live order-flow terminal (its own full-screen app in `public/flow/`). They like it as it is: do not redesign it.
+- The Algo: the book's whole record on the viewer's account (every year, every month, the strategies inside, the tests).
+  The account and risk level are chosen here and used by Home.
 - The rest: the research behind the book (strategies, tests, Monte Carlo, lessons, the research agent).
 
 ## How it should feel
@@ -24,6 +26,8 @@ Few things on a page, each of them real and each of them doing something when to
   plain words or leave it out.
 - A made-up logo. The real lockup is `public/img/edge-lab-mark.png`.
 - A stylised or tinted world map. The map is a satellite photo with real daylight.
+- A page that looks like a different product: its own background over the sky, a centred hero title, a 3D surface,
+  section tags in uppercase mono (the old Algo page).
 - Wide tables. Four columns at most, only the ones that matter.
 - Long explanations and hint lines under charts.
 
@@ -39,5 +43,6 @@ Few things on a page, each of them real and each of them doing something when to
 
 ## References they gave
 - A glass sidebar over a colourful liquid background: almost clear glass, a bright lit rim, nested glass chips.
-- alloresearch.app/algo for the Algo page (clean, monochrome, generous).
+- alloresearch.app/algo for the Algo page (clean, monochrome, generous). Later (9 Dec 2026) they asked for The Algo to
+  have "the same vibe as the whole terminal": the report page with its own background and 3D surface was rejected.
 - A Mixkit video of a night sky for the background.

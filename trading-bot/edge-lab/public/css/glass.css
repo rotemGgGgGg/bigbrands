@@ -1,5 +1,6 @@
 /* Edge Lab v3: clear glass over a night sky. Loaded after app.css.
-   The shell (sky, sidebar) is shared by every page; pages move to this system one at a time. Home is the first.
+   The shell (sky, sidebar) is shared by every page; pages move to this system one at a time: Home, then The Algo.
+   A page in this system carries .gx on its root (the type, the figures, the focus ring).
    Glass here is an almost clear slab with a soft blur and a lit rim. In Chromium the rim also bends what is behind it (js/glass.js).
    Colour: the theme's variables only. White type, one accent, green / red for gain and loss.
    Every lit edge (slabs, chips, the map frame, pills, fields) is drawn in the accent, so a theme recolours the glass. */
@@ -117,16 +118,17 @@ html[data-logo-tint] .app.collapsed .lockup::after { -webkit-mask-image: url(../
 .seg button[aria-pressed="true"] { color: var(--ink); }
 .seg i { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n)); border-radius: 999px; transform: translateX(calc(var(--i) * 100%)); transition: transform .45s var(--out), opacity .25s var(--out); }
 .seg[data-none] i { opacity: 0; }
-.hx :focus-visible, .sidebar :focus-visible { outline: 2px solid rgba(var(--accent-rgb), .85); outline-offset: 2px; }
+.gx { font-family: var(--ui); color: var(--ink); }
+.gx .num { font-family: var(--ui); font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01", "calt"; }
+.gx :focus-visible, .sidebar :focus-visible { outline: 2px solid rgba(var(--accent-rgb), .85); outline-offset: 2px; }
+body.route-glass .dock { opacity: 0; pointer-events: none; }                      /* these pages have no floating dock: the agent opens from the sidebar */
 
 /* ------------------------------------------------------------------ Home */
-body.route-home .dock { opacity: 0; pointer-events: none; }
 .hx { height: 100%; min-height: 640px; padding: 12px; display: grid; gap: var(--gap); font-family: var(--ui); color: var(--ink);
   grid-template-columns: minmax(0, 1fr) clamp(288px, 23vw, 344px); grid-template-rows: minmax(280px, 1fr) auto; }
 .hx > * { min-width: 0; animation: hx-in .7s var(--out) both; }
 .hx > :nth-child(2) { animation-delay: .06s; } .hx > :nth-child(3) { animation-delay: .12s; }
 @keyframes hx-in { from { opacity: 0; transform: translateY(10px); } }
-.hx .num { font-family: var(--ui); font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01", "calt"; }
 
 .hx-eq { grid-column: 1; grid-row: 1; container: eq / size; }
 .hx-eq-in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); column-gap: 16px; padding: 22px 12px 8px 26px; }
@@ -254,6 +256,182 @@ body.route-home .dock { opacity: 0; pointer-events: none; }
   .hx-mapcap, .mk-tag time { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mk-dot::after { animation: none; opacity: 0; } }
+
+/* ------------------------------------------------------------------ The Algo
+   Home's skeleton: a centre column (what a year pays, then every month) and a side slab (what is inside, what it was put
+   through). The page is longer than a screen: the proof and the fine print follow below.
+   The chart is built from boxes, not drawn: year bars on a zero line, the year names, and under them the daily distance
+   below the last high. Bars and water share one dollar scale (the grid rows are set in proportion from the data). */
+.ax { min-height: 100%; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-content: start; }
+.ax-top { display: grid; gap: var(--gap); min-height: min(calc(100dvh - 24px), 1120px); grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 400px); grid-template-rows: minmax(400px, 1fr) auto; }
+.ax > *, .ax-top > * { min-width: 0; }
+.ax-top > *, .ax-proof, .ax-fine { animation: hx-in .7s var(--out) both; }
+.ax-months { animation-delay: .06s; } .ax-side { animation-delay: .12s; } .ax-proof { animation-delay: .18s; } .ax-fine { animation-delay: .24s; }
+.ax h2 { margin: 0 0 10px; padding: 0 8px; font-size: 12px; line-height: 1.3; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.ax h2 small { float: right; font-size: 12px; font-weight: 500; color: var(--ink-4); }
+.ax .neg { color: var(--neg); }
+.ax-err { justify-self: center; margin-top: 30vh; padding: 26px 30px; font-size: 15px; color: var(--ink-2); }
+
+/* what a year pays: the number and its three figures, the account, and the chart */
+.ax-hero { grid-column: 1; grid-row: 1; container: axhero / inline-size; }
+.ax-hero-in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(300px, 1fr); row-gap: 20px; padding: 22px 20px 12px 24px; }
+.ax-read { display: grid; grid-template-columns: minmax(0, 1fr) min(336px, 46%); column-gap: 24px; align-content: start; min-width: 0; }
+.ax-big { grid-column: 1; grid-row: 1; min-width: 0; }
+.ax-num { margin: 0; font-size: clamp(38px, 8cqw, 62px); line-height: .98; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+.ax-cap { margin: 12px 0 0; font-size: 15px; line-height: 1.35; font-weight: 500; color: var(--ink-2); text-wrap: balance; }
+.ax-quad { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; border-top: 1px solid var(--hair); }
+.ax-quad div { min-width: 0; padding: 12px 10px 0 14px; border-left: 1px solid var(--hair); }
+.ax-quad div:first-child { padding-left: 0; border-left: 0; }
+.ax-quad b { display: block; font-size: 21px; line-height: 1.1; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
+.ax-quad b small { margin-left: 7px; font-size: 12.5px; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.ax-quad span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.3; color: var(--ink-3); }
+.ax-ctl { grid-column: 2; grid-row: 1; display: grid; gap: 8px; align-content: start; }
+.ax-field { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; border-radius: 12px; font-size: 13.5px; color: var(--ink-3); cursor: text; background: rgba(0, 0, 0, .24); box-shadow: inset 0 0 0 1px rgba(var(--rim), .24), inset 0 2px 5px rgba(0, 0, 0, .3); transition: box-shadow .2s var(--out); }
+.ax-field:hover { box-shadow: inset 0 0 0 1px rgba(var(--rim), .45), inset 0 2px 5px rgba(0, 0, 0, .3); }
+.ax-field:focus-within { box-shadow: inset 0 0 0 1px rgba(var(--rim), .7), inset 0 2px 5px rgba(0, 0, 0, .3); }
+.ax-field:has(input:focus-visible) { outline: 2px solid rgba(var(--accent-rgb), .85); outline-offset: 2px; }
+.ax-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; text-align: right; color: var(--ink); font: 600 15px/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.ax-field input:focus-visible { outline: 0; }
+.ax-ctl .seg button { min-width: 0; padding: 0 4px; font-size: 12.5px; }
+/* a wide slab: the number stands beside the chart */
+@container axhero (min-width: 960px) {
+  .ax-hero-in { grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: 28px; row-gap: 0; padding: 26px 22px 12px 30px; }
+  .ax-read { display: flex; flex-direction: column; }
+  .ax-num { font-size: clamp(34px, calc(340px / (var(--ch, 8) * .58)), 64px); }
+  .ax-cap { min-height: 2.7em; }
+  .ax-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+  .ax-quad div { padding: 10px 10px 9px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
+  .ax-quad div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hair); }
+  .ax-ctl { margin-top: auto; padding: 18px 0 14px; }
+}
+@container axhero (max-width: 700px) {
+  .ax-read { grid-template-columns: minmax(0, 1fr); }
+  .ax-quad { grid-row: 2; }
+  .ax-ctl { grid-column: 1; grid-row: 3; grid-template-columns: minmax(0, 1fr) 336px; margin-top: 16px; }
+}
+@container axhero (max-width: 560px) {
+  .ax-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ax-quad div { padding: 12px 10px 11px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
+  .ax-quad div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hair); }
+  .ax-ctl { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ax-fig { position: relative; min-width: 0; min-height: 0; border-radius: 12px; outline-offset: 4px; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; container: axfig / inline-size; }
+.ax-plot { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ax-band { position: absolute; z-index: 0; left: 0; top: 20px; bottom: 22px; width: calc(100% / var(--n)); border-radius: 10px; opacity: 0; pointer-events: none; transform: translateX(calc(var(--i, 0) * 100%));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); box-shadow: inset 0 0 0 1px rgba(var(--rim), .34), inset 0 1px 0 rgba(var(--rim), .4); transition: transform .35s var(--out), opacity .2s var(--out); }
+.ax-band.on { opacity: 1; }
+.ax-split { position: absolute; z-index: 1; top: 0; bottom: 22px; width: 0; border-left: 1px dashed color-mix(in srgb, var(--fg) 28%, transparent); pointer-events: none; }
+.ax-split span { position: absolute; top: 0; right: 9px; white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 18px; color: color-mix(in srgb, var(--fg) 50%, transparent); }
+.ax-split.r span { right: auto; left: 9px; }
+.ax-cols { grid-row: 3; position: relative; z-index: 1; display: flex; min-height: 0; }
+.ax-cols::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--zero, 0%); height: 1px; background: color-mix(in srgb, var(--fg) 18%, transparent); }
+.ax-yr { position: relative; flex: 1; min-width: 0; }
+.ax-yr .bar { position: absolute; left: 0; right: 0; margin: 0 auto; width: min(58%, 46px); border-radius: 5px 5px 0 0; transform-origin: 50% 100%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 50%, transparent), color-mix(in srgb, var(--fg) 20%, transparent)); animation: ax-grow .9s var(--out) both; animation-delay: calc(var(--k) * 26ms + .15s); transition: opacity .25s var(--out); }
+.ax-yr.t .bar { background: linear-gradient(180deg, var(--fg), color-mix(in srgb, var(--fg) 44%, transparent)); }
+.ax-yr.part .bar { background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 46%, transparent), color-mix(in srgb, var(--fg) 14%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 70%, transparent); }
+.ax-yr.dn .bar { border-radius: 0 0 5px 5px; transform-origin: 50% 0; background: var(--neg); box-shadow: none; }
+.ax-yr b { position: absolute; left: -10px; right: -10px; text-align: center; font-size: 11.5px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--ink-2); animation: ax-fade .6s var(--out) both; animation-delay: calc(var(--k) * 26ms + .55s); transition: color .25s var(--out); }
+.ax-yr.t b, .ax-yr.on b { color: var(--ink); } .ax-yr.dn b { color: var(--neg); }
+.ax-plot.has-on .ax-yr:not(.on) .bar { opacity: .42; }
+.ax-plot.has-on .ax-yr:not(.on) b { color: var(--ink-3); }
+@keyframes ax-grow { from { transform: scaleY(0); } }
+@keyframes ax-fade { from { opacity: 0; } }
+@keyframes ax-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.ax-xs { grid-row: 4; position: relative; z-index: 1; display: flex; align-items: center; }
+.ax-xs span { flex: 1; min-width: 0; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--ink-3); transition: color .2s var(--out); }
+.ax-xs em { font-style: normal; }
+.ax-xs span.on { color: var(--ink); font-weight: 600; }
+.ax-under { grid-row: 5; position: relative; z-index: 1; min-height: 0; border-top: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); animation: ax-wipe 1.3s var(--out) .35s both; }
+.ax-under svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ax-under .a { fill: rgba(var(--neg-rgb), .3); }
+.ax-under .l { fill: none; stroke: var(--neg); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ax-foot { grid-row: 6; position: relative; z-index: 1; font-size: 12px; line-height: 22px; color: var(--ink-3); white-space: nowrap; }
+.ax-foot.r { text-align: right; }
+.ax-foot em { font-style: normal; }
+.ax-foot b { position: absolute; top: 0; font-weight: 600; color: var(--neg); transform: translateX(-50%); }
+@container axfig (max-width: 540px) { .ax-yr b, .ax-foot em { display: none; } }
+@container axfig (max-width: 440px) { .ax-xs em { display: none; } }
+
+/* every month */
+.ax-months { grid-column: 1; grid-row: 2; container: axmonths / inline-size; padding: 20px 20px 16px; }
+.ax-mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ax-mhead h2 { margin: 0; padding: 0 6px; }
+.ax-mread { margin: 0; padding-right: 6px; font-size: 13px; line-height: 1.3; color: var(--ink-3); white-space: nowrap; }
+.ax-mread b { font-weight: 600; color: var(--ink); } .ax-mread b.neg { color: var(--neg); }
+.ax-heat { width: calc(100% + 6px); margin: 0 -3px -3px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.ax-heat thead th { padding: 0 0 2px; font-size: 12px; font-weight: 500; color: var(--ink-3); text-align: center; }
+.ax-heat thead em { font-style: normal; }
+.ax-heat th.y0 { width: 50px; } .ax-heat th.yt { width: 92px; padding-right: 6px; text-align: right; }
+.ax-heat tbody th { padding: 0 0 0 6px; text-align: left; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.ax-heat td { height: 24px; padding: 0; }
+.ax-heat td span { display: grid; place-items: center; height: 100%; border-radius: 6px; font-size: 12px; color: color-mix(in srgb, var(--fg) 90%, transparent); }
+.ax-heat td span b { font-weight: 500; }
+.ax-heat .p { background: rgba(var(--gain-rgb), var(--a)); } .ax-heat .n { background: rgba(var(--neg-rgb), var(--a)); } .ax-heat .z { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.ax-heat td i { display: none; font-style: normal; }
+.ax-heat td span:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 75%, transparent); }
+.ax-heat td.yt { padding-right: 6px; text-align: right; font-size: 13px; white-space: nowrap; }
+.ax-heat td.yt b, .ax-heat td.yt i { font-weight: 600; }
+.ax-heat tbody tr { cursor: pointer; transition: opacity .25s var(--out); }
+.ax-heat.has-on tbody tr:not(.on) { opacity: .36; }
+@container axmonths (max-width: 820px) { .ax-heat td b { display: none; } .ax-heat td i { display: inline; } .ax-heat td span { font-size: 11.5px; } .ax-heat th.y0 { width: 44px; } .ax-heat th.yt { width: 56px; } }
+@container axmonths (max-width: 580px) { .ax-heat td span i, .ax-heat thead em { display: none; } .ax-heat td { height: 19px; } .ax-heat td span { border-radius: 4px; } .ax-heat th.y0 { width: 40px; } .ax-heat th.yt { width: 50px; } }
+
+/* the side: the strategies (a row opens to its rule), the stress tests, the old book */
+.ax-side { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; padding: 20px 14px 16px; }
+.ax-side > * { flex-shrink: 0; }
+.ax-sec { container: axsec / inline-size; }
+.ax-sec + .ax-sec { margin-top: 22px; }
+.ax-sec.push { margin-top: auto; padding-top: 14px; }
+.ax-lhead, .ax-row { display: grid; grid-template-columns: minmax(0, 1fr) 40px 50px 74px; column-gap: 10px; align-items: center; }
+.ax-lhead { padding: 0 10px 5px; font-size: 12px; line-height: 1.3; color: var(--ink-3); text-align: right; white-space: nowrap; }
+.ax-leg { border-radius: 13px; transition: background .25s var(--out), box-shadow .25s var(--out); }
+.ax-row { width: 100%; height: 38px; padding: 0 10px; border: 0; border-radius: 13px; background: none; text-align: right; font: 500 13.5px/1.2 var(--ui); color: var(--ink-2); cursor: pointer; transition: background .2s var(--out), color .2s var(--out); }
+.ax-row:hover { background: rgba(255, 255, 255, .065); color: var(--ink); }
+.ax-row .who { display: flex; align-items: center; min-width: 0; text-align: left; }
+.ax-row .who .ins { margin-right: 10px; }
+.ax-row .who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.ax-leg.open .ax-row { color: var(--ink); } .ax-leg.open .ax-row:hover { background: none; }
+.ax-rule { margin: 0; padding: 0 14px 12px 36px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; animation: ax-fade .4s var(--out) both; }
+@container axsec (max-width: 352px) { .ax-lhead, .ax-row { grid-template-columns: minmax(0, 1fr) 50px 74px; } .ax-side .c1 { display: none; } }
+
+/* small tables: a name and two figures */
+.ax-tab { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.3; }
+.ax-tab th, .ax-tab td { padding: 7.5px 10px; text-align: right; font-weight: 500; white-space: nowrap; }
+.ax-tab thead th { padding-top: 0; padding-bottom: 5px; font-size: 12px; color: var(--ink-3); }
+.ax-tab tbody th { text-align: left; color: var(--ink-2); white-space: normal; }
+.ax-tab tbody th small { margin-left: 8px; font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.ax-tab tbody tr > * { border-top: 1px solid var(--hair); }
+.ax-tab td { color: var(--ink-2); } .ax-tab td.k { color: var(--ink); font-weight: 600; } .ax-tab td.neg { color: var(--neg); }
+.ax-stress svg { margin-left: 9px; vertical-align: -2.5px; color: var(--pos-green); } .ax-stress .bad svg { color: var(--neg); }
+.ax-note { margin: 8px 10px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+
+/* below the first screen: the proof, then the fine print */
+.ax-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; padding: 20px 14px 18px; }
+.ax-proof > div + div { padding-left: 28px; border-left: 1px solid var(--hair); }
+.ax-made p { margin: 0 8px; padding: 8px 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.ax-made p + p { border-top: 1px solid var(--hair); }
+.ax-fine { max-width: 104ch; padding: 6px 22px 26px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.ax-fine p { margin: 0 0 8px; }
+
+@media (max-height: 900px) and (min-width: 1181px) { .ax-heat td { height: 21px; } .ax-months { padding: 16px 20px 12px; } .ax-top { grid-template-rows: minmax(380px, 1fr) auto; } }
+@media (max-width: 1180px) {
+  .ax-top { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; }
+  .ax-hero, .ax-months, .ax-side { grid-column: 1; grid-row: auto; }
+  .ax-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .ax-side > .ax-sec:first-child { grid-row: 1 / span 2; }
+  .ax-sec + .ax-sec, .ax-sec.push { margin-top: 0; padding-top: 0; }
+  .ax-proof { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .ax-proof > div + div { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--hair); }
+}
+@media (max-width: 860px) {
+  .ax { padding: 60px 10px 24px; gap: 10px; } .ax-top { gap: 10px; }
+  .ax-hero-in { padding: 20px 14px 10px 18px; } .ax-months { padding: 18px 12px 14px; }
+  .ax-side { grid-template-columns: minmax(0, 1fr); }
+  .ax-side > .ax-sec:first-child { grid-row: auto; }
+  .ax-tab th, .ax-tab td { padding-left: 6px; padding-right: 6px; }
+}
 
 /* AVP Pierce is opened from Strategies: the way back sits above its hero */
 .avp-crumb { position: relative; z-index: 2; margin: 22px 0 0 28px; }

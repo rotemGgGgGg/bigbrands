@@ -1,8 +1,10 @@
 # Edge Lab: design system (v3, "glass over a night sky")
 
-The app is being moved to this system one page at a time. Done: the shell (sky, sidebar) and Home.
-Still on the old styles in `public/css/app.css`: The Algo, Strategies (with AVP Pierce under it), Monte Carlo,
+The app is being moved to this system one page at a time. Done: the shell (sky, sidebar), Home and The Algo.
+Still on the old styles in `public/css/app.css`: Strategies (with AVP Pierce under it), Monte Carlo,
 Prop Hunt, Grind, Overview, Learn, Research History, Graveyard, Settings, the research agent.
+A page in this system puts `gx` on its root (the type, the figures, the focus ring) and is listed in `GLASS` in
+`js/app.js` (no floating dock there: the agent opens from the sidebar or with Cmd K).
 Removed on 9 Dec 2026 at the user's request: Journal, Theory Board, Portfolio Lab (their old styles are still in
 `app.css` and go when that file is retired). Flow is separate and stays as it is.
 New styles live in `public/css/glass.css`, loaded after `app.css`.
@@ -46,6 +48,7 @@ Flags and instrument marks (`js/marks.js`) keep their own colours.
 ## Words
 Plain and short. Say what the thing is ("Deepest drawdown", "Winning months", "Built before 2023, tested after").
 No internal names (legs, v2, round numbers). No hint lines: if a control needs explaining, redesign it.
+Where many numbers stand side by side (bar labels, the month grid) they drop the dollar sign; the figure they add up to keeps it.
 A backtest is called a backtest: once, small, in the header of "The book" on Home (not under the big number).
 
 ## Motion
@@ -58,13 +61,23 @@ Nothing loops except the sky and the small ring on a map marker.
 - `js/earth.js`: the satellite map (NASA Blue Marble by day, city lights by night, the real terminator). Drag, zoom, fly-to.
 - `js/sessions.js`: what the two markets are doing now, from the calendar (US and Japanese holidays by rule).
 - `js/book.js`: the book's numbers in dollars on the viewer's account and risk level.
-- `.seg` segmented control, `.gbtn` round glass button, `.hx-facts` label / value list.
+- `.seg` segmented control, `.gbtn` round glass button, `.ax-field` a sunk field (a label and a value to type),
+  `.ax-tab` a small table (a name and two figures), `.bk-grid` / `.ax-quad` large figures in a grid with hairlines.
+- A chart made of boxes instead of a canvas (The Algo): year bars on a zero line, the year names, and under them the
+  daily distance below the last high as one SVG path. Both halves share one dollar scale: the grid rows are set in
+  proportion from the data. A glass band slides to the year in hand; the same year lights up in the month grid.
 - A slab or the map can fill the window (`.is-full`), closed with Esc.
 
 ## Layout
 Home is one screen with no scrolling on a desktop: sidebar, a centre column (the book above, the world below), and a
 side slab (markets, numbers). Wide slabs put the big number beside the chart so the curve keeps its slope.
 Under 1180px the side slab drops below; under 860px everything stacks and the sidebar becomes a drawer.
+
+The Algo keeps that skeleton and adds a second act. First screen: what a year pays (the number, four figures, the
+account and risk level, the year chart), every month, and a side slab with the strategies inside (a row opens to its
+rule), the stress tests and the old book. Below it: built against tested, a simulated year, how it was made, and the
+fine print as plain text on the sky. Slabs answer to their own width (container queries), not to the window's.
+A reading that changes (a caption, an opened rule) must not move the slabs around it: space is held for it.
 
 ## Credits
 Sky video: Mixkit (free licence). Earth photos: NASA Visible Earth (public domain), 4096x2048.
