@@ -30,6 +30,7 @@ const parseMoney = (s) => { const m = /(\d[\d,]*\.?\d*)([km])?/i.exec(String(s).
 
 export default async function algo(main) {
   const J = await loadBook();
+  const LIVE = await fetch("data/live.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);   // the paper run (ninja/live_build.py)
   state.context = "The Algo: every year and month of the book, the strategies inside it and the tests it went through.";
   if (!J?.years?.length) { main.innerHTML = `<div class="gx ax"><div class="ax-err lg">The book's data file could not be loaded.</div></div>`; return; }
 
@@ -137,6 +138,22 @@ export default async function algo(main) {
         </div>` : ""}
       </aside>
     </div>
+
+    ${LIVE ? (() => {
+      const nm = (id) => esc(legs.find((l) => l.id === id)?.name || id), d0 = new Date(`${LIVE.started}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      const cash = (v) => `<span class="num ${v > 0 ? "up" : v < 0 ? "dn" : ""}">${v < 0 ? "−" : ""}$${Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 0 })}</span>`;
+      const rows = Object.entries(LIVE.legs || {}).sort((x, y) => y[1].usd - x[1].usd);
+      return `<section class="ax-proof ax-live lg" aria-label="The book on paper">
+      <div><h2>On paper since ${d0}<small>${esc(LIVE.account || "")}</small></h2>
+        ${LIVE.trades ? `<p class="ax-live-num">${cash(LIVE.total)}</p><p class="ax-note">${LIVE.trades} trades over ${(LIVE.days || []).length} days. Updated ${esc(LIVE.updated)}.</p>`
+                      : `<p class="ax-note">Running. The first trade shows here when it closes.</p>`}</div>
+      <div><h2>By strategy</h2><table class="ax-tab"><thead><tr><th></th><th scope="col">Trades</th><th scope="col">Result</th></tr></thead><tbody>
+        ${rows.length ? rows.map(([id, v]) => `<tr><th scope="row">${nm(id)}</th><td class="num">${v.trades}</td><td>${cash(v.usd)}</td></tr>`).join("") : `<tr><th scope="row">No trades yet</th><td></td><td></td></tr>`}
+      </tbody></table></div>
+      <div><h2>Latest trades</h2><table class="ax-tab"><thead><tr><th></th><th scope="col">Side</th><th scope="col">Result</th></tr></thead><tbody>
+        ${(LIVE.list || []).slice(0, 8).map((t) => `<tr><th scope="row">${nm(t.leg)}${t.pair ? ` ${esc(t.pair)}` : ""}<small>${esc(String(t.t_out).slice(0, 10))}</small></th><td>${esc(t.side)}</td><td>${cash(t.usd)}</td></tr>`).join("") || `<tr><th scope="row">No trades yet</th><td></td><td></td></tr>`}
+      </tbody></table></div>
+    </section>`; })() : ""}
 
     <section class="ax-proof lg" aria-label="The years it was built on against the years it was tested on">
       <div><h2>Built, then tested</h2><table class="ax-tab" id="ax-bt"></table></div>

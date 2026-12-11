@@ -1,0 +1,43 @@
+# The pipeline - ideas in, verdicts out
+
+One command runs every idea in `ideas.json` through the same stages, with no hand-picking in between:
+
+    cd C:\Users\User\bigbrands\trading-bot\research
+    python pipe\run.py                 (or: python pipe\run.py my_ideas.json)
+    -> pipe\out\report.md  (read it, or push it and Claude reads it)
+
+## Periods (the Chrysos year, split so nothing is judged on the data that chose it)
+- **H1** 12 Dec 2025 - 18 Jun 2026: choose.
+- **H2** 19 Jun - 14 Oct 2026: judge.
+- **Vault** 15 Oct 2026 - end: untouched until a variant has passed everything else.
+Every result is shown both ways: the H1 / H2 split and the full year (H1+H2), the Chrysos way.
+
+## Stages
+1. **Screen (H1).** >= 30 trades, net > 0, and a t-stat above the 95th percentile of the null. The null = the same trades
+   with random sides, keeping the BEST of all the idea's variants each time: a bigger grid needs a bigger t.
+2. **Robust.** H2 net > 0 with t >= 1; costs doubled still > 0; every entry one minute late still > 0; at least 2/3 of
+   the grid neighbours (one setting one step away) positive.
+3. **Prop (LucidFlex 50K).** 2,000 reshuffles of the H1+H2 days, sizes 1-10 contracts, funded at half size. The four
+   Chrysos presets (fastest pass, highest pass rate, highest funded EV, longest-lasting funded). Passes when some size
+   reaches the bar: pass >= 85 %, median <= 10 days, funded lost <= 12 % (`rules_lucidflex50k.json`).
+4. **Ticks.** Joins when the tick data does (NinjaTrader historical ticks with bid / ask).
+5. **Vault.** Net > 0 on days no stage has seen.
+6. **Demo** on NinjaTrader, like The Algo.
+
+## Writing an idea (`ideas.json`)
+Any value written as a list is a grid: every combination is a variant.
+
+    {"name": "NQ opening range", "market": "NQ",
+     "entry": {"type": "orb", "t0": "09:30", "t1": ["09:35", "09:45"], "until": "11:00", "dir": ["break", "fade"]},
+     "filter": {"prev_rth": "disagree", "weekdays": [0, 1, 2, 3, 4]},
+     "exit": {"stop_range": true, "target_R": [1, 2, 3], "flat": "15:55", "min_stop": 8}}
+
+Markets: `NQ` (traded as MNQ, $2 a point) and `GOLD` (XAUUSD as a proxy, traded as MGC, $10 per $1).
+Entries now: `time_dir` (the move from t0 to t1, with or against), `orb` (opening range break or fade).
+Filters: `prev_rth` (agree / disagree with yesterday's RTH candle), `weekdays`.
+Exits: `stop_pts` or `stop_range`, `target_R` (0 = none), `flat`, `min_stop`.
+New blocks are added to `blocks.py` when an idea needs one.
+
+## Things to confirm
+`rules_lucidflex50k.json` lists which LucidFlex 50K rules are taken from the Chrysos page and which are assumed
+(payout share, cap, split, the trailing lock). Check them on Lucid's site and correct the file.
