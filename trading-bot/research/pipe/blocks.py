@@ -57,8 +57,8 @@ def fvg_entry(s, E, X, tk):
     nb = a1 // tf; o = s["o"]; h = s["h"].reshape(-1)[: nb * tf].reshape(nb, tf).max(1); l = s["l"][: nb * tf].reshape(nb, tf).min(1)
     gaps = []                                                   # [ready minute, top, bottom, side, quarter, alive]
     for b in range(2, nb):
-        if l[b] > h[b - 2] and (l[b] - h[b - 2]) >= E.get("min_gap", 0): gaps.append([(b + 1) * tf, l[b], h[b - 2], 1, q_at(b * tf, dq), True])
-        if h[b] < l[b - 2] and (l[b - 2] - h[b]) >= E.get("min_gap", 0): gaps.append([(b + 1) * tf, l[b - 2], h[b], -1, q_at(b * tf, dq), True])
+        if l[b] > h[b - 2] and (l[b] - h[b - 2]) >= E.get("min_gap", 0) * s.get("k", 1.0): gaps.append([(b + 1) * tf, l[b], h[b - 2], 1, q_at(b * tf, dq), True])
+        if h[b] < l[b - 2] and (l[b - 2] - h[b]) >= E.get("min_gap", 0) * s.get("k", 1.0): gaps.append([(b + 1) * tf, l[b - 2], h[b], -1, q_at(b * tf, dq), True])
     if not gaps: return None
     for m in range(max(a0, tf * 3), a1):
         ql = q_at(m, dq)
@@ -155,7 +155,7 @@ def trades(S, v, late=0):
             if r is None: continue
             m, e, dist, side = r
             if late: m += late; e = s["o"][m]                               # a late fill = market at the next minutes' open
-            if dist < X.get("min_stop", 0) or dist <= 0 or m >= flat: continue
+            if dist < X.get("min_stop", 0) * s.get("k", 1.0) or dist <= 0 or m >= flat: continue
             if F.get("prev_rth"):
                 ys = np.sign(y["c"][hm("15:59")] - y["o"][hm("09:30")])
                 if ys == 0 or (F["prev_rth"] == "disagree") != (side != ys): continue
@@ -176,9 +176,9 @@ def trades(S, v, late=0):
                 lo_seen, hi_seen = min(rng[1], s["l"][hm(E["t0"]):a].min()), max(rng[0], s["h"][hm(E["t0"]):a].max())
                 sp = (lo_seen - tk) if sd == 1 else (hi_seen + tk)
                 if E.get("dir", "break") == "break": sp = (rng[1] - tk) if sd == 1 else (rng[0] + tk)
-            else: sp = e - sd * float(X["stop_pts"])
+            else: sp = e - sd * float(X["stop_pts"]) * s.get("k", 1.0)
             dist = (e - sp) * sd
-            if dist < X.get("min_stop", 0) or dist <= 0: res = None; break
+            if dist < X.get("min_stop", 0) * s.get("k", 1.0) or dist <= 0: res = None; break
             tg = e + sd * X["target_R"] * dist if X.get("target_R") else None
             res.append(path(s, a, flat, sd, e, sp, tg))
         if res is None: continue

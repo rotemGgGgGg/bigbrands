@@ -5,8 +5,8 @@ files the rest of the research uses. A market = instrument + contract it is trad
 Costs per contract per round trip: slippage in points + commission in dollars."""
 import os, numpy as np, pandas as pd
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "")
-MK = {"NQ": dict(path="databento/NQ.npz", pv=2.0, slip=0.5, comm=1.24, tick=0.25, contract="MNQ"),
-      "GOLD": dict(path="duka/XAUUSD.npz", pv=10.0, slip=0.3, comm=1.24, tick=0.1, contract="MGC")}
+MK = {"NQ": dict(path="databento/NQ.npz", pv=2.0, slip=0.5, comm=1.24, tick=0.25, contract="MNQ", ref=25000.0),
+      "GOLD": dict(path="duka/XAUUSD.npz", pv=10.0, slip=0.3, comm=1.24, tick=0.1, contract="MGC", ref=4000.0)}
 N = 1380
 _C = {}
 
@@ -43,4 +43,7 @@ def load(market, since="2025-06-01"):
             z = {"blue": (C * (1 - 0.0015), C * (1 + 0.0015))}
             for k in (1, 2, 3): z[f"L{k}+"] = (M + k * Sx - 0.1 * Sx, M + k * Sx + 0.1 * Sx); z[f"L{k}-"] = (M - k * Sx - 0.1 * Sx, M - k * Sx + 0.1 * Sx)
             s["avp"] = z; s["avpS"] = Sx
+        # k = price level vs the Chrysos year: every setting in POINTS (stop_pts, min_stop, min_gap) is multiplied by k, so
+        # an 80-point stop means the same % move in 2018 (NQ 7,000) as in 2026 (NQ 25,000)
+        s["k"] = (S[i - 1]["c"][-1] if i else s["c"][0]) / MK[market]["ref"]
     _C[market] = S; return S
