@@ -254,7 +254,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 case AlgoLeg.ASIAVXN:
                     if (m == 1374 && vxnTask == null) vxnTask = Task.Run(() => LoadVxn());          // 16:54: refresh after the 16:15 VXN close
                     if (vxnTask != null && vxnTask.IsCompleted) { if (vxnTask.Result.Count >= 300) vxn = vxnTask.Result; vxnTask = null; }
-                    if (m == 1379)                                                                  // 16:59 close -> fills at the 18:00 reopen
+                    if (m == 1379 || (last && m < 1379))                                            // 16:59 close (or an early close) -> fills at the 18:00 reopen
                     {
                         DateTime next = NextTradingDay(cur.D), used; double pc = VxnPct(next, out used);
                         string why = double.IsNaN(pc) ? "VXN unknown" : string.Format(CultureInfo.InvariantCulture, "VXN {0:yyyy-MM-dd} pct {1:F2}{2}", used, pc, used < cur.D ? " (STALE: today's close not out yet)" : "");
@@ -302,7 +302,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                     break;
 
                 case AlgoLeg.R58:
-                    if (m == 1319)
+                    if (m == 1319 || (last && m < 1319))                                            // 15:59 close, or an early close
                     {
                         DateTime nx = NextTradingDay(cur.D);
                         if (nx.Month != cur.D.Month && (nx - cur.D).TotalDays <= 4 && !InRollWeek(cur.D) && !InRollWeek(nx)) GoLong("month end -> " + nx.ToString("yyyy-MM-dd"), te);
