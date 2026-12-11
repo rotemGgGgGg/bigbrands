@@ -2,7 +2,7 @@
   "name": "LucidFlex 50K",
   "source": "Lucid support answers to the user (12 Dec 2026). Only the evaluation price is from the Chrysos page (Lucid did not list it).",
   "eval": {
-    "price": 123.9,
+    "price": 127.0,
     "target": 3000,
     "max_loss_eod_trailing": 2000,
     "consistency_best_day_max": 0.4,
@@ -10,7 +10,7 @@
     "max_days": 100000,
     "max_micros": 40,
     "assumed": [
-      "price $123.90 (from the Chrysos page; check at checkout)"
+      "price $127 (the user, checkout 12 Dec 2026)"
     ],
     "consistency_note": "breaking 40 % does not fail the evaluation: keep trading until the best day is <= 40 % of total profit (Lucid)"
   },

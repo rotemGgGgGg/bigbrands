@@ -41,6 +41,44 @@ def path(s, a, end, side, e, stp, tgt):
     return (stp - e) * side if i_s <= i_t else (tgt - e) * side
 
 
+QLV = {"5.625m": 5.625, "22.5m": 22.5, "90m": 90.0, "Daily": 360.0}
+def q_at(x, dq): return int(x // dq) % 4 + 1                   # quarter of session minute x (18:00 = 0), like the indicator
+def pi(q): return (q + 1) % 4 + 1                              # q + 2 (mod 4): 1->3, 2->4, 3->1, 4->2
+
+
+def fvg_entry(s, E, X, tk):
+    """QT FVG (the user's indicator): 3-bar gaps on tf-minute bars; each gap carries the quarter it was made in (level dq);
+    it is ON while the live quarter is q or pi(q). Unfilled only: a close through its far side kills it.
+    Entry = limit at the gap's near / mid / far edge, the first touch inside [t_from, t_to) of a gap that qt allows.
+    -> (entry minute, price, stop distance, side) or None"""
+    tf = int(E.get("tf", 5)); lvl = E.get("level", "auto")
+    dq = QLV[lvl] if lvl != "auto" else (5.625 if tf <= 1 else 22.5 if tf <= 5 else 90.0 if tf <= 15 else 360.0)
+    a0, a1 = hm(E.get("t_from", "09:30")), hm(E.get("t_to", "11:30")); want = E.get("qt", "on"); sides = E.get("side", "both")
+    nb = a1 // tf; o = s["o"]; h = s["h"].reshape(-1)[: nb * tf].reshape(nb, tf).max(1); l = s["l"][: nb * tf].reshape(nb, tf).min(1)
+    gaps = []                                                   # [ready minute, top, bottom, side, quarter, alive]
+    for b in range(2, nb):
+        if l[b] > h[b - 2] and (l[b] - h[b - 2]) >= E.get("min_gap", 0): gaps.append([(b + 1) * tf, l[b], h[b - 2], 1, q_at(b * tf, dq), True])
+        if h[b] < l[b - 2] and (l[b - 2] - h[b]) >= E.get("min_gap", 0): gaps.append([(b + 1) * tf, l[b - 2], h[b], -1, q_at(b * tf, dq), True])
+    if not gaps: return None
+    for m in range(max(a0, tf * 3), a1):
+        ql = q_at(m, dq)
+        for g in gaps:
+            rdy, top, bot, sd, q, alive = g
+            if not alive or m < rdy: continue
+            if (s["c"][m - 1] < bot) if sd == 1 else (s["c"][m - 1] > top): g[5] = False; continue   # inverted -> gone
+            if sides != "both" and (sides == "long") != (sd == 1): continue
+            on = q == ql or q == pi(ql)
+            if want != "all" and (want == "on") != on: continue
+            edge = E.get("edge", "near")
+            lvlp = (top if sd == 1 else bot) if edge == "near" else (bot if sd == 1 else top) if edge == "far" else (top + bot) / 2
+            if (s["l"][m] <= lvlp) if sd == 1 else (s["h"][m] >= lvlp):
+                far = bot if sd == 1 else top; buf = max(tk, X.get("stop_buf", 0.25) * (top - bot))
+                sp = far - sd * buf; dist = (lvlp - sp) * sd
+                g[5] = False
+                return (m, lvlp, dist, sd)
+    return None
+
+
 def trades(S, v, late=0):
     """-> list of (day, side, pts if long, pts if short) for variant v."""
     E, F, X = v["entry"], v.get("filter", {}), v["exit"]
@@ -53,12 +91,28 @@ def trades(S, v, late=0):
             t0, t1 = hm(E["t0"]), hm(E["t1"]); mv = s["c"][t1] - s["o"][t0]
             side = int(np.sign(mv)) * (1 if E.get("dir", "with") == "with" else -1); a = t1 + 1
         elif E["type"] == "orb":
-            t0, t1, un = hm(E["t0"]), hm(E["t1"]), hm(E.get("until", "11:00"))
+            t0 = hm(E["t0"])
+            if "len" in E: t1 = t0 + int(E["len"]); un = t1 + int(E.get("win", 90))      # a range of len minutes from t0
+            else: t1, un = hm(E["t1"]), hm(E.get("until", "11:00"))
             hi, lo = s["h"][t0:t1].max(), s["l"][t0:t1].min(); rng = (hi, lo)
             for m in range(t1, un):
                 if s["c"][m] > hi: side = 1; a = m + 1; break
                 if s["c"][m] < lo: side = -1; a = m + 1; break
             if E.get("dir", "break") == "fade": side = -side
+        elif E["type"] == "fvg":
+            r = fvg_entry(s, E, X, MK[v["market"]]["tick"])
+            if r is None: continue
+            m, e, dist, side = r
+            if late: m += late; e = s["o"][m]                               # a late fill = market at the next minutes' open
+            if dist < X.get("min_stop", 0) or dist <= 0 or m >= flat: continue
+            if F.get("prev_rth"):
+                ys = np.sign(y["c"][hm("15:59")] - y["o"][hm("09:30")])
+                if ys == 0 or (F["prev_rth"] == "disagree") != (side != ys): continue
+            res = []
+            for sd in (1, -1):
+                sp = e - sd * dist; tg = e + sd * X["target_R"] * dist if X.get("target_R") else None
+                res.append(path(s, m, flat, sd, e, sp, tg))
+            out.append((s["d"], side, res[0], res[1])); continue
         if not side or a is None or a >= flat: continue
         if F.get("prev_rth"):
             ys = np.sign(y["c"][hm("15:59")] - y["o"][hm("09:30")])
