@@ -32,8 +32,14 @@ def variants(idea):
     return out, {f"{s}.{k}": vs for (s, k), vs in zip(keys, vals)}
 
 
+REC, PEND = None, []          # stage 4: set REC = [] and trades() also records each trade's orders (for the tick replay)
+def _take():
+    if REC is not None: REC.append(tuple(PEND[-2:])); PEND.clear()
+
+
 def path(s, a, end, side, e, stp, tgt):
     """points won (side-adjusted) from entry minute a to end."""
+    if REC is not None: PEND.append(dict(d=s["d"], a=a, end=end, side=side, e=e, stp=stp, tgt=tgt))
     hh, ll = s["h"][a:end], s["l"][a:end]
     hs = (ll <= stp) if side == 1 else (hh >= stp)
     i_s = int(np.argmax(hs)) if hs.any() else 10 ** 9
@@ -159,7 +165,7 @@ def vwap_trades(s, E, X, flat, late=0):
             if tgt_mode == "vwap": tg = vw if (vw - e) * sd > 0 else None
             else: tg = e + sd * float(tgt_mode) * dist
             res.append(path(s, a, end, sd, e, sp, tg))
-        out.append((s["d"], side, res[0], res[1])); armed, busy = False, a + hold
+        out.append((s["d"], side, res[0], res[1])); _take(); armed, busy = False, a + hold
     return out
 
 
@@ -170,7 +176,7 @@ def trades(S, v, late=0):
     for i in range(1, len(S)):
         s, y = S[i], S[i - 1]
         if F.get("weekdays") and s["d"].weekday() not in F["weekdays"]: continue
-        side = 0; a = None; rng = None
+        side = 0; a = None; rng = None; PEND.clear()
         if E["type"] == "vwap_band": out.extend(vwap_trades(s, E, X, flat, late)); continue
         if E["type"] == "time_dir":
             t0, t1 = hm(E["t0"]), hm(E["t1"]); mv = s["c"][t1] - s["o"][t0]
@@ -197,7 +203,7 @@ def trades(S, v, late=0):
             for sd in (1, -1):
                 sp = e - sd * dist; tg = e + sd * X["target_R"] * dist if X.get("target_R") else None
                 res.append(path(s, m, flat, sd, e, sp, tg))
-            out.append((s["d"], side, res[0], res[1])); continue
+            out.append((s["d"], side, res[0], res[1])); _take(); continue
         if not side or a is None or a >= flat: continue
         if F.get("prev_rth"):
             ys = np.sign(y["c"][hm("15:59")] - y["o"][hm("09:30")])
@@ -216,7 +222,7 @@ def trades(S, v, late=0):
             tg = e + sd * X["target_R"] * dist if X.get("target_R") else None
             res.append(path(s, a, flat, sd, e, sp, tg))
         if res is None: continue
-        out.append((s["d"], side, res[0], res[1]))
+        out.append((s["d"], side, res[0], res[1])); _take()
     return out
 
 

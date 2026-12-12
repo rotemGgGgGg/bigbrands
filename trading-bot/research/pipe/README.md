@@ -58,3 +58,7 @@ all four files) into $EDGE_DATA/ticks/MNQ {03,06,09,12}-26.Last.npz - 551 M trad
 Chrysos year). Bid/ask at each trade only in 12-26 so far (median spread 0.50, trades 50 % at the bid / 50 % at the ask);
 re-export 03/06/09-26 to get it there too. ticks.py check vs the Databento NQ 1-minute closes: |diff| median 0.25-0.50 pts,
 86-92 % within 1 pt after each day's offset - the two sources agree.
+Stage 4 (run.py, NQ ideas): every stage-2 pass is re-run on the MNQ ticks (ticks.replay): entry at the first trade at/after
+the entry minute (ask/bid where known, else one tick worse), the stop as a market order filled at the trade that touches
+it, the target as a limit filled only when price trades a tick through it, time exit at the last trade before the exit
+minute. PASS = >= 30 trades with ticks and tick net > 0. Gold has no ticks yet (MGC export next).

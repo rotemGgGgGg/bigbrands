@@ -18,6 +18,8 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from data import load, MK
 from blocks import variants, trades, dollars
 from prop import simulate, meets_bar
+import blocks
+TICKS = ("2025-12-15", "2026-12-11")      # MNQ ticks on the PC (pipe/ticks.py); stage 4 runs on the trades inside this window
 LONG = "--long" in sys.argv or "--recent" in sys.argv
 if "--recent" in sys.argv:   # new years only: choose 2022 - mid 2024, judge mid 2024 - 2025, prop on the Chrysos year
     P = dict(H1=("2022-01-01", "2024-06-30"), H2=("2024-07-01", "2025-12-11"), VAULT=("2026-10-15", "2027-12-31"))
@@ -48,6 +50,19 @@ def daily(D, S, per):
     return [m[d] for d in days]
 
 
+def stage4(r, S, mk):
+    try:
+        from ticks import replay
+        blocks.REC = []; TT = trades(S, r["v"]); recs = blocks.REC; blocks.REC = None
+        sel = [i for i, (d, *_x) in enumerate(TT) if inp(d, TICKS)]
+        got = replay([dict(recs[i][0 if TT[i][1] == 1 else 1]) for i in sel])
+        mins = [dollars([TT[i]], mk)[0][1] for i in sel]
+        pair = [(m, g) for m, g in zip(mins, got) if g is not None]
+        r["s4_detail"] = dict(trades=len(sel), with_ticks=len(pair), minute_net=round(sum(m for m, _ in pair), 1), tick_net=round(sum(g for _, g in pair), 1))
+        r["s4"] = len(pair) >= 30 and r["s4_detail"]["tick_net"] > 0
+    except SystemExit as e: r["s4_detail"] = f"no ticks: {e}"; r["s4"] = None
+
+
 def run_idea(idea, rng):
     V, grid = variants(idea); S = load(idea.get("market", "NQ"), since=SINCE); mk = idea.get("market", "NQ")
     T = {v["name"]: trades(S, v) for v in V}
@@ -75,6 +90,10 @@ def run_idea(idea, rng):
                 if abs(vals.index(r["v"]["grid"][g]) - vals.index(r2["v"]["grid"][g])) == 1: nb.append(r2["full"]["net"] > 0)
         r["s2_detail"] = dict(h2_net=r["h2"]["net"], h2_t=r["h2"]["t"], costs2=full2["net"], late1=late["net"], neighbours=f"{sum(nb)}/{len(nb)}")
         r["s2"] = r["h2"]["net"] > 0 and r["h2"]["t"] >= 1 and full2["net"] > 0 and late["net"] > 0 and (not nb or sum(nb) >= 2 * len(nb) / 3)
+    # stage 4 (ticks, NQ only): every stage-2 pass is re-run on the MNQ ticks - real order of stop / target inside the
+    # minute, real fills (bid / ask where the file has them). PASS = tick net > 0 on the trades in the tick window.
+    for k, r in R.items():
+        if r.get("s2") and mk == "NQ": stage4(r, S, mk)
     # stage 3 + 5
     for k, r in R.items():
         if not r.get("s2"): continue
@@ -103,7 +122,7 @@ if __name__ == "__main__":
         for k, r in sorted(R.items(), key=lambda kv: -kv[1]["h1"]["t"])[:5]:
             say(f"  {k}\n     H1 {fmt(r['h1'])} | H2 {fmt(r['h2'])} | full {fmt(r['full'])}" + (f" | Chrysos year {fmt(r['year'])}" if LONG else ""))
             stage = "S5 vault PASS" if r.get("s5") else "S3 bar met, vault fail" if r.get("s3") else "S2 pass, prop bar not met" if r.get("s2") else "S1 pass, S2 fail" if r["s1"] else "S1 fail"
-            say(f"     -> {stage}" + (f" | S2 {r['s2_detail']}" if "s2_detail" in r else ""))
+            say(f"     -> {stage}" + (f" | S2 {r['s2_detail']}" if "s2_detail" in r else "") + (f" | S4 ticks {r['s4_detail']} -> {'PASS' if r.get('s4') else 'FAIL'}" if "s4_detail" in r else ""))
             if "prop" in r:
                 for m in r["prop"]:
                     say(f"     prop {m['size']:2d}/{m['funded_size']} ct: pass {100 * m['pass_rate']:3.0f}% in {m['median_days'] or 0:4.0f} d | funded lost {100 * m['funded_lost']:3.0f}% | 5 payouts {100 * m['all_payouts']:3.0f}% | paid avg ${m['avg_paid']:,.0f} med ${m['median_paid']:,.0f} worst25 ${m['worst25_paid']:,.0f}{'  <- BAR' if meets_bar(m) else ''}")
