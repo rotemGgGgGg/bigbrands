@@ -2,8 +2,9 @@
 Same discipline as run.py: choose on H1 (15 Dec 2025 - 18 Jun 2026), judge on H2 (19 Jun - 11 Dec 2026); the stage-1 bar
 is the 95th percentile of the BEST variant's t when every trade's side is random (200 nulls), so a big grid needs a big t.
 The number that matters for the prop target is the DAILY Sharpe (annualised): the target is >= 7 (see README).
-Fills, all against us: enter at the signal second's close + 1 tick (crossing the spread); stop = market, filled 1 tick
-past the stop; target = limit at the target; time exit at the close - 1 tick; stop and target in the same second = stop.
+Fills, all against us: market entry = the signal second's close + 1 tick (crossing the spread); limit entry = off ticks
+better, filled only when price trades a tick THROUGH it within 30 s (back of the queue); stop = market, filled 1 tick
+past the stop; target = limit, filled only on a trade-through; time exit at the close - 1 tick; stop and target in the same second = stop.
 Commission $1.24 per MNQ round trip, $2 a point. One trade at a time; the next signal only after the hold time is over
 (fixed, so it does not depend on how the trade went - the random-side null stays fair).
 IDEAS
@@ -23,9 +24,9 @@ def sk(hhmm): h, m = map(int, hhmm.split(":")); return h * 3600 + m * 60 - S0
 A0, A1, FLAT = sk("09:35"), sk("15:50"), sk("15:55")
 H1, H2 = (pd.Timestamp("2025-12-15"), pd.Timestamp("2026-06-18")), (pd.Timestamp("2026-06-19"), pd.Timestamp("2026-12-11"))
 GRID = {
-    "burst": dict(W=[5, 10, 30], q=[3.0, 5.0], m=[2.0], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[30, 120]),
-    "imbal": dict(W=[10, 30], thr=[0.7, 0.85], m=[2.0], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[30, 120]),
-    "round": dict(step=[50, 100], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[60, 300]),
+    "burst": dict(W=[5, 10, 30], q=[3.0, 5.0], m=[2.0], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[30, 120], entry=["limit"], off=[1, 4]),
+    "imbal": dict(W=[10, 30], thr=[0.55, 0.65], m=[1.0], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[30, 120], entry=["market", "limit"], off=[1]),
+    "round": dict(step=[25, 50, 100], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[60, 300], entry=["market", "limit"], off=[1]),
 }
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
@@ -65,13 +66,22 @@ def signals(D, idea, v):
 
 
 def trade(D, k, side, v, unit):
-    """points (after the tick costs) for a trade at second k on this side; unit = the day's typical 60-second move."""
-    e = D["c"][k] + side * TICK; dist = max(v["stop_k"] * unit, 2 * TICK); stp = e - side * dist
+    """points (after the tick costs) for a trade signalled at second k on this side; unit = the day's typical 60-second move.
+    entry "market": the close + 1 tick. entry "limit": a resting order off ticks better than the close, for 30 seconds; filled
+    only when a later second trades a tick THROUGH it (so being at the back of the queue is assumed); no fill -> no trade (None)."""
+    if v.get("entry", "market") == "limit":
+        lim = D["c"][k] - side * v["off"] * TICK; w = min(k + 31, FLAT)
+        hit = (D["l"][k + 1:w] <= lim - TICK) if side == 1 else (D["h"][k + 1:w] >= lim + TICK)
+        if not hit.any(): return None
+        k = k + 1 + int(np.argmax(hit)); e = lim
+    else: e = D["c"][k] + side * TICK
+    dist = max(v["stop_k"] * unit, 2 * TICK); stp = e - side * dist
     tgt = e + side * v["R"] * dist if v["R"] else None; end = min(k + v["hold"], FLAT)
+    if end <= k: return None
     hh, ll = D["h"][k + 1:end + 1], D["l"][k + 1:end + 1]
     hs = (ll <= stp) if side == 1 else (hh >= stp); i_s = int(np.argmax(hs)) if hs.any() else 10 ** 9
     if tgt is not None:
-        ht = (hh >= tgt) if side == 1 else (ll <= tgt); i_t = int(np.argmax(ht)) if ht.any() else 10 ** 9
+        ht = (hh >= tgt + TICK) if side == 1 else (ll <= tgt - TICK); i_t = int(np.argmax(ht)) if ht.any() else 10 ** 9   # limit target: trade-through
     else: i_t = 10 ** 9
     if i_s == i_t == 10 ** 9: x = D["c"][end] - side * TICK
     elif i_s <= i_t: x = stp - side * TICK
@@ -102,7 +112,10 @@ def main():
             T = []                                               # (day index, pts long-side-adjusted for side, for -side)
             for i, D in enumerate(Ds):
                 for k, side in signals(D, idea, v):
-                    a = trade(D, k, side, v, D["unit"]); b = trade(D, k, -side, v, D["unit"]); T.append((i, a, b))
+                    a = trade(D, k, side, v, D["unit"]); b = trade(D, k, -side, v, D["unit"])
+                    if a is None: continue                         # our limit never filled: no trade
+                    if b is None: b = (COMM / PV)                  # the opposite limit would not have filled: worth $0 to the null
+                    T.append((i, a, b))
             usd = lambda pts: pts * PV - COMM
             h1 = [usd(a) for i, a, b in T if H1[0] <= days[i] <= H1[1]]; h2 = [usd(a) for i, a, b in T if H2[0] <= days[i] <= H2[1]]
             T = np.array(T, float).reshape(-1, 3)                 # day index, pts this side, pts the other side
