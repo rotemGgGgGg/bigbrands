@@ -51,3 +51,10 @@ First power run (12 Dec 2026, report_long.md): 0 of 1,308 passed stage 1. That r
 gaps were fixed POINTS tuned to 2026 prices, so in 2018-2023 (NQ 7,000-16,000, gold 1,200-2,000) the FVG ideas barely traded
 (gold COMEX FVG: 1 trade in 5.5 years) and fixed stops were 2-3x wider in % terms. Now every point setting is scaled by
 k = the previous close / the Chrysos-year level (NQ 25,000, gold 4,000). Re-run --long and --recent.
+
+## Ticks (12 Dec 2026)
+NinjaTrader MNQ tick exports, converted by tick_convert.py (NT8 writes UTC; checked: busiest half hour 09:30 New York in
+all four files) into $EDGE_DATA/ticks/MNQ {03,06,09,12}-26.Last.npz - 551 M trades, 15 Dec 2025 -> 11 Dec 2026 (the
+Chrysos year). Bid/ask at each trade only in 12-26 so far (median spread 0.50, trades 50 % at the bid / 50 % at the ask);
+re-export 03/06/09-26 to get it there too. ticks.py check vs the Databento NQ 1-minute closes: |diff| median 0.25-0.50 pts,
+86-92 % within 1 pt after each day's offset - the two sources agree.
