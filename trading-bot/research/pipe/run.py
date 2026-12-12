@@ -17,7 +17,7 @@ import os, sys, json, datetime as dt, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from data import load, MK
 from blocks import variants, trades, dollars
-from prop import simulate, meets_bar
+from prop import simulate, meets_bar, meets_bar_no_time
 import blocks
 TICKS = ("2025-12-15", "2026-12-11")      # MNQ ticks on the PC (pipe/ticks.py); stage 4 runs on the trades inside this window
 LONG = "--long" in sys.argv or "--recent" in sys.argv
@@ -125,7 +125,7 @@ if __name__ == "__main__":
             say(f"     -> {stage}" + (f" | S2 {r['s2_detail']}" if "s2_detail" in r else "") + (f" | S4 ticks {r['s4_detail']} -> {'PASS' if r.get('s4') else 'FAIL'}" if "s4_detail" in r else ""))
             if "prop" in r:
                 for m in r["prop"]:
-                    say(f"     prop {m['size']:2d}/{m['funded_size']} ct: pass {100 * m['pass_rate']:3.0f}% in {m['median_days'] or 0:4.0f} d | funded lost {100 * m['funded_lost']:3.0f}% | 5 payouts {100 * m['all_payouts']:3.0f}% | paid avg ${m['avg_paid']:,.0f} med ${m['median_paid']:,.0f} worst25 ${m['worst25_paid']:,.0f}{'  <- BAR' if meets_bar(m) else ''}")
+                    say(f"     prop {m['size']:2d}/{m['funded_size']} ct: pass {100 * m['pass_rate']:3.0f}% in {m['median_days'] or 0:4.0f} d | funded lost {100 * m['funded_lost']:3.0f}% | 5 payouts {100 * m['all_payouts']:3.0f}% | paid avg ${m['avg_paid']:,.0f} med ${m['median_paid']:,.0f} worst25 ${m['worst25_paid']:,.0f}{'  <- BAR' if meets_bar(m) else '  <- bar without the days limit' if meets_bar_no_time(m) else ''}")
                 say(f"     presets (size): {r['presets']}" + (f" | vault {fmt(r['vault'])}" if "vault" in r else ""))
         if LONG and R:   # the idea's best on H1+H2 (2022/2018 -> 2025): when did it work, and did it break in the Chrysos year?
             k, r = max(R.items(), key=lambda kv: kv[1]["full"]["t"]); q = {}

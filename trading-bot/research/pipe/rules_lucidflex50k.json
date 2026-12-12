@@ -49,7 +49,7 @@
   "flat_by": "16:45 ET",
   "bar": {
     "eval_pass_min": 0.85,
-    "median_days_to_pass_max": 10,
+    "median_days_to_pass_max": 20,
     "funded_lost_max": 0.12,
     "note": "Chrysos preset 01 level (full-year reshuffle: 86.8 % pass, 9 days, 11.4 % lost, ~$7,000 paid)"
   },

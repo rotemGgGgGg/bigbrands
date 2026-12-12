@@ -58,3 +58,9 @@ def simulate(daily, size, R=2000, seed=0):
 def meets_bar(m):
     B = RULES["bar"]
     return m["pass_rate"] >= B["eval_pass_min"] and m["median_days"] is not None and m["median_days"] <= B["median_days_to_pass_max"] and m["funded_lost"] <= B["funded_lost_max"]
+
+
+def meets_bar_no_time(m):
+    """the bar without the days limit (Lucid's evaluation has no time limit)"""
+    B = RULES["bar"]
+    return m["pass_rate"] >= B["eval_pass_min"] and m["funded_lost"] <= B["funded_lost_max"]
