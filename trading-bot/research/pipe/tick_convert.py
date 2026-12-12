@@ -3,13 +3,13 @@ NT8 export lines look like:  20260105 093000 1230000;21450.25;3      (date time 
     python pipe\\tick_convert.py C:\\Users\\User\\edge-data\\ticks\\MNQ_03-26_Last.txt
     -> MNQ_03-26_Last.npz next to it: t = ns since 1970 UTC, p = price, v = volume.  Then you can delete the .txt.
 --tz  the time zone the export was written in (NinjaTrader uses the zone set in Tools > Options > General). Default
-      Asia/Jerusalem. The script prints where the busiest 30 minutes fall in New York time: it must be 09:30 or 10:00.
+      UTC (checked on MNQ 03-26: NT8 exports in UTC). The script prints where the busiest 30 minutes fall in New York time: it must be 09:30 or 10:00.
       If not, run again with the right --tz (e.g. --tz America/New_York)."""
 import sys, os, numpy as np, pandas as pd
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 tz = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--tz=")), None)
 if "--tz" in sys.argv: tz = sys.argv[sys.argv.index("--tz") + 1]; args = [a for a in args if a != tz]
-tz = tz or "Asia/Jerusalem"
+tz = tz or "UTC"
 if not args: sys.exit(__doc__)
 src = args[0]; dst = os.path.splitext(src)[0] + ".npz"
 first = open(src, encoding="utf-8", errors="replace").readline().strip(); nf = first.count(";") + 1
