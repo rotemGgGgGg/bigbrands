@@ -12,8 +12,12 @@ if "--tz" in sys.argv: tz = sys.argv[sys.argv.index("--tz") + 1]; args = [a for 
 tz = tz or "Asia/Jerusalem"
 if not args: sys.exit(__doc__)
 src = args[0]; dst = os.path.splitext(src)[0] + ".npz"
+first = open(src, encoding="utf-8", errors="replace").readline().strip(); nf = first.count(";") + 1
+print(f"first line: {first}  ({nf} fields)")
+# NT8 writes 3 fields (time;price;volume) or 5 (time;last;bid;ask;volume): price = field 2, volume = the last field
 T, P, V = [], [], []
-for ch in pd.read_csv(src, sep=";", header=None, names=["ts", "p", "v"], dtype={"ts": str}, chunksize=5_000_000):
+for ch in pd.read_csv(src, sep=";", header=None, usecols=[0, 1, nf - 1], names=list(range(nf)), dtype={0: str}, chunksize=5_000_000):
+    ch = ch.rename(columns={0: "ts", 1: "p", nf - 1: "v"})
     ts = pd.to_datetime(ch.ts.str.slice(0, 15), format="%Y%m%d %H%M%S") + pd.to_timedelta(ch.ts.str.slice(16).str.ljust(7, "0").astype("int64") * 100, unit="ns")
     ts = ts.dt.tz_localize(tz, ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC")
     ok = ts.notna().values
