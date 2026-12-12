@@ -104,3 +104,11 @@ continuation (10:30 after a big down open, 13:30 / 16:30 after a big up day) = i
 time_map GOLD: only 18:00 NY "holds" - the daily reopen of the spot feed (26 % of days up, the rest flat; wide spreads) -
 not tradeable. shanghai.py (Beijing clock, SGE morning): every long A->B loses on 2018-23 (t -2.7 .. -8.9 after MGC costs),
 none beats random start hours; the Chrysos-year gains are gold's 2026 rally (almost every slot positive that year).
+
+## 13 Dec 2026: the big run (run_all.py, 13 steps, commit 6e0f9b3) - nothing passes
+SP model (value area + Fibonacci + liquidity/sweeps + 4 new boxes + scenarios + confluence, 1,080 variants a market),
+both ways: NQ new years / NQ 2018 on / gold new years / gold 2018 on -> stage 1: 0 / 0 / 0 / 0. Best family on its choose
+period: BOX contra t +1.83 (NQ new years) and BOX scenario +1.69 (gold new years); every one falls on its judge period.
+Pipeline (28 ideas): report_long S1 6 -> S2 0; report_recent S1 1 -> S2 0. Walk-forward: LucidFlex pass 4-6 %.
+London fix: GBPUSD and gold daily fixes nothing; gold 16:00 month-end "against the month" +8.4 bp (t 2.7) on 2018-23 but
+t 0.2 on 2024-25 and only 12 days a year. Zone map: no level |z| >= 3 that holds; time map: only gold's 18:00 reopen.

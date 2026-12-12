@@ -270,13 +270,13 @@ def run(mk):
                 mm = simulate(cy, z, R=1000, seed=7)
                 say(f"     LucidFlex {z} ct: pass {mm['pass_rate']:.0%} in {mm['median_days'] or 0:.0f} d | funded lost {mm['funded_lost']:.0%} | paid avg ${mm['avg_paid']:,.0f}"
                     f"{'  <- BAR' if meets_bar(mm) else '  <- bar without days' if meets_bar_no_time(mm) else ''}")
-    say("\n## by family (best variant per kind x logic on 2018-23, its 2024-25 and Chrysos-year t)")
+    say("\n## by family (best variant per kind x logic on the choose period, its judge period and Chrysos-year t)")
     for kd in GRID["kind"]:
         for lg in GRID["logic"]:
             g = [r for r in R if r["v"]["kind"] == kd and r["v"]["logic"] == lg and r["H1"]["n"] >= 30]
             if not g: continue
             b = max(g, key=lambda r: r["H1"]["t"])
-            say(f"  {kd:4s} {lg:9s} best 2018-23 t {b['H1']['t']:+5.2f} (n {b['H1']['n']}) -> 2024-25 t {b['H2']['t']:+5.2f} -> Chrysos yr t {b['CY']['t']:+5.2f}")
+            say(f"  {kd:4s} {lg:9s} best choose t {b["H1"]["t"]:+5.2f} (n {b["H1"]["n"]}) -> judge t {b['H2']['t']:+5.2f} -> Chrysos yr t {b['CY']['t']:+5.2f}")
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
     open(os.path.join(H, "out", f"sp_model_{mk}{'_recent' if RECENT else ''}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 
