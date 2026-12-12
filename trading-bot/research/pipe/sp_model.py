@@ -276,7 +276,7 @@ def run(mk):
             g = [r for r in R if r["v"]["kind"] == kd and r["v"]["logic"] == lg and r["H1"]["n"] >= 30]
             if not g: continue
             b = max(g, key=lambda r: r["H1"]["t"])
-            say(f"  {kd:4s} {lg:9s} best choose t {b["H1"]["t"]:+5.2f} (n {b["H1"]["n"]}) -> judge t {b['H2']['t']:+5.2f} -> Chrysos yr t {b['CY']['t']:+5.2f}")
+            say(f"  {kd:4s} {lg:9s} best choose t {b['H1']['t']:+5.2f} (n {b['H1']['n']}) -> judge t {b['H2']['t']:+5.2f} -> Chrysos yr t {b['CY']['t']:+5.2f}")
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
     open(os.path.join(H, "out", f"sp_model_{mk}{'_recent' if RECENT else ''}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 
