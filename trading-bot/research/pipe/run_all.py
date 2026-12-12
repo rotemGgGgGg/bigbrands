@@ -7,8 +7,10 @@ Takes about 1.5-2.5 hours. Leave the window open. When it ends, push the whole f
 import os, sys, subprocess, time
 H = os.path.dirname(os.path.abspath(__file__))
 STEPS = [
-    ("SP model NQ", ["sp_model.py", "NQ"]),
-    ("SP model GOLD", ["sp_model.py", "GOLD"]),
+    ("SP model NQ, new years", ["sp_model.py", "NQ", "--recent"]),
+    ("SP model GOLD, new years", ["sp_model.py", "GOLD", "--recent"]),
+    ("SP model NQ, 2018 on", ["sp_model.py", "NQ"]),
+    ("SP model GOLD, 2018 on", ["sp_model.py", "GOLD"]),
     ("pipeline --recent (all ideas)", ["run.py", "--recent"]),
     ("pipeline --long (all ideas)", ["run.py", "--long"]),
     ("zone map NQ", ["zone_map.py", "NQ"]),

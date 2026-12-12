@@ -40,7 +40,9 @@ from blocks import path
 from prop import simulate, meets_bar, meets_bar_no_time
 T0, T1, FLAT = hm("09:30"), hm("16:00"), hm("15:55")
 WIN = dict(LDN=(hm("03:00"), hm("08:29")), AM=(hm("09:30"), hm("11:59")), PM=(hm("12:00"), hm("15:30")), ALL=(hm("03:00"), hm("15:30")))
-PER = dict(H1=("2018-01-01", "2023-12-31"), H2=("2024-01-01", "2025-12-11"), CY=("2025-12-12", "2026-12-31"))
+RECENT = "--recent" in sys.argv          # both ways, as agreed: 2018 on, and new years only (choose 2022 - mid 2024, judge mid 2024 - 2025)
+PER = (dict(H1=("2022-01-01", "2024-06-30"), H2=("2024-07-01", "2025-12-11"), CY=("2025-12-12", "2026-12-31")) if RECENT else
+       dict(H1=("2018-01-01", "2023-12-31"), H2=("2024-01-01", "2025-12-11"), CY=("2025-12-12", "2026-12-31")))
 ROUND = dict(NQ=100.0, GOLD=10.0); TOL = 0.02; FAM = ("VA", "FIB", "LIQ", "BOX")
 GRID = dict(logic=["natural", "scenario", "contra"], kind=["VA", "FIB", "LIQ", "BOX", "ANY"], score=[1, 2, 3],
             window=["LDN", "AM", "PM", "ALL"], target=["2R", "POC", "LIQ"], stop=[0.05, 0.10])
@@ -185,7 +187,7 @@ def outcome(s, cd, side, D, target, stop, mk):
 
 
 def run(mk):
-    S = load(mk, since="2017-12-01"); m_ = MK[mk]; days, C, Dd = [], [], []
+    S = load(mk, since="2021-12-01" if RECENT else "2017-12-01"); m_ = MK[mk]; days, C, Dd = [], [], []
     for i in range(1, len(S)):
         cands, D = day_candidates(S[i], S[i - 1], mk)
         if D is None: continue
@@ -251,13 +253,13 @@ def run(mk):
         r["s2d"] = dict(h2_net=round(r["H2"]["net"]), h2_t=round(r["H2"]["t"], 2), costs2=round(c2), neighbours=f"{sum(nb)}/{len(nb)}")
         r["s2"] = r["H2"]["net"] > 0 and r["H2"]["t"] >= 1 and c2 > 0 and (not nb or sum(nb) >= 2 * len(nb) / 3)
     n1 = sum(r["s1"] for r in R); n2 = sum(bool(r.get("s2")) for r in R)
-    say(f"SP MODEL {mk} | {len(days)} sessions {days[0].date()} -> {days[-1].date()} | {len(V)} variants | candidates/day {np.mean([len(c) for c in C]):.1f}")
+    say(f"SP MODEL {mk} {'(new years: choose 2022-mid 2024, judge mid 2024-2025)' if RECENT else '(choose 2018-2023, judge 2024-2025)'} | {len(days)} sessions {days[0].date()} -> {days[-1].date()} | {len(V)} variants | candidates/day {np.mean([len(c) for c in C]):.1f}")
     say(f"stage-1 bar t > {bar:.2f} | passed: S1 {n1} -> S2 {n2}")
     def fmt(s): return f"n {s['n']:5d} net ${s['net']:>9,.0f} t {s['t']:+5.2f} win {100 * s['win']:3.0f}%"
     shown = sorted(R, key=lambda r: (-bool(r.get("s2")), -r["s1"], -r["H1"]["t"]))[:12]
     for r in shown:
         say(f"\n  {' '.join(f'{k}={x}' for k, x in r['v'].items())}")
-        say(f"     2018-23 {fmt(r['H1'])} | 2024-25 {fmt(r['H2'])} | Chrysos yr {fmt(r['CY'])}")
+        say(f"     choose  {fmt(r['H1'])} | judge {fmt(r['H2'])} | Chrysos yr {fmt(r['CY'])}")
         tag = "S2 PASS" if r.get("s2") else "S1 pass, S2 fail" if r["s1"] else "S1 fail"
         say(f"     -> {tag}" + (f" | {r['s2d']}" if "s2d" in r else ""))
         if r.get("s2"):
@@ -276,8 +278,8 @@ def run(mk):
             b = max(g, key=lambda r: r["H1"]["t"])
             say(f"  {kd:4s} {lg:9s} best 2018-23 t {b['H1']['t']:+5.2f} (n {b['H1']['n']}) -> 2024-25 t {b['H2']['t']:+5.2f} -> Chrysos yr t {b['CY']['t']:+5.2f}")
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
-    open(os.path.join(H, "out", f"sp_model_{mk}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    open(os.path.join(H, "out", f"sp_model_{mk}{'_recent' if RECENT else ''}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else "NQ")
+    run(next((a for a in sys.argv[1:] if not a.startswith("--")), "NQ"))
