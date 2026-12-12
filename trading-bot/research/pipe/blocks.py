@@ -1,5 +1,9 @@
 """Building blocks: an idea (a dict from ideas.json) -> its variants (every list in it is a grid) -> trades.
 ENTRY  time_dir   at the close of minute t1: side = sign(close t1 - open t0); dir "with" or "against"; enter at the next open
+       vwap_band  MANY trades a day: the session VWAP from t_from with its running volume-weighted std (sigma); a close
+                  more than k sigma from VWAP -> mode "fade" (back toward VWAP) or "break" (with it); stop = stop_k sigma;
+                  target "vwap" (the VWAP at entry) or target_R; out after hold minutes at most; re-arms only once price is
+                  back within 0.5 sigma of VWAP and the hold is over (signal-based, so the random-side null stays fair)
        orb        range of the minutes t0 .. t1-1; the first close beyond it before "until": dir "break" (with it) or "fade"
 FILTER prev_rth   "agree" / "disagree": the side against yesterday's RTH candle (09:30 open -> 15:59 close)
        weekdays   list of 0-4 (Mon = 0)
@@ -130,6 +134,35 @@ def avp_entry(s, E, X, tk):
     return None
 
 
+def vwap_trades(s, E, X, flat, late=0):
+    a0, a1 = hm(E.get("t_from", "09:30")), hm(E.get("t_to", "15:30")); k = float(E.get("k", 2.0)); mode = E.get("mode", "fade")
+    hold = int(X.get("hold", 30)); sk = float(X.get("stop_k", 1.0)); tgt_mode = X.get("target", "vwap"); out = []
+    tp = (s["h"] + s["l"] + s["c"]) / 3; vv = s["v"] if s["v"][a0:a1].sum() > 0 else np.ones_like(tp)
+    cw = np.cumsum((tp * vv)[a0:a1]); cv = np.cumsum(vv[a0:a1]); cw2 = np.cumsum((tp * tp * vv)[a0:a1])
+    armed, busy = True, -1
+    for j in range(15, a1 - a0 - 1):
+        m = a0 + j
+        if cv[j] <= 0: continue
+        vw = cw[j] / cv[j]; sg = np.sqrt(max(cw2[j] / cv[j] - vw * vw, 0.0))
+        if sg <= 0: continue
+        dev = (s["c"][m] - vw) / sg
+        if not armed:
+            if m >= busy and abs(dev) < 0.5: armed = True
+            continue
+        if abs(dev) < k: continue
+        side = int(-np.sign(dev)) if mode == "fade" else int(np.sign(dev))
+        a = m + 1 + late
+        if a >= flat: break
+        e = s["o"][a]; dist = sk * sg; end = min(flat, a + hold); res = []
+        for sd in (1, -1):
+            sp = e - sd * dist
+            if tgt_mode == "vwap": tg = vw if (vw - e) * sd > 0 else None
+            else: tg = e + sd * float(tgt_mode) * dist
+            res.append(path(s, a, end, sd, e, sp, tg))
+        out.append((s["d"], side, res[0], res[1])); armed, busy = False, a + hold
+    return out
+
+
 def trades(S, v, late=0):
     """-> list of (day, side, pts if long, pts if short) for variant v."""
     E, F, X = v["entry"], v.get("filter", {}), v["exit"]
@@ -138,6 +171,7 @@ def trades(S, v, late=0):
         s, y = S[i], S[i - 1]
         if F.get("weekdays") and s["d"].weekday() not in F["weekdays"]: continue
         side = 0; a = None; rng = None
+        if E["type"] == "vwap_band": out.extend(vwap_trades(s, E, X, flat, late)); continue
         if E["type"] == "time_dir":
             t0, t1 = hm(E["t0"]), hm(E["t1"]); mv = s["c"][t1] - s["o"][t0]
             side = int(np.sign(mv)) * (1 if E.get("dir", "with") == "with" else -1); a = t1 + 1

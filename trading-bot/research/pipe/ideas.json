@@ -738,5 +738,113 @@
    "flat": "15:55",
    "min_stop": 0
   }
+ },
+ {
+  "name": "VWAP band NQ NY 09:30-15:30",
+  "market": "NQ",
+  "family": "vwap_band (many trades a day)",
+  "entry": {
+   "type": "vwap_band",
+   "t_from": "09:30",
+   "t_to": "15:30",
+   "k": [
+    1.5,
+    2.0,
+    2.5
+   ],
+   "mode": [
+    "fade",
+    "break"
+   ]
+  },
+  "exit": {
+   "stop_k": [
+    0.5,
+    1.0
+   ],
+   "target": [
+    "vwap",
+    1,
+    2
+   ],
+   "hold": [
+    15,
+    30,
+    60
+   ],
+   "flat": "15:55"
+  }
+ },
+ {
+  "name": "VWAP band NQ London 03:00-08:00",
+  "market": "NQ",
+  "family": "vwap_band (many trades a day)",
+  "entry": {
+   "type": "vwap_band",
+   "t_from": "03:00",
+   "t_to": "08:00",
+   "k": [
+    1.5,
+    2.0,
+    2.5
+   ],
+   "mode": [
+    "fade",
+    "break"
+   ]
+  },
+  "exit": {
+   "stop_k": [
+    0.5,
+    1.0
+   ],
+   "target": [
+    "vwap",
+    1,
+    2
+   ],
+   "hold": [
+    15,
+    30,
+    60
+   ],
+   "flat": "09:25"
+  }
+ },
+ {
+  "name": "VWAP band GOLD COMEX 08:20-13:00",
+  "market": "GOLD",
+  "family": "vwap_band (many trades a day)",
+  "entry": {
+   "type": "vwap_band",
+   "t_from": "08:20",
+   "t_to": "13:00",
+   "k": [
+    1.5,
+    2.0,
+    2.5
+   ],
+   "mode": [
+    "fade",
+    "break"
+   ]
+  },
+  "exit": {
+   "stop_k": [
+    0.5,
+    1.0
+   ],
+   "target": [
+    "vwap",
+    1,
+    2
+   ],
+   "hold": [
+    15,
+    30,
+    60
+   ],
+   "flat": "13:25"
+  }
  }
 ]
