@@ -846,5 +846,73 @@
    ],
    "flat": "13:25"
   }
+ },
+ {
+  "name": "Level break/fade NQ (zone_map: highs/lows break more than placebo)",
+  "market": "NQ",
+  "family": "lvl (stop-run)",
+  "entry": {
+   "type": "lvl",
+   "level": [
+    "IBL",
+    "IBH",
+    "ONL",
+    "ONH",
+    "PDL",
+    "PDH"
+   ],
+   "mode": [
+    "break",
+    "fade"
+   ],
+   "t_from": "09:31",
+   "t_to": "15:30"
+  },
+  "exit": {
+   "stop_k": [
+    0.05,
+    0.1
+   ],
+   "target_k": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "flat": "15:55"
+  }
+ },
+ {
+  "name": "Level break/fade GOLD (zone_map: highs/lows break more than placebo)",
+  "market": "GOLD",
+  "family": "lvl (stop-run)",
+  "entry": {
+   "type": "lvl",
+   "level": [
+    "IBL",
+    "IBH",
+    "ONL",
+    "ONH",
+    "PDL",
+    "PDH"
+   ],
+   "mode": [
+    "break",
+    "fade"
+   ],
+   "t_from": "08:21",
+   "t_to": "13:00"
+  },
+  "exit": {
+   "stop_k": [
+    0.05,
+    0.1
+   ],
+   "target_k": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "flat": "13:25"
+  }
  }
 ]

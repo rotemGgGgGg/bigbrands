@@ -4,6 +4,10 @@ ENTRY  time_dir   at the close of minute t1: side = sign(close t1 - open t0); di
                   more than k sigma from VWAP -> mode "fade" (back toward VWAP) or "break" (with it); stop = stop_k sigma;
                   target "vwap" (the VWAP at entry) or target_R; out after hold minutes at most; re-arms only once price is
                   back within 0.5 sigma of VWAP and the hold is over (signal-based, so the random-side null stays fair)
+       lvl        a trader's level (IBH IBL ONH ONL PDH PDL), its FIRST touch from t_from (IBH/IBL only after 10:30):
+                  mode "break" = a stop order 1 tick beyond, filled 1 tick worse; "fade" = a limit AT the level.
+                  Stop and target = stop_k / target_k x yesterday's RTH range (zone_map found these levels break MORE
+                  than the prices next to them - the stop-run idea)
        orb        range of the minutes t0 .. t1-1; the first close beyond it before "until": dir "break" (with it) or "fade"
 FILTER prev_rth   "agree" / "disagree": the side against yesterday's RTH candle (09:30 open -> 15:59 close)
        weekdays   list of 0-4 (Mon = 0)
@@ -169,6 +173,22 @@ def vwap_trades(s, E, X, flat, late=0):
     return out
 
 
+def lvl_entry(s, y, E, X, tk):
+    T0, IB1 = hm("09:30"), hm("10:30"); t_to = hm(E.get("t_to", "15:30")); name = E["level"]
+    yh, yl = y["h"][T0:hm("16:00")].max(), y["l"][T0:hm("16:00")].min(); rg = yh - yl
+    L = dict(PDH=yh, PDL=yl, ONH=s["h"][:T0].max(), ONL=s["l"][:T0].min(), IBH=s["h"][T0:IB1].max(), IBL=s["l"][T0:IB1].min())
+    lvl = L[name]; a0 = max(hm(E.get("t_from", "09:31")), IB1 if name in ("IBH", "IBL") else T0 + 1)
+    for m in range(a0, t_to):
+        if s["l"][m] <= lvl <= s["h"][m]:
+            prev = s["c"][m - 1]
+            if prev == lvl: return None
+            come = 1 if prev < lvl else -1                         # +1 = price came from below
+            if E.get("mode", "break") == "break": side = come; e = lvl + side * 2 * tk
+            else: side = -come; e = lvl
+            return m, e, float(X.get("stop_k", 0.05)) * rg, side, float(X.get("target_k", 0.05)) * rg
+    return None
+
+
 def trades(S, v, late=0):
     """-> list of (day, side, pts if long, pts if short) for variant v."""
     E, F, X = v["entry"], v.get("filter", {}), v["exit"]
@@ -178,6 +198,14 @@ def trades(S, v, late=0):
         if F.get("weekdays") and s["d"].weekday() not in F["weekdays"]: continue
         side = 0; a = None; rng = None; PEND.clear()
         if E["type"] == "vwap_band": out.extend(vwap_trades(s, E, X, flat, late)); continue
+        if E["type"] == "lvl":
+            r = lvl_entry(s, y, E, X, MK[v["market"]]["tick"])
+            if r is None: continue
+            m, e, dist, side, tdist = r
+            if late: m += late; e = s["o"][m]
+            if m >= flat or dist <= 0: continue
+            res = [path(s, m, flat, sd, e, e - sd * dist, e + sd * tdist) for sd in (1, -1)]
+            out.append((s["d"], side, res[0], res[1])); _take(); continue
         if E["type"] == "time_dir":
             t0, t1 = hm(E["t0"]), hm(E["t1"]); mv = s["c"][t1] - s["o"][t0]
             side = int(np.sign(mv)) * (1 if E.get("dir", "with") == "with" else -1); a = t1 + 1
