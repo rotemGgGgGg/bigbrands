@@ -90,3 +90,10 @@ The zone_map hint (trader's highs/lows break more than the prices next to them) 
 2022-24 are FADES at t +0.15 / 0.00, and they lose on 2024-25 (PDL fade -$1,706, t -3.27); the break variants rank lower
 still once the stop entry pays its tick. Gold: every variant loses (best H1 t -2.58). The zone_map z of -2..-2.8 was
 real enough to look at, too small to pay for the entry.
+
+## 12 Dec 2026: walk-forward selection (wf.py) - picking "what works now" does not work
+1,601 variants with trades, each quarter 2023-26 the top 1/5/20/50 by trailing 6/12-month t, traded the next quarter.
+Best of the 8 books: 12 m / top 5, OOS daily Sharpe +0.18, +$4,298 over four years (beats random picks, which lose) -
+but it is the best of 8 tries, and it lost $5,948 in the Chrysos year (LucidFlex pass 4-6 %, funded lost 100 %).
+6-month top 1: Sharpe +0.07. Every book swings between big green and big red quarters: last year's winner is not
+next quarter's. Momentum in strategy choice is noise here.
