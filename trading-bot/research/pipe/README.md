@@ -51,3 +51,22 @@ First power run (12 Dec 2026, report_long.md): 0 of 1,308 passed stage 1. That r
 gaps were fixed POINTS tuned to 2026 prices, so in 2018-2023 (NQ 7,000-16,000, gold 1,200-2,000) the FVG ideas barely traded
 (gold COMEX FVG: 1 trade in 5.5 years) and fixed stops were 2-3x wider in % terms. Now every point setting is scaled by
 k = the previous close / the Chrysos-year level (NQ 25,000, gold 4,000). Re-run --long and --recent.
+
+## Ticks (12 Dec 2026)
+NinjaTrader MNQ tick exports, converted by tick_convert.py (NT8 writes UTC; checked: busiest half hour 09:30 New York in
+all four files) into $EDGE_DATA/ticks/MNQ {03,06,09,12}-26.Last.npz - 551 M trades, 15 Dec 2025 -> 11 Dec 2026 (the
+Chrysos year). Bid/ask at each trade only in 12-26 so far (median spread 0.50, trades 50 % at the bid / 50 % at the ask);
+re-export 03/06/09-26 to get it there too. ticks.py check vs the Databento NQ 1-minute closes: |diff| median 0.25-0.50 pts,
+86-92 % within 1 pt after each day's offset - the two sources agree.
+Stage 4 (run.py, NQ ideas): every stage-2 pass is re-run on the MNQ ticks (ticks.replay): entry at the first trade at/after
+the entry minute (ask/bid where known, else one tick worse), the stop as a market order filled at the trade that touches
+it, the target as a limit filled only when price trades a tick through it, time exit at the last trade before the exit
+minute. PASS = >= 30 trades with ticks and tick net > 0. Gold has no ticks yet (MGC export next).
+
+## 12 Dec 2026: VWAP band dead; what the prop bar really asks for
+VWAP band (324 variants, ~2 trades a day): 0 pass stage 1; NQ NY best on 2022-25 (t 1.69) lost $4,725 in the Chrysos
+year (t -2.01); gold loses on every variant after costs. More trades a day did not make an edge, it multiplied costs.
+The Algo book on LucidFlex (2026 research trades, 1 MNQ a leg): pass 24 %, funded lost 96 %. RDM alone: pass 33 %.
+Synthetic check (normal daily P&L, prop.simulate): annual Sharpe 2 -> pass 66 % / 44 days; Sharpe 4 -> pass 96 % but
+36 days, funded lost 23 %; Sharpe 8 -> 100 % / 20 days / 3 %; the 10-day median needs Sharpe ~15. Lucid has NO time limit,
+so the 10-day part of the Chrysos bar is marketing, not a need: the real target is a daily P&L with annual Sharpe >= 4.
