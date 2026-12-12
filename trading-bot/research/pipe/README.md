@@ -62,3 +62,11 @@ Stage 4 (run.py, NQ ideas): every stage-2 pass is re-run on the MNQ ticks (ticks
 the entry minute (ask/bid where known, else one tick worse), the stop as a market order filled at the trade that touches
 it, the target as a limit filled only when price trades a tick through it, time exit at the last trade before the exit
 minute. PASS = >= 30 trades with ticks and tick net > 0. Gold has no ticks yet (MGC export next).
+
+## 12 Dec 2026: VWAP band dead; what the prop bar really asks for
+VWAP band (324 variants, ~2 trades a day): 0 pass stage 1; NQ NY best on 2022-25 (t 1.69) lost $4,725 in the Chrysos
+year (t -2.01); gold loses on every variant after costs. More trades a day did not make an edge, it multiplied costs.
+The Algo book on LucidFlex (2026 research trades, 1 MNQ a leg): pass 24 %, funded lost 96 %. RDM alone: pass 33 %.
+Synthetic check (normal daily P&L, prop.simulate): annual Sharpe 2 -> pass 66 % / 44 days; Sharpe 4 -> pass 96 % but
+36 days, funded lost 23 %; Sharpe 8 -> 100 % / 20 days / 3 %; the 10-day median needs Sharpe ~15. Lucid has NO time limit,
+so the 10-day part of the Chrysos bar is marketing, not a need: the real target is a daily P&L with annual Sharpe >= 4.
