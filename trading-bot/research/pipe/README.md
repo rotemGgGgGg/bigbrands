@@ -77,3 +77,10 @@ same; win 31-33 % at 2R = coin-flip. Limit entries (1 or 4 ticks better, filled 
 $2.2: the fills come exactly when price runs through us (adverse selection eats the spread we hoped to earn).
 imbalance: ~0.1 trades a day (tick-rule fraction rarely passes 0.65 over 30 s) - nothing to read. round numbers: best
 H1 t +0.40, H2 -$296. Sub-minute direction has no edge for a taker or a back-of-queue maker on MNQ.
+
+## 12 Dec 2026: Eliav's break on ticks (sec_lab brk30) - dead with his real shape too
+Fresh 2-min-style break of the prior 30-min high/low, 09:30-12:30, on 1-second bars (stop entry 1 tick beyond the
+level, filled 1 tick worse), targets 5/10/15 pts, stops 5/10/20, out after 30/60/180 s - the +10..+20-in-a-minute shape
+that 1-minute bars could not judge (round 49/52 used a 55-pt stop). 108 variants, ~2 trades a day: best on H1 t -0.32;
+follow 15/10 wins 40 % = break-even before costs; fade and follow both lose. His entry has no edge at any scale we can
+measure; whatever made his P&L is not the break.
