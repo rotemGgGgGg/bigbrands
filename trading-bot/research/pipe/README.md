@@ -84,3 +84,9 @@ level, filled 1 tick worse), targets 5/10/15 pts, stops 5/10/20, out after 30/60
 that 1-minute bars could not judge (round 49/52 used a 55-pt stop). 108 variants, ~2 trades a day: best on H1 t -0.32;
 follow 15/10 wins 40 % = break-even before costs; fade and follow both lose. His entry has no edge at any scale we can
 measure; whatever made his P&L is not the break.
+
+## 12 Dec 2026: level break / fade (lvl, 144 variants, NQ + gold) - dead
+The zone_map hint (trader's highs/lows break more than the prices next to them) does not trade: the best NQ variants on
+2022-24 are FADES at t +0.15 / 0.00, and they lose on 2024-25 (PDL fade -$1,706, t -3.27); the break variants rank lower
+still once the stop entry pays its tick. Gold: every variant loses (best H1 t -2.58). The zone_map z of -2..-2.8 was
+real enough to look at, too small to pay for the entry.
