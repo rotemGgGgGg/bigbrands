@@ -1,7 +1,7 @@
 """Tick data for the pipeline: the NinjaTrader exports converted by tick_convert.py ($EDGE_DATA/ticks/MNQ *.Last.npz).
 load_ticks("MNQ") stitches the contracts into one series: each day comes from the contract that traded the most that day
 (so the roll happens on the day volume moves, like a trader would). Returns t (ns UTC), p, v, and b/a (bid/ask) or None.
-    python pipe\\ticks.py     -> check: 1-minute bars rebuilt from the ticks vs the Databento NQ 1-minute closes
+    python pipe\\ticks.py     -> check, one contract at a time: 1-minute closes from the ticks vs the Databento NQ closes
 """
 import os, glob, numpy as np, pandas as pd
 from data import DATA
@@ -32,18 +32,24 @@ def load_ticks(root="MNQ"):
     return r
 
 
+def minute_closes(f, days=None):
+    """1-minute closes (stamped at the minute's end, New York) from one converted file, one file at a time (low memory)."""
+    z = np.load(f); t = z["t"]; p = z["p"]
+    m = (t // 60_000_000_000 + 1)                          # the minute the tick's minute ends at, in minutes since 1970 UTC
+    last = np.r_[m[1:] != m[:-1], True]
+    s = pd.Series(p[last], index=pd.to_datetime(m[last] * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None))
+    return s[~s.index.duplicated(keep="last")]
+
+
 if __name__ == "__main__":
-    T = load_ticks("MNQ")
-    ny = pd.to_datetime(T["t"], utc=True).tz_convert("America/New_York").tz_localize(None)
-    print(f"{len(T['t']):,} ticks, {len(T['days'])} sessions, {T['days'][0].date()} -> {T['days'][-1].date()}, bid/ask {'yes' if T['b'] is not None else 'no'}")
-    rolls = [(d, f) for (d, f), (_, g) in zip(list(T["from"].items())[1:], list(T["from"].items())[:-1]) if f != g]
-    print("rolls:", ", ".join(f"{d} -> {f}" for d, f in rolls))
-    c1 = pd.Series(T["p"], index=ny).resample("1min", label="right", closed="left").last().dropna()
+    # the check reads one contract at a time: all four together (550 M ticks) do not fit in memory
     z = np.load(DATA + "databento/NQ.npz")
     nq = pd.Series(z["c"], index=pd.to_datetime(z["t"] * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None))
     nq.index = nq.index + pd.Timedelta(minutes=1)    # Databento stamps the bar's start; the tick close of minute m is at m+1
-    j = c1.index.intersection(nq.index)
-    if len(j) == 0: raise SystemExit("no overlap with the Databento NQ file")
-    dif = (c1[j] - nq[j]); dmed = dif.groupby(dif.index.date).median()
-    print(f"overlap {len(j):,} minutes | tick close - NQ close: median {dif.median():+.2f} pts, |diff| median {(dif - dmed.reindex(dif.index.date).values).abs().median():.2f} pts after the daily offset")
-    print("(MNQ and NQ trade the same index: the |diff| should be about a tick or two; the daily offset is the roll/basis)")
+    for f in sorted(glob.glob(os.path.join(DATA, "ticks", "MNQ *.Last.npz"))):
+        c1 = minute_closes(f); j = c1.index.intersection(nq.index); zz = np.load(f)
+        if len(j) == 0: print(f"{os.path.basename(f)}: no overlap with the Databento file"); continue
+        dif = c1[j] - nq[j]; off = dif.groupby(dif.index.date).transform("median")
+        print(f"{os.path.basename(f)}: {len(zz['t']):,} ticks, {c1.index[0]:%Y-%m-%d} -> {c1.index[-1]:%Y-%m-%d}, bid/ask {'yes' if 'b' in zz.files else 'no'} | "
+              f"{len(j):,} minutes vs NQ: |diff| median {(dif - off).abs().median():.2f} pts, within 1 pt {((dif - off).abs() <= 1).mean():.0%}")
+    print("(same index, so after each day's offset the closes should agree within a tick or two)")
