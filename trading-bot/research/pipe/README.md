@@ -97,3 +97,10 @@ Best of the 8 books: 12 m / top 5, OOS daily Sharpe +0.18, +$4,298 over four yea
 but it is the best of 8 tries, and it lost $5,948 in the Chrysos year (LucidFlex pass 4-6 %, funded lost 100 %).
 6-month top 1: Sharpe +0.07. Every book swings between big green and big red quarters: last year's winner is not
 next quarter's. Momentum in strategy choice is noise here.
+
+## 12 Dec 2026: time map + Shanghai - nothing new
+time_map NQ: no 15-min slot holds on all three periods; the conditional rows that keep their sign are strong-day
+continuation (10:30 after a big down open, 13:30 / 16:30 after a big up day) = intraday momentum, already in the book (NB).
+time_map GOLD: only 18:00 NY "holds" - the daily reopen of the spot feed (26 % of days up, the rest flat; wide spreads) -
+not tradeable. shanghai.py (Beijing clock, SGE morning): every long A->B loses on 2018-23 (t -2.7 .. -8.9 after MGC costs),
+none beats random start hours; the Chrysos-year gains are gold's 2026 rally (almost every slot positive that year).
