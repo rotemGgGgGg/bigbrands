@@ -70,3 +70,10 @@ The Algo book on LucidFlex (2026 research trades, 1 MNQ a leg): pass 24 %, funde
 Synthetic check (normal daily P&L, prop.simulate): annual Sharpe 2 -> pass 66 % / 44 days; Sharpe 4 -> pass 96 % but
 36 days, funded lost 23 %; Sharpe 8 -> 100 % / 20 days / 3 %; the 10-day median needs Sharpe ~15. Lucid has NO time limit,
 so the 10-day part of the Chrysos bar is marketing, not a need: the real target is a daily P&L with annual Sharpe >= 4.
+
+## 12 Dec 2026: sub-minute lab on the real 1-second MNQ bars (Chrysos year) - dead, both entry types
+burst (192 variants): every variant loses ~$2.2 a trade = exactly our costs (2 ticks + $1.24); fade and follow lose the
+same; win 31-33 % at 2R = coin-flip. Limit entries (1 or 4 ticks better, filled only on a trade-through) lose the SAME
+$2.2: the fills come exactly when price runs through us (adverse selection eats the spread we hoped to earn).
+imbalance: ~0.1 trades a day (tick-rule fraction rarely passes 0.65 over 30 s) - nothing to read. round numbers: best
+H1 t +0.40, H2 -$296. Sub-minute direction has no edge for a taker or a back-of-queue maker on MNQ.
