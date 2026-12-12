@@ -26,6 +26,7 @@ H1, H2 = (pd.Timestamp("2025-12-15"), pd.Timestamp("2026-06-18")), (pd.Timestamp
 GRID = {
     "burst": dict(W=[5, 10, 30], q=[3.0, 5.0], m=[2.0], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[30, 120], entry=["limit"], off=[1, 4]),
     "imbal": dict(W=[10, 30], thr=[0.55, 0.65], m=[1.0], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[30, 120], entry=["market", "limit"], off=[1]),
+    "brk30": dict(mode=["follow", "fade"], tgt_pts=[5, 10, 15], stop_pts=[5, 10, 20], hold=[30, 60, 180], entry=["stop"], first=[0, 1]),
     "round": dict(step=[25, 50, 100], mode=["fade", "follow"], stop_k=[0.5, 1.0], R=[1, 2], hold=[60, 300], entry=["market", "limit"], off=[1]),
 }
 OUT = []
@@ -50,6 +51,27 @@ def signals(D, idea, v):
         else:
             sv = rolling_sum(D["sv"].astype(float), W); fr = np.where(vw > 0, sv / np.maximum(vw, 1), 0)
             hit = (np.abs(fr) >= v["thr"]) & (vw >= v["m"] * typ_v); sd = np.sign(fr)
+    elif idea == "brk30":
+        # Eliav's entry (botnq/GROUND_TRUTH.md): a FRESH break of the prior 30-minute high / low, 09:30-12:30 NY. On 1-second
+        # bars: the first second whose high trades a tick above the prior 30 completed minutes' high (low: below their low),
+        # in a minute whose previous minute had not broken its own 30-minute level. Entry = a stop order 1 tick beyond the
+        # level, filled 1 tick worse (follow); fade = sell / buy back into the break at the same moment, 1 tick worse.
+        hi, lo = D["h"].astype(float), D["l"].astype(float); nm = len(c) // 60
+        mh, ml = hi[:nm * 60].reshape(nm, 60).max(1), lo[:nm * 60].reshape(nm, 60).min(1)
+        H30 = np.full(nm, np.nan); L30 = np.full(nm, np.nan)
+        for j in range(30, nm): H30[j] = mh[j - 30:j].max(); L30[j] = ml[j - 30:j].min()
+        out, busy, done = [], -1, set()
+        for j in range(max(30, A0 // 60), min(nm, sk("12:30") // 60)):
+            for side, lvl, broke_prev in ((1, H30[j], mh[j - 1] > H30[j - 1]), (-1, L30[j], ml[j - 1] < L30[j - 1])):
+                if np.isnan(lvl) or broke_prev or (v["first"] and side in done): continue
+                seg = hi[j * 60:(j + 1) * 60] >= lvl + TICK if side == 1 else lo[j * 60:(j + 1) * 60] <= lvl - TICK
+                if not seg.any(): continue
+                k = j * 60 + int(np.argmax(seg))
+                if k < busy: continue
+                done.add(side); e = lvl + side * 2 * TICK
+                tside = side if v["mode"] == "follow" else -side
+                out.append((k, tside, e if v["mode"] == "follow" else lvl + side * TICK - side * TICK)); busy = k + v["hold"]
+        return sorted(out)
     else:
         lv = np.floor(c / v["step"]); hit = np.zeros_like(c, bool); sd = np.zeros_like(c)
         seen = set(np.unique(lv[:A0]))
@@ -65,18 +87,21 @@ def signals(D, idea, v):
     return out
 
 
-def trade(D, k, side, v, unit):
+def trade(D, k, side, v, unit, e0=None):
     """points (after the tick costs) for a trade signalled at second k on this side; unit = the day's typical 60-second move.
     entry "market": the close + 1 tick. entry "limit": a resting order off ticks better than the close, for 30 seconds; filled
     only when a later second trades a tick THROUGH it (so being at the back of the queue is assumed); no fill -> no trade (None)."""
-    if v.get("entry", "market") == "limit":
+    if e0 is not None and v.get("entry") == "stop": e = e0
+    elif v.get("entry", "market") == "limit":
         lim = D["c"][k] - side * v["off"] * TICK; w = min(k + 31, FLAT)
         hit = (D["l"][k + 1:w] <= lim - TICK) if side == 1 else (D["h"][k + 1:w] >= lim + TICK)
         if not hit.any(): return None
         k = k + 1 + int(np.argmax(hit)); e = lim
     else: e = D["c"][k] + side * TICK
-    dist = max(v["stop_k"] * unit, 2 * TICK); stp = e - side * dist
-    tgt = e + side * v["R"] * dist if v["R"] else None; end = min(k + v["hold"], FLAT)
+    if "stop_pts" in v: dist = float(v["stop_pts"]); tgt = e + side * float(v["tgt_pts"])
+    else:
+        dist = max(v["stop_k"] * unit, 2 * TICK); tgt = e + side * v["R"] * dist if v["R"] else None
+    stp = e - side * dist; end = min(k + v["hold"], FLAT)
     if end <= k: return None
     hh, ll = D["h"][k + 1:end + 1], D["l"][k + 1:end + 1]
     hs = (ll <= stp) if side == 1 else (hh >= stp); i_s = int(np.argmax(hs)) if hs.any() else 10 ** 9
@@ -111,8 +136,9 @@ def main():
         for v in V:
             T = []                                               # (day index, pts long-side-adjusted for side, for -side)
             for i, D in enumerate(Ds):
-                for k, side in signals(D, idea, v):
-                    a = trade(D, k, side, v, D["unit"]); b = trade(D, k, -side, v, D["unit"])
+                for sg in signals(D, idea, v):
+                    k, side = sg[0], sg[1]; e0 = sg[2] if len(sg) > 2 else None
+                    a = trade(D, k, side, v, D["unit"], e0); b = trade(D, k, -side, v, D["unit"], e0)
                     if a is None: continue                         # our limit never filled: no trade
                     if b is None: b = (COMM / PV)                  # the opposite limit would not have filled: worth $0 to the null
                     T.append((i, a, b))
