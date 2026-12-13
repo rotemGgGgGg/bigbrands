@@ -239,3 +239,9 @@ high/low/close, the 09:30-09:45 range, the clock, round numbers, all in 20-day A
 1-minute moves shuffled inside 30-minute blocks (same volatility at each hour, random path). Zone = z >= 3 in 2018-21 AND
 2022-26, same sign. Random walk check: 0 zones.
     python pipe\reversal_map.py NQ
+reversal_map real run: NQ 0 zones (2,296 days); ES 1 zone - fewer day highs at 15:30-15:45 than a random path (z -3.7 /
+-4.7), a "where it does NOT turn" fact with no trade in it. Daily extremes sit where a random path with the same hourly
+volatility would put them: no level we measure (open, overnight, yesterday, opening range, round numbers) attracts them.
+Next: reversal_vol.py - HOW the day turns: volume and speed at the real extreme vs block-shuffled days where each minute's
+move keeps its own volume. Random walk check: nothing (|z| <= 2.4, no line in both periods).
+    python pipe\reversal_vol.py NQ
