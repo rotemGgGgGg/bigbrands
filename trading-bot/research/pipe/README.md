@@ -112,3 +112,49 @@ period: BOX contra t +1.83 (NQ new years) and BOX scenario +1.69 (gold new years
 Pipeline (28 ideas): report_long S1 6 -> S2 0; report_recent S1 1 -> S2 0. Walk-forward: LucidFlex pass 4-6 %.
 London fix: GBPUSD and gold daily fixes nothing; gold 16:00 month-end "against the month" +8.4 bp (t 2.7) on 2018-23 but
 t 0.2 on 2024-25 and only 12 days a year. Zone map: no level |z| >= 3 that holds; time map: only gold's 18:00 reopen.
+
+## 13 Dec 2026: ML lab (ml_lab.py, ml_lab2.py) - the first forecasts that carry information; one book pays
+Gradient-boosted trees on 34 trader features every 15 minutes (yesterday's value area / high / low / close, overnight
+range, VWAP, round numbers, momentum 5-120 min, volatility, volume, calendar, RDM), walk-forward by quarter from 2022
+(train on everything before the quarter). Random-walk check first: AUC 0.503, nothing passes.
+NQ, next 30 minutes: AUC 0.535 (z +10.7), accuracy 52.6 % - the forecasts DO carry information, but a fixed edge barely
+pays: edge 0.02 -$13,416; 0.04 +$5,006 (4,690 trades, Sharpe +0.31 vs random sides 95 % +0.11; 2025 -$3,321; LucidFlex
+pass 18-25 %, funded lost 97 %); 0.06 +$577. Gold: AUC 0.523 (z +9.0), every edge loses ~$4 a trade = its costs.
+ml_lab2 (horizons 30 / 60 / 120 min; only the 10 % / 5 % most confident forecasts, the cut-off taken from the model's own
+last 6 training months): NQ 30 min top 5 %: 863 trades, win 43 %, avg $6.98, net $6,021 a micro, Sharpe +0.94 (random
+sides 95 % +0.42) -> EDGE. By year: 2022 -$808, 2023 +$169, 2024 +$786, 2025 +$1,689, 2026 +$4,185; Chrysos year Sharpe
++2.73, +$3,907. Its neighbours are weak: top 10 % Sharpe +0.18, 60 min loses on both tops, 120 min no edge; gold loses
+on every book. Knowledge: only the volatility-regime group matters (AUC 0.0051 lower without it).
+LucidFlex on the Chrysos year (30 min, top 5 %): 1 ct pass 100 % in 182 d; 2 ct 100 % in 89 d; 4 ct 85 % in 58 d, 4 %
+lost, paid $4,710; 8 ct 42 % in 40 d, 24 % lost.
+It is 1 book of 18 tries with most of its money in 2026, so nobody trades it before ml_lab3.
+
+## 13 Dec 2026: ml_lab3.py - is the ML find real? Twelve checks and the verdict rule, written before the run
+The book under test is fixed (NQ, 30 min, top 5 %, quarterly re-training, seed 0); nothing is re-chosen.
+ 1 SIDES (Sharpe above the same trades with the sides shuffled - the long share is kept) 2 DOSE (more confidence, bigger
+gross move) 3 NEIGHBOURS (tops 2-10 % x 20 / 30 / 45 min) 4 FAMILY (above the best of all 24 books when the sides are
+dealt to the wrong trades, one deal for all books) 5 MONTHLY re-training 6 SEEDS (five) 7 FILLS (next minute's open, one
+minute late, costs x 2) 8 SPREAD (without the 10 best trades; roll weeks) 9 NOT BETA 10 YEARS (>= 3 of 5, and 2022-25
+together) 11 TICKS (the Chrysos-year trades on the MNQ ticks) 12 SISTER (the same recipe on ES).
+Verdict: all pass -> REAL ENOUGH TO PAPER-TRADE. 1, 4, 7 pass + 11 not failing + at most two others fail -> PROMISING
+(paper, no evaluation bought). Else, with 1 and 7 passing and 11 not failing -> NOT PROVEN, STILL ALIVE (forward trades
+decide). Else -> DEAD.
+Clean-up new here: contract-roll sessions (NQ.v.0 is not back-adjusted and switches at 00:00 UTC, inside the session)
+and half-day dead time are dropped; y2 is repaired on the day after a roll.
+Also printed: the gross edge by year in points and bp (is it only 2026, or do fixed-point costs hide it in the cheap-NQ
+years?), the rule in words (a small tree that imitates the book), group and single-feature importance, LucidFlex the
+Chrysos way, and THE JOURNEY (prop.journey): buy an evaluation, re-buy on a fail, trade the funded account - the share of
+paths with money OUT within 40 / 60 / 90 trading days and the net after fees, reshuffled and in the real order of days.
+Controls on random-walk data, before any real run:
+- negative: noise -> 0 of 12 (NQ with ticks and ES), 0 of 10 (gold), 0 of 10 (ES alone).
+- positive: a reversal planted in the labels after big 30-minute moves (10 % of points), costs scaled to the fake
+  market's noise. 0.10 sd -> book Sharpe 1.22, 10 of 11, PROMISING (only the ES check short, its AUC z 2.3);
+  0.15 sd -> Sharpe 2.63, 11 of 11, REAL; 0.25 sd -> Sharpe 4.19, 11 of 11, REAL.
+What the controls say about the real run: an edge the size of the find (Sharpe ~1) can reach PROMISING, and FAMILY is
+its coin-flip check (the bar sits near Sharpe 0.9-1.0); REAL needs roughly Sharpe 2+ over the five years.
+A first version of FAMILY shuffled every book separately (24 independent tries): bar 1.36 on the 0.10-sd control, so a
+real planted edge would have failed it. The books share trades, so one joint deal is the right null (bar 0.99).
+Journey sanity: a no-edge daily series (sd $150 a micro, 4 / 4 micros) nets +$89 reshuffled and -$538 in real order
+over 120 days - Lucid's structure is close to a fair bet with no edge, so a small real edge is what tips it.
+    python pipe\ml_lab3.py NQ      -> out\ml_lab3_NQ.md + out\ml_lab3_NQ_trades.csv
+    python pipe\ml_lab3.py ES      (a side look: the same twelve on the ES book)

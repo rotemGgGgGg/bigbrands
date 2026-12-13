@@ -2,11 +2,13 @@
 files the rest of the research uses. A market = instrument + contract it is traded with + costs.
   NQ   Databento NQ 1-min ($EDGE_DATA/databento/NQ.npz)   traded as MNQ: $2 a point
   GOLD HistData XAUUSD 1-min ($EDGE_DATA/duka/XAUUSD.npz)  traded as MGC: $10 per $1 (spot as a proxy until GC ticks)
+  ES   Databento ES 1-min ($EDGE_DATA/databento/ES.npz)   traded as MES: $5 a point (the sister market for ml_lab3)
 Costs per contract per round trip: slippage in points + commission in dollars."""
 import os, numpy as np, pandas as pd
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "")
 MK = {"NQ": dict(path="databento/NQ.npz", pv=2.0, slip=0.5, comm=1.24, tick=0.25, contract="MNQ", ref=25000.0),
-      "GOLD": dict(path="duka/XAUUSD.npz", pv=10.0, slip=0.3, comm=1.24, tick=0.1, contract="MGC", ref=4000.0)}
+      "GOLD": dict(path="duka/XAUUSD.npz", pv=10.0, slip=0.3, comm=1.24, tick=0.1, contract="MGC", ref=4000.0),
+      "ES": dict(path="databento/ES.npz", pv=5.0, slip=0.5, comm=1.24, tick=0.25, contract="MES", ref=6500.0)}
 N = 1380
 _C = {}
 

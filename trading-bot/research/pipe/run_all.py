@@ -9,6 +9,9 @@ H = os.path.dirname(os.path.abspath(__file__))
 STEPS = [
     ("ML lab NQ", ["ml_lab.py", "NQ"]),
     ("ML lab GOLD", ["ml_lab.py", "GOLD"]),
+    ("ML lab 2 NQ", ["ml_lab2.py", "NQ"]),
+    ("ML lab 3 NQ (is the find real?)", ["ml_lab3.py", "NQ"]),
+    ("ML lab 3 ES", ["ml_lab3.py", "ES"]),
     ("SP model NQ, new years", ["sp_model.py", "NQ", "--recent"]),
     ("SP model GOLD, new years", ["sp_model.py", "GOLD", "--recent"]),
     ("SP model NQ, 2018 on", ["sp_model.py", "NQ"]),
