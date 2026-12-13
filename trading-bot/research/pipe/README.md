@@ -377,3 +377,8 @@ range used at 03:00): on random data it showed 969 survivors vs 0 and holdout t 
 what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after confirming.
     set NM_KMAX=5
     python pipe\night_mega.py NQ ES GOLD
+
+## 13 Dec 2026 · night_factory re-run with a holdout (night_book)
+- Real 2,987 vs placebo 87 survivors (34x); 622 confirmed on ES; 47 distinct after folding copies (corr > 0.6).
+- 2025-26 holdout (no stage saw it): 29 / 47 positive (62 %), mean Sharpe +0.40. Morning momentum (RSI extreme, continuation to 15:55) holds at +1.0 to +1.5; the top judge-t rules (PDHL + 3-6-9 minutes, t +4.6) fail.
+- Book of 47: Sharpe +4.90 seen, +1.14 holdout, below RDM-NQ alone (+1.35). LucidFlex 19-28 % pass. Verdict: real but the same family as RDM / Noise Band; not the Chrysos edge.

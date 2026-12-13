@@ -11,7 +11,7 @@ traders: the first page has to make the results look as good as they honestly ar
 ## What it is for
 - Home: the book's results at a glance, and the two markets it trades. The front door and the page they show people.
 - Flow: the live order-flow terminal (its own full-screen app in `public/flow/`). Keep its look; on 13 Dec 2026 the user asked
-  for order-flow features inspired by senzoukria.com (ideas only, no copying): footprint first (key F), more to come one at a time.
+  for order-flow features inspired by senzoukria.com (ideas only, no copying): footprint first (key F); then (13 Dec, user: "redesign it") the Pulse theme (navy, cyan ask, rose bid) as the new default, a session CVD pane (key C), a sold / bought price ladder with book depth when the bridge sends it (key L), and an uppercase caption line naming what the pane shows.
 - The Algo: the book's whole record on the viewer's account (every year, every month, the strategies inside, the tests).
   The account and risk level are chosen here and used by Home.
 - The rest: the research behind the book (strategies, tests, Monte Carlo, lessons, the research agent).
