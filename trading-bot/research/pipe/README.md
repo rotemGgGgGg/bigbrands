@@ -192,3 +192,7 @@ B cross: 5 of 12 -> DEAD.
 C median (try 3, added before any real run of it): the MEDIAN drift of the training window, exactly half the labels 1.
 Controls: noise 1 of 12 (DEAD, 45 % longs); planted 0.10 sd -> 9 of 11, ALIVE (55 % longs).
     python pipe\ml_lab4.py NQ median     -> out\ml_lab4_median_NQ.md
+C median real run: 0 of 12 -> DEAD (Sharpe +0.01, always-long at the same times $2,708 vs the book $93, ticks -$397).
+What the three books say together: once long and short have to compete (C), the model has nothing; A's money is "be long
+at these times" plus 42 shorts. The model does not know direction better than costs. A stays on forward watch only by
+the pre-set rule; read as a long-timing filter, not a direction model.
