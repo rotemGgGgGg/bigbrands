@@ -311,3 +311,8 @@ way at 10 / 30 / 60 s (t 2.0 / 2.4 / 3.3, 1,762 signals): the first information 
 exhaust_lab.py: EXHAUST held a fixed 30 / 60 / 120 / 300 s (no small target), each half, each month, median and trimmed
 mean, best-10 share, random-side family null. Random walk: below the bar.
     python pipe\exhaust_lab.py
+exhaust_lab real run exposed a data fault, not an edge: medians of exactly -$20.90 = the 40-tick stop hit at once. Some
+export rows carry bid / ask = 0: a 0 bid made a short "enter at 0" and stop out immediately, a 0 ask made every trade a
+"buy", and the mid jumped - so flow_lab's INFO (EXHAUST t 3.3) and every flow result so far are suspect. flow_bars now
+keeps only real quotes (both > 0, not crossed, spread <= 20 ticks, trade within 20 ticks of the mid), prints the share it
+drops, and takes each second's last REAL quote; aggressor side from real quotes only (else the tick rule). Re-run all.
