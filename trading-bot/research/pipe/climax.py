@@ -35,6 +35,7 @@ def events(mk):
                     if not new: continue
                     ext = h[m] if side == 1 else l[m]
                     ev.append(dict(d=s["d"], m=m, side=side, ratio=v[m] / norm[m - T0], final=(ext >= fh) if side == 1 else (ext <= fl),
+                                   speed=abs(c[m] - c[m - 5]) / adr,
                                    ext=ext, adr=adr, i=i))
         if v[T0:T1].sum() > 0: hist.append(v[T0:T1])
     return S, pd.DataFrame(ev)

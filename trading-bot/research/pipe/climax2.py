@@ -8,6 +8,8 @@ new extremes (no participation). Written before the run, one family of 18 books:
 Chosen on 2018-21 by t; judged once on 2022-26. NULL: the same trades with random sides (family max over all 18).
 ALIVE = chosen book t above the family bar, net > 0 on 2022-26 with t >= 2, AND (for QUIET) better than ANY.
     python pipe\\climax2.py [NQ|ES]     -> pipe\\out\\climax2_<mk>.md
+    python pipe\\climax2.py NQ --slow   -> climax3: fade the first new extreme reached SLOWLY (last 5 min move <= 0.02 / 0.03 /
+                                         0.05 ADR), same family test - reversal_vol's speed signature as a real-time rule
 """
 import os, sys, itertools, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -29,7 +31,10 @@ def main(mk):
     def st(Q, u, sel):
         k = np.asarray(sel(pd.DatetimeIndex(Q.d))); x = u[k]
         return len(x), float(x.sum()), (float(x.mean() / x.std(ddof=1) * np.sqrt(len(x))) if len(x) > 2 and x.std() > 0 else 0.0)
-    books = [(f"QUIET ratio <= {q}", E[E.ratio <= q]) for q in (0.5, 0.8, 1.2)] + [(f"ANY after {t}", E[E.m >= hm(t)]) for t in ("10:00", "11:00", "13:00")]
+    if "--slow" in sys.argv:      # climax3: reversal_vol's second signature - the real day high is reached SLOWLY (z -4 / -5 NQ)
+        books = [(f"SLOW move5 <= {q} ADR", E[E.speed <= q]) for q in (0.02, 0.03, 0.05)] + [(f"ANY after {t}", E[E.m >= hm(t)]) for t in ("10:00", "11:00", "13:00")]
+    else:
+        books = [(f"QUIET ratio <= {q}", E[E.ratio <= q]) for q in (0.5, 0.8, 1.2)] + [(f"ANY after {t}", E[E.m >= hm(t)]) for t in ("10:00", "11:00", "13:00")]
     say(f"CLIMAX 2 {mk} | {len(E):,} new day extremes 10:00-15:00 | fade, 30 minutes")
     rows, nulls = [], []
     for (lab, Q0), Sk in itertools.product(books, (0.05, 0.10)):
@@ -47,7 +52,7 @@ def main(mk):
     say(f"\n## VERDICT: chosen on 2018-21 = {lab}, stop {Sk}: t {a[2]:+.2f} vs family bar (random sides) {fam:+.2f} -> 2022-26 n {b[0]}, ${b[1]:+,.0f}, t {b[2]:+.2f}"
         f" | best ANY on 2022-26 t {anyb[3][2]:+.2f} -> {'ALIVE - build it further' if ok else 'DEAD'}")
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
-    open(os.path.join(H, "out", f"climax2_{mk}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    open(os.path.join(H, "out", f"climax{'3' if '--slow' in sys.argv else '2'}_{mk}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 
 
 if __name__ == "__main__":

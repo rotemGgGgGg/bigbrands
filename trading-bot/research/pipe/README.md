@@ -260,3 +260,7 @@ day with one new high hands you the final high), so its t +3..+8 is NOT a real l
 versions only: fade the first QUIET new extreme (ratio <= 0.5 / 0.8 / 1.2) vs fade the first new extreme after 10 / 11 /
 13:00, random-side family null. Random walk: all lose costs, DEAD.
     python pipe\climax2.py NQ
+climax2 real run: DEAD on both. NQ chosen QUIET <= 0.5 (t +0.67 vs family bar +1.75) -> 2022-26 t +0.09; ES -0.21 -> -0.74.
+Fading the first new day extreme loses on both markets (NQ 2022-26 t -0.9 to -4.0, ES -3 to -6): new day extremes
+continue a little, not enough to pay costs going with them. Volume at the real extreme = participation, not exhaustion.
+climax3 (climax2.py --slow): the other reversal_vol signature - the real high is reached slowly. Random walk: DEAD.
