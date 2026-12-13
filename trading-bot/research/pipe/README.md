@@ -165,3 +165,20 @@ Sharpe +0.30 vs shuffled sides 95 % +0.63 (p 0.47); family-wise p 1.000. 94 % of
 same times makes $2,651. By year -$2,291 / +$983 / +$826 / -$406 / +$3,038 (2022-25 together -$888). Passed: neighbours,
 fills, ticks (ticks = 1-minute, $3,092 vs $3,093), sister (ES AUC z +3.8, but its book loses). The ml_lab2 Sharpe 0.94 was
 mostly roll-session noise plus beta. ES book: 0 of 10. The information is real, smaller than the costs.
+
+## 13 Dec 2026: ml_lab4.py - two new ML books, written before the real run
+After ml_lab3 (the model knows something, but its top-5 % book was 94 % longs and lost to always-long):
+- A `debias`: the label is "the next 30 minutes beat the usual drift for this time of day" (drift from each training
+  window only), so learning that NQ rises no longer scores.
+- B `cross`: A + the other market's features (ES moves 5-60 min, since 09:30, vs VWAP / yesterday's high-low, NQ minus ES
+  over 15 / 30 / 60 min); only the minutes both markets share are kept.
+Same twelve checks and verdict rule as ml_lab3 (30 min, top 5 %, quarterly, seed 0). Two books = two tries; none is
+re-chosen after the run.
+Controls on random-walk data:
+- A: noise 0 of 12; planted reversal 0.10 sd -> 10 of 11, PROMISING (same power as ml_lab3).
+- B: noise 1 of 12 (DEAD); planted 0.10 sd -> 5 of 11 (DEAD); 0.15 sd -> 10 of 11, ALIVE (only FAMILY short).
+  B has less power: its first version kept minutes without the other market, the gap (fake ES starts in 2020) told the
+  model the era and it went 82 % long; now only shared minutes are kept, so it trains from 2020. A B fail at the find's
+  size means little; a B pass means more.
+    python pipe\ml_lab4.py NQ debias     -> out\ml_lab4_debias_NQ.md
+    python pipe\ml_lab4.py NQ cross      -> out\ml_lab4_cross_NQ.md
