@@ -382,3 +382,7 @@ what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after 
 - Real 2,987 vs placebo 87 survivors (34x); 622 confirmed on ES; 47 distinct after folding copies (corr > 0.6).
 - 2025-26 holdout (no stage saw it): 29 / 47 positive (62 %), mean Sharpe +0.40. Morning momentum (RSI extreme, continuation to 15:55) holds at +1.0 to +1.5; the top judge-t rules (PDHL + 3-6-9 minutes, t +4.6) fail.
 - Book of 47: Sharpe +4.90 seen, +1.14 holdout, below RDM-NQ alone (+1.35). LucidFlex 19-28 % pass. Verdict: real but the same family as RDM / Noise Band; not the Chrysos edge.
+
+## 13 Dec 2026 · analog_days (time machine) - DEAD
+- K most similar earlier days -> trade their majority; 448 variants x NQ / ES / gold vs random-neighbour placebo.
+- Choose + confirm survivors: 0 vs 0 on every market; real - placebo ~0 everywhere, slightly negative on the 2025-26 holdout. Positive control found (t ~ +10), random data clean. Day shapes carry no memory.
