@@ -207,3 +207,11 @@ ml_lab5 real run (commit 2d70c46): A's 936 longs net $5,513, Sharpe +0.76 vs ran
 confident tenth averaged -$3.92 and the least confident +$4.43 (no dose); A was chosen for this test after it survived
 (about 4 looks in the family, so p 0.013 is ~0.05 after that). LucidFlex: daily $8 +- $107 a micro -> the journey loses
 at every size (4 / 4 real order +$197 is the best cell). A timing filter for being long NQ, not a prop strategy.
+
+## 13 Dec 2026: prop_shape.py - an account-management algo (day-level rules on edges we already have)
+Size for tomorrow = base x (cushion to the trailing floor / $2,000)^k x a slow-down near the target. Synthetic ceiling
+(fat-tailed daily P&L): best rule at Sharpe 1 -> pass 88 % in 221 d; 2 -> 89 % / 92 d; 3 -> 90 % / 48 d; 4 -> 86 % / 20 d =
+the bar. Without the rule at the same size: 54 / 72 / 58 / 83 %. The rule buys pass rate with time; 20 days still needs
+Sharpe ~4. Real run on the Lucid-legal intraday legs (RDM, Noise Band, R31, R40; flat by 16:45 ET rules out the overnight
+legs and Gotobi): rule chosen on 2012-21, judged once on 2022-26 reshuffled and in real order, with a no-edge null.
+    python pipe\prop_shape.py        -> out\prop_shape.md
