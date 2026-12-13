@@ -196,3 +196,9 @@ C median real run: 0 of 12 -> DEAD (Sharpe +0.01, always-long at the same times 
 What the three books say together: once long and short have to compete (C), the model has nothing; A's money is "be long
 at these times" plus 42 shorts. The model does not know direction better than costs. A stays on forward watch only by
 the pre-set rule; read as a long-timing filter, not a direction model.
+
+## 13 Dec 2026: ml_lab5.py - is book A a timing edge or "be long NQ"?
+A's longs against 2,000 books of random long 30-minute holds at the SAME time of day in the SAME quarter. Written
+before the run: TIMING REAL = net above the 95th percentile and Sharpe > 0. Controls: the fake-noise A book p 0.79 ->
+NOT TIMING; oracle-tinted longs (56 % picked where the next 30 min rose) p 0.002 -> TIMING REAL.
+    python pipe\ml_lab5.py      (reads out\ml_lab4_debias_NQ_trades.csv)
