@@ -325,3 +325,7 @@ the nearest SD level toward the anchor); x anchor NY 09:30 / 18:00 open x D 252 
 Two splits (choose 2011-22 judge 2023-26; choose 2023-24 judge 2025-26). Null for a filter = random subsets of the base
 trades of the same size, family max. Random walk: DEAD on both splits.
     python pipe\stdv_avp.py
+Second fault, the real one: medians stayed at -$20.90 with only 0.2 % bad quotes. Bogus trade prints (up to thousands of
+points from the mid - spread legs / bad ticks) sat inside the 1-second highs / lows and "touched" every stop. flow_bars now
+drops trades more than 20 ticks from the last real mid and prints their share. Fake check (0.3 % prints at half price):
+dropped, medians normal. Re-run flow_bars, flow_lab, exhaust_lab.
