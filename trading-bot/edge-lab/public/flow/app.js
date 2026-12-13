@@ -48,6 +48,7 @@ const DEF = {
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
+  fp: false, fpMode: "bidask", fpImb: 3, fpRamp: "thermal", fpDelta: true,
   tools: structuredClone(TOOLDEF),
 };
 Object.assign(DEF, PRESETS.deep); delete DEF.name; delete DEF.sub; DEF.stTitle = false; DEF.volBars = false; DEF.sessLines = false; DEF.liveDot = false; DEF.watermark = false;
@@ -201,7 +202,7 @@ document.getElementById("app").innerHTML = `
 <div class="bottom glass">
   <button class="sq" id="sqbtn" title="Theme"></button>
   <span class="chip tpl" id="tplbtn"><svg viewBox="0 0 24 24"><path d="M4 18L9 6M9 18l5-12M14 18l5-12"/></svg>Templates</span>
-  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span>
+  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span>
   <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
@@ -287,7 +288,8 @@ function draw() {
   if (S.sessLines) drawSessions(G);
   if (S.volBars) drawVolume(G);
   const bw = Math.max(1, Math.round(V.barW * 0.72));
-  for (let i = i0; i <= i1; i++) {
+  if (S.fp) drawFootprint(G);
+  else for (let i = i0; i <= i1; i++) {
     const b = A[i], up = b.c >= b.o, xx = Math.round(x(i)) + 0.5;
     if (S.showWick) { ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); line(xx, y(b.h), xx, y(b.l)); }
     const t = Math.round(y(Math.max(b.o, b.c))), bb = Math.round(y(Math.min(b.o, b.c))), h = Math.max(1, bb - t), lx = Math.round(xx - bw / 2);
@@ -332,6 +334,54 @@ function draw() {
   legend(G); panel(); dtb(); clock();
   const sb = $("#sym"); if (sb._t !== D.sym) { sb._t = D.sym; sb.title = `${D.sym} - ${D.src || "no data"}`; }
 }
+// ------------------------------------------------------------------ footprint (bid x ask per price inside each bar)
+// Each 1-minute bar already keeps volume per tick split by side (b.lv: tick -> [at bid, at ask]); a footprint bar merges
+// those for its time frame. Wide bars show "bid x ask" numbers, narrow bars a heat cell. POC row outlined, delta per bar
+// underneath, diagonal imbalances (ask at p vs bid one tick lower, >= fpImb : 1) in bold side colour.
+const FP_RAMPS = { thermal: ["#0b1026", "#2b1b6b", "#7a1fa2", "#d1366b", "#f9844a", "#ffe066"], fire: ["#120400", "#4a0d00", "#9c2700", "#e05a00", "#ffae00", "#fff2a8"],
+  aurora: ["#04121a", "#0b3d4f", "#11727a", "#23a986", "#8ee07c", "#e9ff9c"], grey: ["#101010", "#2a2a2a", "#4a4a4a", "#777777", "#aaaaaa", "#eeeeee"] };
+let fpCache = { ver: -1, tf: 0, M: new Map() };
+function fpOf(bar) {
+  if (fpCache.ver !== D.ver || fpCache.tf !== S.tf) fpCache = { ver: D.ver, tf: S.tf, M: new Map() };
+  let f = fpCache.M.get(bar.t); if (f) return f;
+  const lv = new Map(), end = bar.t + S.tf * 60000; let dl = 0, vol = 0;
+  for (let k = bar.t; k < end; k += 60000) { const b = D.bars.get(k); if (!b) continue; for (const [t, [bi, as]] of b.lv) { const L = lv.get(t) || [0, 0]; L[0] += bi; L[1] += as; lv.set(t, L); dl += as - bi; vol += bi + as; } }
+  let poc = null, pv = -1, mx = 1; for (const [t, [bi, as]] of lv) { if (bi + as > pv) { pv = bi + as; poc = t; } mx = Math.max(mx, bi + as); }
+  f = { lv, dl, vol, poc, mx }; fpCache.M.set(bar.t, f); return f;
+}
+const ramp = (r, q) => { const R = FP_RAMPS[r] || FP_RAMPS.thermal, z = Math.max(0, Math.min(1, q)) * (R.length - 1), i = Math.min(R.length - 2, Math.floor(z)); return mix(R[i] + "ff", R[i + 1] + "ff", z - i); };
+const kfmt = (v) => (v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + "k" : String(Math.round(v)));
+function drawFootprint(G) {
+  const { A, x, y, i0, i1 } = G, tickH = Math.abs(y(0) - y(D.tick)), cw = Math.max(2, V.barW - 2);
+  const grp = cw >= 54 ? Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))) : 1, rowH = tickH * grp, text = cw >= 54 && rowH >= 9;   // rows grouped so numbers fit
+  ctx.textBaseline = "middle"; ctx.font = `${Math.min(11, Math.max(8, rowH - 2))}px ${S.monoFont || "JetBrains Mono, monospace"}`;
+  for (let i = i0; i <= i1; i++) {
+    const b = A[i], f0 = fpOf(b); if (!f0.lv.size) continue; const xc = x(i), lx = Math.round(xc - cw / 2);
+    let f = f0;
+    if (grp > 1) { const lv = new Map(); let mx = 1, poc = null, pv = -1;
+      for (const [t, [bi, as]] of f0.lv) { const g = Math.floor(t / grp), L = lv.get(g) || [0, 0]; L[0] += bi; L[1] += as; lv.set(g, L); }
+      for (const [g, [bi, as]] of lv) { mx = Math.max(mx, bi + as); if (bi + as > pv) { pv = bi + as; poc = g; } }
+      f = { lv, dl: f0.dl, vol: f0.vol, poc, mx }; }
+    for (const [t, [bi, as]] of f.lv) {
+      const p = (t * grp + (grp - 1) / 2) * D.tick, yy = y(p), top = Math.round(yy - rowH / 2), h = Math.max(1, Math.round(rowH) - (rowH > 4 ? 1 : 0)), tot = bi + as;
+      if (S.fpMode === "delta") { const d = as - bi; ctx.fillStyle = rgba(withA(d >= 0 ? S.askColor : S.bidColor, 0.15 + 0.75 * Math.min(1, Math.abs(d) / Math.max(1, f.mx * 0.6)))); }
+      else ctx.fillStyle = rgba(withA(ramp(S.fpRamp, Math.sqrt(tot / f.mx)), text ? 0.3 : 0.95));
+      ctx.fillRect(lx, top, cw, h);
+      if (t === f.poc) { ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1; ctx.strokeRect(lx + 0.5, top + 0.5, cw - 1, h - 1); }
+      if (text) {
+        const dn = f.lv.get(t - 1), up = f.lv.get(t + 1), imbA = dn && as >= S.fpImb * Math.max(1, dn[0]) && as >= 5, imbB = up && bi >= S.fpImb * Math.max(1, up[1]) && bi >= 5;
+        ctx.textAlign = "right"; ctx.fillStyle = imbB ? rgba(S.bidColor) : rgba(withA(S.uiText, 0.72)); ctx.font = `${imbB ? 700 : 400} ${Math.min(11, Math.max(8, rowH - 2))}px JetBrains Mono, monospace`; ctx.fillText(kfmt(bi), xc - 4, yy);
+        ctx.textAlign = "center"; ctx.fillStyle = rgba(withA(S.uiText2, 0.5)); ctx.fillText("x", xc, yy);
+        ctx.textAlign = "left"; ctx.fillStyle = imbA ? rgba(S.askColor) : rgba(S.uiText); ctx.font = `${imbA ? 700 : 400} ${Math.min(11, Math.max(8, rowH - 2))}px JetBrains Mono, monospace`; ctx.fillText(kfmt(as), xc + 4, yy);
+      }
+    }
+    const up = b.c >= b.o; ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); ctx.lineWidth = 2; line(lx - 1, y(b.o), lx - 1, y(b.c)); ctx.lineWidth = 1;   // open -> close on the cell's left edge
+    if (S.fpDelta) { const yy = G.PY1 - 22; ctx.textAlign = "center"; ctx.font = `600 10px JetBrains Mono, monospace`; ctx.fillStyle = rgba(f.dl >= 0 ? S.askColor : S.bidColor);
+      if (cw >= 26) { ctx.fillText((f.dl > 0 ? "+" : "") + kfmt(Math.abs(f.dl)).replace(/^/, f.dl < 0 ? "-" : ""), xc, yy); ctx.fillStyle = rgba(S.uiText2); ctx.font = `10px JetBrains Mono, monospace`; ctx.fillText(kfmt(f.vol), xc, yy + 12); }
+      else { ctx.fillRect(lx, yy - 3, cw, 6); } }
+  }
+}
+
 // a quiet symbol watermark in the middle of the chart
 function drawWatermark(G) {
   ctx.save(); ctx.fillStyle = rgba(withA(S.uiText, 0.035)); ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -713,6 +763,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (tfBox) { tfBox.remove(); tfBox = null; V.tfType = ""; } else { V.sel = null; V.create = null; V.ruler = null; setTool("cross"); closeMenus(); } dirty = true; return; }
   if ((e.key === "Delete" || (e.key === "Backspace" && !tfBox)) && V.sel) { snap(); DR = DR.filter((d) => d.id !== V.sel); V.sel = null; commit(); dirty = true; return; }
   if (e.altKey && e.key.toLowerCase() === "r") { V.auto = true; V.off = 0; dirty = true; return; }
+  if (!e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "f" && !tfBox) { tg("fp"); if (S.fp && V.barW < 60) { V.barW = 72; } dirty = true; return; }
   if (e.altKey && e.key.toLowerCase() === "t") { setTool("trend"); return; } if (e.altKey && e.key.toLowerCase() === "h") { setTool("hline"); return; }
   if (/^[0-9]$/.test(e.key) || (tfBox && /^[hmHM]$/.test(e.key))) {
     V.tfType += e.key.toLowerCase(); if (!tfBox) { tfBox = document.createElement("div"); tfBox.className = "tfbox glass"; document.body.append(tfBox); }
@@ -745,7 +796,7 @@ function ctxMenu(cx, cy, G, mx, my, d) {
     { t: `Horizontal line at ${fmtP(p)}`, ic: "hline", f: () => { snap(); DR.push({ id: uid(), type: "hline", p, s: {} }); commit(); } },
     { t: `Long position at ${fmtP(p)}`, ic: "long", f: () => newPos(1, p, t) }, { t: `Short position at ${fmtP(p)}`, ic: "short", f: () => newPos(-1, p, t) },
     { t: `Copy price ${fmtP(p)}`, ic: "copy", f: () => navigator.clipboard?.writeText(fmtP(p)) }, "-",
-    { h: "Indicators" }, { t: "Big Trades", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-",
+    { h: "Indicators" }, { t: "Footprint (bid x ask)", ck: S.fp, k: "F", f: () => tg("fp") }, { t: "Big Trades", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-",
     { t: "Magnet", ck: S.magnet, k: "or hold Ctrl", f: () => { S.magnet = !S.magnet; sv(SKEY, S); syncTogs(); } }, { t: S.hideDr ? "Show drawings" : "Hide drawings", ic: S.hideDr ? "eye" : "eyeoff", f: () => { S.hideDr = !S.hideDr; sv(SKEY, S); syncTogs(); } },
     { t: "Undo", ic: "undo", k: "Ctrl+Z", dis: !hist.length, f: undo }, { t: "Remove all drawings", ic: "trash", red: true, dis: !DR.length, f: () => { snap(); DR = []; V.sel = null; commit(); } }, "-",
     { t: "Trading panel", ck: S.panel, f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } }, { t: "Settings…", ic: "gear", f: () => openSettings("symbol") },
@@ -899,7 +950,11 @@ function paletteItems() {
   return [
     ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
     ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
-    tog("glass", "Glass look"), tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
+    tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("fpDelta", "Footprint delta row"),
+    ...[["bidask", "volume heat + bid x ask"], ["delta", "delta colour + bid x ask"]].map(([m, t]) => ({ g: "Footprint", t: `Footprint: ${t}`, k: S.fpMode === m ? "current" : "", f: () => { S.fpMode = m; sv(SKEY, S); dirty = true; } })),
+    ...Object.keys(FP_RAMPS).map((r) => ({ g: "Footprint", t: `Footprint heat: ${r}`, k: S.fpRamp === r ? "current" : "", f: () => { S.fpRamp = r; sv(SKEY, S); dirty = true; } })),
+    ...[2, 3, 4].map((r) => ({ g: "Footprint", t: `Footprint imbalance ${r}:1`, k: S.fpImb === r ? "current" : "", f: () => { S.fpImb = r; sv(SKEY, S); dirty = true; } })),
+    tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
     { g: "Toggle", t: "Trading panel", k: S.panel ? "on" : "off", f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } },
     ...Object.entries(PRESETS).map(([id, P]) => ({ g: "Theme", t: `Theme: ${P.name}`, k: S.theme === id ? "current" : P.sub, f: () => { applyPreset(S, id); sv(SKEY, S); applyUi(); syncTogs(); panelKey = ""; } })),
     ...TABS.map(([id, nm]) => ({ g: "Settings", t: `Settings: ${nm}`, f: () => openSettings(id) })),
