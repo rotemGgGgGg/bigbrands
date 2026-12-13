@@ -13,8 +13,10 @@ CONFIRMATIONS: with the trade - VWAP side, EMA trend, RSI side, yesterday's POC 
   a round 100. (The "dumb", Tesla, complex-confluence and STDV + AVP + OTE ideas are all in this one grammar.)
 EXITS (x the 20-day ADR): stop 0.10 / target 0.20, 0.10 / 0.30 (1:3), 0.20 / 0.10 (high win), 30 min, 60 min, to 15:55 (stop 0.25).
 HONESTY - the same factory runs on PLACEBO outcomes (each event's side replaced by a coin flip, fixed across all variants),
-so luck is measured, not guessed. Stages: A choose 2018-22: >= 40 trades, t >= 3 | B judge 2023-26: >= 20 trades, t >= 2 |
-C double costs still > 0 in both | D the same variant on ES: t > 1 in both periods | E LucidFlex 50K on the Chrysos year.
+so luck is measured, not guessed. Stages: A choose 2018-21: >= 40 trades, t >= 3 | B confirm 2022-24: >= 20 trades, t >= 2 |
+C double costs still > 0 in both | D the same variant on ES: t > 1 in both periods. 2025-26 is a HOLDOUT that no stage
+sees: night_book.py judges the survivors' book there (first version filtered on 2023-26 and then "judged" a book on the
+same years - on random data that book showed Sharpe 3: selection, not edge).
 The result is the COUNT at each stage, real vs placebo; survivors are listed in words with their prop numbers.
     python pipe\\night_factory.py                    4 confirmations: ~23 million variants (~15-40 min)
     set NF_KMAX=5 & python pipe\\night_factory.py   5 confirmations: ~170 million variants (a few hours - the night run)
@@ -164,7 +166,7 @@ def combos(nc, kmax=4):
 
 def blocks(E, O, Bt, cset, rng):
     """yields ((trigger, mode), block) one at a time - [n_combos, 4 x 13]: real choose / judge, placebo choose / judge."""
-    ch = (E.year <= 2022).values; ju = (E.year >= 2023).values
+    ch = (E.year <= 2021).values; ju = ((E.year >= 2022) & (E.year <= 2024)).values     # 2025-26 = HOLDOUT, never used here
     flip = rng.random(len(E)) < 0.5                                         # the placebo coin, fixed for every variant
     for t in range(len(TRIG)):
         idx = np.flatnonzero(E.trig.values == t)
@@ -190,7 +192,7 @@ def one(E, O, Bt, t, mode, cs, e):
     idx = np.flatnonzero(E.trig.values == t)
     if cs: idx = idx[np.logical_and.reduce(Bt[idx, mode][:, list(cs)], axis=1)]
     x = O[idx, mode, e]; yr = E.year.values[idx]; out = []
-    for sel in (yr <= 2022, yr >= 2023):
+    for sel in (yr <= 2021, (yr >= 2022) & (yr <= 2024)):
         v = x[sel]; out.append(float(v.mean() / v.std(ddof=1) * np.sqrt(len(v))) if len(v) > 9 and v.std() > 0 else np.nan)
     return tuple(out)
 
@@ -229,8 +231,8 @@ def main():
             r["es_t_c"], r["es_t_j"] = one(Ee, Oe, Be, r["t"], r["mode"], cset[r["j"]], r["e"]); r["es_ok"] = bool(r["es_t_c"] > 1 and r["es_t_j"] > 1)
     D = pd.DataFrame(surv); counts["real"][3] = int(D.es_ok.sum()) if len(D) else 0
     say("\n## HOW MANY GOT THROUGH (NQ), real vs placebo (the same factory with coin-flip sides)")
-    say(f"   A choose 2018-22, t >= 3        : real {counts['real'][0]:>9,} | placebo {counts['placebo'][0]:>9,}")
-    say(f"   B + judge 2023-26, t >= 2        : real {counts['real'][1]:>9,} | placebo {counts['placebo'][1]:>9,}")
+    say(f"   A choose 2018-21, t >= 3        : real {counts['real'][0]:>9,} | placebo {counts['placebo'][0]:>9,}")
+    say(f"   B + confirm 2022-24, t >= 2      : real {counts['real'][1]:>9,} | placebo {counts['placebo'][1]:>9,}")
     say(f"   C + double costs > 0 in both     : real {counts['real'][2]:>9,} | placebo {counts['placebo'][2]:>9,}")
     say(f"   D + the same rule on ES, t > 1 x2: real {counts['real'][3]:>9,}")
     say("   Only an excess of real over placebo means anything; equal counts = luck.")
@@ -240,7 +242,7 @@ def main():
         Dd = D.drop_duplicates("rule").head(30)
         for r in Dd.itertuples():
             say(f"   {r.rule[:110]:110s} | choose n {r.n_c} t {r.t_c:+.1f} ${r.mean_c:+.1f} | judge n {r.n_j} t {r.t_j:+.1f} ${r.mean_j:+.1f} | ES t {r.es_t_c:+.1f}/{r.es_t_j:+.1f}{'  <- ES OK' if r.es_ok else ''}")
-        say("\n## LUCIDFLEX 50K (Chrysos way) for the top 10 survivors, on the Chrysos year (2025-12-12 on)")
+        say("\n## LUCIDFLEX 50K (Chrysos way) for the top 10 survivors, on the Chrysos year (2025-12-12 on = inside the holdout)")
         days = pd.DatetimeIndex(sorted(E.d.unique())); cy = days[days >= pd.Timestamp("2025-12-12")]
         for r in Dd.head(10).itertuples():
             cs = list(cset[r.j]); idx = np.flatnonzero(E.trig.values == r.t)
