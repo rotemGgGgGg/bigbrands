@@ -215,3 +215,7 @@ the bar. Without the rule at the same size: 54 / 72 / 58 / 83 %. The rule buys p
 Sharpe ~4. Real run on the Lucid-legal intraday legs (RDM, Noise Band, R31, R40; flat by 16:45 ET rules out the overnight
 legs and Gotobi): rule chosen on 2012-21, judged once on 2022-26 reshuffled and in real order, with a no-edge null.
     python pipe\prop_shape.py        -> out\prop_shape.md
+prop_shape real run: the Lucid-legal book (RDM, NB, R31, R40) has daily Sharpe +1.03 (2012-21) / +1.43 (2022-26).
+Rule chosen on 2012-21 (eval $350 sd, cushion k 1.5; funded $100): choose 88 % in 394 d; JUDGE 2022-26 reshuffled 46 %
+in 163 d, real order 34 % in 77 d, funded lost 0 %, ~3 payouts a year; null (no edge) 4 %; no rule 7 % with 75 % funded
+lost. The rule is real (46 % vs 4 % null, vs 7 % without it) but the book is ~3x short of the Sharpe the bar needs.
