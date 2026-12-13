@@ -12,9 +12,15 @@ from sec_bars import local_parts, S0, S1, NS
 CH = 20_000_000
 
 
+def valid_quotes(p, b, a):
+    """Rows where the export carries a real quote. Some exports have bid / ask = 0 (or crossed / absurd) on many rows; a
+    0 bid made every short 'enter at 0' and stop out at once, a 0 ask made every trade a 'buy', and the mid jumped."""
+    return (b > 0) & (a > 0) & (a >= b) & (a - b <= 20 * 0.25) & (np.abs(p - (a + b) / 2) <= 20 * 0.25)
+
+
 def side_of(z):
-    p = z["p"]; a = z["a"]; buy = p >= a; del a
-    b = z["b"]; sell = p <= b; del b
+    p = z["p"]; a = z["a"]; b = z["b"]; ok = valid_quotes(p, b, a)
+    buy = ok & (p >= a); sell = ok & (p <= b); del a, b
     s = np.zeros(len(p), np.int8); s[buy] = 1; s[sell & ~buy] = -1
     inside = s == 0                                              # tick rule inside the spread
     if inside.any():
@@ -39,7 +45,9 @@ def main(root="MNQ"):
     for f in files:
         want = {d for d, (x, g) in best.items() if g == f}
         if not want: continue
-        z = np.load(f); sd = side_of(z); p = z["p"]; t = z["t"]; v = z["v"]; bq = z["b"]; aq = z["a"]
+        z = np.load(f); sd = side_of(z); p = z["p"]; t = z["t"]; v = z["v"]; bq = z["b"].astype(float); aq = z["a"].astype(float)
+        bad = ~valid_quotes(p, bq, aq); print(f"{os.path.basename(f)}: {bad.mean():.1%} of rows without a real quote (ignored for bid / ask)", flush=True)
+        bq[bad] = np.nan; aq[bad] = np.nan
         for i in range(0, len(t), CH):
             day, sec = local_parts(t[i:i + CH]); m = (sec >= S0) & (sec < S1) & np.isin(day, list(want))
             pp, vv, ss, bb, aa = p[i:i + CH], v[i:i + CH].astype(np.int64), sd[i:i + CH], bq[i:i + CH], aq[i:i + CH]
@@ -50,7 +58,10 @@ def main(root="MNQ"):
                                                mx=np.zeros(NS, np.int64), mxs=np.zeros(NS, np.int64)))
                 first = np.r_[True, k[1:] != k[:-1]]; last = np.r_[k[1:] != k[:-1], True]
                 ko = k[first]; A["o"][ko] = np.where(np.isnan(A["o"][ko]), x[first], A["o"][ko])
-                A["c"][k[last]] = x[last]; A["bid"][k[last]] = bb[q][last]; A["ask"][k[last]] = aa[q][last]
+                A["c"][k[last]] = x[last]
+                bq_, aq_ = bb[q], aa[q]; okq = ~np.isnan(bq_)                       # the last REAL quote of each second
+                if okq.any():
+                    kq = k[okq]; lq = np.r_[kq[1:] != kq[:-1], True]; A["bid"][kq[lq]] = bq_[okq][lq]; A["ask"][kq[lq]] = aq_[okq][lq]
                 np.maximum.at(A["h"], k, x); np.minimum.at(A["l"], k, x)
                 A["bv"] += np.bincount(k, w * (s_ > 0), NS).astype(np.int64); A["sv"] += np.bincount(k, w * (s_ < 0), NS).astype(np.int64)
                 A["n"] += np.bincount(k, None, NS).astype(np.int64)
