@@ -96,7 +96,7 @@ def main():
                 res.append((di, u, v)); busy = s + MAXH
         R = np.array(res) if res else np.zeros((0, 3))
         ch, ju = R[R[:, 0] < half], R[R[:, 0] >= half]
-        def t_(x): return float(x.mean() / x.std(ddof=1) * np.sqrt(len(x))) if len(x) > 2 and x.std() > 0 else 0.0
+        def t_(x): return float(x.mean() / x.std(ddof=1) * np.sqrt(len(x))) if len(x) >= 10 and x.std(ddof=1) > 1e-6 else 0.0
         nt = []
         for _ in range(300):
             if len(ch) < 3: nt.append(-9); continue
