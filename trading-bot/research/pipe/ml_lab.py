@@ -45,7 +45,7 @@ def value_area(s, a, b):
     return lo + i0 * binw, lo + (i1 + 1) * binw, lo + (poc + 0.5) * binw
 
 
-def build(mk):
+def build(mk, horizons=(HOLD,)):
     S = load(mk, since="2017-12-01"); T0, T1 = hm("09:30"), hm("16:00"); a0, a1 = WINDOW[mk]; rows = []
     rng20 = []
     for i in range(2, len(S)):
@@ -58,8 +58,8 @@ def build(mk):
         tp = (h + l + c) / 3; cv = np.cumsum(tp * np.maximum(v, 1e-9)); cw = np.cumsum(np.maximum(v, 1e-9))
         av30 = pd.Series(v).rolling(30, min_periods=10).mean().values; av_day = v[max(0, a0 - 600):a0].mean() if a0 > 30 else v[:60].mean()
         for m in range(max(a0, 125), a1, STEP):
-            if m + HOLD >= 1379: break
-            p = c[m]; fwd = c[m + HOLD] - p
+            if m + max(horizons) >= 1379: break
+            p = c[m]; fwd = c[m + HOLD] - p if m + HOLD < 1379 else np.nan
             onh, onl = (h[:T0].max(), l[:T0].min()) if m > T0 else (h[:m].max(), l[:m].min())
             dh, dl = h[:m + 1].max(), l[:m + 1].min()
             r = lambda k: (p - c[m - k]) / rg
@@ -75,13 +75,13 @@ def build(mk):
                      swept_hi=float(dh > yh and p < yh), swept_lo=float(dl < yl and p > yl),
                      tod=m, wd=s["d"].weekday(), dom=s["d"].day, mend=float(s["d"].day >= 25), rdm=rdm if m >= hm("09:45") else 0.0,
                      y2=(y["c"][hm("15:59")] - y2["c"][hm("15:59")]) / rg)
-            rows.append(dict(d=s["d"], m=m, fwd=fwd, **f))
+            rows.append(dict(d=s["d"], m=m, fwd=fwd, **{f"fwd{k}": c[m + k] - p for k in horizons}, **f))
         if i % 400 == 0: print(f"  features {s['d'].date()}", flush=True)
     return pd.DataFrame(rows)
 
 
 def run(mk):
-    D = build(mk); m_ = MK[mk]; feats = [c for c in D.columns if c not in ("d", "m", "fwd")]
+    D = build(mk); m_ = MK[mk]; feats = [c for c in D.columns if c not in ("d", "m", "fwd") and not c.startswith("fwd")]
     D["y"] = (D.fwd > 0).astype(int); D["usd_long"] = (D.fwd - m_["slip"]) * m_["pv"] - m_["comm"]; D["usd_short"] = (-D.fwd - m_["slip"]) * m_["pv"] - m_["comm"]
     say(f"ML LAB {mk} | {len(D):,} decision points ({D.d.min().date()} -> {D.d.max().date()}), every {STEP} min, predict the next {HOLD} min | {len(feats)} features")
     qs = pd.date_range(OOS0, D.d.max(), freq="QS"); P = pd.Series(np.nan, index=D.index)
