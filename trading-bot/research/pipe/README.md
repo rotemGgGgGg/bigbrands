@@ -227,3 +227,6 @@ day sd, cushion k 1, funded $100. JUDGE reshuffled: pass 100 % in 150 d, funded 
 real order 69 % in 139 d; null 13 %; no rule 24 %. First prop result that meets pass + lost; 150 days, not 20, and the
 funded size ($100 sd) pays ~1.7 times a year - the funded side was not optimised for money yet.
 Next: + RDM and Noise Band on ES (MES), unchanged rules (prop_shape.py ... RDM-ES NB-ES).
++ RDM-ES and NB-ES (rules unchanged, MES): the book got WORSE - Sharpe +0.93 / +1.32 (was +1.42 / +1.61); judge 100 %
+in 289 d (was 150), real order 41 % (was 69 %). On ES the two legs are weak (+$5.65 / +$3.36 a day vs sd $139 / $96) and
+they fire on the same days as their NQ twins: correlation, not diversification. Dropped. Best book stays the 6 NQ legs.
