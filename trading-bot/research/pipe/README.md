@@ -222,3 +222,8 @@ lost. The rule is real (46 % vs 4 % null, vs 7 % without it) but the book is ~3x
 prop_shape v2 (Asia VXN + R54L, risk per traded day; second look at 2022-26): book Sharpe +1.25 / +1.58, but judge
 reshuffled 36 % pass with 62 % funded lost, real order 45 % / 30 %. Cause found: the book is in $ per micro, NQ's price
 roughly tripled, so the size chosen on 2012-21 was 2-3x the risk on 2022-26. v3 sizes on the trailing 250-day vol.
+prop_shape v3 (trailing-vol sizing; third look at 2022-26): book Sharpe +1.42 / +1.61. Chosen on 2012-21: eval $250 a
+day sd, cushion k 1, funded $100. JUDGE reshuffled: pass 100 % in 150 d, funded lost 0 % -> the bar WITHOUT the days;
+real order 69 % in 139 d; null 13 %; no rule 24 %. First prop result that meets pass + lost; 150 days, not 20, and the
+funded size ($100 sd) pays ~1.7 times a year - the funded side was not optimised for money yet.
+Next: + RDM and Noise Band on ES (MES), unchanged rules (prop_shape.py ... RDM-ES NB-ES).
