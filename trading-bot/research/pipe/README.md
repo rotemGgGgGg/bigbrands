@@ -232,3 +232,10 @@ in 289 d (was 150), real order 41 % (was 69 %). On ES the two legs are weak (+$5
 they fire on the same days as their NQ twins: correlation, not diversification. Dropped. Best book stays the 6 NQ legs.
 Without the RDM legs (NB-NQ R31 R40 ASIA-VXN R54L NB-ES): Sharpe +0.84 / +1.48, judge 98 % in 182 d, real order 52 %
 - worse than the 6 NQ legs with RDM (+1.42 / +1.61, 150 d, 69 %). RDM stays.
+
+## 13 Dec 2026: reversal_map.py - where did each day really turn?
+From the day's real RTH high and low back to what was there (distance from the open, overnight high/low, yesterday's
+high/low/close, the 09:30-09:45 range, the clock, round numbers, all in 20-day ADR), against the same day with its
+1-minute moves shuffled inside 30-minute blocks (same volatility at each hour, random path). Zone = z >= 3 in 2018-21 AND
+2022-26, same sign. Random walk check: 0 zones.
+    python pipe\reversal_map.py NQ
