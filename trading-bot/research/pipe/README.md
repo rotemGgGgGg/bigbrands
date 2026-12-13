@@ -368,3 +368,17 @@ micros) = morning momentum, the Noise Band / RDM family. FAULT found before usin
 on 2023-26, so any book of survivors "succeeds" on 2023-26 by construction (on random data: Sharpe +3.1). Fixed: choose
 2018-21, confirm 2022-24, HOLDOUT 2025-26 seen by nothing; night_book judges the book there (random data now: seen +4.8,
 holdout -4.0). The family-level count (real vs placebo) was valid in both versions: the placebo went through the same filter.
+
+## 13 Dec 2026: night_mega.py - the night factory x30 (billions of variants, three markets, 24 hours)
+40 triggers (NY + London + Asia), 64 confirmations (incl. the sister market NQ <-> ES, gold <-> NQ), 10 exits, CONT / REV;
+k 4 ~0.9 billion, k 5 ~8 billion variants a market. Choose 2018-21, confirm 2022-24, double costs, HOLDOUT 2025-26; placebo
+factory at every stage. A first version had LOOK-AHEAD in the London / Asia triggers (gap, 09:30 open and the full overnight
+range used at 03:00): on random data it showed 969 survivors vs 0 and holdout t +12. Fixed - pre-09:30 confirmations use only
+what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after confirming.
+    set NM_KMAX=5
+    python pipe\night_mega.py NQ ES GOLD
+
+## 13 Dec 2026 · night_factory re-run with a holdout (night_book)
+- Real 2,987 vs placebo 87 survivors (34x); 622 confirmed on ES; 47 distinct after folding copies (corr > 0.6).
+- 2025-26 holdout (no stage saw it): 29 / 47 positive (62 %), mean Sharpe +0.40. Morning momentum (RSI extreme, continuation to 15:55) holds at +1.0 to +1.5; the top judge-t rules (PDHL + 3-6-9 minutes, t +4.6) fail.
+- Book of 47: Sharpe +4.90 seen, +1.14 holdout, below RDM-NQ alone (+1.35). LucidFlex 19-28 % pass. Verdict: real but the same family as RDM / Noise Band; not the Chrysos edge.

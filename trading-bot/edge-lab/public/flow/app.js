@@ -31,6 +31,9 @@ const PRESETS = {
   carbon: { name: "Carbon", sub: "black, white, Edge Lab red", bg: "#050505ff", uiGlass: "#0b0b0bff", uiBlur: 0, uiText: "#f2f2f2ff", uiText2: "#8a8a8aff", uiEdge: "#ffffff17", accent: "#ff1a1aff", longBtn: "#e5e5e5ff", shortBtn: "#ff1a1aff", orbs: false, orbA: "#ff1a1aff", orbB: "#3f3f46ff", orbC: "#18181bff", orbPower: 45,
     cross: "#ffffff59", crossLabel: "#262626ff", crossLabelText: "#ffffffff", scaleText: "#d4d4d4ff", scaleLine: "#ffffff17", gridColor: "#ffffff08", legendText: "#f2f2f2ff", legendUp: "#f2f2f2ff", legendDn: "#ff1a1aff", upLabel: "#e5e5e5ff", dnLabel: "#ff1a1aff",
     bodyUp: "#f2f2f2ff", bodyDn: "#ff1a1aff", showBorder: false, wickUp: "#f2f2f2ff", wickDn: "#ff1a1aff", askColor: "#f2f2f2ff", bidColor: "#ff1a1aff", btStyle: "ring", showText: true },
+  pulse: { name: "Pulse", sub: "order-flow terminal: navy, cyan ask, rose bid", bg: "#05080fff", uiGlass: "#080d18f0", uiBlur: 0, uiText: "#dfe8f5ff", uiText2: "#6f819cff", uiEdge: "#5b8cff1f", accent: "#2ad4ffff", longBtn: "#0ea5c6ff", shortBtn: "#e5336bff", orbs: false, orbA: "#2ad4ffff", orbB: "#3b5bdbff", orbC: "#e5336bff", orbPower: 35,
+    cross: "#9fb4d680", crossLabel: "#13203aff", crossLabelText: "#ffffffff", scaleText: "#b7c6dcff", scaleLine: "#5b8cff26", gridColor: "#5b8cff0c", legendText: "#dfe8f5ff", legendUp: "#2ad4ffff", legendDn: "#ff4d86ff", upLabel: "#2ad4ffff", dnLabel: "#ff4d86ff",
+    bodyUp: "#2ad4ffff", bodyDn: "#ff4d86ff", showBorder: false, wickUp: "#2ad4ffff", wickDn: "#ff4d86ff", askColor: "#2ad4ffff", bidColor: "#ff4d86ff", btStyle: "ring", showText: true },
   terminal: { name: "Terminal", sub: "amber on black, like a quote screen", bg: "#000000ff", uiGlass: "#070604ff", uiBlur: 0, uiText: "#ffcf66ff", uiText2: "#a3803aff", uiEdge: "#ffb00022", accent: "#ffb000ff", longBtn: "#c98a00ff", shortBtn: "#d93b1fff", orbs: false, orbA: "#ffb000ff", orbB: "#ff4d2eff", orbC: "#3a2a00ff", orbPower: 45,
     cross: "#ffb00066", crossLabel: "#2a1f00ff", crossLabelText: "#ffffffff", scaleText: "#ffcf66ff", scaleLine: "#ffb00022", gridColor: "#ffb0000a", legendText: "#ffcf66ff", legendUp: "#ffb000ff", legendDn: "#ff4d2eff", upLabel: "#ffb000ff", dnLabel: "#ff4d2eff",
     bodyUp: "#ffb000ff", bodyDn: "#ff4d2eff", showBorder: false, wickUp: "#ffb000ff", wickDn: "#ff4d2eff", askColor: "#ffb000ff", bidColor: "#ff4d2eff", btStyle: "ring", showText: true },
@@ -43,12 +46,12 @@ const DEF = {
   lastLine: true, countdown: true, scaleText: "#c8cad0ff", scaleSize: 12, upLabel: "#089981ff", dnLabel: "#f23645ff", crossLabel: "#2a2d36ff", crossLabelText: "#ffffffff", scaleLine: "#ffffff14",
   bg: "#000000a8", vgrid: false, hgrid: false, gridColor: "#ffffff10", cross: "#ffffff8c", crossDash: "dash", mTop: 10, mBot: 8, mRight: 10,
   uiGlass: "#0a0912a6", uiBlur: 22, uiText: "#e4e4eeff", uiText2: "#8f8ca3ff", uiEdge: "#ffffff17", accent: "#9b6bffff", longBtn: "#16a34aff", shortBtn: "#7c3aedff",
-  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 5, theme: "deep", btStyle: "fill",
+  orbs: true, orbA: "#7c3aedff", orbB: "#2563ebff", orbC: "#db2777ff", orbPower: 85, orbMove: true, uiv: 6, theme: "deep", btStyle: "fill",
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
-  fp: false, fpMode: "bidask", fpImb: 3, fpRamp: "thermal", fpDelta: true,
+  fp: false, fpMode: "bidask", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
   tools: structuredClone(TOOLDEF),
 };
 Object.assign(DEF, PRESETS.deep); delete DEF.name; delete DEF.sub; DEF.stTitle = false; DEF.volBars = false; DEF.sessLines = false; DEF.liveDot = false; DEF.watermark = false;
@@ -63,6 +66,7 @@ if ((S.uiv || 0) < 1) { for (const k of ["uiGlass", "uiBlur", "uiText", "accent"
 if ((S.uiv || 0) < 3) { applyPreset(S, "deep"); Object.assign(S, { stTitle: false, volBars: false, sessLines: false, liveDot: false, watermark: false, uiv: 3 }); sv(SKEY, S); }
 if (!PRESETS[S.theme]) { applyPreset(S, "deep"); sv(SKEY, S); }
 if ((S.uiv || 0) < 5) { S.glass = true; S.uiv = 5; sv(SKEY, S); }
+if ((S.uiv || 0) < 6) { applyPreset(S, "pulse"); Object.assign(S, { cvd: true, ladder: true, caption: true, glass: false, uiv: 6 }); sv(SKEY, S); }   // the order-flow terminal redesign, once
 if ((S.uiv || 0) < 4) { if (S.theme === "deep") { S.showText = true; S.bidColor = "#8a4fe0ff"; } S.uiv = 4; sv(SKEY, S); }   // the Deepcharts look, once
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -202,7 +206,7 @@ document.getElementById("app").innerHTML = `
 <div class="bottom glass">
   <button class="sq" id="sqbtn" title="Theme"></button>
   <span class="chip tpl" id="tplbtn"><svg viewBox="0 0 24 24"><path d="M4 18L9 6M9 18l5-12M14 18l5-12"/></svg>Templates</span>
-  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span>
+  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="cvd"><span class="r"></span>CVD</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span>
   <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
@@ -229,9 +233,9 @@ function applyUi() {
 
 // ------------------------------------------------------------------ view + geometry
 const V = { barW: 11, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
-const PS = 86, TS = 26, L0 = 40, T0 = 40, B0 = 34;
+const PS = 86, TS = 26, L0 = 40, T0 = 40, B0 = 34, LW = 168, CH = 96;   // LW ladder width, CH cvd pane height
 function geo() {
-  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP, PY0 = T0, PY1 = H - B0 - TS, PW = PX1 - PX0;
+  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP - (S.ladder ? LW : 0), PY0 = T0, PY1 = H - B0 - TS - (S.cvd ? CH : 0), PW = PX1 - PX0;
   const A = bars(), N = A.length, tfms = S.tf * 60000, right = N - 1 + S.mRight - V.off;
   const x = (i) => PX1 - (right - i) * V.barW - V.barW / 2, ix = (px) => right - (PX1 - px - V.barW / 2) / V.barW;
   const i0 = Math.max(0, Math.floor(ix(PX0))), i1 = Math.min(N - 1, Math.ceil(ix(PX1)));
@@ -329,6 +333,7 @@ function draw() {
     if (my >= PY0 && my <= PY1 && mx >= PX0) { ctx.fillStyle = rgba(S.crossLabel); rr(PX1 + 1, my - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "left"; ctx.fillText(fmtP(G.py(my)), PX1 + 8, my); }
     if (mx >= PX0 && mx <= PX1 && my >= PY0 && G.N) { const ci = Math.round(G.ix(mx)), cx = x(ci), t = G.tOf(ci), lab = `${NYD.format(t)}  ${hm(t)}`, w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(S.crossLabel); rr(cx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "center"; ctx.fillText(lab, cx, PY1 + TS / 2); }
   }
+  if (S.cvd) drawCvd(G); if (S.ladder) drawLadder(G); if (S.caption) drawCaption(G);
   ctx.textAlign = "left";
   $("#hint").textContent = G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
   legend(G); panel(); dtb(); clock();
@@ -380,6 +385,74 @@ function drawFootprint(G) {
       if (cw >= 26) { ctx.fillText((f.dl > 0 ? "+" : "") + kfmt(Math.abs(f.dl)).replace(/^/, f.dl < 0 ? "-" : ""), xc, yy); ctx.fillStyle = rgba(S.uiText2); ctx.font = `10px JetBrains Mono, monospace`; ctx.fillText(kfmt(f.vol), xc, yy + 12); }
       else { ctx.fillRect(lx, yy - 3, cw, 6); } }
   }
+}
+
+
+// ------------------------------------------------------------------ CVD pane, price ladder, panel caption
+// CVD: cumulative (ask - bid) volume, reset at 18:00 NY each session; one step per bar, zero line, last value on the axis.
+let cvdCache = { ver: -1, tf: 0, C: [] };
+function cvdOf(A) {
+  if (cvdCache.ver === D.ver && cvdCache.tf === S.tf && cvdCache.C.length === A.length) return cvdCache.C;
+  const C = new Array(A.length); let run = 0, ss = null;
+  for (let i = 0; i < A.length; i++) { const s0 = sessStart(A[i].t); if (s0 !== ss) { ss = s0; run = 0; } run += fpOf(A[i]).dl; C[i] = run; }
+  cvdCache = { ver: D.ver, tf: S.tf, C }; return C;
+}
+function drawCvd(G) {
+  const { A, x, i0, i1, PX0, PX1 } = G, top = G.PY1 + TS, bot = top + CH - 6; if (!A.length) return;
+  const C = cvdOf(A); let lo = Infinity, hi = -Infinity; for (let i = i0; i <= i1; i++) { const v0 = C[i] - fpOf(A[i]).dl; lo = Math.min(lo, C[i], v0); hi = Math.max(hi, C[i], v0); } if (!isFinite(lo)) { lo = -1; hi = 1; }
+  if (hi - lo < 1) { hi += 1; lo -= 1; } const pad = (hi - lo) * 0.08; lo -= pad; hi += pad; const yy = (v) => top + 6 + (hi - v) / (hi - lo) * (bot - top - 6);
+  ctx.save(); ctx.strokeStyle = rgba(S.scaleLine); ctx.lineWidth = 1; line(PX0, top + 0.5, PX1 + PS, top + 0.5); ctx.beginPath(); ctx.rect(PX0, top, PX1 - PX0, CH); ctx.clip();
+  if (lo < 0 && hi > 0) { const z = Math.round(yy(0)) + 0.5; ctx.setLineDash([2, 3]); ctx.strokeStyle = rgba(withA(S.uiText2, 0.5)); line(PX0, z, PX1, z); ctx.setLineDash([]); }
+  const bw = Math.max(1, Math.round(V.barW * 0.72));
+  for (let i = i0; i <= i1; i++) { const d = fpOf(A[i]).dl, v = C[i], v0 = v - d, a = yy(Math.max(v, v0)), b = yy(Math.min(v, v0)); ctx.fillStyle = rgba(withA(d >= 0 ? S.askColor : S.bidColor, 0.85)); ctx.fillRect(Math.round(x(i) - bw / 2), Math.round(a), bw, Math.max(1, Math.round(b - a))); }
+  ctx.restore();
+  const last = C[A.length - 1] ?? 0; ctx.font = `600 10.5px ${MONOF}`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.fillStyle = rgba(withA(S.uiGlass, 0.9)); ctx.fillRect(PX0 + 4, top + 4, ctx.measureText("CVD · SESSION").width + 12, 16); ctx.fillStyle = rgba(withA(S.uiText2, 0.95)); ctx.fillText("CVD · SESSION", PX0 + 10, top + 12);
+  const ly = Math.max(top + 10, Math.min(bot, yy(last))), col = last >= 0 ? S.askColor : S.bidColor; ctx.fillStyle = rgba(col); rr(PX1 + 1, ly - 9, PS - 3, 18, 3); ctx.fill();
+  ctx.fillStyle = rgba(onColor(col)); ctx.fillText((last > 0 ? "+" : last < 0 ? "-" : "") + kfmt(Math.abs(last)), PX1 + 8, ly);
+}
+// Ladder: one row per price (grouped so rows stay >= 12 px). Sold at bid grows left, bought at ask grows right, both for
+// this session; resting book size on the outer edges when the bridge sends depth. Last price row lit, POC marked.
+let ladCache = { ver: -1, ss: 0, M: null };
+function ladderVol() {
+  const last = D.keys[D.keys.length - 1]; if (last == null) return new Map(); const ss = sessStart(last);
+  if (ladCache.ver === D.ver && ladCache.ss === ss) return ladCache.M;
+  const M = new Map(); for (let j = D.keys.length - 1; j >= 0 && D.keys[j] >= ss; j--) { const b = D.bars.get(D.keys[j]); for (const [t, [bi, as]] of b.lv) { const L = M.get(t) || [0, 0]; L[0] += bi; L[1] += as; M.set(t, L); } }
+  ladCache = { ver: D.ver, ss, M }; return M;
+}
+function drawLadder(G) {
+  const X0 = G.PX1 + PS, X1 = X0 + LW, top = G.PY0, bot = G.PY1, tickH = Math.abs(G.y(0) - G.y(D.tick)), grp = Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))), rowH = tickH * grp;
+  ctx.save(); ctx.fillStyle = rgba(withA(S.uiGlass, 1)); ctx.fillRect(X0, top - 1, LW, bot - top + 1); ctx.strokeStyle = rgba(S.scaleLine); line(X0 + 0.5, top, X0 + 0.5, bot);
+  ctx.beginPath(); ctx.rect(X0, top, LW, bot - top); ctx.clip();
+  const vol = ladderVol(), rows = new Map(); for (const [t, [bi, as]] of vol) { const g = Math.floor(t / grp), L = rows.get(g) || [0, 0, 0, 0]; L[0] += bi; L[1] += as; rows.set(g, L); }
+  const bk = (side, k) => { for (const [, [p, s]] of D.book[side]) { const g = Math.floor(Math.round(p / D.tick) / grp), L = rows.get(g) || [0, 0, 0, 0]; L[k] += s; rows.set(g, L); } };
+  bk("b", 2); bk("a", 3);
+  const g0 = Math.floor(Math.round(G.py(bot) / D.tick) / grp), g1 = Math.ceil(Math.round(G.py(top) / D.tick) / grp);
+  let mx = 1, mb = 1, poc = null, pv = -1; for (let g = g0; g <= g1; g++) { const L = rows.get(g); if (!L) continue; mx = Math.max(mx, L[0], L[1]); mb = Math.max(mb, L[2], L[3]); if (L[0] + L[1] > pv) { pv = L[0] + L[1]; poc = g; } }
+  const lastG = D.last != null ? Math.floor(Math.round(D.last / D.tick) / grp) : null, cx = X0 + LW / 2, half = LW / 2 - 4, depth = D.book.a.size + D.book.b.size > 0, dW = depth ? 30 : 0;
+  ctx.font = `${Math.min(10.5, Math.max(8, rowH - 3))}px ${MONOF}`; ctx.textBaseline = "middle";
+  for (let g = g0; g <= g1; g++) {
+    const L = rows.get(g), p = (g * grp + (grp - 1) / 2) * D.tick, yy = G.y(p), y0 = Math.round(yy - rowH / 2), h = Math.max(1, Math.round(rowH) - 1);
+    if (g === lastG) { ctx.fillStyle = rgba(withA(S.accent, 0.16)); ctx.fillRect(X0 + 1, y0, LW - 1, h); }
+    if (!L) continue;
+    const wb = (half - dW) * L[0] / mx, wa = (half - dW) * L[1] / mx;
+    ctx.fillStyle = rgba(withA(S.bidColor, 0.55)); ctx.fillRect(cx - wb, y0, wb, h); ctx.fillStyle = rgba(withA(S.askColor, 0.55)); ctx.fillRect(cx, y0, wa, h);
+    if (g === poc) { ctx.strokeStyle = rgba(S.accent); ctx.strokeRect(X0 + 2.5, y0 + 0.5, LW - 5, h - 1); }
+    if (depth) { if (L[2]) { ctx.fillStyle = rgba(withA(S.bidColor, 0.25 + 0.6 * L[2] / mb)); ctx.fillRect(X0 + 3, y0, dW - 4, h); } if (L[3]) { ctx.fillStyle = rgba(withA(S.askColor, 0.25 + 0.6 * L[3] / mb)); ctx.fillRect(X1 - dW + 1, y0, dW - 4, h); } }
+    if (rowH >= 10) { const imbA = L[1] >= S.fpImb * Math.max(1, L[0]) && L[1] >= 20, imbB = L[0] >= S.fpImb * Math.max(1, L[1]) && L[0] >= 20;
+      ctx.textAlign = "right"; ctx.fillStyle = rgba(imbB ? S.bidColor : withA(S.uiText, 0.85)); ctx.fillText(kfmt(L[0]), cx - 3, yy);
+      ctx.textAlign = "left"; ctx.fillStyle = rgba(imbA ? S.askColor : withA(S.uiText, 0.85)); ctx.fillText(kfmt(L[1]), cx + 3, yy);
+      if (depth) { ctx.fillStyle = rgba(S.uiText2); if (L[2]) { ctx.textAlign = "left"; ctx.fillText(kfmt(L[2]), X0 + 5, yy); } if (L[3]) { ctx.textAlign = "right"; ctx.fillText(kfmt(L[3]), X1 - 5, yy); } } }
+  }
+  ctx.restore();
+  ctx.font = `600 9.5px ${MONOF}`; ctx.fillStyle = rgba(S.uiText2); ctx.textBaseline = "middle"; ctx.textAlign = "center";
+  ctx.fillText(depth ? "BID · SOLD │ BOUGHT · ASK" : "SOLD │ BOUGHT · SESSION", X0 + LW / 2, bot + TS / 2);
+}
+// caption: what this pane is, in one quiet uppercase line (symbol · exchange · time frame · what is on)
+function drawCaption(G) {
+  const on = [S.fp && "BID × ASK PER PRICE", S.fp && S.fpDelta && "DELTA", S.dvp && "PROFILE", S.vwap && "VWAP", S.bt && "BIG TRADES", S.cvd && "CVD", S.ladder && "LADDER"].filter(Boolean);
+  const txt = [String(D.sym || "—").toUpperCase(), "CME FUTURES", S.tf + "M", ...on].join("  ·  ");
+  ctx.font = `500 10px ${MONOF}`; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(withA(S.uiText2, 0.75)); ctx.fillText(txt, G.PX1 - 10, S.cvd ? G.PY1 + TS + 12 : G.PY1 - (S.fp && S.fpDelta ? 44 : 12));
 }
 
 // a quiet symbol watermark in the middle of the chart
@@ -586,7 +659,7 @@ function legend(G) {
     + (S.stInd ? [["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
   const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm._t !== st) { sm._t = st; sm.innerHTML = `${D.src === "NinjaTrader" ? '<img src="/img/brands/ninjatrader.png" alt="">' : ""}${st}`; }
-  $("#golive").style.right = (S.panel ? 244 : 0) + PS + 6 + "px"; $("#golive").hidden = V.off === 0 && V.auto;
+  $("#golive").style.right = (S.panel ? 244 : 0) + (S.ladder ? LW : 0) + PS + 6 + "px"; $("#golive").style.bottom = (S.cvd ? CH : 0) + 62 + "px"; $("#srcmark").style.bottom = (S.cvd ? CH : 0) + 62 + (S.fp && S.fpDelta ? 34 : 0) + "px"; $("#golive").hidden = V.off === 0 && V.auto;
 }
 function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") || [...DR].reverse().find((d) => d.type === "pos"); }
 let panelKey = "";
@@ -763,6 +836,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (tfBox) { tfBox.remove(); tfBox = null; V.tfType = ""; } else { V.sel = null; V.create = null; V.ruler = null; setTool("cross"); closeMenus(); } dirty = true; return; }
   if ((e.key === "Delete" || (e.key === "Backspace" && !tfBox)) && V.sel) { snap(); DR = DR.filter((d) => d.id !== V.sel); V.sel = null; commit(); dirty = true; return; }
   if (e.altKey && e.key.toLowerCase() === "r") { V.auto = true; V.off = 0; dirty = true; return; }
+  if (!e.altKey && !e.ctrlKey && !e.metaKey && !tfBox && (e.key.toLowerCase() === "c" || e.key.toLowerCase() === "l") && !e.target.closest?.("input,textarea,select")) { tg(e.key.toLowerCase() === "c" ? "cvd" : "ladder"); dirty = true; return; }
   if (!e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "f" && !tfBox) { tg("fp"); if (S.fp && V.barW < 60) { V.barW = 72; } dirty = true; return; }
   if (e.altKey && e.key.toLowerCase() === "t") { setTool("trend"); return; } if (e.altKey && e.key.toLowerCase() === "h") { setTool("hline"); return; }
   if (/^[0-9]$/.test(e.key) || (tfBox && /^[hmHM]$/.test(e.key))) {
@@ -796,7 +870,7 @@ function ctxMenu(cx, cy, G, mx, my, d) {
     { t: `Horizontal line at ${fmtP(p)}`, ic: "hline", f: () => { snap(); DR.push({ id: uid(), type: "hline", p, s: {} }); commit(); } },
     { t: `Long position at ${fmtP(p)}`, ic: "long", f: () => newPos(1, p, t) }, { t: `Short position at ${fmtP(p)}`, ic: "short", f: () => newPos(-1, p, t) },
     { t: `Copy price ${fmtP(p)}`, ic: "copy", f: () => navigator.clipboard?.writeText(fmtP(p)) }, "-",
-    { h: "Indicators" }, { t: "Footprint (bid x ask)", ck: S.fp, k: "F", f: () => tg("fp") }, { t: "Big Trades", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-",
+    { h: "Indicators" }, { t: "Footprint (bid x ask)", ck: S.fp, k: "F", f: () => tg("fp") }, { t: "CVD pane", ck: S.cvd, k: "C", f: () => tg("cvd") }, { t: "Price ladder (sold / bought)", ck: S.ladder, k: "L", f: () => tg("ladder") }, { t: "Big Trades", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-",
     { t: "Magnet", ck: S.magnet, k: "or hold Ctrl", f: () => { S.magnet = !S.magnet; sv(SKEY, S); syncTogs(); } }, { t: S.hideDr ? "Show drawings" : "Hide drawings", ic: S.hideDr ? "eye" : "eyeoff", f: () => { S.hideDr = !S.hideDr; sv(SKEY, S); syncTogs(); } },
     { t: "Undo", ic: "undo", k: "Ctrl+Z", dis: !hist.length, f: undo }, { t: "Remove all drawings", ic: "trash", red: true, dis: !DR.length, f: () => { snap(); DR = []; V.sel = null; commit(); } }, "-",
     { t: "Trading panel", ck: S.panel, f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } }, { t: "Settings…", ic: "gear", f: () => openSettings("symbol") },
@@ -950,7 +1024,7 @@ function paletteItems() {
   return [
     ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
     ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
-    tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("fpDelta", "Footprint delta row"),
+    tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("cvd", "CVD pane (session cumulative delta)"), tog("ladder", "Price ladder: sold / bought per price"), tog("caption", "Panel caption line"), tog("fpDelta", "Footprint delta row"),
     ...[["bidask", "volume heat + bid x ask"], ["delta", "delta colour + bid x ask"]].map(([m, t]) => ({ g: "Footprint", t: `Footprint: ${t}`, k: S.fpMode === m ? "current" : "", f: () => { S.fpMode = m; sv(SKEY, S); dirty = true; } })),
     ...Object.keys(FP_RAMPS).map((r) => ({ g: "Footprint", t: `Footprint heat: ${r}`, k: S.fpRamp === r ? "current" : "", f: () => { S.fpRamp = r; sv(SKEY, S); dirty = true; } })),
     ...[2, 3, 4].map((r) => ({ g: "Footprint", t: `Footprint imbalance ${r}:1`, k: S.fpImb === r ? "current" : "", f: () => { S.fpImb = r; sv(SKEY, S); dirty = true; } })),
