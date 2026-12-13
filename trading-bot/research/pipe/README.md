@@ -245,3 +245,11 @@ volatility would put them: no level we measure (open, overnight, yesterday, open
 Next: reversal_vol.py - HOW the day turns: volume and speed at the real extreme vs block-shuffled days where each minute's
 move keeps its own volume. Random walk check: nothing (|z| <= 2.4, no line in both periods).
     python pipe\reversal_vol.py NQ
+reversal_vol real run: the day's real high / low comes on far more volume than shuffled days with the same moves - the
+extreme minute 1.31-1.87x normal vs 1.10-1.33x (z +16 to +28), both periods, NQ AND ES; lows stronger than highs. The
+first strong, both-market, both-period signal of the whole research. Trap: every new high may come on volume (stops,
+breakouts), the final one just being the last. climax.py tests it in real time: at every new day high / low 10:00-15:00,
+(1) do high-volume ones end up final more often, (2) fade them (12 variants, chosen 2018-21, judged 2022-26, null = random
+new extremes of the same day without the volume condition, family max). Random walk: final rate flat across volume
+fifths (4.1-4.7 %), DEAD.
+    python pipe\climax.py NQ
