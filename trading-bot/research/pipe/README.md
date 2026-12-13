@@ -300,3 +300,7 @@ flow_lab real run (MNQ 12-26, 66 days, mini costs): all 120 variants lose, VERDI
 median MNQ spread of 2 ticks (0.50, from the export) plus the trade-through target and the stop tick = ~3-4 ticks a round
 trip before the commission. A taker cannot scalp MNQ. Added INFO: the mid-price move after each signal with no costs, so
 we can see whether the flow carries information at all (then the question becomes how to enter, e.g. passively).
+flow_lab INFO on the real 66 days: mid move in the signal's direction - DRIVE +2.1 / +2.5 / +0.2 ticks at 10 / 30 / 60 s
+(t 1.4 / 0.8 / 0.0), EXHAUST +3.1 / +7.9 / +8.2 (t 1.0 / 1.8 / 1.2, 417 signals), HIDDEN -6.7 / -3.2 / +1.6 (t -1.3 / -0.4 /
++0.2), BIGPRINT ~0 (14,689 signals). No family carries information with t >= 2 on 66 days; EXHAUST is the only hint and
+needs the other three contracts (re-export with bid / ask) before it means anything. Median spread at the signals 2 ticks.
