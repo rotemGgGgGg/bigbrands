@@ -15,9 +15,9 @@ Out: accuracy and AUC out of sample, trades a day, net after costs, daily Sharpe
     pip install scikit-learn     (once)
     python pipe\\ml_lab.py [NQ|GOLD]      (~10-30 min) -> pipe\\out\\ml_lab_<market>.md
 """
-import os, sys, numpy as np, pandas as pd
+import os, sys, json, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from data import load, hm, MK
+from data import load, hm, MK, DATA
 from prop import simulate, meets_bar, meets_bar_no_time
 try:
     from sklearn.ensemble import HistGradientBoostingClassifier
@@ -25,7 +25,7 @@ try:
 except ImportError:
     sys.exit("scikit-learn is missing: run  pip install scikit-learn  and start again")
 HOLD, STEP = 30, 15
-WINDOW = dict(NQ=(hm("09:30"), hm("15:25")), GOLD=(hm("03:00"), hm("13:25")))
+WINDOW = dict(NQ=(hm("09:30"), hm("15:25")), GOLD=(hm("03:00"), hm("13:25")), ES=(hm("09:30"), hm("15:25")))
 OOS0, CY0 = pd.Timestamp("2022-01-01"), pd.Timestamp("2025-12-12")
 EDGES = (0.02, 0.04, 0.06)
 OUT = []
@@ -45,11 +45,38 @@ def value_area(s, a, b):
     return lo + i0 * binw, lo + (i1 + 1) * binw, lo + (poc + 0.5) * binw
 
 
-def build(mk, horizons=(HOLD,)):
+def roll_gaps(S, mk):
+    """-> {session date: gap in points} for the sessions in which a NOT back-adjusted continuous future (NQ.v.0 / ES.v.0)
+    switches contract. Databento changes the mapping at 00:00 UTC (19:00 / 20:00 New York), i.e. inside the evening of
+    the session, so that session mixes two contracts: its 18:00 open, overnight range and VWAP, and yesterday's levels,
+    are off by the calendar spread (~1 % of price since 2023). Two sources, merged: $EDGE_DATA/databento/<SYM>_rolls.json
+    (multi/databento_rolls.py) when it exists, and the data itself - a jump of more than 0.3 % across the UTC-midnight
+    minute on day 5-22 of Mar / Jun / Sep / Dec."""
+    out = {}
+    if mk not in ("NQ", "ES"): return out
+    f = DATA + f"databento/{mk}_rolls.json"
+    if os.path.exists(f): out.update({pd.Timestamp(k): float(g) for k, g in json.load(open(f)).items()})
+    for s in S:
+        d = s["d"]
+        if d.month not in (3, 6, 9, 12) or not (5 <= d.day <= 22) or d in out: continue
+        st = (d - pd.Timedelta(hours=6)).tz_localize("America/New_York").tz_convert("UTC")
+        m0 = int(((st.normalize() + pd.Timedelta(days=1)) - st) / pd.Timedelta(minutes=1))     # 60 (winter) or 120 (summer)
+        if not (10 <= m0 < 1370): continue
+        j = s["c"][m0 + 4] - s["c"][m0 - 5]
+        if abs(j) > 0.003 * s["c"][m0 - 5]: out[d] = float(j)
+    return out
+
+
+def build(mk, horizons=(HOLD,), extras=False):
+    """extras=True (ml_lab3) adds columns that are NOT features (prefix x_): the decision price, the next minute's open
+    and close (other entry fills), whether the market is trading at the decision and during each hold (half days are
+    forward-filled flat), the biggest 1-minute jump inside each hold, and whether the session is a contract-roll session;
+    it also repairs y2 on the session after a roll."""
     S = load(mk, since="2017-12-01"); T0, T1 = hm("09:30"), hm("16:00"); a0, a1 = WINDOW[mk]; rows = []
-    rng20 = []
+    rng20 = []; gaps = roll_gaps(S, mk) if extras else {}
     for i in range(2, len(S)):
         s, y, y2 = S[i], S[i - 1], S[i - 2]; c, h, l, o, v = s["c"], s["h"], s["l"], s["o"], s["v"].astype(float)
+        hasv = v.sum() > 0; isroll = s["d"] in gaps; y2gap = gaps.get(y["d"], 0.0)       # yesterday was the first session on the new contract
         yh, yl, yc = y["h"][T0:T1].max(), y["l"][T0:T1].min(), y["c"][hm("15:59")]; rg = yh - yl
         rng20.append(rg); rg20 = np.mean(rng20[-20:])
         if rg <= 0: continue
@@ -74,8 +101,15 @@ def build(mk, horizons=(HOLD,)):
                      above_va=float(c[m - 30] > VAH and p > VAH), below_va=float(c[m - 30] < VAL and p < VAL),
                      swept_hi=float(dh > yh and p < yh), swept_lo=float(dl < yl and p > yl),
                      tod=m, wd=s["d"].weekday(), dom=s["d"].day, mend=float(s["d"].day >= 25), rdm=rdm if m >= hm("09:45") else 0.0,
-                     y2=(y["c"][hm("15:59")] - y2["c"][hm("15:59")]) / rg)
-            rows.append(dict(d=s["d"], m=m, fwd=fwd, **{f"fwd{k}": c[m + k] - p for k in horizons}, **f))
+                     y2=(y["c"][hm("15:59")] - y2["c"][hm("15:59")] - y2gap) / rg)
+            x = {}
+            if extras:
+                x = dict(x_p=p, x_o1=o[m + 1], x_c1=c[m + 1], x_roll=isroll,
+                         x_live=bool(v[m - 4:m + 1].sum() > 0) if hasv else bool(np.ptp(c[m - 9:m + 1]) > 0))
+                for k in horizons:
+                    x[f"x_live{k}"] = bool(v[m + 1:m + k + 1].sum() > 0) if hasv else bool(np.ptp(c[m:m + k + 1]) > 0)
+                    x[f"x_jump{k}"] = float(np.abs(np.diff(c[m:m + k + 1])).max() / p)
+            rows.append(dict(d=s["d"], m=m, fwd=fwd, **{f"fwd{k}": c[m + k] - p for k in horizons}, **f, **x))
         if i % 400 == 0: print(f"  features {s['d'].date()}", flush=True)
     return pd.DataFrame(rows)
 

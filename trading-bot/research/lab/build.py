@@ -133,6 +133,25 @@ REG = [
       note="10 Dec 2026, pre-registered (fxgold/PLAN.md G11-G12). The autumn effect reversed out of its own sample: September and November were among gold's worst months in 2012-26 (-119 bp a trade, 27 % of years up). Real-yield momentum: flat on 2012-19, -2.4 bp on 2020-26."),
  dict(id="turtle", name="C28 Donchian / Turtle", market="NQ · crypto", status="DEAD", family="Breakout",
       rule="The exact Donchian / Turtle rules from the reel.", rr=None, p="0.68", note="No edge on NQ against shuffled twins (p 0.68)."),
+ # ---- 11-13 December 2026: the prop pipeline (research/pipe/README.md). One row per line of research.
+ dict(id="pipeline", name="Prop pipeline · 28 ideas", market="NQ · XAUUSD", status="DEAD", family="Prop account",
+      rule="One command runs every idea through fixed stages: a screen against the best of the whole grid under random sides, robustness (an unseen period, double costs, one minute late, grid neighbours), the LucidFlex 50K simulation, a tick replay. 28 ideas, 1,782 variants: opening ranges, time moves, FVG, quarter echo, VWAP bands, level break and fade.", rr=None, p="n.s.",
+      note="11-13 Dec 2026. Split three ways: the Chrysos year alone (2 pass the screen, 0 the robust stage), chosen on 2018-23 (6 and 0), chosen on 2022 to mid-2024 (1 and 0). VWAP bands (324 variants, about 2 trades a day) multiplied the costs, not the edge; level break and fade (144) is dead on both markets. The target was measured too: passing LucidFlex in 20 days takes a Sharpe of 7 to 8; The Algo book passes 24 % of the time."),
+ dict(id="submin", name="Sub-minute lab · MNQ ticks", market="NQ", status="DEAD", family="Microstructure",
+      rule="551 million MNQ trades (15 Dec 2025 - 11 Dec 2026) as 1-second bars: volume bursts, tick-rule imbalance, round numbers and a fresh break of the 30-minute range, entered at market, on a limit and on a stop. 524 variants.", rr=None, p="n.s.",
+      note="12 Dec 2026. Every burst variant loses about $2.2 a trade, exactly the cost, with market entries and with limit entries alike: the limit fills when price runs through it. The 30-minute break, the shape of Eliav's trades, wins 40 % at 15 / 10 points, break-even before costs. No sub-minute edge for a taker or for a maker at the back of the queue."),
+ dict(id="maps", name="Zone map · time map · Shanghai · fixes", market="NQ · XAUUSD · GBPUSD", status="DEAD", family="Price levels",
+      rule="The first touch of 14 kinds of level against each level's own shifted placebo; every 15-minute slot, plain and conditional on the day so far; gold on the Beijing clock; the London fixes. Three periods each.", rr=None, p="n.s.",
+      note="12-13 Dec 2026. No level reaches |z| 3 on every period. The highs and lows traders watch (initial balance, overnight, yesterday) break MORE often than the prices next to them (z -2.0 to -2.8): real, too small to pay for the entry. No time slot holds except gold's 18:00 reopen, a feed artefact. Every Shanghai hold loses on 2018-23. Gold's month-end 16:00 fix: t 2.7 on 2018-23, t 0.2 on 2024-25, 12 days a year."),
+ dict(id="wfselect", name="Walk-forward selection", market="NQ · XAUUSD", status="DEAD", family="Portfolio",
+      rule="Each quarter of 2023-26, the top 1 / 5 / 20 / 50 of 1,601 pipeline variants by their trailing 6 or 12-month t, traded the next quarter and compared with random picks.", rr=None, p="n.s.",
+      note="12 Dec 2026. Best of 8 books: Sharpe +0.18, +$4,298 in four years, -$5,948 in the Chrysos year; LucidFlex pass 4-6 %. On random-walk data the same picking beats random picks too (it avoids the costliest variants), so beating random picks proves nothing: the book also has to make money."),
+ dict(id="spengine", name="SP engine · scenarios and four new boxes", market="NQ · XAUUSD", status="DEAD", family="ICT / sessions",
+      rule="Value area, Fibonacci, liquidity (sweeps, equal highs and lows) and four invented boxes (absorption, compression, vacuum, overlap) scored into a scenario. 1,080 variants a market, chosen and judged two ways: from 2018 and from 2022.", rr=None, p="n.s.",
+      note="13 Dec 2026. Stage 1: 0 / 0 / 0 / 0. Best family where it was chosen: box contra t +1.83 (NQ), box scenario +1.69 (gold); both fall on the judging period. The random-walk run caught two bugs first (t +7.5 on noise): overnight levels read before 09:30, and limit fills at the level that booked the bounce for free."),
+ dict(id="mllab", name="ML lab · 30-minute forecast", market="NQ", status="WATCH", family="Machine learning",
+      rule="Gradient-boosted trees on 34 trader features every 15 minutes, re-trained each quarter on everything before it; the 5 % most confident forecasts are traded for 30 minutes.", rr=None, p="—",
+      note="13 Dec 2026. Out of sample 2022-26 the forecasts carry information (AUC 0.535, z +10.7). The top-5 % book: 863 trades, +$6,021 a micro, Sharpe +0.94 against +0.42 for random sides; 2022 negative, most of the money in 2026, 1 book of 18 tries. Gold: information too (z +9.0), every book loses its costs. Under test: twelve checks written before the run (pipe/ml_lab3.py). On random-walk data they pass 0 of 12; a planted edge of the same size reaches PROMISING."),
 ]
 SPEC = {
  "gotobi": dict(entry="Long USDJPY, EURJPY and GBPJPY at 03:00 Tokyo on gotobi days (5th, 10th, 15th, 20th, 25th, last day; moved to the previous Japanese bank day).",
@@ -180,6 +199,11 @@ THEORIES = [
     ("ICT lab and OTE decode: strategies", 6 + 3),
     ("Tal door v1 (3 targets), v2 (6 entries x 3 targets), v3 and v4 factories, v6 bracket", 3 + 18 + 1296 + 2880 + 27),
     ("pound and gold: F1 / G1 / G2 variants and the gold FVG search (3 entries x 360)", 3 + 3 + 2 + 3 * 360 + 1 + 15 + 1 + 3 + 12),
+    ("prop pipeline: 28 ideas (pipe/ideas.json)", 1782),
+    ("sub-minute lab on MNQ ticks: burst, imbalance, 30-minute break, round numbers", 192 + 128 + 108 + 96),
+    ("SP engine: 1,080 variants x 2 markets", 2 * 1080),
+    ("walk-forward selection: 8 books", 8),
+    ("ML lab: 3 edges x 2 markets, 6 books x 2 markets, 24 neighbour books", 6 + 12 + 24),
 ]
 # Rounds are counted from the logs themselves, so this number moves when a round is written down.
 import re
