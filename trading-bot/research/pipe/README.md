@@ -202,3 +202,8 @@ A's longs against 2,000 books of random long 30-minute holds at the SAME time of
 before the run: TIMING REAL = net above the 95th percentile and Sharpe > 0. Controls: the fake-noise A book p 0.79 ->
 NOT TIMING; oracle-tinted longs (56 % picked where the next 30 min rose) p 0.002 -> TIMING REAL.
     python pipe\ml_lab5.py      (reads out\ml_lab4_debias_NQ_trades.csv)
+ml_lab5 real run (commit 2d70c46): A's 936 longs net $5,513, Sharpe +0.76 vs random same-slot longs median -$1,994,
+95 % $3,426 -> p 0.013, TIMING REAL. Caveats: 2022 equal to random (the edge is 2023-26); inside the longs the most
+confident tenth averaged -$3.92 and the least confident +$4.43 (no dose); A was chosen for this test after it survived
+(about 4 looks in the family, so p 0.013 is ~0.05 after that). LucidFlex: daily $8 +- $107 a micro -> the journey loses
+at every size (4 / 4 real order +$197 is the best cell). A timing filter for being long NQ, not a prop strategy.
