@@ -230,3 +230,5 @@ Next: + RDM and Noise Band on ES (MES), unchanged rules (prop_shape.py ... RDM-E
 + RDM-ES and NB-ES (rules unchanged, MES): the book got WORSE - Sharpe +0.93 / +1.32 (was +1.42 / +1.61); judge 100 %
 in 289 d (was 150), real order 41 % (was 69 %). On ES the two legs are weak (+$5.65 / +$3.36 a day vs sd $139 / $96) and
 they fire on the same days as their NQ twins: correlation, not diversification. Dropped. Best book stays the 6 NQ legs.
+Without the RDM legs (NB-NQ R31 R40 ASIA-VXN R54L NB-ES): Sharpe +0.84 / +1.48, judge 98 % in 182 d, real order 52 %
+- worse than the 6 NQ legs with RDM (+1.42 / +1.61, 150 d, 69 %). RDM stays.
