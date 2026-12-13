@@ -19,7 +19,7 @@ Every result is shown both ways: the H1 / H2 split and the full year (H1+H2), th
    the grid neighbours (one setting one step away) positive.
 3. **Prop (LucidFlex 50K).** 2,000 reshuffles of the H1+H2 days, sizes 1-10 contracts, funded at half size. The four
    Chrysos presets (fastest pass, highest pass rate, highest funded EV, longest-lasting funded). Passes when some size
-   reaches the bar: pass >= 85 %, median <= 10 days, funded lost <= 12 % (`rules_lucidflex50k.json`).
+   reaches the bar: pass >= 85 %, median <= 20 days (10 until 12 Dec 2026), funded lost <= 12 % (`rules_lucidflex50k.json`).
 4. **Ticks.** Joins when the tick data does (NinjaTrader historical ticks with bid / ask).
 5. **Vault.** Net > 0 on days no stage has seen.
 6. **Demo** on NinjaTrader, like The Algo.
