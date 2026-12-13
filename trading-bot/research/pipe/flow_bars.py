@@ -48,6 +48,11 @@ def main(root="MNQ"):
         z = np.load(f); sd = side_of(z); p = z["p"]; t = z["t"]; v = z["v"]; bq = z["b"].astype(float); aq = z["a"].astype(float)
         bad = ~valid_quotes(p, bq, aq); print(f"{os.path.basename(f)}: {bad.mean():.1%} of rows without a real quote (ignored for bid / ask)", flush=True)
         bq[bad] = np.nan; aq[bad] = np.nan
+        # bogus prints: a trade more than 20 ticks from the last real mid (spread legs, bad ticks) would 'touch' every stop
+        mid = pd.Series((bq + aq) / 2).ffill().bfill().values; dev = np.abs(p - mid)
+        wild = dev > 20 * 0.25
+        print(f"{os.path.basename(f)}: {wild.mean():.2%} of trades more than 20 ticks from the mid (dropped), largest gap {np.nanmax(dev):,.2f} pts", flush=True)
+        keep = ~wild; p, t, v, sd, bq, aq = p[keep], t[keep], v[keep], sd[keep], bq[keep], aq[keep]
         for i in range(0, len(t), CH):
             day, sec = local_parts(t[i:i + CH]); m = (sec >= S0) & (sec < S1) & np.isin(day, list(want))
             pp, vv, ss, bb, aa = p[i:i + CH], v[i:i + CH].astype(np.int64), sd[i:i + CH], bq[i:i + CH], aq[i:i + CH]

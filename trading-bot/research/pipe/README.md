@@ -316,3 +316,25 @@ export rows carry bid / ask = 0: a 0 bid made a short "enter at 0" and stop out 
 "buy", and the mid jumped - so flow_lab's INFO (EXHAUST t 3.3) and every flow result so far are suspect. flow_bars now
 keeps only real quotes (both > 0, not crossed, spread <= 20 ticks, trade within 20 ticks of the mid), prints the share it
 drops, and takes each second's last REAL quote; aggressor side from real quotes only (else the tick rule). Re-run all.
+flow re-run with real quotes only: pending (python pipe\flow_bars.py, flow_lab.py, exhaust_lab.py).
+
+## 13 Dec 2026: stdv_avp.py - the user's STDV session bands x AVP Pierce
+STDV (TradingView "STDV session V1.12"): open +/- 0.5 / 1 / 2 x open x IV x sqrt(1/D). On the AVP Pierce v1 book: CONF
+(entry within 0.05 / 0.10 / 0.20 EM of a level: 0.5 / 1 / 2 / all), OUT (fade only from beyond 0.5 / 1 SD), TGT (target =
+the nearest SD level toward the anchor); x anchor NY 09:30 / 18:00 open x D 252 / 365 x IV 23 % fixed / VXN = 120 variants.
+Two splits (choose 2011-22 judge 2023-26; choose 2023-24 judge 2025-26). Null for a filter = random subsets of the base
+trades of the same size, family max. Random walk: DEAD on both splits.
+    python pipe\stdv_avp.py
+Second fault, the real one: medians stayed at -$20.90 with only 0.2 % bad quotes. Bogus trade prints (up to thousands of
+points from the mid - spread legs / bad ticks) sat inside the 1-second highs / lows and "touched" every stop. flow_bars now
+drops trades more than 20 ticks from the last real mid and prints their share. Fake check (0.3 % prints at half price):
+dropped, medians normal. Re-run flow_bars, flow_lab, exhaust_lab.
+
+## 13 Dec 2026: factory369.py - Tesla's 3-6-9 as a full theory + 600 deliberately dumb rules (the user's choice)
+TIME (minutes whose digital root is 3/6/9), OPEN (minute 3, 6, 9, 33 ... 99, 369 after 09:30), LEVEL (open +/- 33/66/99/369
+points, fade or break), DATE (date digital root 3/6/9 long or short), VORTEX (Rodin 1-2-4-8-7-5 vs the 3-6-9 axis); each
+CONT and REV, exits 33/99, 66/33 (high win), 36 min; every 3-6-9 rule has twins (2-5-8, 1-4-7, N +/- 1, D 30/60/90/300).
+336 theory rules + 600 random dumb rules (candle colour at a round hour, weekdays, last price digit, moon, fib 0.618, angel
+minute :11, with / against). Choose 2018-22, judge 2023-26; only money-making counts (t >= +2 then t >= +1.5), against
+chance. Random walk: 3-6-9 0/122 and twins 0/214 at t >= 2; dumb 2 of 219 (chance 5.5), 0 held.
+    python pipe\factory369.py NQ   (also ES, GOLD; ~1-3 min each)
