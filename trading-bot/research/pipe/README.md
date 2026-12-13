@@ -276,3 +276,18 @@ most 0-6 of 45 windows per period, never the same window in all three. Movement 
 the cost in the last two months, 22x in 2022-24) but at the 1 -> 5 minute scale every window of the 24-hour day is a
 random walk: small moves neither continue nor come back more than chance. A small-trade edge cannot come from the
 clock or from the price path alone at this scale.
+
+## 13 Dec 2026: flow_bars.py + flow_lab.py - small trades from the REAL aggressor side
+flow_bars: the MNQ tick files with bid / ask -> 1-second bars with buy and sell volume (trade at the ask = a buyer hit, at
+the bid = a seller, inside = tick rule). flow_lab: ABSORB (at the day's high, heavy buying, price does not move -> fade),
+DRIVE (heavy net flow and price moving with it -> follow), EXHAUST (heavy volume makes a new high, then 5 s without one ->
+fade); W 10 / 30 s, K 3 / 5 x normal, target 4 / 8 ticks, stop 1.5x, 120 s max; entry at the ask / bid, target only on a
+trade-through, stop 1 tick worse; choose on the first half of the days, judge on the second; random-side family null.
+Costs: NQ mini by default ($4 on a $5 tick = $0.40 per MNQ-sized unit; Lucid allows 4 minis) - on micros $1.24 = 2.5
+ticks a round trip, which eats any 4-tick target. --micro for micro costs.
+Controls (proper tick random walk, bursty arrivals, heavy-tailed sizes): noise -> DEAD (losses = costs). A first fake built
+from 1-minute bars said ALIVE (81 % win) - its ticks visit each minute's high then fall back, a generator artefact; the lab
+had no look-ahead. Planted flow edge (price leans with the last 30 trades' net flow): 0.08 -> DRIVE win 53 % -> 61 %, 0.15
+-> 69 %, but net still ~0: small trades need an edge above ~1.5 ticks a trade after the spread and the stop tick.
+    python pipe\flow_bars.py     (once; today only MNQ 12-26 has bid / ask)
+    python pipe\flow_lab.py
