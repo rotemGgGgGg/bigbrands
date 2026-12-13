@@ -338,3 +338,15 @@ CONT and REV, exits 33/99, 66/33 (high win), 36 min; every 3-6-9 rule has twins 
 minute :11, with / against). Choose 2018-22, judge 2023-26; only money-making counts (t >= +2 then t >= +1.5), against
 chance. Random walk: 3-6-9 0/122 and twins 0/214 at t >= 2; dumb 2 of 219 (chance 5.5), 0 held.
     python pipe\factory369.py NQ   (also ES, GOLD; ~1-3 min each)
+
+## 13 Dec 2026: results - 369, the dumb factory, STDV x AVP, EXHAUST
+factory369 (NQ, ES, gold): 3-6-9 rules with t >= +2 on 2018-22: 0 / 122 on every market; twins 0 / 214; rules that passed
+2018-22 AND held 2023-26: 0 of 336 on all three. Dumb factory: 2 / 3 / 0 of ~232 rules passed 2018-22 (chance 5.8), none
+held. Tesla's numbers do nothing, and neither do candle colours, weekdays, moons, fib 0.618 or "angel" minutes - fewer
+pass than chance (costs). The bar works: random rules do not get through it.
+stdv_avp: DEAD both splits (2011-22 -> 2023-26: chosen +0.04R vs bar +0.65R; 2023-24 -> 2025-26: +0.70R on 13 trades vs bar
++1.03R, judge +0.03R). Two STDV-confluence cells were positive in both 2023-24 and 2025-26 (CONF 0.05 x 0.5 / x all, NY 365,
+23 %: +0.54 / +0.51R and +0.43 / +0.55R on 30-40 trades) - inside the 2023-26 regime where the base book is also positive
+(+0.23R; 2011-22 -0.13R). Below the family bar: noted, not alive.
+exhaust_lab after dropping bogus prints (0.08-0.16 %, largest 65-89 pts): unchanged - medians still at the 40-tick stop:
+fading a volume burst at a new high gets run over (10 pts against within a minute, more often than not). DEAD.
