@@ -253,3 +253,10 @@ breakouts), the final one just being the last. climax.py tests it in real time: 
 new extremes of the same day without the volume condition, family max). Random walk: final rate flat across volume
 fifths (4.1-4.7 %), DEAD.
     python pipe\climax.py NQ
+climax real run: (1) high-volume new extremes do end final a bit more often (top fifth 5.6-6.6 % vs 3.4-5.0 %) - real
+but small; (2) fading them loses on both markets and periods (NQ judged t -1.58, ES -2.83) -> DEAD. Caution on its null:
+"a random new extreme of the same day" picks among all of the day's new highs, which uses knowledge of the whole day (a
+day with one new high hands you the final high), so its t +3..+8 is NOT a real lead. climax2.py tests real-time
+versions only: fade the first QUIET new extreme (ratio <= 0.5 / 0.8 / 1.2) vs fade the first new extreme after 10 / 11 /
+13:00, random-side family null. Random walk: all lose costs, DEAD.
+    python pipe\climax2.py NQ
