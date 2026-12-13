@@ -33,9 +33,9 @@ def main(mk):
             r1, r5 = r1[live], r5[live]
             if len(r1) < 15: continue
             rngs = np.array([s["h"][w:w + 30].max() - s["l"][w:w + 30].min() for s in D])[live]
-            v1, v5 = (r1 ** 2).sum(1), (r5 ** 2).sum(1)                                # per day sums
-            vr = v5.sum() / (5 * v1.sum()); ac = (r1[:, 1:] * r1[:, :-1]).sum() / v1.sum()
-            bs = [v5[k].sum() / (5 * v1[k].sum()) for k in (rng.integers(0, len(v1), len(v1)) for _ in range(300))]
+            v1, v5 = (r1 ** 2).sum(1), (r5 ** 2).sum(1)      # per day sums; 6 five-minute moves vs 30 one-minute: VR = v5 / v1
+            vr = v5.sum() / v1.sum(); ac = (r1[:, 1:] * r1[:, :-1]).sum() / v1.sum()
+            bs = [v5[k].sum() / v1[k].sum() for k in (rng.integers(0, len(v1), len(v1)) for _ in range(300))]
             z = (vr - 1) / (np.std(bs) + 1e-12)
             res[(pn, w)] = dict(n=len(r1), rc=np.median(rngs) / cost, vr=vr, z=z, ac=ac, rg=np.median(rngs))
     say(f"WINDOW MAP {mk} | cost {cost:.2f} pts a round trip | 30-minute windows, New York clock | VR > 1 = moves continue, < 1 = come back")
