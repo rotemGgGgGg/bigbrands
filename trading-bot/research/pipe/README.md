@@ -182,3 +182,13 @@ Controls on random-walk data:
   size means little; a B pass means more.
     python pipe\ml_lab4.py NQ debias     -> out\ml_lab4_debias_NQ.md
     python pipe\ml_lab4.py NQ cross      -> out\ml_lab4_cross_NQ.md
+
+## 13 Dec 2026: ml_lab4 real run (PC, commit 31f1320) + book C
+A debias: 978 trades, +$6,260 a micro, Sharpe +0.84 = its shuffled-sides bar (p 0.050), always-long at the same times
+$4,577; 2022-25 together +$4,077, 4 of 5 years green; ticks = 1-minute. 8 of 12 -> NOT PROVEN, STILL ALIVE (failed DOSE,
+FAMILY p 0.80, MONTHLY, SISTER: ES top-5 % gross -0.10). But it is still 96 % longs: the MEAN-drift label is true 57 % of
+the time on skewed real NQ (the model sat at P 0.577), so A is a "when to be long" book; its 42 shorts made $747.
+B cross: 5 of 12 -> DEAD.
+C median (try 3, added before any real run of it): the MEDIAN drift of the training window, exactly half the labels 1.
+Controls: noise 1 of 12 (DEAD, 45 % longs); planted 0.10 sd -> 9 of 11, ALIVE (55 % longs).
+    python pipe\ml_lab4.py NQ median     -> out\ml_lab4_median_NQ.md

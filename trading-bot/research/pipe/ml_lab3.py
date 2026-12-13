@@ -87,7 +87,7 @@ def walk(D, feats, ycol, freq="QS", seed=0, params=None, model="hgb", keep=False
         tr = (D.d < (q0 - pd.Timedelta(days=1))) & okc; te = (D.d >= q0) & (D.d < q1) & okc
         if te.sum() == 0 or tr.sum() < 2000: continue
         y = D.loc[tr, ycol]
-        if DEBIAS: y = y - D.loc[tr, "tod"].map(y.groupby(D.loc[tr, "tod"]).mean())     # drift from the training window only
+        if DEBIAS: y = y - D.loc[tr, "tod"].map(y.groupby(D.loc[tr, "tod"]).agg("median" if DEBIAS == "median" else "mean"))   # training window only
         mdl = make(model, seed, params); mdl.fit(D.loc[tr, feats], (y > 0).astype(int))
         P[te] = mdl.predict_proba(D.loc[te, feats])[:, 1]
         rec = tr & (D.d >= q0 - pd.DateOffset(months=6)); pr = mdl.predict_proba(D.loc[rec, feats])[:, 1]
