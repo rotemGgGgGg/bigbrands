@@ -14,6 +14,7 @@ Lucid: flat by 16:45 ET = no position through the 17:00 daily close. Asia VXN (1
 day, so it is legal (v1 left it out by mistake). The post-opex week is made legal as R54L (flat 15:55, back at 18:00).
 Month-end night (15:59 -> 09:30) and Gotobi (Tokyo morning = New York 13:00-21:30) cross the close: left out.
 v2 (13 Dec 2026, after v1's judge run - so 2022-26 is a SECOND look): + Asia VXN + R54L, and equal $ risk per day TRADED.
+v3 (third look): sized on the book's trailing 250-day volatility, not on a fixed 2012-21 size (NQ's price tripled).
 CHOOSE the rule on 2012-2021 (reshuffled days), JUDGE it once on 2022-2026: reshuffled AND every real start day. NULL: the
 same rule on the judge days with their average removed = what the rule gets with no edge at all.
 Synthetic ceiling (fat-tailed daily P&L, 13 Dec 2026): with the best rule Sharpe 1 -> pass 88 % in 221 days; 2 -> 89 % in
@@ -133,7 +134,12 @@ def book(names):
     ch = U.index.year <= 2021
     w = 1 / U[ch].replace(0.0, np.nan).std()        # equal $ risk PER DAY TRADED (v1 used all days: a leg that trades
     b = (U * w).sum(axis=1)                          # 78 days in 15 years got 16 micros and fat-tailed the whole book)
-    return b / b[ch].std(), w
+    # v3: $ per micro grows with the price of NQ (x2-3 from 2012-21 to 2022-26), so a size fixed in micros on the choose
+    # years is 2-3x the risk on the judge years - v1 / v2 judged a different size than they chose (funded lost 62 %).
+    # The trader sizes like this instead: tomorrow's micros from the book's own last 250 days (known at the close).
+    sd = b.rolling(250, min_periods=120).std().shift(1)
+    b = (b / sd).dropna()
+    return b, w
 
 
 if __name__ == "__main__" and sys.argv[1:2] != ["synth"]:

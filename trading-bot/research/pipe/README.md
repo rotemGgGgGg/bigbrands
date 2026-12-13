@@ -219,3 +219,6 @@ prop_shape real run: the Lucid-legal book (RDM, NB, R31, R40) has daily Sharpe +
 Rule chosen on 2012-21 (eval $350 sd, cushion k 1.5; funded $100): choose 88 % in 394 d; JUDGE 2022-26 reshuffled 46 %
 in 163 d, real order 34 % in 77 d, funded lost 0 %, ~3 payouts a year; null (no edge) 4 %; no rule 7 % with 75 % funded
 lost. The rule is real (46 % vs 4 % null, vs 7 % without it) but the book is ~3x short of the Sharpe the bar needs.
+prop_shape v2 (Asia VXN + R54L, risk per traded day; second look at 2022-26): book Sharpe +1.25 / +1.58, but judge
+reshuffled 36 % pass with 62 % funded lost, real order 45 % / 30 %. Cause found: the book is in $ per micro, NQ's price
+roughly tripled, so the size chosen on 2012-21 was 2-3x the risk on 2022-26. v3 sizes on the trailing 250-day vol.
