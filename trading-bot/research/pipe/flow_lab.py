@@ -83,6 +83,23 @@ def main():
     Z = {k: z[k] for k in ("c", "h", "l", "bid", "ask", "bv", "sv", "mx", "mxs") if k in z.files}; Ds = [{k: Z[k][i].astype(float) for k in Z} for i in range(len(days))]
     half = len(days) // 2; rng = np.random.default_rng(3)
     say(f"FLOW LAB ({'MNQ micro' if COMM > 1 else 'NQ mini'} costs: spread paid + ${COMM:.2f} per MNQ-sized unit) | {len(days)} days {days[0].date()} -> {days[-1].date()} | choose: first {half} days, judge: last {len(days) - half}")
+    # INFO - before any cost or fill rule: does the flow know where the MID price goes? Mid move in the signal's direction
+    # 10 / 30 / 60 s later, in ticks, per family (W 10 s, K 3; BIGPRINT >= 20), day-clustered t; spread at the signal.
+    say("\n## INFO - mid-price move in the signal's direction, in ticks (no costs, no fills); spread = ask - bid at the signal")
+    for fam in ("ABSORB", "DRIVE", "EXHAUST", "HIDDEN", "BIGPRINT"):
+        per = {h: [] for h in (10, 30, 60)}; spr = []
+        for di, D in enumerate(Ds):
+            mid = (D["bid"] + D["ask"]) / 2; acc = {h: [] for h in per}
+            for s_, side in signals(D, fam, 10, 3):
+                for h_ in per:
+                    if s_ + h_ < len(mid): acc[h_].append(side * (mid[s_ + h_] - mid[s_]) / TICK)
+                spr.append((D["ask"][s_] - D["bid"][s_]) / TICK)
+            for h_ in per:
+                if acc[h_]: per[h_].append(np.mean(acc[h_]))
+        cells = []
+        for h_ in per:
+            x = np.array(per[h_]); cells.append(f"{h_}s {x.mean():+.2f} (t {x.mean() / x.std(ddof=1) * np.sqrt(len(x)):+.1f})" if len(x) > 2 and x.std() > 0 else f"{h_}s -")
+        say(f"   {fam:8s}: " + " | ".join(cells) + (f" | median spread {np.median(spr):.1f} ticks, {len(spr)} signals" if spr else " | no signals"))
     rows = []
     for fam, W, K, T, SM in itertools.product(("ABSORB", "DRIVE", "EXHAUST", "HIDDEN", "BIGPRINT"), (10, 30), (3, 5), (4, 8), (1.0, 1.5, 3.0)):
         if fam == "BIGPRINT" and W != 10: continue

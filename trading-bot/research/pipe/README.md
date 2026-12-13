@@ -295,3 +295,8 @@ flow_lab v2: + HIDDEN (price moves against the aggressive flow -> a passive play
 trade >= 20 / 50 lots -> follow its side; flow_bars now keeps each second's biggest trade and its side), stops 1 / 1.5 /
 3 x target (3 x = the high-win-rate shape the user asked for: target 4 ticks, stop 12, win ~67 % on noise). 120 variants,
 one family null. Random walk: DEAD.
+flow_lab real run (MNQ 12-26, 66 days, mini costs): all 120 variants lose, VERDICT DEAD (chosen DRIVE 30s target 8 stop
+24: choose t -0.15 vs bar +1.18, judge t -1.05). Win rates at target = stop were 7-25 %: entry at the ask / bid with a
+median MNQ spread of 2 ticks (0.50, from the export) plus the trade-through target and the stop tick = ~3-4 ticks a round
+trip before the commission. A taker cannot scalp MNQ. Added INFO: the mid-price move after each signal with no costs, so
+we can see whether the flow carries information at all (then the question becomes how to enter, e.g. passively).
