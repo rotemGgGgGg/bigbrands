@@ -67,7 +67,10 @@ def clock(m): return f"{(m + 18 * 60) // 60 % 24:02d}:{(m + 18 * 60) % 60:02d}"
 
 
 def make(model, seed, params):
-    if model == "lin": return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.05, max_iter=300))
+    if model == "lin":
+        try: lr = LogisticRegression(alpha=20.0, max_iter=300)                 # scikit-learn >= 1.10: alpha = 1 / C
+        except TypeError: lr = LogisticRegression(C=0.05, max_iter=300)
+        return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), lr)
     return HistGradientBoostingClassifier(**{**BASE, **(params or {})}, random_state=seed)
 
 
@@ -95,7 +98,7 @@ def book(D, P, cutS, ycol, hz):
     minute's open / close (one minute late), same exit."""
     ok = (P.notna() & cutS.notna()).values
     O = D.loc[ok, ["d", "m", ycol, "x_p", "x_o1", "x_c1"]].copy(); O["p"] = P[ok]; O["cut"] = cutS[ok]
-    O = O[np.abs(O.p - 0.5) >= O.cut]; O["sd"] = np.where(O.p > 0.5, 1, -1); O = O.sort_values(["d", "m"])
+    O = O[np.abs(O.p - 0.5) >= O.cut].copy(); O["sd"] = np.where(O.p > 0.5, 1, -1); O = O.sort_values(["d", "m"])
     keep, last_d, last_m = [], None, -1
     for idx, d, m in zip(O.index, O.d.values, O.m.values):
         if d != last_d: last_d, last_m = d, -1
