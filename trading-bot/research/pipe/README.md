@@ -291,3 +291,7 @@ had no look-ahead. Planted flow edge (price leans with the last 30 trades' net f
 -> 69 %, but net still ~0: small trades need an edge above ~1.5 ticks a trade after the spread and the stop tick.
     python pipe\flow_bars.py     (once; today only MNQ 12-26 has bid / ask)
     python pipe\flow_lab.py
+flow_lab v2: + HIDDEN (price moves against the aggressive flow -> a passive player pushes it -> follow), + BIGPRINT (one
+trade >= 20 / 50 lots -> follow its side; flow_bars now keeps each second's biggest trade and its side), stops 1 / 1.5 /
+3 x target (3 x = the high-win-rate shape the user asked for: target 4 ticks, stop 12, win ~67 % on noise). 120 variants,
+one family null. Random walk: DEAD.

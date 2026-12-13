@@ -5,7 +5,11 @@ information has to be in WHO is hitting. Three families, written before the run 
           moved <= 1 tick over those W s -> someone passive is absorbing them -> FADE
   DRIVE   aggressive net flow over W s >= K x normal AND price moved >= 2 ticks with it -> FOLLOW
   EXHAUST aggressive volume >= K x normal makes a new day high (low), then 5 s without a new one -> FADE
-  W 10 / 30 s, K 3 / 5, target 4 / 8 ticks, stop = 1.5 x target, out after 120 s: 16 variants a family, 48 in all.
+  HIDDEN  price moved >= 2 ticks over W s while the aggressive flow went the OTHER way (net <= -0.3 x K x normal): a
+          passive player is pushing the price -> FOLLOW the price
+  BIGPRINT one trade of >= X contracts (X 20 / 50) -> FOLLOW its side (W, K unused: X takes K's place)
+  W 10 / 30 s, K 3 / 5, target 4 / 8 ticks, stop = 1 / 1.5 / 3 x target (3 x = the high-win-rate shape), out after 120 s:
+  24 variants a family, 120 in all - the family null covers all 120.
   "normal" = that day's average volume per second so far x W (known in real time).
 FILLS: market entry at the ask (buy) / bid (sell) of the signal second + 1; target = limit, filled only when a later
 second trades a tick THROUGH it; stop = market at the far quote, 1 tick worse; time exit at the quote. $1.24 commission.
@@ -41,6 +45,13 @@ def signals(D, fam, W, K):
     if fam == "DRIVE":
         net = B - S_; up = ok & (net >= norm * 0.5) & (mv >= 2 * TICK); dn = ok & (-net >= norm * 0.5) & (mv <= -2 * TICK)
         return [(int(x), 1) for x in t[up]] + [(int(x), -1) for x in t[dn]]
+    if fam == "HIDDEN":
+        net = B - S_; up = ok & (mv >= 2 * TICK) & (net <= -0.3 * norm); dn = ok & (mv <= -2 * TICK) & (net >= 0.3 * norm)
+        return [(int(x), 1) for x in t[up]] + [(int(x), -1) for x in t[dn]]
+    if fam == "BIGPRINT":
+        if "mx" not in D: return []
+        X = 20 if K == 3 else 50; tt = np.arange(n); k = (tt >= A0) & (tt <= A1) & (D["mx"] >= X) & (D["mxs"] != 0)
+        return [(int(x), int(D["mxs"][x])) for x in tt[k]] if W == 10 else []          # W unused: one copy only
     if fam == "EXHAUST":
         out = []
         newh = ok & (h[t] > dh[t - 1]) & (B >= norm); newl = ok & (l[t] < dl[t - 1]) & (S_ >= norm)
@@ -69,12 +80,13 @@ def outcome(D, s, side, T, Sk):
 
 def main():
     z = np.load(os.path.join(DATA, "ticks", "MNQ_flow_1s.npz")); days = pd.to_datetime(z["day"], unit="D")
-    Z = {k: z[k] for k in ("c", "h", "l", "bid", "ask", "bv", "sv")}; Ds = [{k: Z[k][i].astype(float) for k in Z} for i in range(len(days))]
+    Z = {k: z[k] for k in ("c", "h", "l", "bid", "ask", "bv", "sv", "mx", "mxs") if k in z.files}; Ds = [{k: Z[k][i].astype(float) for k in Z} for i in range(len(days))]
     half = len(days) // 2; rng = np.random.default_rng(3)
     say(f"FLOW LAB ({'MNQ micro' if COMM > 1 else 'NQ mini'} costs: spread paid + ${COMM:.2f} per MNQ-sized unit) | {len(days)} days {days[0].date()} -> {days[-1].date()} | choose: first {half} days, judge: last {len(days) - half}")
     rows = []
-    for fam, W, K, T in itertools.product(("ABSORB", "DRIVE", "EXHAUST"), (10, 30), (3, 5), (4, 8)):
-        Sk = 1.5 * T; res = []                                     # (day index, real $, opposite-side $)
+    for fam, W, K, T, SM in itertools.product(("ABSORB", "DRIVE", "EXHAUST", "HIDDEN", "BIGPRINT"), (10, 30), (3, 5), (4, 8), (1.0, 1.5, 3.0)):
+        if fam == "BIGPRINT" and W != 10: continue
+        Sk = SM * T; res = []                                     # (day index, real $, opposite-side $)
         for di, D in enumerate(Ds):
             busy = -1
             for s, side in sorted(signals(D, fam, W, K)):
@@ -89,7 +101,7 @@ def main():
         for _ in range(300):
             if len(ch) < 3: nt.append(-9); continue
             flip = rng.random(len(ch)) < 0.5; nt.append(t_(np.where(flip, ch[:, 2], ch[:, 1])))
-        rows.append(dict(lab=f"{fam:7s} W {W:2d}s K {K} target {T} stop {Sk:g}", nc=len(ch), tc=t_(ch[:, 1]) if len(ch) else 0, netc=float(ch[:, 1].sum()) if len(ch) else 0,
+        rows.append(dict(lab=(f"BIGPRINT >= {20 if K == 3 else 50} lots" if fam == "BIGPRINT" else f"{fam:7s} W {W:2d}s K {K}") + f" target {T} stop {Sk:g}", nc=len(ch), tc=t_(ch[:, 1]) if len(ch) else 0, netc=float(ch[:, 1].sum()) if len(ch) else 0,
                          nj=len(ju), tj=t_(ju[:, 1]) if len(ju) else 0, netj=float(ju[:, 1].sum()) if len(ju) else 0,
                          win=float((ju[:, 1] > 0).mean()) if len(ju) else 0, null=np.array(nt)))
         r = rows[-1]
