@@ -271,3 +271,8 @@ round trip, VR (5-minute variance / 5 x 1-minute variance: > 1 moves continue, <
 z from day bootstraps. Three periods must agree: the last two months, the Chrysos year, 2022-24. climax3 (slow approach)
 on random walk: DEAD. Random walk window map: 0 windows with a character.
     python pipe\window_map.py NQ / GOLD / ES
+window_map real run: 0 windows with a character on NQ, ES and gold. Median VR 0.95-1.02 in every period; |z| >= 3 in at
+most 0-6 of 45 windows per period, never the same window in all three. Movement is plenty (NQ range per 30 min = 66x
+the cost in the last two months, 22x in 2022-24) but at the 1 -> 5 minute scale every window of the 24-hour day is a
+random walk: small moves neither continue nor come back more than chance. A small-trade edge cannot come from the
+clock or from the price path alone at this scale.
