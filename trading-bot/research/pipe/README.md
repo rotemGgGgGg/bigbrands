@@ -264,3 +264,10 @@ climax2 real run: DEAD on both. NQ chosen QUIET <= 0.5 (t +0.67 vs family bar +1
 Fading the first new day extreme loses on both markets (NQ 2022-26 t -0.9 to -4.0, ES -3 to -6): new day extremes
 continue a little, not enough to pay costs going with them. Volume at the real extreme = participation, not exhaustion.
 climax3 (climax2.py --slow): the other reversal_vol signature - the real high is reached slowly. Random walk: DEAD.
+
+## 13 Dec 2026: window_map.py - stage 1 of our own Chrysos: which windows move, and with what character
+Every 1-minute candle of every day, 24 hours (Asia / London / New York), in 30-minute windows: range vs the cost of a
+round trip, VR (5-minute variance / 5 x 1-minute variance: > 1 moves continue, < 1 they come back), lag-1 autocorrelation;
+z from day bootstraps. Three periods must agree: the last two months, the Chrysos year, 2022-24. climax3 (slow approach)
+on random walk: DEAD. Random walk window map: 0 windows with a character.
+    python pipe\window_map.py NQ / GOLD / ES
