@@ -158,3 +158,10 @@ Journey sanity: a no-edge daily series (sd $150 a micro, 4 / 4 micros) nets +$89
 over 120 days - Lucid's structure is close to a fair bet with no edge, so a small real edge is what tips it.
     python pipe\ml_lab3.py NQ      -> out\ml_lab3_NQ.md + out\ml_lab3_NQ_trades.csv
     python pipe\ml_lab3.py ES      (a side look: the same twelve on the ES book)
+
+## 13 Dec 2026: ml_lab3 on the real data - the ML find is DEAD (4 of 12)
+NQ book (30 min, top 5 %), after dropping contract-roll sessions: AUC 0.520 (z +6.0), 906 trades, net $2,150 a micro,
+Sharpe +0.30 vs shuffled sides 95 % +0.63 (p 0.47); family-wise p 1.000. 94 % of the trades are longs; always-long at the
+same times makes $2,651. By year -$2,291 / +$983 / +$826 / -$406 / +$3,038 (2022-25 together -$888). Passed: neighbours,
+fills, ticks (ticks = 1-minute, $3,092 vs $3,093), sister (ES AUC z +3.8, but its book loses). The ml_lab2 Sharpe 0.94 was
+mostly roll-session noise plus beta. ES book: 0 of 10. The information is real, smaller than the costs.
