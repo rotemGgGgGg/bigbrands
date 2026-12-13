@@ -10,7 +10,8 @@ traders: the first page has to make the results look as good as they honestly ar
 
 ## What it is for
 - Home: the book's results at a glance, and the two markets it trades. The front door and the page they show people.
-- Flow: the live order-flow terminal (its own full-screen app in `public/flow/`). They like it as it is: do not redesign it.
+- Flow: the live order-flow terminal (its own full-screen app in `public/flow/`). Keep its look; on 13 Dec 2026 the user asked
+  for order-flow features inspired by senzoukria.com (ideas only, no copying): footprint first (key F), more to come one at a time.
 - The Algo: the book's whole record on the viewer's account (every year, every month, the strategies inside, the tests).
   The account and risk level are chosen here and used by Home.
 - The rest: the research behind the book (strategies, tests, Monte Carlo, lessons, the research agent).

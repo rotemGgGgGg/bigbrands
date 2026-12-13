@@ -361,3 +361,10 @@ luck. Stages: choose t >= 3, judge t >= 2, double costs, ES, LucidFlex. Random w
 placebo 95 at stage A, 0 vs 1 after judging.
     set NF_KMAX=5
     python pipe\night_factory.py
+night_factory real run (k 5, 173 M variants, 5 minutes): A real 29,306 vs placebo 7,154; B (judge 2023-26) 2,929 vs 157;
+ES-confirmed 116. Most survivors are copies of one rule: RSI(14, 1 min) > 75 / < 25 before 10:30 with price outside the
+Bollinger band -> go with it, hold to 15:55 (231 trades, judge t 2.9, ES t 1.3 / 1.6; LucidFlex 71 % pass in 107 d at 2
+micros) = morning momentum, the Noise Band / RDM family. FAULT found before using the survivors as a book: stage B filtered
+on 2023-26, so any book of survivors "succeeds" on 2023-26 by construction (on random data: Sharpe +3.1). Fixed: choose
+2018-21, confirm 2022-24, HOLDOUT 2025-26 seen by nothing; night_book judges the book there (random data now: seen +4.8,
+holdout -4.0). The family-level count (real vs placebo) was valid in both versions: the placebo went through the same filter.
