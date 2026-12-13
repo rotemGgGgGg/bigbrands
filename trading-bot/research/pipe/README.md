@@ -350,3 +350,14 @@ stdv_avp: DEAD both splits (2011-22 -> 2023-26: chosen +0.04R vs bar +0.65R; 202
 (+0.23R; 2011-22 -0.13R). Below the family bar: noted, not alive.
 exhaust_lab after dropping bogus prints (0.08-0.16 %, largest 65-89 pts): unchanged - medians still at the 40-tick stop:
 fading a volume burst at a new high gets run over (10 pts against within a minute, more often than not). DEAD.
+
+## 13 Dec 2026: night_factory.py - millions of variants, judged against a placebo factory
+19 triggers (AVP pierce, STDV 0.5/1/2, OTE, FVG retest, fib 0.618, VWAP cross, RSI extreme, ORB, yesterday's high/low, new
+high/low after 11:00, 3-6-9 times, 3-6-9 level, EMA cross, value-area edge, POC) x CONT/REV x up to 4 (or 5) of 40
+confirmations (with-the-trade VWAP / EMA / RSI / POC / gap / candles / moves, regime, time buckets, calendar incl. 3-6-9
+dates and minutes and the moon, near STDV / fib / FVG / AVP / round numbers) x 6 exits. One matrix: every event computed
+once, every variant a mask -> ~23 M (k 4) or ~170 M (k 5) variants a market. The same factory on coin-flip sides counts
+luck. Stages: choose t >= 3, judge t >= 2, double costs, ES, LucidFlex. Random walk, k 3 (2.4 M variants, 30 s): real 80 vs
+placebo 95 at stage A, 0 vs 1 after judging.
+    set NF_KMAX=5
+    python pipe\night_factory.py
