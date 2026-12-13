@@ -42,4 +42,5 @@ def convert(src):
 
 
 srcs = [os.path.join(args[0], f) for f in sorted(os.listdir(args[0])) if f.endswith(".txt")] if os.path.isdir(args[0]) else [args[0]]
+if not srcs: print(f"no .txt file in {args[0]} - the export is not finished or went to another folder (find it: where /r C:\\Users\\User *.Last.txt)")
 for f in srcs: print(f"\n=== {f}"); convert(f)
