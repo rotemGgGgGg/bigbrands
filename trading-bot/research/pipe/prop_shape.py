@@ -10,6 +10,7 @@ Judged directly on the bar: evaluation pass, median days to pass, funded lost.
     python pipe\\prop_shape.py synth            the ceiling on synthetic daily P&L of known Sharpe (no data needed)
     python pipe\\prop_shape.py                  the real book (PC): Lucid-legal intraday legs RDM, Noise Band, R31, R40
     python pipe\\prop_shape.py RDM-NQ NB-NQ     any subset of legs
+    python pipe\\prop_shape.py RDM-NQ NB-NQ R31 R40 ASIA-VXN R54L RDM-ES NB-ES     + RDM and Noise Band on ES (MES), unchanged rules
 Lucid: flat by 16:45 ET = no position through the 17:00 daily close. Asia VXN (18:00 -> 03:00) is INSIDE one trading
 day, so it is legal (v1 left it out by mistake). The post-opex week is made legal as R54L (flat 15:55, back at 18:00).
 Month-end night (15:59 -> 09:30) and Gotobi (Tokyo morning = New York 13:00-21:30) cross the close: left out.
@@ -115,6 +116,22 @@ def r54_lucid():
     return pd.Series(out)
 
 
+def dump_legs(sym):
+    """RDM and Noise Band on another index future, rules and settings exactly as on NQ (nothing re-tuned), in $ per
+    micro (MES $5 a point), 0.5 point round-trip cost. Written to out/legs_<sym>.csv for book()."""
+    os.environ["EDGE_SYMBOL"] = sym
+    import pandas as pd
+    for q in ("prop", "dfr", "lab", "loop"): sys.path.insert(0, os.path.join(H, "..", q))
+    import dfr_zones, algo5 as A5
+    from data import load, MK
+    S = dfr_zones.load(); D = A5.NI.prep(S)
+    X = pd.DataFrame({f"RDM-{sym}": A5.AC.rdm_series(S, cost=0.5), f"NB-{sym}": A5.AC.nb_series(D, A5.PF.NB_FINAL, cost=0.5)}).fillna(0.0)
+    px = pd.Series({s["d"]: s["c"][-1] for s in load(sym, since="2011-06-01")}).sort_index()
+    U = X.mul(px.reindex(X.index, method="ffill").shift(1).bfill() * MK[sym]["pv"], axis=0)
+    os.makedirs(os.path.join(H, "out"), exist_ok=True); U.to_csv(os.path.join(H, "out", f"legs_{sym}.csv"))
+    print(f"legs_{sym}.csv: {len(U)} days {U.index.min().date()} -> {U.index.max().date()}", flush=True)
+
+
 def book(names):
     import pandas as pd
     P = os.path.join(H, "..", "prop"); sys.path.insert(0, P)
@@ -124,9 +141,15 @@ def book(names):
     S = dfr_zones.load(); D = A5.NI.prep(S); L = A5.legs(S, D, 1.0)
     if "R54L" in names: L["R54L"] = r54_lucid()
     px = pd.Series({s["d"]: s["c"][-1] for s in load("NQ", since="2011-06-01")}).sort_index()
-    X = A5.A3.frame({n: L[n] for n in names})
+    nq = [n for n in names if not n.endswith("-ES")]; es = [n for n in names if n.endswith("-ES")]
+    X = A5.A3.frame({n: L[n] for n in nq})
     pxd = px.reindex(X.index, method="ffill").shift(1).bfill()
     U = X.mul(pxd * 2.0, axis=0)                                   # fraction of NQ -> $ per MNQ at the previous close
+    if es:
+        import subprocess
+        subprocess.run([sys.executable, os.path.abspath(__file__), "--dump-legs", "ES"], check=True)
+        E_ = pd.read_csv(os.path.join(H, "out", "legs_ES.csv"), index_col=0, parse_dates=True)
+        U = U.join(E_[es], how="left").fillna(0.0)
     for n in names:
         t = U[n][U[n] != 0]
         print(f"   leg {n:9s}: {len(t):5d} days traded, $ per MNQ per day traded: mean {t.mean():+7.2f}, sd {t.std():7.2f}", flush=True)
@@ -141,6 +164,9 @@ def book(names):
     b = (b / sd).dropna()
     return b, w
 
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--dump-legs"]:
+    dump_legs(sys.argv[2]); sys.exit(0)
 
 if __name__ == "__main__" and sys.argv[1:2] != ["synth"]:
     import pandas as pd
