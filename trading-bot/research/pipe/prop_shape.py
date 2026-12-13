@@ -10,8 +10,10 @@ Judged directly on the bar: evaluation pass, median days to pass, funded lost.
     python pipe\\prop_shape.py synth            the ceiling on synthetic daily P&L of known Sharpe (no data needed)
     python pipe\\prop_shape.py                  the real book (PC): Lucid-legal intraday legs RDM, Noise Band, R31, R40
     python pipe\\prop_shape.py RDM-NQ NB-NQ     any subset of legs
-Lucid: flat by 16:45 ET, so the overnight legs (Asia VXN, month-end night, post-opex week) and Gotobi (Tokyo morning =
-New York evening, across the daily close) cannot be held in a Lucid account and are left out by default.
+Lucid: flat by 16:45 ET = no position through the 17:00 daily close. Asia VXN (18:00 -> 03:00) is INSIDE one trading
+day, so it is legal (v1 left it out by mistake). The post-opex week is made legal as R54L (flat 15:55, back at 18:00).
+Month-end night (15:59 -> 09:30) and Gotobi (Tokyo morning = New York 13:00-21:30) cross the close: left out.
+v2 (13 Dec 2026, after v1's judge run - so 2022-26 is a SECOND look): + Asia VXN + R54L, and equal $ risk per day TRADED.
 CHOOSE the rule on 2012-2021 (reshuffled days), JUDGE it once on 2022-2026: reshuffled AND every real start day. NULL: the
 same rule on the judge days with their average removed = what the rule gets with no edge at all.
 Synthetic ceiling (fat-tailed daily P&L, 13 Dec 2026): with the best rule Sharpe 1 -> pass 88 % in 221 days; 2 -> 89 % in
@@ -100,6 +102,18 @@ def key(m):
 def fmt(m): return f"pass {m['pass_']:4.0%} in {m['days'] or 0:4.0f} d | funded lost {m['lost']:4.0%}, payouts in a year {m.get('pay', 0):.1f}" + ("  <- BAR" if bar(m) else "  <- bar without days" if m["pass_"] >= 0.85 and m["lost"] <= 0.12 else "")
 
 
+def r54_lucid():
+    """R54 made Lucid-legal: long NQ the week after monthly opex, but flat every day at 15:55 and back in at the 18:00
+    open (the original held through the daily close). Same exposure minus 15:55-18:00; one round trip a day."""
+    import pandas as pd
+    sys.path.insert(0, os.path.join(H, "..", "loop")); import r54_58 as L5, r21_s1_poc_ifvg as S1
+    S = S1.load("NQ"); cost = S1.COSTS["NQ"]; out = {}
+    for s in S:
+        if s["d"].year < 2012 or L5.wk(s) not in L5.AFTER: continue
+        e = float(s["o"][0]); x = float(s["c"][L5.X1555]); out[pd.Timestamp(s["d"].date())] = x / e - 1 - cost / e
+    return pd.Series(out)
+
+
 def book(names):
     import pandas as pd
     P = os.path.join(H, "..", "prop"); sys.path.insert(0, P)
@@ -107,6 +121,7 @@ def book(names):
     import dfr_zones, algo5 as A5
     from data import load
     S = dfr_zones.load(); D = A5.NI.prep(S); L = A5.legs(S, D, 1.0)
+    if "R54L" in names: L["R54L"] = r54_lucid()
     px = pd.Series({s["d"]: s["c"][-1] for s in load("NQ", since="2011-06-01")}).sort_index()
     X = A5.A3.frame({n: L[n] for n in names})
     pxd = px.reindex(X.index, method="ffill").shift(1).bfill()
@@ -115,13 +130,15 @@ def book(names):
         t = U[n][U[n] != 0]
         print(f"   leg {n:9s}: {len(t):5d} days traded, $ per MNQ per day traded: mean {t.mean():+7.2f}, sd {t.std():7.2f}", flush=True)
         if len(t) and not (5 < t.abs().median() < 5000): sys.exit(f"leg {n}: a typical day is ${t.abs().median():.2f} a micro - not a fraction of price? check the units")
-    ch = U.index.year <= 2021; w = 1 / U[ch].std(); b = (U * w).sum(axis=1)
+    ch = U.index.year <= 2021
+    w = 1 / U[ch].replace(0.0, np.nan).std()        # equal $ risk PER DAY TRADED (v1 used all days: a leg that trades
+    b = (U * w).sum(axis=1)                          # 78 days in 15 years got 16 micros and fat-tailed the whole book)
     return b / b[ch].std(), w
 
 
 if __name__ == "__main__" and sys.argv[1:2] != ["synth"]:
     import pandas as pd
-    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["RDM-NQ", "NB-NQ", "R31", "R40"]
+    names = [a for a in sys.argv[1:] if not a.startswith("-")] or ["RDM-NQ", "NB-NQ", "R31", "R40", "ASIA-VXN", "R54L"]
     OUT = []
     def say(x=""): print(x, flush=True); OUT.append(x)
     if "--fake" in sys.argv:
