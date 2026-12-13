@@ -12,6 +12,8 @@ STEPS = [
     ("ML lab 2 NQ", ["ml_lab2.py", "NQ"]),
     ("ML lab 3 NQ (is the find real?)", ["ml_lab3.py", "NQ"]),
     ("ML lab 3 ES", ["ml_lab3.py", "ES"]),
+    ("ML lab 4 NQ debias", ["ml_lab4.py", "NQ", "debias"]),
+    ("ML lab 4 NQ cross", ["ml_lab4.py", "NQ", "cross"]),
     ("SP model NQ, new years", ["sp_model.py", "NQ", "--recent"]),
     ("SP model GOLD, new years", ["sp_model.py", "GOLD", "--recent"]),
     ("SP model NQ, 2018 on", ["sp_model.py", "NQ"]),

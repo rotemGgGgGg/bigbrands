@@ -1,0 +1,49 @@
+WINDOW MAP GOLD | cost 0.42 pts a round trip | 30-minute windows, New York clock | VR > 1 = moves continue, < 1 = come back
+   window  sess   |           last 2 months            |            Chrysos year            |              2022-24              
+   18:00  Asia   | range    8.4 (  20x cost) VR 0.94 z  -0.4 | range   25.7 (  61x cost) VR 0.84 z  -1.6 | range    2.2 (   5x cost) VR 0.85 z  -1.5
+   18:30  Asia   | range    6.3 (  15x cost) VR 0.70 z  -2.5 | range   16.9 (  40x cost) VR 0.99 z  -0.1 | range    1.6 (   4x cost) VR 1.05 z  +0.3
+   19:00  Asia   | range    7.0 (  16x cost) VR 1.25 z  +2.1 | range   12.5 (  29x cost) VR 0.92 z  -1.5 | range    2.0 (   5x cost) VR 0.85 z  -3.4
+   19:30  Asia   | range    7.2 (  17x cost) VR 1.21 z  +1.9 | range    9.9 (  23x cost) VR 0.86 z  -1.8 | range    1.6 (   4x cost) VR 0.87 z  -3.7
+   20:00  Asia   | range    9.8 (  23x cost) VR 0.83 z  -1.6 | range   11.5 (  27x cost) VR 1.29 z  +1.1 | range    2.0 (   5x cost) VR 0.99 z  -0.3
+   20:30  Asia   | range    7.1 (  17x cost) VR 1.05 z  +0.4 | range   11.1 (  26x cost) VR 1.02 z  +0.4 | range    1.9 (   5x cost) VR 0.92 z  -2.5
+   21:00  Asia   | range   10.1 (  24x cost) VR 1.04 z  +0.4 | range   14.8 (  35x cost) VR 1.04 z  +0.8 | range    2.3 (   6x cost) VR 0.90 z  -3.9
+   21:30  Asia   | range   10.4 (  25x cost) VR 0.99 z  -0.2 | range   13.9 (  33x cost) VR 0.97 z  -0.7 | range    2.3 (   5x cost) VR 0.93 z  -1.6
+   22:00  Asia   | range   12.7 (  30x cost) VR 1.14 z  +1.3 | range   17.5 (  41x cost) VR 1.08 z  +1.1 | range    2.8 (   7x cost) VR 0.98 z  -0.6
+   22:30  Asia   | range    9.3 (  22x cost) VR 0.96 z  -0.5 | range   13.8 (  33x cost) VR 1.07 z  +1.2 | range    2.6 (   6x cost) VR 0.93 z  -2.8
+   23:00  Asia   | range    8.7 (  21x cost) VR 1.15 z  +1.2 | range   10.9 (  26x cost) VR 0.90 z  -1.9 | range    2.1 (   5x cost) VR 0.96 z  -0.8
+   23:30  Asia   | range    9.3 (  22x cost) VR 1.15 z  +1.3 | range   12.4 (  29x cost) VR 0.92 z  -1.7 | range    2.1 (   5x cost) VR 0.98 z  -0.7
+   00:00  Asia   | range    8.5 (  20x cost) VR 0.93 z  -0.8 | range   10.4 (  24x cost) VR 0.93 z  -1.5 | range    2.0 (   5x cost) VR 0.96 z  -1.2
+   00:30  Asia   | range    8.5 (  20x cost) VR 0.99 z  -0.1 | range    9.6 (  23x cost) VR 0.99 z  -0.2 | range    2.0 (   5x cost) VR 0.90 z  -3.5
+   01:00  Asia   | range    8.2 (  19x cost) VR 1.03 z  +0.3 | range    9.5 (  22x cost) VR 0.94 z  -1.5 | range    2.0 (   5x cost) VR 0.92 z  -2.7
+   01:30  Asia   | range    7.9 (  19x cost) VR 1.05 z  +0.4 | range    8.8 (  21x cost) VR 1.04 z  +0.6 | range    2.0 (   5x cost) VR 0.93 z  -2.5
+   02:00  London | range    8.7 (  21x cost) VR 1.00 z  -0.0 | range   11.2 (  26x cost) VR 1.13 z  +1.6 | range    2.5 (   6x cost) VR 0.97 z  -1.2
+   02:30  London | range   10.6 (  25x cost) VR 1.10 z  +1.1 | range   13.2 (  31x cost) VR 0.97 z  -0.3 | range    2.9 (   7x cost) VR 0.94 z  -2.3
+   03:00  London | range    9.6 (  23x cost) VR 1.03 z  +0.3 | range   13.0 (  31x cost) VR 1.05 z  +0.4 | range    3.4 (   8x cost) VR 1.01 z  +0.4
+   03:30  London | range    8.6 (  20x cost) VR 1.12 z  +1.2 | range   11.7 (  27x cost) VR 1.06 z  +0.9 | range    3.1 (   7x cost) VR 0.94 z  -2.8
+   04:00  London | range    9.3 (  22x cost) VR 1.02 z  +0.2 | range   12.0 (  28x cost) VR 0.94 z  -0.9 | range    3.4 (   8x cost) VR 0.96 z  -1.6
+   04:30  London | range    8.6 (  20x cost) VR 0.88 z  -1.4 | range   11.2 (  26x cost) VR 1.07 z  +0.6 | range    3.2 (   8x cost) VR 0.94 z  -2.7
+   05:00  London | range    8.7 (  21x cost) VR 1.00 z  +0.0 | range   11.4 (  27x cost) VR 0.93 z  -1.3 | range    3.1 (   7x cost) VR 0.97 z  -0.6
+   05:30  London | range    8.0 (  19x cost) VR 1.00 z  -0.0 | range   10.3 (  24x cost) VR 1.02 z  +0.2 | range    2.8 (   7x cost) VR 0.90 z  -3.6
+   06:00  London | range    7.6 (  18x cost) VR 0.96 z  -0.5 | range   10.0 (  24x cost) VR 0.94 z  -0.9 | range    2.8 (   7x cost) VR 0.94 z  -1.7
+   06:30  London | range    6.8 (  16x cost) VR 0.98 z  -0.2 | range   10.0 (  24x cost) VR 0.89 z  -0.9 | range    2.7 (   6x cost) VR 0.98 z  -0.5
+   07:00  London | range    7.7 (  18x cost) VR 0.91 z  -0.9 | range   10.6 (  25x cost) VR 1.11 z  +1.0 | range    2.9 (   7x cost) VR 0.92 z  -2.1
+   07:30  London | range    8.5 (  20x cost) VR 0.91 z  -1.0 | range   10.1 (  24x cost) VR 0.92 z  -1.7 | range    2.7 (   6x cost) VR 0.96 z  -1.3
+   08:00  NY     | range    9.6 (  23x cost) VR 0.89 z  -1.1 | range   12.7 (  30x cost) VR 1.07 z  +1.2 | range    3.6 (   9x cost) VR 0.90 z  -3.3
+   08:30  NY     | range   11.1 (  26x cost) VR 0.82 z  -1.2 | range   13.8 (  32x cost) VR 1.00 z  +0.1 | range    3.9 (   9x cost) VR 0.97 z  -0.8
+   09:00  NY     | range   11.3 (  27x cost) VR 1.23 z  +1.2 | range   15.7 (  37x cost) VR 0.94 z  -2.3 | range    4.7 (  11x cost) VR 0.97 z  -1.0
+   09:30  NY     | range   18.2 (  43x cost) VR 1.04 z  +0.4 | range   20.6 (  49x cost) VR 1.05 z  +0.9 | range    6.1 (  14x cost) VR 1.00 z  -0.1
+   10:00  NY     | range   14.1 (  33x cost) VR 0.96 z  -0.4 | range   19.7 (  47x cost) VR 0.76 z  -2.9 | range    5.7 (  13x cost) VR 0.99 z  -0.2
+   10:30  NY     | range   14.1 (  33x cost) VR 1.02 z  +0.2 | range   21.7 (  51x cost) VR 0.95 z  -1.1 | range    5.8 (  14x cost) VR 0.97 z  -0.9
+   11:00  NY     | range   13.5 (  32x cost) VR 0.98 z  -0.1 | range   19.7 (  47x cost) VR 1.06 z  +0.8 | range    5.5 (  13x cost) VR 0.96 z  -1.8
+   11:30  NY     | range   11.7 (  28x cost) VR 0.93 z  -0.8 | range   16.4 (  39x cost) VR 0.87 z  -3.5 | range    4.4 (  10x cost) VR 0.98 z  -1.0
+   12:00  NY     | range    9.5 (  22x cost) VR 0.82 z  -2.6 | range   15.5 (  36x cost) VR 1.00 z  -0.0 | range    4.1 (  10x cost) VR 1.01 z  +0.2
+   12:30  NY     | range    8.2 (  19x cost) VR 1.07 z  +0.4 | range   14.0 (  33x cost) VR 0.92 z  -1.0 | range    3.2 (   8x cost) VR 0.94 z  -2.0
+   13:00  NY     | range    8.5 (  20x cost) VR 0.70 z  -2.5 | range   12.4 (  29x cost) VR 0.94 z  -1.0 | range    3.3 (   8x cost) VR 0.92 z  -2.6
+   13:30  NY     | range    7.8 (  18x cost) VR 0.83 z  -1.7 | range   11.3 (  27x cost) VR 1.18 z  +0.9 | range    2.8 (   6x cost) VR 0.93 z  -2.2
+   14:00  NY     | range    7.5 (  18x cost) VR 0.85 z  -2.1 | range   10.7 (  25x cost) VR 0.90 z  -0.9 | range    2.9 (   7x cost) VR 0.97 z  -0.6
+   14:30  NY     | range    7.2 (  17x cost) VR 0.75 z  -1.4 | range    9.5 (  22x cost) VR 1.00 z  -0.0 | range    2.5 (   6x cost) VR 0.95 z  -1.4
+   15:00  NY     | range    7.1 (  17x cost) VR 0.59 z  -2.1 | range   10.7 (  25x cost) VR 0.93 z  -0.8 | range    2.4 (   6x cost) VR 0.93 z  -1.7
+   15:30  NY     | range    7.9 (  19x cost) VR 1.14 z  +0.9 | range   10.4 (  24x cost) VR 0.92 z  -1.0 | range    2.2 (   5x cost) VR 1.00 z  +0.0
+   16:00  NY     | range    5.6 (  13x cost) VR 0.92 z  -0.7 | range   10.1 (  24x cost) VR 1.10 z  +0.8 | range    2.0 (   5x cost) VR 0.93 z  -1.5
+
+## WINDOWS WITH A CHARACTER IN ALL THREE PERIODS: 0

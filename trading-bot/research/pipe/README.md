@@ -158,3 +158,140 @@ Journey sanity: a no-edge daily series (sd $150 a micro, 4 / 4 micros) nets +$89
 over 120 days - Lucid's structure is close to a fair bet with no edge, so a small real edge is what tips it.
     python pipe\ml_lab3.py NQ      -> out\ml_lab3_NQ.md + out\ml_lab3_NQ_trades.csv
     python pipe\ml_lab3.py ES      (a side look: the same twelve on the ES book)
+
+## 13 Dec 2026: ml_lab3 on the real data - the ML find is DEAD (4 of 12)
+NQ book (30 min, top 5 %), after dropping contract-roll sessions: AUC 0.520 (z +6.0), 906 trades, net $2,150 a micro,
+Sharpe +0.30 vs shuffled sides 95 % +0.63 (p 0.47); family-wise p 1.000. 94 % of the trades are longs; always-long at the
+same times makes $2,651. By year -$2,291 / +$983 / +$826 / -$406 / +$3,038 (2022-25 together -$888). Passed: neighbours,
+fills, ticks (ticks = 1-minute, $3,092 vs $3,093), sister (ES AUC z +3.8, but its book loses). The ml_lab2 Sharpe 0.94 was
+mostly roll-session noise plus beta. ES book: 0 of 10. The information is real, smaller than the costs.
+
+## 13 Dec 2026: ml_lab4.py - two new ML books, written before the real run
+After ml_lab3 (the model knows something, but its top-5 % book was 94 % longs and lost to always-long):
+- A `debias`: the label is "the next 30 minutes beat the usual drift for this time of day" (drift from each training
+  window only), so learning that NQ rises no longer scores.
+- B `cross`: A + the other market's features (ES moves 5-60 min, since 09:30, vs VWAP / yesterday's high-low, NQ minus ES
+  over 15 / 30 / 60 min); only the minutes both markets share are kept.
+Same twelve checks and verdict rule as ml_lab3 (30 min, top 5 %, quarterly, seed 0). Two books = two tries; none is
+re-chosen after the run.
+Controls on random-walk data:
+- A: noise 0 of 12; planted reversal 0.10 sd -> 10 of 11, PROMISING (same power as ml_lab3).
+- B: noise 1 of 12 (DEAD); planted 0.10 sd -> 5 of 11 (DEAD); 0.15 sd -> 10 of 11, ALIVE (only FAMILY short).
+  B has less power: its first version kept minutes without the other market, the gap (fake ES starts in 2020) told the
+  model the era and it went 82 % long; now only shared minutes are kept, so it trains from 2020. A B fail at the find's
+  size means little; a B pass means more.
+    python pipe\ml_lab4.py NQ debias     -> out\ml_lab4_debias_NQ.md
+    python pipe\ml_lab4.py NQ cross      -> out\ml_lab4_cross_NQ.md
+
+## 13 Dec 2026: ml_lab4 real run (PC, commit 31f1320) + book C
+A debias: 978 trades, +$6,260 a micro, Sharpe +0.84 = its shuffled-sides bar (p 0.050), always-long at the same times
+$4,577; 2022-25 together +$4,077, 4 of 5 years green; ticks = 1-minute. 8 of 12 -> NOT PROVEN, STILL ALIVE (failed DOSE,
+FAMILY p 0.80, MONTHLY, SISTER: ES top-5 % gross -0.10). But it is still 96 % longs: the MEAN-drift label is true 57 % of
+the time on skewed real NQ (the model sat at P 0.577), so A is a "when to be long" book; its 42 shorts made $747.
+B cross: 5 of 12 -> DEAD.
+C median (try 3, added before any real run of it): the MEDIAN drift of the training window, exactly half the labels 1.
+Controls: noise 1 of 12 (DEAD, 45 % longs); planted 0.10 sd -> 9 of 11, ALIVE (55 % longs).
+    python pipe\ml_lab4.py NQ median     -> out\ml_lab4_median_NQ.md
+C median real run: 0 of 12 -> DEAD (Sharpe +0.01, always-long at the same times $2,708 vs the book $93, ticks -$397).
+What the three books say together: once long and short have to compete (C), the model has nothing; A's money is "be long
+at these times" plus 42 shorts. The model does not know direction better than costs. A stays on forward watch only by
+the pre-set rule; read as a long-timing filter, not a direction model.
+
+## 13 Dec 2026: ml_lab5.py - is book A a timing edge or "be long NQ"?
+A's longs against 2,000 books of random long 30-minute holds at the SAME time of day in the SAME quarter. Written
+before the run: TIMING REAL = net above the 95th percentile and Sharpe > 0. Controls: the fake-noise A book p 0.79 ->
+NOT TIMING; oracle-tinted longs (56 % picked where the next 30 min rose) p 0.002 -> TIMING REAL.
+    python pipe\ml_lab5.py      (reads out\ml_lab4_debias_NQ_trades.csv)
+ml_lab5 real run (commit 2d70c46): A's 936 longs net $5,513, Sharpe +0.76 vs random same-slot longs median -$1,994,
+95 % $3,426 -> p 0.013, TIMING REAL. Caveats: 2022 equal to random (the edge is 2023-26); inside the longs the most
+confident tenth averaged -$3.92 and the least confident +$4.43 (no dose); A was chosen for this test after it survived
+(about 4 looks in the family, so p 0.013 is ~0.05 after that). LucidFlex: daily $8 +- $107 a micro -> the journey loses
+at every size (4 / 4 real order +$197 is the best cell). A timing filter for being long NQ, not a prop strategy.
+
+## 13 Dec 2026: prop_shape.py - an account-management algo (day-level rules on edges we already have)
+Size for tomorrow = base x (cushion to the trailing floor / $2,000)^k x a slow-down near the target. Synthetic ceiling
+(fat-tailed daily P&L): best rule at Sharpe 1 -> pass 88 % in 221 d; 2 -> 89 % / 92 d; 3 -> 90 % / 48 d; 4 -> 86 % / 20 d =
+the bar. Without the rule at the same size: 54 / 72 / 58 / 83 %. The rule buys pass rate with time; 20 days still needs
+Sharpe ~4. Real run on the Lucid-legal intraday legs (RDM, Noise Band, R31, R40; flat by 16:45 ET rules out the overnight
+legs and Gotobi): rule chosen on 2012-21, judged once on 2022-26 reshuffled and in real order, with a no-edge null.
+    python pipe\prop_shape.py        -> out\prop_shape.md
+prop_shape real run: the Lucid-legal book (RDM, NB, R31, R40) has daily Sharpe +1.03 (2012-21) / +1.43 (2022-26).
+Rule chosen on 2012-21 (eval $350 sd, cushion k 1.5; funded $100): choose 88 % in 394 d; JUDGE 2022-26 reshuffled 46 %
+in 163 d, real order 34 % in 77 d, funded lost 0 %, ~3 payouts a year; null (no edge) 4 %; no rule 7 % with 75 % funded
+lost. The rule is real (46 % vs 4 % null, vs 7 % without it) but the book is ~3x short of the Sharpe the bar needs.
+prop_shape v2 (Asia VXN + R54L, risk per traded day; second look at 2022-26): book Sharpe +1.25 / +1.58, but judge
+reshuffled 36 % pass with 62 % funded lost, real order 45 % / 30 %. Cause found: the book is in $ per micro, NQ's price
+roughly tripled, so the size chosen on 2012-21 was 2-3x the risk on 2022-26. v3 sizes on the trailing 250-day vol.
+prop_shape v3 (trailing-vol sizing; third look at 2022-26): book Sharpe +1.42 / +1.61. Chosen on 2012-21: eval $250 a
+day sd, cushion k 1, funded $100. JUDGE reshuffled: pass 100 % in 150 d, funded lost 0 % -> the bar WITHOUT the days;
+real order 69 % in 139 d; null 13 %; no rule 24 %. First prop result that meets pass + lost; 150 days, not 20, and the
+funded size ($100 sd) pays ~1.7 times a year - the funded side was not optimised for money yet.
+Next: + RDM and Noise Band on ES (MES), unchanged rules (prop_shape.py ... RDM-ES NB-ES).
++ RDM-ES and NB-ES (rules unchanged, MES): the book got WORSE - Sharpe +0.93 / +1.32 (was +1.42 / +1.61); judge 100 %
+in 289 d (was 150), real order 41 % (was 69 %). On ES the two legs are weak (+$5.65 / +$3.36 a day vs sd $139 / $96) and
+they fire on the same days as their NQ twins: correlation, not diversification. Dropped. Best book stays the 6 NQ legs.
+Without the RDM legs (NB-NQ R31 R40 ASIA-VXN R54L NB-ES): Sharpe +0.84 / +1.48, judge 98 % in 182 d, real order 52 %
+- worse than the 6 NQ legs with RDM (+1.42 / +1.61, 150 d, 69 %). RDM stays.
+
+## 13 Dec 2026: reversal_map.py - where did each day really turn?
+From the day's real RTH high and low back to what was there (distance from the open, overnight high/low, yesterday's
+high/low/close, the 09:30-09:45 range, the clock, round numbers, all in 20-day ADR), against the same day with its
+1-minute moves shuffled inside 30-minute blocks (same volatility at each hour, random path). Zone = z >= 3 in 2018-21 AND
+2022-26, same sign. Random walk check: 0 zones.
+    python pipe\reversal_map.py NQ
+reversal_map real run: NQ 0 zones (2,296 days); ES 1 zone - fewer day highs at 15:30-15:45 than a random path (z -3.7 /
+-4.7), a "where it does NOT turn" fact with no trade in it. Daily extremes sit where a random path with the same hourly
+volatility would put them: no level we measure (open, overnight, yesterday, opening range, round numbers) attracts them.
+Next: reversal_vol.py - HOW the day turns: volume and speed at the real extreme vs block-shuffled days where each minute's
+move keeps its own volume. Random walk check: nothing (|z| <= 2.4, no line in both periods).
+    python pipe\reversal_vol.py NQ
+reversal_vol real run: the day's real high / low comes on far more volume than shuffled days with the same moves - the
+extreme minute 1.31-1.87x normal vs 1.10-1.33x (z +16 to +28), both periods, NQ AND ES; lows stronger than highs. The
+first strong, both-market, both-period signal of the whole research. Trap: every new high may come on volume (stops,
+breakouts), the final one just being the last. climax.py tests it in real time: at every new day high / low 10:00-15:00,
+(1) do high-volume ones end up final more often, (2) fade them (12 variants, chosen 2018-21, judged 2022-26, null = random
+new extremes of the same day without the volume condition, family max). Random walk: final rate flat across volume
+fifths (4.1-4.7 %), DEAD.
+    python pipe\climax.py NQ
+climax real run: (1) high-volume new extremes do end final a bit more often (top fifth 5.6-6.6 % vs 3.4-5.0 %) - real
+but small; (2) fading them loses on both markets and periods (NQ judged t -1.58, ES -2.83) -> DEAD. Caution on its null:
+"a random new extreme of the same day" picks among all of the day's new highs, which uses knowledge of the whole day (a
+day with one new high hands you the final high), so its t +3..+8 is NOT a real lead. climax2.py tests real-time
+versions only: fade the first QUIET new extreme (ratio <= 0.5 / 0.8 / 1.2) vs fade the first new extreme after 10 / 11 /
+13:00, random-side family null. Random walk: all lose costs, DEAD.
+    python pipe\climax2.py NQ
+climax2 real run: DEAD on both. NQ chosen QUIET <= 0.5 (t +0.67 vs family bar +1.75) -> 2022-26 t +0.09; ES -0.21 -> -0.74.
+Fading the first new day extreme loses on both markets (NQ 2022-26 t -0.9 to -4.0, ES -3 to -6): new day extremes
+continue a little, not enough to pay costs going with them. Volume at the real extreme = participation, not exhaustion.
+climax3 (climax2.py --slow): the other reversal_vol signature - the real high is reached slowly. Random walk: DEAD.
+
+## 13 Dec 2026: window_map.py - stage 1 of our own Chrysos: which windows move, and with what character
+Every 1-minute candle of every day, 24 hours (Asia / London / New York), in 30-minute windows: range vs the cost of a
+round trip, VR (5-minute variance / 5 x 1-minute variance: > 1 moves continue, < 1 they come back), lag-1 autocorrelation;
+z from day bootstraps. Three periods must agree: the last two months, the Chrysos year, 2022-24. climax3 (slow approach)
+on random walk: DEAD. Random walk window map: 0 windows with a character.
+    python pipe\window_map.py NQ / GOLD / ES
+window_map real run: 0 windows with a character on NQ, ES and gold. Median VR 0.95-1.02 in every period; |z| >= 3 in at
+most 0-6 of 45 windows per period, never the same window in all three. Movement is plenty (NQ range per 30 min = 66x
+the cost in the last two months, 22x in 2022-24) but at the 1 -> 5 minute scale every window of the 24-hour day is a
+random walk: small moves neither continue nor come back more than chance. A small-trade edge cannot come from the
+clock or from the price path alone at this scale.
+
+## 13 Dec 2026: flow_bars.py + flow_lab.py - small trades from the REAL aggressor side
+flow_bars: the MNQ tick files with bid / ask -> 1-second bars with buy and sell volume (trade at the ask = a buyer hit, at
+the bid = a seller, inside = tick rule). flow_lab: ABSORB (at the day's high, heavy buying, price does not move -> fade),
+DRIVE (heavy net flow and price moving with it -> follow), EXHAUST (heavy volume makes a new high, then 5 s without one ->
+fade); W 10 / 30 s, K 3 / 5 x normal, target 4 / 8 ticks, stop 1.5x, 120 s max; entry at the ask / bid, target only on a
+trade-through, stop 1 tick worse; choose on the first half of the days, judge on the second; random-side family null.
+Costs: NQ mini by default ($4 on a $5 tick = $0.40 per MNQ-sized unit; Lucid allows 4 minis) - on micros $1.24 = 2.5
+ticks a round trip, which eats any 4-tick target. --micro for micro costs.
+Controls (proper tick random walk, bursty arrivals, heavy-tailed sizes): noise -> DEAD (losses = costs). A first fake built
+from 1-minute bars said ALIVE (81 % win) - its ticks visit each minute's high then fall back, a generator artefact; the lab
+had no look-ahead. Planted flow edge (price leans with the last 30 trades' net flow): 0.08 -> DRIVE win 53 % -> 61 %, 0.15
+-> 69 %, but net still ~0: small trades need an edge above ~1.5 ticks a trade after the spread and the stop tick.
+    python pipe\flow_bars.py     (once; today only MNQ 12-26 has bid / ask)
+    python pipe\flow_lab.py
+flow_lab v2: + HIDDEN (price moves against the aggressive flow -> a passive player pushes it -> follow), + BIGPRINT (one
+trade >= 20 / 50 lots -> follow its side; flow_bars now keeps each second's biggest trade and its side), stops 1 / 1.5 /
+3 x target (3 x = the high-win-rate shape the user asked for: target 4 ticks, stop 12, win ~67 % on noise). 120 variants,
+one family null. Random walk: DEAD.

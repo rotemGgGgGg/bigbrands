@@ -60,6 +60,8 @@ GROUPS = dict(micro=["r5", "r15"], momentum=["r30", "r60", "r120", "since18", "s
               flags=["above_va", "below_va", "swept_hi", "swept_lo"], vol=["day_rng", "vol30", "vol_reg", "volu"],
               calendar=["tod", "wd", "dom", "mend", "rdm"])
 NULLS = 300
+DEBIAS = False          # ml_lab4: train on 'beats the usual drift for this time of day' instead of 'goes up'
+TAG = "ml_lab3"         # report name
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 sharpe = ml_lab.sharpe
@@ -84,7 +86,9 @@ def walk(D, feats, ycol, freq="QS", seed=0, params=None, model="hgb", keep=False
         q1 = q0 + (pd.offsets.MonthBegin(1) if freq == "MS" else pd.offsets.QuarterBegin(1, startingMonth=1))
         tr = (D.d < (q0 - pd.Timedelta(days=1))) & okc; te = (D.d >= q0) & (D.d < q1) & okc
         if te.sum() == 0 or tr.sum() < 2000: continue
-        mdl = make(model, seed, params); mdl.fit(D.loc[tr, feats], (D.loc[tr, ycol] > 0).astype(int))
+        y = D.loc[tr, ycol]
+        if DEBIAS: y = y - D.loc[tr, "tod"].map(y.groupby(D.loc[tr, "tod"]).agg("median" if DEBIAS == "median" else "mean"))   # training window only
+        mdl = make(model, seed, params); mdl.fit(D.loc[tr, feats], (y > 0).astype(int))
         P[te] = mdl.predict_proba(D.loc[te, feats])[:, 1]
         rec = tr & (D.d >= q0 - pd.DateOffset(months=6)); pr = mdl.predict_proba(D.loc[rec, feats])[:, 1]
         for t in TOPS: cut[t][te] = np.quantile(np.abs(pr - 0.5), 1 - t)
@@ -184,7 +188,7 @@ def run(mk):
         if mk in ("NQ", "ES"): bad |= (D.m + k > hm("15:59"))
         D.loc[bad, f"fwd{k}"] = np.nan
     feats = [c for c in D.columns if c not in ("d", "m", "fwd") and not c.startswith(("fwd", "x_"))]
-    say(f"ML LAB 3 {mk} | {len(D):,} decision points kept of {n_all:,} ({D.d.min().date()} -> {D.d.max().date()}) | {len(feats)} features")
+    say(f"{TAG.upper().replace('_', ' ')} {mk}{' | label: beats the usual drift' if DEBIAS else ''} | {len(D):,} decision points kept of {n_all:,} ({D.d.min().date()} -> {D.d.max().date()}) | {len(feats)} features")
     say(f"dropped: {dead} dead-market points (half days), {len(rolls)} contract-roll sessions"
         + (f" (last: {', '.join(str(pd.Timestamp(x).date()) for x in rolls[-6:])})" if rolls else " (none found - is the rolls file there?)" if mk in ("NQ", "ES") else ""))
 
@@ -198,7 +202,7 @@ def run(mk):
     T = book(D, P0, cut0[MAIN_TOP], yc, MAIN_HZ); R = line(T, m_, days, rng, n=2000 if NULLS >= 300 else NULLS); u = R["u"]
     p_sides = (1 + int((R["arr"] >= R["sh"]).sum())) / (1 + len(R["arr"]))
     say(f"\n## THE BOOK: {MAIN_HZ} min, top {int(MAIN_TOP * 100)} %, quarterly, seed 0"
-        + ("   (ml_lab2 before the clean-up: 863 trades, +$6,021, Sharpe +0.94)" if mk == "NQ" else "   (not the book the checks were written for - a side look)"))
+        + ("   (ml_lab2 before the clean-up: 863 trades, +$6,021, Sharpe +0.94)" if mk == "NQ" and TAG == "ml_lab3" else "" if TAG != "ml_lab3" else "   (not the book the checks were written for - a side look)"))
     say(f"   model out of sample: AUC {auc:.3f} (z {aucz:+.1f})")
     say("   " + fmt(R) + f" | coin-flip sides 95% {R['coin']:+.2f}")
     by_y = pd.Series(u, index=pd.DatetimeIndex(T.d).year).groupby(level=0).sum()
@@ -373,8 +377,8 @@ def run(mk):
         b = journey(dy, 6, fsize=6, horizon=120, real_order=True)
         say(f"     {y}: per micro ${dy.sum():+,.0f} | out by 60d {b['paid60']:4.0%}, 90d {b['paid90']:4.0%} | net at 120d ${b['net']:>7,.0f} ({b['net_pos']:.0%} of starts > 0)")
     os.makedirs(os.path.join(H, "out"), exist_ok=True)
-    open(os.path.join(H, "out", f"ml_lab3_{mk}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
-    T.assign(usd=u)[["d", "m", "sd", "p", "x_p", "f", "usd"]].to_csv(os.path.join(H, "out", f"ml_lab3_{mk}_trades.csv"), index=False)
+    open(os.path.join(H, "out", f"{TAG}_{mk}.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    T.assign(usd=u)[["d", "m", "sd", "p", "x_p", "f", "usd"]].to_csv(os.path.join(H, "out", f"{TAG}_{mk}_trades.csv"), index=False)
 
 
 if __name__ == "__main__":
