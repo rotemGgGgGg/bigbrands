@@ -11,10 +11,10 @@ Levels per day (all known before 09:30):
                         only on days whose open interest file exists ($EDGE_DATA/opra/QQQ_OI_<month>.npz)
   support (longs): VAL, POC (from above), PDL, PML, PUTW, FLIP (from above) | resistance (shorts): the mirror
 Signal (09:35-15:30 New York, first per level per day, one position at a time per variant):
-  price inside level +/- 6 ticks; over the last W s the selling (buying for shorts) volume >= K x the day's normal and
-  net delta <= -0.3 x that, while the low of those W s held within 8 ticks of the level and the close did not fall more
+  price inside level +/- 2 % of yesterday's range; over the last W s the selling (buying for shorts) volume >= K x the day's normal and
+  net delta <= -0.3 x that, while the low of those W s held within 3 % of the range of the level and the close did not fall more
   than 2 ticks -> ABSORBED. Entry: the first second that trades above the absorption window's high, at the ask.
-  Stop: the window's low - 2 ticks (risk 6-40 ticks, else skipped). Target T x R. Management: fixed, or stop to
+  Stop: the window's low - 2 ticks (risk 6 ticks to 8 % of the range; the break must come within 10 min). Target T x R. Management: fixed, or stop to
   entry + 1 tick after +1R ("be"). Flat 15:55. $1.24 a round trip per MNQ, spread paid, stop filled 1 tick worse.
   Variants: W 30 / 60 s x K 1.5 / 2.5 x T 3 / 5 x fixed / be = 16, for each level family and for all levels together.
 Honesty:
@@ -28,7 +28,11 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.
 from data import DATA
 TICK, PV, COMM = 0.25, 2.0, 1.24
 S930, S935, S1530, S1555, S1600 = 5400, 5700, 27000, 28500, 28800          # seconds after 08:00
-Z, HOLD, MINR, MAXR = 6, 8, 6, 40                                         # ticks
+# Sizes scale with yesterday's RTH range (NQ 2026: ~300-400 pts): zone +/- 2 %, the absorption low may poke 3 % through
+# the level, risk 6 ticks to 8 % of the range. Fixed tick sizes (the first version) let almost nothing through on real
+# NQ, where 30-60 s of heavy volume often spans more than 10 points.
+ZF, HF, MINR, RF = 0.02, 0.03, 6, 0.08
+DIAG = {}
 VARS = [(W, K, T, m) for W in (30, 60) for K in (1.5, 2.5) for T in (3, 5) for m in ("fixed", "be")]
 SUP = ["VAL", "POC", "PDL", "PML", "PUTW", "FLIP"]; RES = ["VAH", "POC", "PDH", "PMH", "CALLW", "FLIP"]
 OUT = []
@@ -70,7 +74,7 @@ def day_levels(Ds, days, use_gex=True):
         y, d = Ds[i - 1], Ds[i]; c, v = y["c"][S930:S1600], (y["bv"] + y["sv"])[S930:S1600]
         if np.ptp(c) == 0: L.append(None); continue
         val, vah, poc = value_area(c, v)
-        lv = {"VAL": val, "VAH": vah, "POC": poc, "PDL": y["l"][S930:S1600].min(), "PDH": y["h"][S930:S1600].max(),
+        lv = {"_rng": y["h"][S930:S1600].max() - y["l"][S930:S1600].min(), "VAL": val, "VAH": vah, "POC": poc, "PDL": y["l"][S930:S1600].min(), "PDH": y["h"][S930:S1600].max(),
               "PML": d["l"][:S930].min(), "PMH": d["h"][:S930].max()}
         if use_gex: lv.update(gex_levels(days[i]))
         L.append(lv)
@@ -100,37 +104,41 @@ def signals(D, lv, W, K, absorb=True):
     """-> list of (second, side, entry, stop, level name), first per level per day."""
     c, h, l, bv, sv = D["c"], D["h"], D["l"], D["bv"].astype(float), D["sv"].astype(float); n = len(c)
     avg = np.cumsum(bv + sv) / np.arange(1, n + 1); cb, cs = np.r_[0, np.cumsum(bv)], np.r_[0, np.cumsum(sv)]
-    out = []
+    out = []; rg = lv.get("_rng", 100.0); Zp, Hp, Rmax = ZF * rg, HF * rg, RF * rg
     for side, names in ((1, SUP), (-1, RES)):
         for nm in names:
-            if nm not in lv: continue
+            if nm not in lv or nm.startswith("_"): continue
             L = lv[nm]
             if nm in ("POC", "FLIP") and not ((c[S930] > L) if side == 1 else (c[S930] < L)): continue   # support only from above
             t = np.arange(max(S935, W), S1530)
-            t = t[np.abs(c[t] - L) <= Z * TICK]                               # inside the level zone
+            t = t[np.abs(c[t] - L) <= Zp]                               # inside the level zone
+            DIAG["in zone"] = DIAG.get("in zone", 0) + (len(t) > 0)
             if not len(t): continue
             if absorb:
                 B = cb[t + 1] - cb[t + 1 - W]; S_ = cs[t + 1] - cs[t + 1 - W]; norm = K * avg[t] * W
                 agg = S_ if side == 1 else B; net = (B - S_) * side
-                pre = (agg >= norm) & (net <= -0.3 * norm) & (avg[t] > 0); t = t[pre]
+                pre = (agg >= norm) & (net <= -0.3 * norm) & (avg[t] > 0); t = t[pre]; DIAG["heavy one-sided volume"] = DIAG.get("heavy one-sided volume", 0) + (len(t) > 0)
                 if not len(t): continue
                 lo = np.array([l[x - W + 1:x + 1].min() for x in t]) if side == 1 else np.array([h[x - W + 1:x + 1].max() for x in t])
-                held = (lo >= L - HOLD * TICK) if side == 1 else (lo <= L + HOLD * TICK)
+                held = (lo >= L - Hp) if side == 1 else (lo <= L + Hp)
                 drift = (c[t] - c[t - W]) * side >= -2 * TICK
                 ok = held & drift
             else:
                 prev = (c[t - 1] < L) if side == 1 else (c[t - 1] > L); now = (c[t] >= L) if side == 1 else (c[t] <= L)
                 ok = prev & now
-            k = np.flatnonzero(ok)
-            if not len(k): continue
-            x = int(t[k[0]]); W_ = W if absorb else 30
-            hi = h[x - W_ + 1:x + 1].max() if side == 1 else l[x - W_ + 1:x + 1].min()
-            ext = l[x - W_ + 1:x + 1].min() if side == 1 else h[x - W_ + 1:x + 1].max()
-            brk = np.flatnonzero((h[x + 1:S1530] > hi) if side == 1 else (l[x + 1:S1530] < hi))
-            if not len(brk): continue
-            e = x + 1 + int(brk[0]); ent = D["ask"][e] if side == 1 else D["bid"][e]
-            stp = ext - side * 2 * TICK; r = abs(ent - stp) / TICK
-            if r < MINR or r > MAXR or ent <= 0: continue
+            k = np.flatnonzero(ok); DIAG["absorbed" if absorb else "reclaimed"] = DIAG.get("absorbed" if absorb else "reclaimed", 0) + (len(k) > 0)
+            W_ = W if absorb else 30; got = None
+            for x in t[k][:50]:                                                # the first candidate that gives a valid trade
+                x = int(x); hi = h[x - W_ + 1:x + 1].max() if side == 1 else l[x - W_ + 1:x + 1].min()
+                ext = l[x - W_ + 1:x + 1].min() if side == 1 else h[x - W_ + 1:x + 1].max()
+                brk = np.flatnonzero((h[x + 1:min(x + 1 + 600, S1530)] > hi) if side == 1 else (l[x + 1:min(x + 1 + 600, S1530)] < hi))   # break within 10 min
+                if not len(brk): continue
+                e = x + 1 + int(brk[0]); ent = D["ask"][e] if side == 1 else D["bid"][e]
+                stp = ext - side * 2 * TICK; r = abs(ent - stp)
+                if r < MINR * TICK or r > Rmax or ent <= 0: DIAG["risk out of range"] = DIAG.get("risk out of range", 0) + 1; continue
+                got = (e, side, ent, stp, nm); break
+            if got is None: continue
+            e, side, ent, stp, nm = got
             out.append((e, side, ent, stp, nm))
     return sorted(out)
 
@@ -166,6 +174,8 @@ def main():
     ng = sum(1 for x in LV if x and "PUTW" in x)
     say(f"LEVEL ABSORB | {len(days)} days {days[0].date()} -> {days[-1].date()} | choose days 2-{half}, judge {half + 1}-{len(days)} | "
         f"option levels on {ng} days | $1.24 + spread per MNQ")
+    DIAG.clear(); _ = run(Ds, LV, range(1, len(days)), VARS[0], True, None)
+    say("   funnel (level-days, W30 K1.5): " + " -> ".join(f"{k} {v}" for k, v in DIAG.items()))
     fams = {"value area (VAL/VAH)": ["VAL", "VAH"], "POC": ["POC"], "yesterday high/low": ["PDL", "PDH"],
             "pre-market high/low": ["PML", "PMH"], "options (walls + flip)": ["PUTW", "CALLW", "FLIP"], "ALL LEVELS": None}
     best = {}
@@ -185,7 +195,7 @@ def main():
         tw = st(run(Ds, LV, JU, v, False, fam))
         rnd = []
         for k in range(30):
-            LR = [None if x is None else {q: p + rng.choice([-1, 1]) * rng.uniform(20, 80) for q, p in x.items()} for x in LV]
+            LR = [None if x is None else {q: (p if q.startswith("_") else p + rng.choice([-1, 1]) * rng.uniform(20, 80)) for q, p in x.items()} for x in LV]
             s_ = st(run(Ds, LR, JU, v, True, fam)); rnd.append(s_[2] if np.isfinite(s_[2]) else 0.0)
         pv = np.mean(np.array(rnd) >= (b[2] if np.isfinite(b[2]) else -9))
         verdict = "PASS" if (b[0] >= 15 and b[2] > 0 and b[4] >= 2 and pv < 0.05) else "fail"
