@@ -386,3 +386,7 @@ what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after 
 ## 13 Dec 2026 · analog_days (time machine) - DEAD
 - K most similar earlier days -> trade their majority; 448 variants x NQ / ES / gold vs random-neighbour placebo.
 - Choose + confirm survivors: 0 vs 0 on every market; real - placebo ~0 everywhere, slightly negative on the 2025-26 holdout. Positive control found (t ~ +10), random data clean. Day shapes carry no memory.
+
+## 14 Dec 2026 · night_mega (6.6 B variants x 3 markets) + mega_book - DEAD
+- Survivors real vs placebo: NQ 39,574 vs 2,311 (17x) | ES 897 vs 93 | gold 7 vs 9.
+- mega_book (NQ, 400 distinct): beat their always-long twin 50 % on 2025-26; book Sharpe +7.84 seen -> +0.62 holdout (+0.48 without drift); with RDM + NB: +1.28 vs RDM + NB alone +1.31. Nothing new holds.
