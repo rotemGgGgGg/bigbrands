@@ -74,3 +74,10 @@ eye' explanation is dropped. Stories may still be winners-only (100% shown).
 4c-done. Selection among break minutes inside +-15 min windows: rank his entry minute vs the other break minutes of the
     same hour by bar range, volume, 10-min run, minutes since the opposite break, distance to the 30-min mid.
 10. Scale-in model from 1s data: first entry, add at +X against, exit at +10..20 from the average.
+
+12. mimic_factory.py (16 Dec 2026): 7.07 M rules (AND of up to 5 of 62 features) on 11,280 minute x side events.
+    Best at his rate: 5/21 at 1.9-2.5/day (bigvol + fresh 2m break + 15m MSS). With a 15-min cooldown:
+    8/21 at 5.8-7/day = 1m gap in the last 3 min + 10-min move > 2 ATR + pullback candle after a fresh 30-min break
+    + NQ leading ES (his style: the pullback inside a fast leg). Fake lists (times moved, K<=3): real beats 100 % at
+    every rate (real 4-9 vs fakes' max 2-6) -> his trades are not random minutes. But chosen on 16-20 Nov the best
+    rules hit 1/10 of the unseen 23 Nov - 2 Dec trades -> the style is real, the selection is still not found.

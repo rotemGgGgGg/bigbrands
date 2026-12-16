@@ -1,0 +1,301 @@
+hits,per_day,select,rule
+9,11.454545454545455,cool15,es_brk30 + gap1m + mom10 + pullback + vwap
+9,12.727272727272727,cool15,gap1m + mom10 + mss1m + pullback + vwap
+8,5.818181818181818,cool15,gap1m + mom10big + mss5m + nq_leads + pullback
+8,6.0,cool15,gap1m + mom10big + nq_leads + pullback + rec60_15m
+8,6.7272727272727275,cool15,es_brk30 + gap1m + mom10big + nq_leads + pullback
+8,6.909090909090909,cool15,gap1m + mom10big + nq_leads + pullback + vwap
+8,7.0,cool15,es_brk15 + gap1m + mom10big + nq_leads + pullback
+8,11.545454545454545,cool15,es_brk30 + gap1m + mss1m + pullback + vwap
+6,5.7272727272727275,cool15,brk5 + candle + day + fresh2m30 + mom10big
+6,5.7272727272727275,cool15,brk30 + candle + day + fresh2m30 + mom10big
+6,5.7272727272727275,cool15,brk15 + candle + day + fresh2m30 + mom10big
+6,5.7272727272727275,cool15,brk10 + candle + day + fresh2m30 + mom10big
+6,8.454545454545455,cool15,candle + day + es_brk15 + fresh2m30 + vwap
+6,9.0,cool15,candle + day + es_brk15 + fresh2m30 + rec5_15m
+6,9.0,cool15,candle + day + es_brk15 + fresh2m30 + rec30_15m
+6,9.0,cool15,candle + day + es_brk15 + fresh2m30 + rec15_15m
+6,9.0,cool15,candle + day + es_brk15 + fresh2m30 + rec10_15m
+6,9.0,cool15,candle + day + es_brk15 + fresh2m30
+6,9.090909090909092,cool15,brk5 + candle + day + fresh2m30 + vwap
+6,9.090909090909092,cool15,brk30 + candle + day + fresh2m30 + vwap
+6,9.090909090909092,cool15,brk15 + candle + day + fresh2m30 + vwap
+6,9.090909090909092,cool15,brk10 + candle + day + fresh2m30 + vwap
+6,9.181818181818182,cool15,candle + day + fresh2m30 + nq_leads + vwap
+6,9.272727272727273,cool15,candle + es_brk15 + fresh2m30 + vwap
+6,9.272727272727273,cool15,candle + es_brk15 + fresh2m30 + rec5_15m + vwap
+6,9.272727272727273,cool15,candle + es_brk15 + fresh2m30 + rec30_15m + vwap
+6,9.272727272727273,cool15,candle + es_brk15 + fresh2m30 + rec15_15m + vwap
+6,9.272727272727273,cool15,candle + es_brk15 + fresh2m30 + rec10_15m + vwap
+6,9.363636363636363,cool15,brk5 + candle + day + fresh2m30 + mss1m
+6,9.363636363636363,cool15,brk30 + candle + day + fresh2m30 + mss1m
+6,9.363636363636363,cool15,brk15 + candle + day + fresh2m30 + mss1m
+6,9.363636363636363,cool15,brk10 + candle + day + fresh2m30 + mss1m
+6,9.454545454545455,cool15,brk5 + candle + day + fresh2m30 + rec5_15m
+6,9.454545454545455,cool15,brk5 + candle + day + fresh2m30 + rec30_15m
+6,9.454545454545455,cool15,brk5 + candle + day + fresh2m30 + rec15_15m
+6,9.454545454545455,cool15,brk5 + candle + day + fresh2m30 + rec10_15m
+6,9.454545454545455,cool15,brk5 + candle + day + fresh2m30 + mom10
+6,9.454545454545455,cool15,brk5 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk30 + candle + day + fresh2m30 + rec5_15m
+6,9.454545454545455,cool15,brk30 + candle + day + fresh2m30 + rec30_15m
+6,9.454545454545455,cool15,brk30 + candle + day + fresh2m30 + rec15_15m
+6,9.454545454545455,cool15,brk30 + candle + day + fresh2m30 + rec10_15m
+6,9.454545454545455,cool15,brk30 + candle + day + fresh2m30 + mom10
+6,9.454545454545455,cool15,brk30 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk30 + brk5 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk15 + candle + day + fresh2m30 + rec5_15m
+6,9.454545454545455,cool15,brk15 + candle + day + fresh2m30 + rec30_15m
+6,9.454545454545455,cool15,brk15 + candle + day + fresh2m30 + rec15_15m
+6,9.454545454545455,cool15,brk15 + candle + day + fresh2m30 + rec10_15m
+6,9.454545454545455,cool15,brk15 + candle + day + fresh2m30 + mom10
+6,9.454545454545455,cool15,brk15 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk15 + brk5 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk15 + brk30 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk10 + candle + day + fresh2m30 + rec5_15m
+6,9.454545454545455,cool15,brk10 + candle + day + fresh2m30 + rec30_15m
+6,9.454545454545455,cool15,brk10 + candle + day + fresh2m30 + rec15_15m
+6,9.454545454545455,cool15,brk10 + candle + day + fresh2m30 + rec10_15m
+6,9.454545454545455,cool15,brk10 + candle + day + fresh2m30 + mom10
+6,9.454545454545455,cool15,brk10 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk10 + brk5 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk10 + brk30 + candle + day + fresh2m30
+6,9.454545454545455,cool15,brk10 + brk15 + candle + day + fresh2m30
+6,9.454545454545455,cool15,candle + fresh2m30 + nq_leads + vwap
+6,9.454545454545455,cool15,candle + fresh2m30 + nq_leads + rec5_15m + vwap
+6,9.454545454545455,cool15,candle + fresh2m30 + nq_leads + rec30_15m + vwap
+6,9.454545454545455,cool15,candle + fresh2m30 + nq_leads + rec15_15m + vwap
+6,9.454545454545455,cool15,candle + fresh2m30 + nq_leads + rec10_15m + vwap
+6,9.545454545454545,cool15,candle + day + fresh2m30 + nq_leads + rec5_15m
+6,9.545454545454545,cool15,candle + day + fresh2m30 + nq_leads + rec30_15m
+6,9.545454545454545,cool15,candle + day + fresh2m30 + nq_leads + rec15_15m
+6,9.545454545454545,cool15,candle + day + fresh2m30 + nq_leads + rec10_15m
+6,9.545454545454545,cool15,candle + day + fresh2m30 + nq_leads
+6,9.818181818181818,cool15,candle + day + fresh2m30 + vwap
+6,9.818181818181818,cool15,candle + day + fresh2m30 + rec5_15m + vwap
+6,9.818181818181818,cool15,candle + day + fresh2m30 + rec30_15m + vwap
+6,9.818181818181818,cool15,candle + day + fresh2m30 + rec15_15m + vwap
+6,9.818181818181818,cool15,candle + day + fresh2m30 + rec10_15m + vwap
+6,9.818181818181818,cool15,brk5 + candle + fresh2m30 + mss1m + vwap
+6,9.818181818181818,cool15,brk30 + candle + fresh2m30 + mss1m + vwap
+6,9.818181818181818,cool15,brk15 + candle + fresh2m30 + mss1m + vwap
+6,9.818181818181818,cool15,brk10 + candle + fresh2m30 + mss1m + vwap
+6,9.909090909090908,cool15,brk5 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk5 + candle + fresh2m30 + rec5_15m + vwap
+6,9.909090909090908,cool15,brk5 + candle + fresh2m30 + rec30_15m + vwap
+6,9.909090909090908,cool15,brk5 + candle + fresh2m30 + rec15_15m + vwap
+6,9.909090909090908,cool15,brk5 + candle + fresh2m30 + rec10_15m + vwap
+6,9.909090909090908,cool15,brk5 + candle + fresh2m30 + mom10 + vwap
+6,9.909090909090908,cool15,brk30 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk30 + candle + fresh2m30 + rec5_15m + vwap
+6,9.909090909090908,cool15,brk30 + candle + fresh2m30 + rec30_15m + vwap
+6,9.909090909090908,cool15,brk30 + candle + fresh2m30 + rec15_15m + vwap
+6,9.909090909090908,cool15,brk30 + candle + fresh2m30 + rec10_15m + vwap
+6,9.909090909090908,cool15,brk30 + candle + fresh2m30 + mom10 + vwap
+6,9.909090909090908,cool15,brk30 + brk5 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk15 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk15 + candle + fresh2m30 + rec5_15m + vwap
+6,9.909090909090908,cool15,brk15 + candle + fresh2m30 + rec30_15m + vwap
+6,9.909090909090908,cool15,brk15 + candle + fresh2m30 + rec15_15m + vwap
+6,9.909090909090908,cool15,brk15 + candle + fresh2m30 + rec10_15m + vwap
+6,9.909090909090908,cool15,brk15 + candle + fresh2m30 + mom10 + vwap
+6,9.909090909090908,cool15,brk15 + brk5 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk15 + brk30 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk10 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk10 + candle + fresh2m30 + rec5_15m + vwap
+6,9.909090909090908,cool15,brk10 + candle + fresh2m30 + rec30_15m + vwap
+6,9.909090909090908,cool15,brk10 + candle + fresh2m30 + rec15_15m + vwap
+6,9.909090909090908,cool15,brk10 + candle + fresh2m30 + rec10_15m + vwap
+6,9.909090909090908,cool15,brk10 + candle + fresh2m30 + mom10 + vwap
+6,9.909090909090908,cool15,brk10 + brk5 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk10 + brk30 + candle + fresh2m30 + vwap
+6,9.909090909090908,cool15,brk10 + brk15 + candle + fresh2m30 + vwap
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec5_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec30_15m + rec5_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec30_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec15_15m + rec5_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec15_15m + rec30_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec15_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec10_15m + rec5_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec10_15m + rec30_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec10_15m + rec15_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads + rec10_15m
+6,10.0,cool15,candle + fresh2m30 + nq_leads
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec5_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec30_15m + rec5_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec30_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec15_15m + rec5_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec15_15m + rec30_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec15_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec10_15m + rec5_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec10_15m + rec30_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec10_15m + rec15_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30 + rec10_15m
+6,10.363636363636363,cool15,candle + day + fresh2m30
+6,10.636363636363637,cool15,candle + fresh2m30 + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec5_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec30_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec30_15m + rec5_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec15_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec15_15m + rec5_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec15_15m + rec30_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec10_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec10_15m + rec5_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec10_15m + rec30_15m + vwap
+6,10.636363636363637,cool15,candle + fresh2m30 + rec10_15m + rec15_15m + vwap
+5,4.363636363636363,cool15,candle + es_mss15 + fresh2m30 + nq_leads + rec60_15m
+5,4.363636363636363,cool15,candle + es_mss15 + fresh2m30 + fresh2m60 + nq_leads
+5,4.363636363636363,cool15,candle + es_mss15 + fresh2m60 + nq_leads + vwslope
+5,4.454545454545454,cool15,candle + day + es_mss15 + fresh2m60 + nq_leads
+5,4.454545454545454,cool15,candle + day + es_mss15 + fresh2m60 + vwslope
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads + vwap
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads + rec60_15m
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads + rec5_15m
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads + rec30_15m
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads + rec15_15m
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads + rec10_15m
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m60 + nq_leads
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m30 + rec60_15m + vwslope
+5,4.545454545454546,cool15,candle + es_mss15 + fresh2m30 + fresh2m60 + vwslope
+5,4.545454545454546,cool15,candle + day + es_mss15 + fresh2m30 + rec60_15m
+5,4.545454545454546,cool15,candle + day + es_mss15 + fresh2m30 + fresh2m60
+5,4.636363636363637,cool15,candle + day + fresh2m30 + mss15m + rec60_15m
+5,4.636363636363637,cool15,candle + day + fresh2m30 + fresh2m60 + mss15m
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + vwslope
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + vwap + vwslope
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + rec60_15m + vwslope
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + rec5_15m + vwslope
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + rec30_15m + vwslope
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + rec15_15m + vwslope
+5,4.7272727272727275,cool15,candle + es_mss15 + fresh2m60 + rec10_15m + vwslope
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60 + vwap
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60 + rec60_15m
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60 + rec5_15m
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60 + rec30_15m
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60 + rec15_15m
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60 + rec10_15m
+5,4.7272727272727275,cool15,candle + day + es_mss15 + fresh2m60
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + vwslope
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + vwap
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + rec60_15m
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + rec5_15m
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + rec30_15m
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + rec15_15m
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m + rec10_15m
+5,4.818181818181818,cool15,candle + day + fresh2m60 + mss15m
+5,5.0,cool15,candle + fresh2m30 + mss15m + rec60_15m + vwslope
+5,5.0,cool15,candle + fresh2m30 + fresh2m60 + mss15m + vwslope
+5,5.2727272727272725,cool15,candle + es_brk30 + fresh2m30 + rec60_15m + vwslope
+5,5.2727272727272725,cool15,candle + es_brk30 + fresh2m30 + fresh2m60 + vwslope
+5,5.454545454545454,cool15,candle + day + es_brk30 + fresh2m30 + rec60_15m
+5,5.454545454545454,cool15,candle + day + es_brk30 + fresh2m30 + fresh2m60
+5,5.636363636363637,cool15,candle + es_brk15 + fresh2m30 + rec60_15m + vwslope
+5,5.636363636363637,cool15,candle + es_brk15 + fresh2m30 + fresh2m60 + vwslope
+5,5.7272727272727275,cool15,candle + day + es_brk30 + fresh2m60 + vwslope
+5,6.090909090909091,cool15,candle + day + fresh2m30 + rec60_15m + vwslope
+5,6.090909090909091,cool15,candle + day + fresh2m30 + fresh2m60 + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + rec60_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + rec60_15m + vwap + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + rec5_15m + rec60_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + rec30_15m + rec60_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + rec15_15m + rec60_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + rec10_15m + rec60_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + vwap + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + rec60_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + rec5_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + rec30_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + rec15_15m + vwslope
+5,6.454545454545454,cool15,candle + fresh2m30 + fresh2m60 + rec10_15m + vwslope
+5,6.454545454545454,cool15,candle + day + fresh2m30 + rec60_15m + vwap
+5,6.454545454545454,cool15,candle + day + fresh2m30 + fresh2m60 + vwap
+5,6.636363636363637,cool15,candle + day + fresh2m60 + vwslope
+5,6.636363636363637,cool15,candle + day + fresh2m60 + vwap + vwslope
+5,6.636363636363637,cool15,candle + day + fresh2m60 + rec60_15m + vwslope
+5,6.636363636363637,cool15,candle + day + fresh2m60 + rec5_15m + vwslope
+5,6.636363636363637,cool15,candle + day + fresh2m60 + rec30_15m + vwslope
+5,6.636363636363637,cool15,candle + day + fresh2m60 + rec15_15m + vwslope
+5,6.636363636363637,cool15,candle + day + fresh2m60 + rec10_15m + vwslope
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + rec60_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + rec5_15m + rec60_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + rec30_15m + rec60_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + rec15_15m + rec60_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + rec10_15m + rec60_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + fresh2m60 + rec60_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + fresh2m60 + rec5_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + fresh2m60 + rec30_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + fresh2m60 + rec15_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + fresh2m60 + rec10_15m
+5,6.7272727272727275,cool15,candle + day + fresh2m30 + fresh2m60
+5,7.0,cool15,candle + fresh2m60 + vwslope
+5,7.0,cool15,candle + fresh2m60 + vwap + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec60_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec60_15m + vwap + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec5_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec5_15m + vwap + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec5_15m + rec60_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec30_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec30_15m + vwap + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec30_15m + rec60_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec30_15m + rec5_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec15_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec15_15m + vwap + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec15_15m + rec60_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec15_15m + rec5_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec15_15m + rec30_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec10_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec10_15m + vwap + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec10_15m + rec60_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec10_15m + rec5_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec10_15m + rec30_15m + vwslope
+5,7.0,cool15,candle + fresh2m60 + rec10_15m + rec15_15m + vwslope
+5,7.181818181818182,cool15,candle + day + fresh2m60 + vwap
+5,7.181818181818182,cool15,candle + day + fresh2m60 + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + day + fresh2m60 + rec5_15m + vwap
+5,7.181818181818182,cool15,candle + day + fresh2m60 + rec30_15m + vwap
+5,7.181818181818182,cool15,candle + day + fresh2m60 + rec15_15m + vwap
+5,7.181818181818182,cool15,candle + day + fresh2m60 + rec10_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + rec5_15m + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + rec30_15m + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + rec15_15m + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + rec10_15m + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + fresh2m60 + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + fresh2m60 + rec60_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + fresh2m60 + rec5_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + fresh2m60 + rec30_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + fresh2m60 + rec15_15m + vwap
+5,7.181818181818182,cool15,candle + fresh2m30 + fresh2m60 + rec10_15m + vwap
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec60_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec5_15m + rec60_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec5_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec30_15m + rec60_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec30_15m + rec5_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec30_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec15_15m + rec60_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec15_15m + rec5_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec15_15m + rec30_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec15_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec10_15m + rec60_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec10_15m + rec5_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec10_15m + rec30_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec10_15m + rec15_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60 + rec10_15m
+5,7.454545454545454,cool15,candle + day + fresh2m60
+5,8.0,cool15,candle + fresh2m60 + vwap
+5,8.0,cool15,candle + fresh2m60 + rec60_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec5_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec5_15m + rec60_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec30_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec30_15m + rec60_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec30_15m + rec5_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec15_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec15_15m + rec60_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec15_15m + rec5_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec15_15m + rec30_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec10_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec10_15m + rec60_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec10_15m + rec5_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec10_15m + rec30_15m + vwap
+5,8.0,cool15,candle + fresh2m60 + rec10_15m + rec15_15m + vwap
+5,8.0,cool15,fresh2m30 + mss15m + rec60_15m
