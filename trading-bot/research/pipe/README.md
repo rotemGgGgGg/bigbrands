@@ -390,3 +390,12 @@ what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after 
 ## 14 Dec 2026 · night_mega (6.6 B variants x 3 markets) + mega_book - DEAD
 - Survivors real vs placebo: NQ 39,574 vs 2,311 (17x) | ES 897 vs 93 | gold 7 vs 9.
 - mega_book (NQ, 400 distinct): beat their always-long twin 50 % on 2025-26; book Sharpe +7.84 seen -> +0.62 holdout (+0.48 without drift); with RDM + NB: +1.28 vs RDM + NB alone +1.31. Nothing new holds.
+
+## 17 Dec 2026 · eliav_clone + eliav_factory, and a fake-data warning
+- The old random-walk fake (scratch fake3) is NOT fair for small targets: its 1-minute high / low reach past the path, so a
+  +5 / -80 bracket from the close earns +1.23 pts a trade (t +8) on it. Small-target tests must use path-built bars
+  (fake_fair: 30 sub-steps a minute; the same bracket: -0.21, t -1.2 = the cost). Earlier fake checks with wide,
+  range-scaled exits are not affected much; any small-target fake check before today is.
+- t for small-target / far-stop brackets now uses max(sample variance, tg x sl): a run of identical small wins has ~0
+  sample variance and an exploding t (t 725,603 on 16 trades before the fix).
+- eliav_factory on fair fake data: 0 real / 0 placebo survivors; on the unfair fake (a planted small-target edge): 16 vs 0.
