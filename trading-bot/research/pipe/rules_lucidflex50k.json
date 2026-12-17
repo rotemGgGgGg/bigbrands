@@ -1,16 +1,19 @@
 {
  "name": "LucidFlex 50K",
- "source": "Lucid AI agent answer to the user, 17 Dec 2026 (all sizes). Evaluation price only known for 50K ($127, the user's checkout).",
+ "source": "Lucid site screenshots 17 Dec 2026 (Flex plan: price with coupon, target, EOD max loss, daily loss limit, consistency, max size, funded scaling 'Yes', 5 days to payout) + Lucid AI answer (payout min / cap / split / 5 payouts).",
  "eval": {
-  "price": 127.0,
+  "price": 89.9,
   "target": 3000,
   "max_loss_eod_trailing": 2000,
   "consistency_best_day_max": 0.4,
   "min_days": 3,
   "max_days": 100000,
   "max_micros": 40,
-  "assumed": [],
-  "consistency_note": "breaking 40 % does not fail the evaluation: keep trading until the best day is <= 40 % of total profit (Lucid)"
+  "assumed": [
+   "daily loss limit ON (the price shown is with it); a day that hits it is stopped at -DLL, the account is not lost"
+  ],
+  "consistency_note": "breaking 40 % does not fail the evaluation: keep trading until the best day is <= 40 % of total profit (Lucid)",
+  "daily_loss_limit": 1200
  },
  "funded": {
   "max_loss_eod_trailing": 2000,
@@ -25,18 +28,27 @@
   "horizon_days": 250,
   "max_micros": 40,
   "assumed": [
-   "funded max loss = the evaluation's (not stated for each size)",
-   "locks at +$100 like 50K (not stated)",
-   "no funded scaling plan (Lucid's answer gives one max size per account)"
+   "funded max loss = the evaluation's",
+   "locks at +$100 (as 50K)",
+   "scaling: half the max until +$1,000, 3/4 until +$2,000 (Lucid's 50K plan was 20/30/40; 100K/150K scaled the same way)"
   ],
   "trail_note": "EOD trailing $2,000 from the highest close until the account closes above $52,100, then locked at $50,100 (Lucid)",
   "scaling_micros": [
    [
     0,
+    20
+   ],
+   [
+    1000,
+    30
+   ],
+   [
+    2000,
     40
    ]
   ],
-  "scaling_note": "max size by simulated profit, updated at the end of each session: <$1,000 20 micros, $1,000-1,999 30, >=$2,000 40 (Lucid)"
+  "scaling_note": "max size by simulated profit, updated at the end of each session: <$1,000 20 micros, $1,000-1,999 30, >=$2,000 40 (Lucid)",
+  "daily_loss_limit": 1200
  },
  "flat_by": "16:45 ET",
  "bar": {

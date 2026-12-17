@@ -32,7 +32,7 @@ HOR, STEP = 250, 5
 QUICK = os.environ.get("PF_QUICK") == "1"
 MX = int(E_["max_micros"])                                                  # sizes as shares of the account's max micros
 EVS = tuple(sorted({max(1, round(MX * f)) for f in ((0.5, 1.0) if QUICK else (0.25, 0.5, 0.75, 1.0))}))
-FUS = tuple(sorted({max(1, round(MX * f)) for f in ((0.5,) if QUICK else (0.25, 0.5, 1.0))}))
+FUS = tuple(sorted({max(1, round(MX * f)) for f in ((1.0,) if QUICK else (0.5, 0.75, 1.0))}))   # funded: the scaling plan caps it anyway
 WINC, LOSC = (None, 150, 300), (None, 500, 1000)
 WINS = {"A": ("A",), "B": ("B",), "C": ("C",), "AB": ("A", "B"), "ABC": ("A", "B", "C")}
 OUT = []
@@ -40,16 +40,21 @@ def say(x=""): print(x, flush=True); OUT.append(x)
 
 
 def day_series(T, size, wc, lc):
-    """T: days x 3 trades ($ per MNQ, NaN = none, in time order). Day P&L at `size` with the day stops."""
+    """T: days x 3 trades ($ per MNQ, NaN = none, in time order). Day P&L at `size` with the day stops; Lucid's daily loss
+    limit always applies (a trade that would cross it is cut at -DLL - an approximation: the stop is hit inside the trade)."""
+    dll = E_.get("daily_loss_limit"); lc = min(lc, dll) if (lc and dll) else (lc or dll)
     x = np.nan_to_num(T) * size; cum = np.cumsum(x, 1); hit = np.zeros(cum.shape, bool)
     if wc: hit |= cum >= wc
     if lc: hit |= cum <= -lc
     first = np.where(hit.any(1), hit.argmax(1), cum.shape[1] - 1)
-    return cum[np.arange(len(cum)), first]
+    out = cum[np.arange(len(cum)), first]
+    return np.maximum(out, -lc) if lc else out
 
 
-def journey_vec(Se, Sf):
-    """all paths at once. Se / Sf: paths x HOR daily $ at the evaluation / funded size. -> net $, paid $, evals, first payout day."""
+def journey_vec(Se, Sf, tiers=None):
+    """all paths at once. Se / Sf: paths x HOR daily $ at the evaluation / funded size. tiers: [(min balance, Sf at the size the
+    scaling plan allows from that balance), ...] - the funded size used each day is the one allowed at yesterday's close.
+    -> net $, paid $, evals, first payout day."""
     P = Se.shape[0]; ph = np.zeros(P, int); bal = np.zeros(P); peak = np.zeros(P); best = np.zeros(P); nd = np.zeros(P, int)
     green = np.zeros(P, int); npay = np.zeros(P, int); paid = np.zeros(P); fees = np.full(P, E_["price"]); evals = np.ones(P, int); first = np.full(P, np.inf)
     for t in range(Se.shape[1]):
@@ -64,7 +69,11 @@ def journey_vec(Se, Sf):
             fu = (ph == 1) & ~ok
         else: fu = ph == 1
         if fu.any():
-            x = Sf[:, t]; bal = np.where(fu, bal + x, bal); peak = np.where(fu, np.maximum(peak, bal), peak)
+            if tiers:
+                x = tiers[0][1][:, t].copy()
+                for lvl, S_ in tiers[1:]: x = np.where(bal >= lvl, S_[:, t], x)
+            else: x = Sf[:, t]
+            bal = np.where(fu, bal + x, bal); peak = np.where(fu, np.maximum(peak, bal), peak)
             lost = fu & (bal <= np.minimum(peak - F_["max_loss_eod_trailing"], F_["trail_locks_at"]))
             green = np.where(fu & ~lost & (x >= F_["payout_green_day_min"]), green + 1, green)
             req = np.minimum(F_["payout_share_of_profit"] * bal, F_["payout_cap"])
@@ -109,9 +118,10 @@ def main():
         T = trades_by_day(E, O, mode, e, sel, days)
         cache = {}
         for es, fs, wc, lc in mg:
-            for sz in (es, fs):
+            tl = [(lvl, min(fs, n)) for lvl, n in F_.get("scaling_micros", [[0, fs]])]
+            for sz in {es, fs, *[n for _, n in tl]}:
                 if (sz, wc, lc) not in cache: cache[(sz, wc, lc)] = day_series(T, sz, wc, lc)
-            net, paid, ev, first = journey_vec(cache[(es, wc, lc)][PI], cache[(fs, wc, lc)][PI])
+            net, paid, ev, first = journey_vec(cache[(es, wc, lc)][PI], cache[(fs, wc, lc)][PI], [(lvl, cache[(n, wc, lc)][PI]) for lvl, n in tl])
             r = dict(t=t, mode=mode, wk=wk, e=e, es=es, fs=fs, wc=wc or 0, lc=lc or 0)
             for k, m in per.items(): r[k] = float(net[m].mean()); r[k + "_pos"] = float((net[m] > 0).mean())
             r["evals"] = float(ev.mean()); r["first"] = float(np.median(first[np.isfinite(first)])) if np.isfinite(first).any() else np.nan; r["worst"] = float(net.min())
@@ -127,7 +137,9 @@ def main():
     coin = np.random.default_rng(11).random(len(E)) < 0.5
     for r in S.sort_values("rank", ascending=False).head(20).itertuples():
         sel = np.flatnonzero((E.trig.values == r.t) & np.isin(wn, WINS[r.wk])); Tc = trades_by_day(E, O, int(r.mode), int(r.e), sel, days, coin)
-        nc, _, _, _ = journey_vec(day_series(Tc, r.es, r.wc or None, r.lc or None)[PI], day_series(Tc, r.fs, r.wc or None, r.lc or None)[PI])
+        tl = [(lvl, min(int(r.fs), n)) for lvl, n in F_.get("scaling_micros", [[0, int(r.fs)]])]
+        nc, _, _, _ = journey_vec(day_series(Tc, r.es, r.wc or None, r.lc or None)[PI], day_series(Tc, r.fs, r.wc or None, r.lc or None)[PI],
+                                  [(lvl, day_series(Tc, n, r.wc or None, r.lc or None)[PI]) for lvl, n in tl])
         say(f"   {name(r)}")
         say(f"      ${r.choose:+7,.0f} | ${r.confirm:+7,.0f} | HOLDOUT ${r.holdout:+7,.0f} ({r.holdout_pos:.0%} of paths > 0) | {r.evals:.1f} evals | 1st payout day {r.first:.0f} | worst path ${r.worst:+,.0f} | coin twin all ${nc.mean():+,.0f}")
     say(f"\n## WHAT MATTERS - median holdout net by each management choice (all strategies)")
