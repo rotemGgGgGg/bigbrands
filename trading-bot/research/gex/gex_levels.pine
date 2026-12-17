@@ -1,0 +1,53 @@
+// Edge Lab GEX levels - draws today's Call Wall, Put Wall and Gamma Flip on NQ / MNQ.
+// The levels come from gex\gex_daily.py (real QQQ open interest). Each morning paste the one line it prints, e.g.
+//   D=2026-12-18 CW=26450.00 PW=25900.00 FLIP=26120.00 CW0=26300.00 PW0=26000.00 FLIP0=26150.00
+// into Settings -> Inputs -> "Paste today's line". Keys it reads: CW PW FLIP (expiries <= 7 days), CW0 PW0 FLIP0 (0DTE).
+//@version=5
+indicator("Edge Lab GEX levels", shorttitle="GEX", overlay=true, max_lines_count=20, max_labels_count=20)
+
+src      = input.string("D=- CW=0 PW=0 FLIP=0 CW0=0 PW0=0 FLIP0=0", "Paste today's line")
+show7    = input.bool(true, "Show <= 7-day levels (CW / PW / FLIP)")
+show0    = input.bool(true, "Show 0DTE levels (CW0 / PW0 / FLIP0)")
+colCall  = input.color(color.new(#22c55e, 0), "Call Wall")
+colPut   = input.color(color.new(#ef4444, 0), "Put Wall")
+colFlip  = input.color(color.new(#facc15, 0), "Gamma Flip")
+widthIn  = input.int(2, "Line width", minval=1, maxval=4)
+
+getText(key) =>
+    string out = ""
+    parts = str.split(src, " ")
+    for p in parts
+        kv = str.split(p, "=")
+        if array.size(kv) == 2 and array.get(kv, 0) == key
+            out := array.get(kv, 1)
+    out
+
+getNum(key) =>
+    t = getText(key)
+    float v = t == "" ? na : str.tonumber(t)
+    na(v) or v <= 0 ? na : v
+
+var line[]  lines  = array.new_line()
+var label[] labels = array.new_label()
+
+drawLevel(price, name, col, dashed) =>
+    if not na(price)
+        ln = line.new(bar_index - 1, price, bar_index, price, extend=extend.both, color=col, width=widthIn, style=dashed ? line.style_dashed : line.style_solid)
+        lb = label.new(bar_index + 3, price, name + "  " + str.tostring(price, "#.00"), style=label.style_label_left, color=color.new(col, 85), textcolor=col, size=size.small)
+        array.push(lines, ln)
+        array.push(labels, lb)
+
+if barstate.islast
+    while array.size(lines) > 0
+        line.delete(array.pop(lines))
+    while array.size(labels) > 0
+        label.delete(array.pop(labels))
+    d = getText("D")
+    if show7
+        drawLevel(getNum("CW"),   "Call Wall " + d,  colCall, false)
+        drawLevel(getNum("PW"),   "Put Wall " + d,   colPut,  false)
+        drawLevel(getNum("FLIP"), "Gamma Flip " + d, colFlip, false)
+    if show0
+        drawLevel(getNum("CW0"),   "0DTE Call Wall",  colCall, true)
+        drawLevel(getNum("PW0"),   "0DTE Put Wall",   colPut,  true)
+        drawLevel(getNum("FLIP0"), "0DTE Gamma Flip", colFlip, true)
