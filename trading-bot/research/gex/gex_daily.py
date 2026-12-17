@@ -146,13 +146,15 @@ def main():
     if "--score" in sys.argv: return scoreboard(update=False)
     os.makedirs(LVDIR, exist_ok=True); now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     print(f"GEX DAILY | {now:%Y-%m-%d %H:%M} UTC")
-    end = end_of("OPRA.PILLAR"); start = (dt.datetime.fromisoformat(end) - dt.timedelta(days=4)).strftime("%Y-%m-%dT00:00")
-    rows = get(dict(dataset="OPRA.PILLAR", symbols="QQQ.OPT", stype_in="parent", schema="statistics", start=start, end=end), f"QQQ open interest {start[:10]} -> {end[:16]}")
-    oi = []
-    for r in rows:
-        if r.get("stat_type") != "9": continue
-        o = osi(r.get("symbol", ""))
-        if o: oi.append((dt.datetime.fromtimestamp(int(r["ts_event"]) / 1e9, dt.timezone.utc).date(), *o, float(r["quantity"])))
+    end = end_of("OPRA.PILLAR"); oi = []
+    for back in (26, 74):                                                    # the last day's publication; wider only if empty (weekend)
+        start = (dt.datetime.fromisoformat(end) - dt.timedelta(hours=back)).strftime("%Y-%m-%dT%H:%M")
+        rows = get(dict(dataset="OPRA.PILLAR", symbols="QQQ.OPT", stype_in="parent", schema="statistics", start=start, end=end), f"QQQ open interest {start} -> {end[:16]}")
+        for r in rows:
+            if r.get("stat_type") != "9": continue
+            o = osi(r.get("symbol", ""))
+            if o: oi.append((dt.datetime.fromtimestamp(int(r["ts_event"]) / 1e9, dt.timezone.utc).date(), *o, float(r["quantity"])))
+        if oi: break
     if not oi: sys.exit("no open-interest rows in that range - Databento may not have published yet; try again later")
     D = pd.DataFrame(oi, columns=["pub", "exp", "strike", "cp", "oi"]); pub = D.pub.max(); D = D[D.pub == pub]
     D = D.groupby(["exp", "strike", "cp"], as_index=False).oi.max()
