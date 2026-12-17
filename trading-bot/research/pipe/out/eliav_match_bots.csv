@@ -1,0 +1,2 @@
+rule,hits,n,win,mean,t,shapes,worst
+RETEST30 REV + candle_against | +5/-120 add40,1,3600,0.9591666666666666,0.2646528,0.3241321351379156,32,-397.5
