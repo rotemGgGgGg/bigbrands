@@ -399,3 +399,9 @@ what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after 
 - t for small-target / far-stop brackets now uses max(sample variance, tg x sl): a run of identical small wins has ~0
   sample variance and an exploding t (t 725,603 on 16 trades before the fix).
 - eliav_factory on fair fake data: 0 real / 0 placebo survivors; on the unfair fake (a planted small-target edge): 16 vs 0.
+- 17 Dec, after the first real run (516 M bots): its leader "BRK1_15 CONT + mom_with + second + winA, +5/-55" (2025-26:
+  422 trades, 96 %, t +2.4, Lucid 5 MNQ 83 % / 0 %) was LOOK-AHEAD: "second" counted the window's breaks after the entry,
+  "gapbig" used the 09:30 open before 09:30, "quiet / wide" used today's later ranges. Written causally (eliav_one.py) the
+  rule fires 23 times in 2018-24 and 4 in 2025-26. Fixed in eliav_factory; the first run's survivors and holdout are void.
+- eliav_match.py: his record as a fingerprint (no losing trade 12 Nov - 15 Dec, a losing day 16 Dec) over every
+  eliav_factory bot, with an automatic causality test (events rebuilt from data cut at the event minute) before anything.

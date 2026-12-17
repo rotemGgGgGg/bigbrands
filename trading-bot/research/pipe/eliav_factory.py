@@ -12,6 +12,9 @@ Style = a few small trades a day on a range break or the pullback after it, a sm
   EXITS (64): target 5 / 10 / 15 / 20 pts x stop 30 / 55 / 80 / 120 x scale-in none / +1 unit 40 pts against
     (exit both at the average + target) x time-out none / 30 min; flat 15:55; stop first when one bar holds both
   = 6 x 2 x 31,931 x 64 = ~24.5 million bots (EF_KMAX=4).  cost 0.5 pt per unit
+LOOK-AHEAD FIXED 17 Dec 2026 (first run): "second" counted the window's breaks AFTER the entry, "gapbig" used the 09:30
+open before 09:30, "quiet / wide" compared with today's later ranges. The first run's leader (BRK1_15 + second + winA,
+96 % on 2025-26) was that leak: the causal rule fires 4 times in 2025-26, not 422 (eliav_one.py).
 HONESTY (as night_mega): choose 2018-21 (t >= 3), confirm 2022-24 (t >= 2), HOLDOUT 2025-26 untouched; the same factory
 on coin-flip sides counts luck at every stage. The top survivors (ranked WITHOUT the holdout) get the illusion meter
 (win rate, green days, longest green streak, worst day) and LucidFlex 50K pass / funded lost on 2025-26 at 2 / 5 / 10 MNQ.
@@ -77,7 +80,7 @@ def outcomes(s, m, side):
     return res
 
 
-def build():
+def build(quiet=False):
     S = [s for s in load("NQ", since="2017-12-01")]; ESd = {s["d"]: s for s in load("ES", since="2017-12-01")}
     ev, O, B = [], [], []; t0 = time.time(); rngs = []
     for i in range(1, len(S)):
@@ -88,7 +91,8 @@ def build():
         tp = (h + l + c) / 3; vw = np.cumsum(tp * v) / np.maximum(np.cumsum(v), 1)
         lead = (c / o[0] - 1) - ((es["c"] / es["o"][0] - 1) if es is not None else 0)
         prevc5 = S[i - 5]["c"][-1] if i >= 5 else y["c"][-1]; gap = abs(o[hm("09:30")] - y["c"][hm("16:00") - 1]) > 0.004 * o[hm("09:30")]
-        med30 = np.median([np.ptp(c[m - 30:m]) for m in range(hm("06:00"), hm("15:00"), 30)]) or 1.0; dmed = np.median(rngs[-20:]) if rngs else 1.0
+        med30 = np.median([np.ptp(y["c"][m - 30:m]) for m in range(hm("06:00"), hm("15:00"), 30)]) or 1.0;   # YESTERDAY (was today = look-ahead)
+        dmed = np.median(rngs[-20:]) if rngs else 1.0
         def brk(N, side, m, tf=1):
             if tf == 1:
                 up = h[m] > h[m - N:m].max(); dn = l[m] < l[m - N:m].min(); pu = h[m - 1] > h[m - 1 - N:m - 1].max(); pd_ = l[m - 1] < l[m - 1 - N:m - 1].min()
@@ -119,22 +123,22 @@ def build():
                                 break
                     for tr in cand:
                         if tr in found: continue
-                        found[tr] = (m, side)
-            for tr, (m, side) in found.items():
+                        found[tr] = (m, side, nbrk[side])            # the count AT the event (was read after the window = look-ahead)
+            for tr, (m, side, nb_at) in found.items():
                 f = {"mss5": mss_tf(o, h, l, c, m, 5) == side, "mss15": mss15(o, h, l, c, m) == side, "mss1h": mss_tf(o, h, l, c, m, 60) == side,
                      "es_brk": es is not None and ((es["h"][m - 2:m + 1].max() > es["h"][m - 32:m - 2].max()) if side == 1 else (es["l"][m - 2:m + 1].min() < es["l"][m - 32:m - 2].min())),
                      "nq_leads": lead[m] * side > 0 if np.ndim(lead) else False, "vwap": (c[m] - vw[m]) * side > 0, "vwslope": (vw[m] - vw[m - 30]) * side > 0,
                      "day": (c[m] - o[0]) * side > 0, "week": (c[m] - prevc5) * side > 0, "yclose": (c[m] - y["c"][-1]) * side > 0,
                      "o930": m > hm("09:30") and (c[m] - o[hm("09:30")]) * side > 0, "mom_big": (c[m] - c[m - 10]) * side > 2 * atr[m], "mom_with": (c[m] - c[m - 10]) * side > 0,
                      "gap1m": any((l[j] > h[j - 2]) if side == 1 else (h[j] < l[j - 2]) for j in range(m - 2, m + 1)), "bigvol": v[m] > 2 * va[m],
-                     "candle_with": (c[m] - o[m]) * side > 0, "candle_against": (c[m] - o[m]) * side < 0, "second": nbrk[side] >= 2,
-                     "quiet": np.ptp(c[m - 30:m]) < 0.6 * med30, "wide": np.ptp(c[m - 30:m]) > 1.5 * med30, "gapbig": gap,
+                     "candle_with": (c[m] - o[m]) * side > 0, "candle_against": (c[m] - o[m]) * side < 0, "second": nb_at >= 2,
+                     "quiet": np.ptp(c[m - 30:m]) < 0.6 * med30, "wide": np.ptp(c[m - 30:m]) > 1.5 * med30, "gapbig": m >= hm("09:30") and gap,                   # the 09:30 gap is unknown before 09:30 (was look-ahead)
                      "monday": s["d"].weekday() == 0, "friday": s["d"].weekday() == 4, "winA": wn == "A", "winB": wn == "B", "winC": wn == "C",
                      "near_round": abs(c[m] / 100 - round(c[m] / 100)) * 100 <= 10, "atr_hi": rngs[-1] > 1.3 * dmed, "atr_lo": rngs[-1] < 0.7 * dmed,
                      "es_mss15": es is not None and mss15(es["o"], es["h"], es["l"], es["c"], m) == side}
                 ev.append((s["d"], s["d"].year, TRIG.index(tr), side, m)); O.append(np.stack([outcomes(s, m, side), outcomes(s, m, -side)]))
                 B.append(np.array([[bool(f[k]) for k in CONF], [bool(f[k]) for k in CONF]]))
-        if i % 300 == 0: print(f"  {s['d'].date()}: {len(ev):,} events, {(time.time() - t0) / 60:.0f} min", flush=True)
+        if i % 300 == 0 and not quiet: print(f"  {s['d'].date()}: {len(ev):,} events, {(time.time() - t0) / 60:.0f} min", flush=True)
     E = pd.DataFrame(ev, columns=["d", "year", "trig", "side", "m"]); return E, np.array(O, np.float32), np.array(B, bool)
 
 
