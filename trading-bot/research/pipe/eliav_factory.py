@@ -29,13 +29,18 @@ TRIG = ["BRK2_30", "BRK2_60", "BRK1_15", "BRK1_30", "PULLBACK", "RETEST30"]
 CONF = ["mss5", "mss15", "mss1h", "es_brk", "nq_leads", "vwap", "vwslope", "day", "week", "yclose", "o930", "mom_big", "mom_with",
         "gap1m", "bigvol", "candle_with", "candle_against", "second", "quiet", "wide", "gapbig", "monday", "friday", "winA", "winB", "winC",
         "near_round", "atr_hi", "atr_lo", "es_mss15"]
-TG, SL, AD, TO = (5, 10, 15, 20), (30, 55, 80, 120), (0, 40), (0, 30)
-EXITS = [(t, s, a, o) for t in TG for s in SL for a in AD for o in TO if a < s]
+# exits = (target, stop, scale-in levels against the first entry, time-out minutes); the stop is from the FIRST entry.
+# EF_EXITS=eliav: his shape - small targets, very far stops, up to two adds (144 exits); default: the 56 of the first runs.
+if os.environ.get("EF_EXITS") == "eliav":
+    EXITS = [(t, s, a, 0) for t in (3, 5, 8, 10, 15, 20) for s in (40, 55, 80, 120)
+             for a in ((), (20,), (40,), (60,), (20, 40), (30, 60)) if all(x < s for x in a)]
+else:
+    EXITS = [(t, s, ((a,) if a else ()), o) for t in (5, 10, 15, 20) for s in (30, 55, 80, 120) for a in (0, 40) for o in (0, 30) if a < s]
 COST = 0.5; L = 400
 # The null variance of a bracket: a +tg / -sl bracket on a fair market has variance tg x sl (2 units after a scale-in:
 # about 4 x that). A small target with a far stop wins the same amount again and again, so the sample variance of a run of
 # winners is ~0 and t explodes (fake data: t 725,603 on 16 trades). t is computed with max(sample var, null var).
-VAR0 = np.array([(tg * sl) * (4.0 if ad else 1.0) for tg, sl, ad, to in EXITS], np.float32)
+VAR0 = np.array([(tg * sl) * (1 + len(ad)) ** 2 for tg, sl, ad, to in EXITS], np.float32)   # units squared
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 
@@ -62,21 +67,18 @@ def outcomes(s, m, side):
     if n == 0: return res
     cf, ca = np.maximum.accumulate(fav), np.maximum.accumulate(adv)
     first = lambda arr, x: int(np.searchsorted(arr, x)) if arr[-1] >= x else n          # cummax arrays are sorted
-    for k, (tg, sl, ad, to) in enumerate(EXITS):
-        lim = min(n, to) if to else n; it = first(cf, tg); is_ = first(ca, sl)
-        if not ad:
-            if min(it, is_) >= lim: res[k] = cl[lim - 1] - COST
-            elif is_ <= it: res[k] = -sl - COST
-            else: res[k] = tg - COST
-            continue
-        ia = first(ca, ad)
-        if min(it, ia, is_) >= lim: res[k] = cl[lim - 1] - COST; continue
-        if it < ia: res[k] = tg - COST; continue
-        if is_ <= ia: res[k] = -sl - COST; continue                                    # stop and add in one bar: stop
-        need = tg - ad / 2; after = np.flatnonzero(fav[ia:] >= need); it2 = ia + int(after[0]) if len(after) else n
-        if min(it2, is_) >= lim: res[k] = 2 * (cl[lim - 1] + ad / 2) - 2 * COST            # 2 units from avg = e - ad/2
-        elif is_ <= it2: res[k] = 2 * (-sl + ad / 2) - 2 * COST
-        else: res[k] = 2 * tg - 2 * COST
+    for k, (tg, sl, adds, to) in enumerate(EXITS):
+        lim = min(n, to) if to else n; is_ = first(ca, sl); units, avg, pos = 1, 0.0, 0        # avg = average entry, in fav points
+        for ai in list(adds) + [None]:
+            ia = first(ca, ai) if ai is not None else n                                    # the next add (cummax: in order)
+            hit = np.flatnonzero(fav[pos:] >= avg + tg); it = pos + int(hit[0]) if len(hit) else n
+            if min(it, ia, is_) >= lim:                                                    # time-out / flat: close out
+                res[k] = units * (cl[lim - 1] - avg) - units * COST; break
+            if is_ <= min(it, ia):                                                         # stop first (also on ties)
+                res[k] = units * (-sl - avg) - units * COST; break
+            if it < ia:                                                                    # target from the average
+                res[k] = units * tg - units * COST; break
+            units += 1; avg = (avg * (units - 1) - ai) / units; pos = ia                   # scale in at -ai
     return res
 
 
@@ -180,7 +182,7 @@ def run(E, O, Bt, cset, rng):
 
 
 def name(r):
-    tg, sl, ad, to = EXITS[r["e"]]; cs = [CONF[int(q)] for q in str(r["conf"]).split()] if str(r["conf"]) not in ("", "nan") else []
+    tg, sl, ad, to = EXITS[r["e"]]; ad = "/".join(map(str, ad)); cs = [CONF[int(q)] for q in str(r["conf"]).split()] if str(r["conf"]) not in ("", "nan") else []
     return f"{TRIG[r['t']]} {'CONT' if r['mode'] == 0 else 'REV'}" + "".join(" + " + x for x in cs) + f" | +{tg}/-{sl}" + (f" add{ad}" if ad else "") + (f" out{to}m" if to else "")
 
 

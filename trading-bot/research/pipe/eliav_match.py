@@ -4,7 +4,8 @@ day; 26-27 Nov holiday, no trading). On 16 Dec it lost (~80 pts against a long a
 wins at ~06:10 short and ~07:25 long). That record is a fingerprint: a bot that is really his must
   G1 lose no trade on any day 12 Nov - 15 Dec          G2 trade on >= 90 % of those days, 1.5-4 trades a day
   G3 have a losing day on 16 Dec                         + score: how many of his 21 read trades (and the 3 of 16 Dec) it hits
-SEARCH: every bot of eliav_factory (6 triggers x 2 modes x up to EM_KMAX of 30 confirmations x 56 exits; all features
+SEARCH: every bot of eliav_factory (6 triggers x 2 modes x up to EM_KMAX of 30 confirmations x 108 exits in HIS shape -
+targets 3-20, stops 40-120, none / one / two scale-ins; all features
 causal - the look-ahead found on 17 Dec is fixed there), scored on those 25 days with one matrix product.
 HONESTY:
   CAUSALITY TEST   before anything: 300 random events are rebuilt from data CUT at the event minute; every confirmation
@@ -19,6 +20,7 @@ DATA: NQ / ES 1-minute ($EDGE_DATA/databento) + botnq/recent_all_1m.csv and rece
 import os, sys, time, itertools, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import data as DT
+os.environ.setdefault("EF_EXITS", "eliav")         # his shape: targets 3-20, stops 40-120, up to two adds (108 exits)
 import eliav_factory as EF
 import prop_shape as PS
 G0, G1, LOSS = (pd.Timestamp(os.environ.get(k, v)) for k, v in (("EM_G0", "2026-11-12"), ("EM_G1", "2026-12-15"), ("EM_LOSS", "2026-12-16")))   # env only for tests
