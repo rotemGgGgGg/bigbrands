@@ -64,7 +64,7 @@ def causality(E, Bt, SNQ, SES, n=300, seed=7):
         EF.load = lambda mk, since=None: nq if mk == "NQ" else es
         try: E2, _, B2 = EF.build(quiet=True)
         finally: EF.load = orig
-        j = np.flatnonzero((E2.trig.values == t) & (E2.m.values == m) & (E2.side.values == side))
+        j = np.flatnonzero((pd.DatetimeIndex(E2.d.values) == pd.Timestamp(d)) & (E2.trig.values == t) & (E2.m.values == m) & (E2.side.values == side))
         done += 1
         if not len(j) or not np.array_equal(B2[j[0]], Bt[k]):
             bad += 1
@@ -121,7 +121,7 @@ def main():
     for r, k in enumerate(pat):
         if dd[k] in di: Dg[r, di[dd[k]]] = 1.0
     isg = ((dd[pat] >= G0) & (dd[pat] <= G1)).astype(np.float32); is16 = (dd[pat] == LOSS).astype(np.float32)
-    rng = np.random.default_rng(16); flip = rng.random(len(E)) < 0.5; found = {"real": [], "placebo": []}; counts = {"real": 0, "placebo": 0}
+    rng = np.random.default_rng(16); flip = rng.random(len(E)) < 0.5; found = {"real": [], "placebo": []}; counts = {"real": 0, "placebo": 0}; green = {"real": [], "placebo": []}; gcount = {"real": 0, "placebo": 0}
     say(f"   bots: {len(EF.TRIG)} triggers x 2 modes x {len(cset):,} confirmation sets x {ne} exits = {len(EF.TRIG) * 2 * len(cset) * ne:,}")
     for t in range(len(EF.TRIG)):
         sel = np.flatnonzero(E.trig.values[pat] == t)
@@ -140,15 +140,22 @@ def main():
                     cover = (days_tr > 0).mean(1); rate = days_tr.sum(1) / nd
                     okd = (cover >= 0.9) & (rate >= 1.5) & (rate <= 4.0)
                     hit = (hh > 0).sum(1)
-                    G = okd[:, None] & (lg == 0) & (l16 > 0) & (p16 < 0)
-                    counts[kind] += int(G.sum())
+                    G1m = okd[:, None] & (lg == 0); G = G1m & (l16 > 0) & (p16 < 0)
+                    counts[kind] += int(G.sum()); gcount[kind] += int(G1m.sum())
+                    if kind == "real":
+                        for j, e in zip(*np.nonzero(G1m)):
+                            green[kind].append(dict(t=t, mode=mode, conf=" ".join(map(str, part[j])), e=int(e), hits=int(hit[j]), rate=float(rate[j]), cover=float(cover[j])))
+                        if len(green[kind]) > 200000: green[kind] = sorted(green[kind], key=lambda z: -z["hits"])[:50000]
                     for j, e in zip(*np.nonzero(G)):
                         found[kind].append(dict(t=t, mode=mode, conf=" ".join(map(str, part[j])), e=int(e), hits=int(hit[j]), rate=float(rate[j]), cover=float(cover[j])))
                     if len(found[kind]) > 200000: found[kind] = sorted(found[kind], key=lambda z: -z["hits"])[:50000]   # keep the best hitters
-            print(f"   {EF.TRIG[t]} {'CONT' if mode == 0 else 'REV'}: matches real {counts['real']:,} | placebo {counts['placebo']:,} ({(time.time() - t0) / 60:.0f} min)", flush=True)
-    say(f"   bots that lived his record (G1 + G2 + G3): real {counts['real']:,} | placebo (coin sides) {counts['placebo']:,}")
-    if not found["real"]: say("   none"); return save()
-    D = pd.DataFrame(found["real"]).sort_values(["hits", "rate"], ascending=[False, True])
+            print(f"   {EF.TRIG[t]} {'CONT' if mode == 0 else 'REV'}: green month real {gcount['real']:,} / placebo {gcount['placebo']:,} | + loss on {LOSS.date()} real {counts['real']:,} / placebo {counts['placebo']:,} ({(time.time() - t0) / 60:.0f} min)", flush=True)
+    say(f"   T1 lived the green month (G1 + G2):          real {gcount['real']:,} | placebo (coin sides) {gcount['placebo']:,}")
+    say(f"   T2 ... and lost on {LOSS.date()} (G1 + G2 + G3): real {counts['real']:,} | placebo (coin sides) {counts['placebo']:,}")
+    pool = found["real"] or green["real"]; tier = "T2" if found["real"] else "T1"
+    if not pool: say("   no bot lived even the green month"); return save()
+    say(f"   section 2 uses tier {tier}")
+    D = pd.DataFrame(pool).sort_values(["hits", "rate"], ascending=[False, True])
     say(f"   hits on his {nh} trades among the matches: best {D.hits.max()} | median {D.hits.median():.0f}")
 
     say("\n## 2 THE TOP 25 MATCHES (most of his trades hit) over 2018-2026: is the fingerprint rare, and what is the bot worth?")
