@@ -18,7 +18,7 @@ Cost: a few cents to well under $1 a day (printed before every download; the run
 Key: DATABENTO_API_KEY in your own environment - never paste it anywhere.
     python gex\\gex_daily.py            -> the paste line + gex\\levels\\<date>.txt + scoreboard
     python gex\\gex_daily.py --score    only re-print the scoreboard (no download)"""
-import os, sys, io, csv, json, datetime as dt, numpy as np, pandas as pd
+import os, sys, io, re, csv, json, datetime as dt, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "multi"))
 sys.argv = [a for a in sys.argv]                                          # databento_nq reads argv for its own flags
 import databento_nq as DB
@@ -32,7 +32,12 @@ def cost(q):
 
 
 def get(q, what):
-    c = cost(q); print(f"   {what}: ${c:.3f}", flush=True)
+    try: c = cost(q)
+    except SystemExit as e:                                                   # 'end' after what Databento has: use its end
+        m = re.search(r"available up to '([^']+)'", str(e))
+        if not m: raise
+        q = {**q, "end": m.group(1)[:19].replace(" ", "T")}; c = cost(q)
+    print(f"   {what}: ${c:.3f}", flush=True)
     if c > MAXCOST: sys.exit(f"{what} would cost ${c:.2f} (> ${MAXCOST}) - stopped, nothing downloaded")
     raw = DB.call("timeseries.get_range", {**q, "encoding": "csv", "pretty_px": "true", "pretty_ts": "false", "map_symbols": "true", "compression": "none"})
     return list(csv.DictReader(io.StringIO(raw.decode())))
@@ -41,7 +46,7 @@ def get(q, what):
 def end_of(dataset):
     try:
         r = json.loads(DB.call("metadata.get_dataset_range", {"dataset": dataset}, timeout=60)); return (r.get("end") or r.get("end_date"))[:19]
-    except (SystemExit, Exception): return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%S")
+    except (SystemExit, Exception): return (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def osi(sym):
