@@ -3,11 +3,13 @@ The account may burn; what counts is what was paid out before it did (eliav_payo
 barely matters - coin-side twins withdraw about as much - the SHAPE and the ACCOUNT MANAGEMENT decide).
 SHAPES (trades from eliav_factory's events, first trigger per window, his exit grid):
   6 triggers x CONT / REV x windows A, B, C, A+B, all x 108 exits (targets 3-20, stops 40-120, none / one / two adds)
+ACCOUNT: PF_ACCOUNT=25 / 50 / 100 / 150 (rules_lucidflex<size>k.json, Lucid's answers 17 Dec; PF_PRICE=<$> where the
+  evaluation price is not in the file - only 50K's $127 is known)
 MANAGEMENT (day-level, decided before the run, all in $):
-  evaluation size 10 / 20 / 30 / 40 MNQ | funded size 10 / 20 MNQ (Lucid starts funded at 20 max)
+  evaluation size 25 / 50 / 75 / 100 % of the account's max micros | funded size 25 / 50 / 100 %
   day stop-win: none / stop after the day reaches +$150 (= a payout green day) / +$300
   day stop-loss: none / -$500 / -$1,000
-LUCIDFLEX (prop.RULES, from Lucid's answers 12 Dec): evaluation $127, +$3,000 target, $2,000 EOD trailing, best day <= 40 %,
+LUCIDFLEX 50K example (the other sizes scale; see the json): evaluation $127, +$3,000 target, $2,000 EOD trailing, best day <= 40 %,
   3 days min; funded: $2,000 trailing (locks at +$100), payout after 5 green days of $150+, 50 % of profit, $500-2,000,
   90 % to you, 5 payouts then the path ends (live). Burned -> buy the next evaluation the next day.
 SIMULATION: one path from every 5th trading day, 250 trading days (~1 year), real order; all paths at once (vectorised).
@@ -21,10 +23,16 @@ import eliav_factory as EF
 import eliav_match as EM
 import prop as PR
 from data import hm
-E_, F_ = PR.RULES["eval"], PR.RULES["funded"]
+import json
+ACC = int(os.environ.get("PF_ACCOUNT", 50))                                 # 25 / 50 / 100 / 150 (K)
+RULES = json.load(open(os.path.join(H, f"rules_lucidflex{ACC}k.json"))); E_, F_ = RULES["eval"], RULES["funded"]
+if os.environ.get("PF_PRICE"): E_["price"] = float(os.environ["PF_PRICE"])
+if not E_.get("price"): sys.exit(f"LucidFlex {ACC}K: evaluation price unknown - run with  set PF_PRICE=<price in $>")
 HOR, STEP = 250, 5
 QUICK = os.environ.get("PF_QUICK") == "1"
-EVS, FUS = ((20, 40) if QUICK else (10, 20, 30, 40)), ((20,) if QUICK else (10, 20))
+MX = int(E_["max_micros"])                                                  # sizes as shares of the account's max micros
+EVS = tuple(sorted({max(1, round(MX * f)) for f in ((0.5, 1.0) if QUICK else (0.25, 0.5, 0.75, 1.0))}))
+FUS = tuple(sorted({max(1, round(MX * f)) for f in ((0.5,) if QUICK else (0.25, 0.5, 1.0))}))
 WINC, LOSC = (None, 150, 300), (None, 500, 1000)
 WINS = {"A": ("A",), "B": ("B",), "C": ("C",), "AB": ("A", "B"), "ABC": ("A", "B", "C")}
 OUT = []
@@ -91,7 +99,8 @@ def main():
     shapes = [(t, mode, wk, e) for t in range(len(EF.TRIG)) for mode in (0, 1) for wk in WINS for e in range(len(EF.EXITS))]
     if QUICK: shapes = [s for s in shapes if EF.EXITS[s[3]][1] in (80, 120) and EF.EXITS[s[3]][0] in (5, 10)]
     mg = [(es, fs, wc, lc) for es in EVS for fs in FUS for wc in WINC for lc in LOSC]
-    say(f"PROP FACTORY | {len(days)} days {days[0].date()} -> {days[-1].date()} | {len(starts)} one-year paths (choose {per['choose'].sum()}, "
+    say(f"PROP FACTORY | {RULES['name']} (price ${E_['price']:.0f}, target ${E_['target']:,}, max loss ${E_['max_loss_eod_trailing']:,}, payout cap ${F_['payout_cap']:,}, max {MX} micros) | evaluation sizes {EVS}, funded {FUS} MNQ")
+    say(f"   {len(days)} days {days[0].date()} -> {days[-1].date()} | {len(starts)} one-year paths (choose {per['choose'].sum()}, "
         f"confirm {per['confirm'].sum()}, holdout {per['holdout'].sum()}) | {len(shapes):,} shapes x {len(mg)} management = {len(shapes) * len(mg):,} strategies")
     rows = []; last = time.time()
     for n_, (t, mode, wk, e) in enumerate(shapes):
@@ -108,7 +117,7 @@ def main():
             r["evals"] = float(ev.mean()); r["first"] = float(np.median(first[np.isfinite(first)])) if np.isfinite(first).any() else np.nan; r["worst"] = float(net.min())
             rows.append(r)
         if time.time() - last > 60: last = time.time(); print(f"   {n_ + 1:,}/{len(shapes):,} shapes, {(time.time() - t0) / 60:.0f} min", flush=True)
-    R = pd.DataFrame(rows); R.to_csv(os.path.join(H, "out", "prop_factory_all.csv"), index=False)
+    R = pd.DataFrame(rows); R.to_csv(os.path.join(H, "out", f"prop_factory_{ACC}k_all.csv"), index=False)
     name = lambda r: f"{EF.TRIG[int(r.t)]} {'CONT' if r.mode == 0 else 'REV'} win {r.wk} +{EF.EXITS[int(r.e)][0]}/-{EF.EXITS[int(r.e)][1]} add {'/'.join(map(str, EF.EXITS[int(r.e)][2])) or '-'} | eval {int(r.es)} funded {int(r.fs)} MNQ, day stop +{int(r.wc) or '-'}/-{int(r.lc) or '-'}"
     say(f"\n## ALL {len(R):,} strategies - net $ a year per path (payouts - fees), mean over paths")
     for k in per: say(f"   {k:8s}: median {R[k].median():+8,.0f} | best {R[k].max():+8,.0f} | strategies > $0 {np.mean(R[k] > 0):.0%}")
@@ -125,7 +134,7 @@ def main():
     for col in ("es", "fs", "wc", "lc"):
         g = R.groupby(col).holdout.median(); say(f"   {col}: " + " | ".join(f"{k}: ${v:+,.0f}" for k, v in g.items()))
     say(f"\ndone in {(time.time() - t0) / 60:.0f} min")
-    open(os.path.join(H, "out", "prop_factory.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+    open(os.path.join(H, "out", f"prop_factory_{ACC}k.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
 
 
 if __name__ == "__main__":
