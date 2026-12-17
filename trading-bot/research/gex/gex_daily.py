@@ -41,7 +41,7 @@ def get(q, what):
 def end_of(dataset):
     try:
         r = json.loads(DB.call("metadata.get_dataset_range", {"dataset": dataset}, timeout=60)); return (r.get("end") or r.get("end_date"))[:19]
-    except (SystemExit, Exception): return dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S")
+    except (SystemExit, Exception): return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def osi(sym):
@@ -139,7 +139,7 @@ def scoreboard(update=True):
 
 def main():
     if "--score" in sys.argv: return scoreboard(update=False)
-    os.makedirs(LVDIR, exist_ok=True); now = dt.datetime.utcnow()
+    os.makedirs(LVDIR, exist_ok=True); now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     print(f"GEX DAILY | {now:%Y-%m-%d %H:%M} UTC")
     end = end_of("OPRA.PILLAR"); start = (dt.datetime.fromisoformat(end) - dt.timedelta(days=4)).strftime("%Y-%m-%dT00:00")
     rows = get(dict(dataset="OPRA.PILLAR", symbols="QQQ.OPT", stype_in="parent", schema="statistics", start=start, end=end), f"QQQ open interest {start[:10]} -> {end[:16]}")
@@ -147,7 +147,7 @@ def main():
     for r in rows:
         if r.get("stat_type") != "9": continue
         o = osi(r.get("symbol", ""))
-        if o: oi.append((dt.datetime.utcfromtimestamp(int(r["ts_event"]) / 1e9).date(), *o, float(r["quantity"])))
+        if o: oi.append((dt.datetime.fromtimestamp(int(r["ts_event"]) / 1e9, dt.timezone.utc).date(), *o, float(r["quantity"])))
     if not oi: sys.exit("no open-interest rows in that range - Databento may not have published yet; try again later")
     D = pd.DataFrame(oi, columns=["pub", "exp", "strike", "cp", "oi"]); pub = D.pub.max(); D = D[D.pub == pub]
     D = D.groupby(["exp", "strike", "cp"], as_index=False).oi.max()
