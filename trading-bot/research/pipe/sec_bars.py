@@ -5,7 +5,7 @@ the most that day. Signed volume by the tick rule (an uptick = a buy, a downtick
 """
 import os, glob, numpy as np, pandas as pd
 from data import DATA
-S0, S1 = 8 * 3600, 16 * 3600; NS = S1 - S0                     # 28,800 seconds a day
+S0, S1 = int(float(os.environ.get("FLOW_S0", 8)) * 3600), 16 * 3600; NS = S1 - S0   # 28,800 seconds a day (FLOW_S0=5 -> from 05:00)
 
 
 CH = 20_000_000                                               # ticks per chunk: keeps memory to a few GB

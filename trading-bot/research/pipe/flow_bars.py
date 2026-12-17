@@ -5,6 +5,7 @@ Per second: o h l c (trades), bid and ask at the last trade, buy volume, sell vo
 skipped (re-export them from NinjaTrader with bid / ask: see pipe/README). Each day comes from the contract that traded the
 most that day. Memory: the side is computed first and bid / ask freed before the rest is loaded.
     python pipe\\flow_bars.py      -> $EDGE_DATA/ticks/MNQ_flow_1s.npz
+    set FLOW_S0=5 & set FLOW_TAG=_0500 & python pipe\\flow_bars.py   -> the same from 05:00 (MNQ_flow_1s_0500.npz)
 """
 import os, glob, numpy as np, pandas as pd
 from data import DATA
@@ -86,7 +87,7 @@ def main(root="MNQ"):
         for k in ("bid", "ask"): res[k].append(pd.Series(A[k]).ffill().bfill().values)
         for k in ("bv", "sv", "n", "mx", "mxs"): res[k].append(A[k])
     res = {k: np.stack(x).astype(np.float32 if k in ("o", "h", "l", "c", "bid", "ask") else np.int32) for k, x in res.items()}; res["day"] = np.array(days, np.int64)
-    dst = os.path.join(DATA, "ticks", f"{root}_flow_1s.npz"); np.savez_compressed(dst, **res)
+    dst = os.path.join(DATA, "ticks", f"{root}_flow_1s{os.environ.get('FLOW_TAG', '')}.npz"); np.savez_compressed(dst, **res)
     print(f"{len(days)} days, {pd.Timestamp(days[0], unit='D').date()} -> {pd.Timestamp(days[-1], unit='D').date()} | buy share {res['bv'].sum() / max(1, res['bv'].sum() + res['sv'].sum()):.1%} | saved {dst}")
 
 
