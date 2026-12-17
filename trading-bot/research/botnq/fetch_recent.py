@@ -3,6 +3,7 @@ Prints the price first; downloads only with --yes. Writes botnq/recent_1m.csv in
 (date = New York trading date, ny, il, o, h, l, c, v) for 04:00-16:00 New York.
 
     python botnq\\fetch_recent.py              (price only)
+    python botnq\\fetch_recent.py --all [--symbol ES] [--yes]   every hour -> recent_all_1m[_ES].csv (eliav_match.py)
     python botnq\\fetch_recent.py --yes        then:  git add botnq\\recent_1m.csv  &  git commit -m "recent bars"  &  git push
 """
 import os, sys, io, csv, json, datetime as dt
@@ -11,6 +12,7 @@ import databento_nq as DB                                   # reuses its key han
 
 START = "2026-11-27"
 SYM = sys.argv[sys.argv.index("--symbol") + 1].upper() if "--symbol" in sys.argv else "NQ"
+ALL = "--all" in sys.argv          # every hour (for eliav_match.py): botnq/recent_all_1m[_ES].csv, date = trading date
 
 if __name__ == "__main__":
     END = sys.argv[sys.argv.index("--end") + 1] if "--end" in sys.argv else None   # e.g. --end 2026-12-02T21:00
@@ -30,8 +32,9 @@ if __name__ == "__main__":
     for r in csv.DictReader(io.StringIO(raw.decode())):
         utc = dt.datetime(1970, 1, 1) + dt.timedelta(seconds=int(r["ts_event"]) // 1_000_000_000)
         ny, il = utc - dt.timedelta(hours=5), utc + dt.timedelta(hours=2)        # Dec: EST (UTC-5), Israel (UTC+2)
-        if not (4 <= ny.hour < 16): continue
-        out.append(f"{ny.date()},{ny:%H:%M},{il:%H:%M},{float(r['open']):.2f},{float(r['high']):.2f},{float(r['low']):.2f},"
+        if not ALL and not (4 <= ny.hour < 16): continue
+        td = (ny + dt.timedelta(hours=6)).date() if ALL else ny.date()           # --all: the trading date (18:00 starts the next one)
+        out.append(f"{td},{ny:%H:%M},{il:%H:%M},{float(r['open']):.2f},{float(r['high']):.2f},{float(r['low']):.2f},"
                    f"{float(r['close']):.2f},{int(float(r['volume']))}")
-    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recent_1m.csv" if SYM == "NQ" else f"recent_1m_{SYM}.csv")
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), ("recent_all_1m" if ALL else "recent_1m") + ("" if SYM == "NQ" else f"_{SYM}") + ".csv")
     open(f, "w").write("\n".join(out) + "\n"); print(f"{len(out) - 1} bars -> {f}")

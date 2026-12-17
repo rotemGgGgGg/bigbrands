@@ -12,6 +12,9 @@ Style = a few small trades a day on a range break or the pullback after it, a sm
   EXITS (64): target 5 / 10 / 15 / 20 pts x stop 30 / 55 / 80 / 120 x scale-in none / +1 unit 40 pts against
     (exit both at the average + target) x time-out none / 30 min; flat 15:55; stop first when one bar holds both
   = 6 x 2 x 31,931 x 64 = ~24.5 million bots (EF_KMAX=4).  cost 0.5 pt per unit
+LOOK-AHEAD FIXED 17 Dec 2026 (first run): "second" counted the window's breaks AFTER the entry, "gapbig" used the 09:30
+open before 09:30, "quiet / wide" compared with today's later ranges. The first run's leader (BRK1_15 + second + winA,
+96 % on 2025-26) was that leak: the causal rule fires 4 times in 2025-26, not 422 (eliav_one.py).
 HONESTY (as night_mega): choose 2018-21 (t >= 3), confirm 2022-24 (t >= 2), HOLDOUT 2025-26 untouched; the same factory
 on coin-flip sides counts luck at every stage. The top survivors (ranked WITHOUT the holdout) get the illusion meter
 (win rate, green days, longest green streak, worst day) and LucidFlex 50K pass / funded lost on 2025-26 at 2 / 5 / 10 MNQ.
@@ -26,13 +29,18 @@ TRIG = ["BRK2_30", "BRK2_60", "BRK1_15", "BRK1_30", "PULLBACK", "RETEST30"]
 CONF = ["mss5", "mss15", "mss1h", "es_brk", "nq_leads", "vwap", "vwslope", "day", "week", "yclose", "o930", "mom_big", "mom_with",
         "gap1m", "bigvol", "candle_with", "candle_against", "second", "quiet", "wide", "gapbig", "monday", "friday", "winA", "winB", "winC",
         "near_round", "atr_hi", "atr_lo", "es_mss15"]
-TG, SL, AD, TO = (5, 10, 15, 20), (30, 55, 80, 120), (0, 40), (0, 30)
-EXITS = [(t, s, a, o) for t in TG for s in SL for a in AD for o in TO if a < s]
+# exits = (target, stop, scale-in levels against the first entry, time-out minutes); the stop is from the FIRST entry.
+# EF_EXITS=eliav: his shape - small targets, very far stops, up to two adds (144 exits); default: the 56 of the first runs.
+if os.environ.get("EF_EXITS") == "eliav":
+    EXITS = [(t, s, a, 0) for t in (3, 5, 8, 10, 15, 20) for s in (40, 55, 80, 120)
+             for a in ((), (20,), (40,), (60,), (20, 40), (30, 60)) if all(x < s for x in a)]
+else:
+    EXITS = [(t, s, ((a,) if a else ()), o) for t in (5, 10, 15, 20) for s in (30, 55, 80, 120) for a in (0, 40) for o in (0, 30) if a < s]
 COST = 0.5; L = 400
 # The null variance of a bracket: a +tg / -sl bracket on a fair market has variance tg x sl (2 units after a scale-in:
 # about 4 x that). A small target with a far stop wins the same amount again and again, so the sample variance of a run of
 # winners is ~0 and t explodes (fake data: t 725,603 on 16 trades). t is computed with max(sample var, null var).
-VAR0 = np.array([(tg * sl) * (4.0 if ad else 1.0) for tg, sl, ad, to in EXITS], np.float32)
+VAR0 = np.array([(tg * sl) * (1 + len(ad)) ** 2 for tg, sl, ad, to in EXITS], np.float32)   # units squared
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 
@@ -59,25 +67,22 @@ def outcomes(s, m, side):
     if n == 0: return res
     cf, ca = np.maximum.accumulate(fav), np.maximum.accumulate(adv)
     first = lambda arr, x: int(np.searchsorted(arr, x)) if arr[-1] >= x else n          # cummax arrays are sorted
-    for k, (tg, sl, ad, to) in enumerate(EXITS):
-        lim = min(n, to) if to else n; it = first(cf, tg); is_ = first(ca, sl)
-        if not ad:
-            if min(it, is_) >= lim: res[k] = cl[lim - 1] - COST
-            elif is_ <= it: res[k] = -sl - COST
-            else: res[k] = tg - COST
-            continue
-        ia = first(ca, ad)
-        if min(it, ia, is_) >= lim: res[k] = cl[lim - 1] - COST; continue
-        if it < ia: res[k] = tg - COST; continue
-        if is_ <= ia: res[k] = -sl - COST; continue                                    # stop and add in one bar: stop
-        need = tg - ad / 2; after = np.flatnonzero(fav[ia:] >= need); it2 = ia + int(after[0]) if len(after) else n
-        if min(it2, is_) >= lim: res[k] = 2 * (cl[lim - 1] + ad / 2) - 2 * COST            # 2 units from avg = e - ad/2
-        elif is_ <= it2: res[k] = 2 * (-sl + ad / 2) - 2 * COST
-        else: res[k] = 2 * tg - 2 * COST
+    for k, (tg, sl, adds, to) in enumerate(EXITS):
+        lim = min(n, to) if to else n; is_ = first(ca, sl); units, avg, pos = 1, 0.0, 0        # avg = average entry, in fav points
+        for ai in list(adds) + [None]:
+            ia = first(ca, ai) if ai is not None else n                                    # the next add (cummax: in order)
+            hit = np.flatnonzero(fav[pos:] >= avg + tg); it = pos + int(hit[0]) if len(hit) else n
+            if min(it, ia, is_) >= lim:                                                    # time-out / flat: close out
+                res[k] = units * (cl[lim - 1] - avg) - units * COST; break
+            if is_ <= min(it, ia):                                                         # stop first (also on ties)
+                res[k] = units * (-sl - avg) - units * COST; break
+            if it < ia:                                                                    # target from the average
+                res[k] = units * tg - units * COST; break
+            units += 1; avg = (avg * (units - 1) - ai) / units; pos = ia                   # scale in at -ai
     return res
 
 
-def build():
+def build(quiet=False):
     S = [s for s in load("NQ", since="2017-12-01")]; ESd = {s["d"]: s for s in load("ES", since="2017-12-01")}
     ev, O, B = [], [], []; t0 = time.time(); rngs = []
     for i in range(1, len(S)):
@@ -88,7 +93,8 @@ def build():
         tp = (h + l + c) / 3; vw = np.cumsum(tp * v) / np.maximum(np.cumsum(v), 1)
         lead = (c / o[0] - 1) - ((es["c"] / es["o"][0] - 1) if es is not None else 0)
         prevc5 = S[i - 5]["c"][-1] if i >= 5 else y["c"][-1]; gap = abs(o[hm("09:30")] - y["c"][hm("16:00") - 1]) > 0.004 * o[hm("09:30")]
-        med30 = np.median([np.ptp(c[m - 30:m]) for m in range(hm("06:00"), hm("15:00"), 30)]) or 1.0; dmed = np.median(rngs[-20:]) if rngs else 1.0
+        med30 = np.median([np.ptp(y["c"][m - 30:m]) for m in range(hm("06:00"), hm("15:00"), 30)]) or 1.0;   # YESTERDAY (was today = look-ahead)
+        dmed = np.median(rngs[-20:]) if rngs else 1.0
         def brk(N, side, m, tf=1):
             if tf == 1:
                 up = h[m] > h[m - N:m].max(); dn = l[m] < l[m - N:m].min(); pu = h[m - 1] > h[m - 1 - N:m - 1].max(); pd_ = l[m - 1] < l[m - 1 - N:m - 1].min()
@@ -119,22 +125,22 @@ def build():
                                 break
                     for tr in cand:
                         if tr in found: continue
-                        found[tr] = (m, side)
-            for tr, (m, side) in found.items():
+                        found[tr] = (m, side, nbrk[side])            # the count AT the event (was read after the window = look-ahead)
+            for tr, (m, side, nb_at) in found.items():
                 f = {"mss5": mss_tf(o, h, l, c, m, 5) == side, "mss15": mss15(o, h, l, c, m) == side, "mss1h": mss_tf(o, h, l, c, m, 60) == side,
                      "es_brk": es is not None and ((es["h"][m - 2:m + 1].max() > es["h"][m - 32:m - 2].max()) if side == 1 else (es["l"][m - 2:m + 1].min() < es["l"][m - 32:m - 2].min())),
                      "nq_leads": lead[m] * side > 0 if np.ndim(lead) else False, "vwap": (c[m] - vw[m]) * side > 0, "vwslope": (vw[m] - vw[m - 30]) * side > 0,
                      "day": (c[m] - o[0]) * side > 0, "week": (c[m] - prevc5) * side > 0, "yclose": (c[m] - y["c"][-1]) * side > 0,
                      "o930": m > hm("09:30") and (c[m] - o[hm("09:30")]) * side > 0, "mom_big": (c[m] - c[m - 10]) * side > 2 * atr[m], "mom_with": (c[m] - c[m - 10]) * side > 0,
                      "gap1m": any((l[j] > h[j - 2]) if side == 1 else (h[j] < l[j - 2]) for j in range(m - 2, m + 1)), "bigvol": v[m] > 2 * va[m],
-                     "candle_with": (c[m] - o[m]) * side > 0, "candle_against": (c[m] - o[m]) * side < 0, "second": nbrk[side] >= 2,
-                     "quiet": np.ptp(c[m - 30:m]) < 0.6 * med30, "wide": np.ptp(c[m - 30:m]) > 1.5 * med30, "gapbig": gap,
+                     "candle_with": (c[m] - o[m]) * side > 0, "candle_against": (c[m] - o[m]) * side < 0, "second": nb_at >= 2,
+                     "quiet": np.ptp(c[m - 30:m]) < 0.6 * med30, "wide": np.ptp(c[m - 30:m]) > 1.5 * med30, "gapbig": m >= hm("09:30") and gap,                   # the 09:30 gap is unknown before 09:30 (was look-ahead)
                      "monday": s["d"].weekday() == 0, "friday": s["d"].weekday() == 4, "winA": wn == "A", "winB": wn == "B", "winC": wn == "C",
                      "near_round": abs(c[m] / 100 - round(c[m] / 100)) * 100 <= 10, "atr_hi": rngs[-1] > 1.3 * dmed, "atr_lo": rngs[-1] < 0.7 * dmed,
                      "es_mss15": es is not None and mss15(es["o"], es["h"], es["l"], es["c"], m) == side}
                 ev.append((s["d"], s["d"].year, TRIG.index(tr), side, m)); O.append(np.stack([outcomes(s, m, side), outcomes(s, m, -side)]))
                 B.append(np.array([[bool(f[k]) for k in CONF], [bool(f[k]) for k in CONF]]))
-        if i % 300 == 0: print(f"  {s['d'].date()}: {len(ev):,} events, {(time.time() - t0) / 60:.0f} min", flush=True)
+        if i % 300 == 0 and not quiet: print(f"  {s['d'].date()}: {len(ev):,} events, {(time.time() - t0) / 60:.0f} min", flush=True)
     E = pd.DataFrame(ev, columns=["d", "year", "trig", "side", "m"]); return E, np.array(O, np.float32), np.array(B, bool)
 
 
@@ -176,7 +182,7 @@ def run(E, O, Bt, cset, rng):
 
 
 def name(r):
-    tg, sl, ad, to = EXITS[r["e"]]; cs = [CONF[int(q)] for q in str(r["conf"]).split()] if str(r["conf"]) not in ("", "nan") else []
+    tg, sl, ad, to = EXITS[r["e"]]; ad = "/".join(map(str, ad)); cs = [CONF[int(q)] for q in str(r["conf"]).split()] if str(r["conf"]) not in ("", "nan") else []
     return f"{TRIG[r['t']]} {'CONT' if r['mode'] == 0 else 'REV'}" + "".join(" + " + x for x in cs) + f" | +{tg}/-{sl}" + (f" add{ad}" if ad else "") + (f" out{to}m" if to else "")
 
 
