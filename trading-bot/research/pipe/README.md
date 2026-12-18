@@ -405,3 +405,13 @@ what is known at that minute; random data now 67 vs 69 at stage A, 1 vs 0 after 
   rule fires 23 times in 2018-24 and 4 in 2025-26. Fixed in eliav_factory; the first run's survivors and holdout are void.
 - eliav_match.py: his record as a fingerprint (no losing trade 12 Nov - 15 Dec, a losing day 16 Dec) over every
   eliav_factory bot, with an automatic causality test (events rebuilt from data cut at the event minute) before anything.
+
+## prop_factory: the daily loss limit counts the open loss (fixed 18 Dec 2026)
+Until 18 Dec, `day_series` checked Lucid's daily loss limit only against each trade's closed result. A trade that went
+past the DLL while open and then reached its target was counted as a winner. At large sizes the DLL sits well inside
+the stop: on 150K at 100 MNQ, $2,700 is 13.5 points against a 40-point stop. So the old runs were strongly optimistic.
+`eliav_factory.outcomes_w` now also returns each trade's worst open P&L before its exit (conservative: the exit
+minute's full adverse range counts). `prop_factory` ends the day at −DLL when closed P&L plus that worst open P&L
+reaches it. `PF_INTRA=0` restores the old check, for comparison only. Trade results are unchanged (1,200/1,200
+identical). Fake data, 150K, quick grid: median net a year +$12,730 → −$1,799; strategies above $0 100% → 16%.
+The 50K / 100K / 150K results from 17-18 Dec are void until they are re-run.

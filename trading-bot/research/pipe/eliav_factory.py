@@ -59,32 +59,45 @@ def mss_tf(o, h, l, c, m, tf):
     return last
 
 
-def outcomes(s, m, side):
-    """P&L in points (per first unit; 2 units after a scale-in) for every exit, entry at the close of minute m."""
+def outcomes_w(s, m, side):
+    """P&L in points (per first unit; 2 units after a scale-in) for every exit, entry at the close of minute m, and the
+    WORST open P&L reached before the exit (same units, cost included) - a daily loss limit is hit by the open loss, not by
+    the final result. Worst uses the minute's full adverse range up to and including the exit minute (conservative)."""
     h, l, c = s["h"], s["l"], s["c"]; e = c[m]; end = min(FLAT, m + L)
     fav = ((h[m + 1:end + 1] - e) if side == 1 else (e - l[m + 1:end + 1])); adv = ((e - l[m + 1:end + 1]) if side == 1 else (h[m + 1:end + 1] - e))
-    cl = (c[m + 1:end + 1] - e) * side; n = len(fav); res = np.zeros(len(EXITS), np.float32)
-    if n == 0: return res
+    cl = (c[m + 1:end + 1] - e) * side; n = len(fav); res = np.zeros(len(EXITS), np.float32); wst = np.zeros(len(EXITS), np.float32)
+    if n == 0: return res, wst
     cf, ca = np.maximum.accumulate(fav), np.maximum.accumulate(adv)
     first = lambda arr, x: int(np.searchsorted(arr, x)) if arr[-1] >= x else n          # cummax arrays are sorted
     for k, (tg, sl, adds, to) in enumerate(EXITS):
         lim = min(n, to) if to else n; is_ = first(ca, sl); units, avg, pos = 1, 0.0, 0        # avg = average entry, in fav points
+        worst = 0.0
         for ai in list(adds) + [None]:
             ia = first(ca, ai) if ai is not None else n                                    # the next add (cummax: in order)
             hit = np.flatnonzero(fav[pos:] >= avg + tg); it = pos + int(hit[0]) if len(hit) else n
             if min(it, ia, is_) >= lim:                                                    # time-out / flat: close out
-                res[k] = units * (cl[lim - 1] - avg) - units * COST; break
+                worst = min(worst, units * (-min(ca[lim - 1], sl) - avg)); res[k] = units * (cl[lim - 1] - avg) - units * COST; break
             if is_ <= min(it, ia):                                                         # stop first (also on ties)
-                res[k] = units * (-sl - avg) - units * COST; break
+                worst = min(worst, units * (-sl - avg)); res[k] = units * (-sl - avg) - units * COST; break
             if it < ia:                                                                    # target from the average
-                res[k] = units * tg - units * COST; break
+                worst = min(worst, units * (-min(ca[it], sl) - avg)); res[k] = units * tg - units * COST; break
+            worst = min(worst, units * (-ai - avg))                                        # open loss just before the add
             units += 1; avg = (avg * (units - 1) - ai) / units; pos = ia                   # scale in at -ai
-    return res
+        wst[k] = min(worst - units * COST, res[k])
+    return res, wst
+
+
+def outcomes(s, m, side):
+    """P&L in points (per first unit; 2 units after a scale-in) for every exit, entry at the close of minute m."""
+    return outcomes_w(s, m, side)[0]
+
+
+WORST = None   # set by build(): events x 2 sides x exits, the worst open P&L before each exit (points, per first unit)
 
 
 def build(quiet=False):
     S = [s for s in load("NQ", since="2017-12-01")]; ESd = {s["d"]: s for s in load("ES", since="2017-12-01")}
-    ev, O, B = [], [], []; t0 = time.time(); rngs = []
+    ev, O, B, WL = [], [], [], []; t0 = time.time(); rngs = []
     for i in range(1, len(S)):
         s, y = S[i], S[i - 1]; o, h, l, c, v = s["o"], s["h"], s["l"], s["c"], s["v"]
         rngs.append(y["h"][hm("09:30"):hm("16:00")].max() - y["l"][hm("09:30"):hm("16:00")].min())
@@ -138,9 +151,11 @@ def build(quiet=False):
                      "monday": s["d"].weekday() == 0, "friday": s["d"].weekday() == 4, "winA": wn == "A", "winB": wn == "B", "winC": wn == "C",
                      "near_round": abs(c[m] / 100 - round(c[m] / 100)) * 100 <= 10, "atr_hi": rngs[-1] > 1.3 * dmed, "atr_lo": rngs[-1] < 0.7 * dmed,
                      "es_mss15": es is not None and mss15(es["o"], es["h"], es["l"], es["c"], m) == side}
-                ev.append((s["d"], s["d"].year, TRIG.index(tr), side, m)); O.append(np.stack([outcomes(s, m, side), outcomes(s, m, -side)]))
+                (a_, wa_), (b_, wb_) = outcomes_w(s, m, side), outcomes_w(s, m, -side)
+                ev.append((s["d"], s["d"].year, TRIG.index(tr), side, m)); O.append(np.stack([a_, b_])); WL.append(np.stack([wa_, wb_]))
                 B.append(np.array([[bool(f[k]) for k in CONF], [bool(f[k]) for k in CONF]]))
         if i % 300 == 0 and not quiet: print(f"  {s['d'].date()}: {len(ev):,} events, {(time.time() - t0) / 60:.0f} min", flush=True)
+    global WORST; WORST = np.array(WL, np.float32)
     E = pd.DataFrame(ev, columns=["d", "year", "trig", "side", "m"]); return E, np.array(O, np.float32), np.array(B, bool)
 
 
