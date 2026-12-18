@@ -1,0 +1,18 @@
+# rg_trades1 story screenshots. One line each: id | date from | date to | what the chart shows | finddate checks (NY time)
+# date window = story age in weeks counted back from 18 Dec 2026, +-5 days; S13 shows the month label "Feb" at the 18:00 open,
+# S17 shows "Thu 05 Mar '26" on its time axis. Prices read off the screenshots; tolerance in the last column.
+S01 | 2025-11-08 | 2025-11-20 | Asia long, day label 16, target 25148.50 | --high 25186@18:00-19:10 --at 25148.50@18:15-19:10 | 6
+S02 | 2025-12-12 | 2025-12-26 | London short at True London Open 25697.50 | --high 25709.50@01:30-02:15 --at 25697.50@01:45-02:10 --at 25675@02:50-03:05 | 5
+S03 | 2025-12-20 | 2025-12-26 | London long, day label 23, P&L 1486 | --high 25735@03:30-05:00 | 8
+S04 | 2026-01-02 | 2026-01-16 | London long 100 points, target 25557.25 | --high 25558@03:00-03:45 --low 25462@02:40-03:10 | 6
+S05 | 2026-01-02 | 2026-01-16 | London short from True Day Open 25646.25, target 25525.75 | --at 25646.25@02:55-03:10 --low 25524@03:40-04:05 | 6
+S07 | 2026-01-16 | 2026-01-30 | NY long 09:45, entry 25232.25, target 25343 | --high 25344@09:55-10:25 --at 25232.25@09:44-09:52 | 5
+S08 | 2026-01-16 | 2026-01-30 | NY short 09:30 at 25697.75, stop 25712.25, TDO 25575.25 | --at 25697.75@09:28-09:35 --low 25560@10:05-10:25 | 6
+S09 | 2026-01-16 | 2026-01-30 | Friday NY long, entry 25618.50, target 25719.75 | --high 25722@10:00-10:15 --at 25618.50@09:45-09:55 | 5
+S10 | 2026-01-23 | 2026-02-06 | NY long, entry 25953.75, stop 25939.25, target 26066 | --low 25915@09:40-09:55 --high 26068@10:05-10:25 | 6
+S12 | 2026-01-23 | 2026-02-06 | Friday London long, target 25784 | --high 25788@03:45-04:15 | 6
+S13 | 2026-02-01 | 2026-02-01 | Asia long, entry 25432, stop 25410, target 25572 | --at 25432@18:20-18:50 --high 25572@18:50-19:15 | 6
+S14 | 2026-01-30 | 2026-02-13 | London long, entry 25374.50, stop 25362.25, target 25454 | --high 25459@04:10-04:40 --low 25355@03:45-04:10 | 6
+S15 | 2026-03-01 | 2026-03-11 | London short ~25060, price 24987 later | --at 25060@00:35-00:55 --at 24987@01:25-01:40 | 6
+S16 | 2026-03-01 | 2026-03-11 | 2/2 London short, stop 25072.75, target 24994.50 | --high 25075@02:35-02:55 --low 24994.50@03:00-03:20 | 6
+S18 | 2026-03-08 | 2026-03-18 | NY short ~09:45, high ~24515, target ~24322 | --high 24515@09:30-09:45 --low 24322@10:10-10:30 | 8
