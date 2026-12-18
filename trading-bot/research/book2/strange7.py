@@ -39,6 +39,8 @@ def say(x=""): print(x, flush=True); OUT.append(x)
 def load(mk):
     p = DATA + ("databento/NQ.npz" if mk == "NQ" else f"duka/{mk}.npz")
     inv = False
+    if mk == "USDJPY" and not os.path.exists(p) and os.path.exists(DATA + "databento/USDJPY.npz"):
+        p = DATA + "databento/USDJPY.npz"                       # HistData zips converted by multi/histdata_npz.py
     if mk == "USDJPY" and not os.path.exists(p) and os.path.exists(DATA + "databento/6J.npz"):
         p, inv = DATA + "databento/6J.npz", True               # CME yen futures (USD per JPY), inverted to USDJPY
     z = np.load(p)
