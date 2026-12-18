@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind replay · playbook v1</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --text:#e6e8ee; --dim:#9aa3b2; --up:#26a69a; --down:#ef5350; --acc:#6ea8fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:14px; align-items:center; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header b { font-size:16px; }
+  .pill { padding:3px 9px; border-radius:999px; background:#222734; color:var(--dim); }
+  .long { color:var(--up); font-weight:700; } .short { color:var(--down); font-weight:700; }
+  #wrap { position:relative; height:calc(100vh - 150px); min-height:380px; }
+  #chart, #overlay { position:absolute; inset:0; }
+  #overlay { pointer-events:none; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 14px; background:var(--panel); border-top:1px solid var(--line); }
+  button { background:#232838; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 11px; cursor:pointer; font:inherit; }
+  button:hover:not(:disabled) { border-color:var(--acc); }
+  button:disabled { opacity:.4; cursor:default; }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  button.go-long { background:#173a36; } button.go-short { background:#3d1d1f; }
+  #msg { color:var(--dim); margin-left:auto; }
+  #result { font-weight:700; }
+  .sep { width:1px; height:22px; background:var(--line); }
+  small { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <b id="dayid">loading…</b>
+  <span id="dir" class="pill"></span>
+  <span class="pill">ATR <span id="atr"></span> pts · stop 0.10 ATR = <span id="smin"></span> · 0.35 ATR = <span id="smax"></span></span>
+  <span class="pill">time <span id="clock">--:--</span></span>
+  <span class="pill" id="progress"></span>
+  <span id="result"></span>
+</header>
+<div id="wrap"><div id="chart"></div><canvas id="overlay"></canvas></div>
+<div class="bar">
+  <button id="b1">+1m bar</button>
+  <button id="b5">+5m bar</button>
+  <button id="play">▶ play</button>
+  <label><small>speed</small> <input id="speed" type="range" min="1" max="20" value="4"> <small id="spv">4 bars/s</small></label>
+  <span class="sep"></span>
+  <button class="tf on" data-tf="1">1m</button><button class="tf" data-tf="5">5m</button><button class="tf" data-tf="15">15m</button>
+  <span class="sep"></span>
+  <button id="hline">— line</button><button id="rect">▭ box</button><button id="clear">clear</button>
+  <span class="sep"></span>
+  <button id="enter">Enter at this close</button>
+  <button id="notrade">No trade today</button>
+  <button id="ff" disabled>Fast-forward to result</button>
+  <button id="next" disabled>Next day →</button>
+  <span id="msg"></span>
+</div>
+<div class="bar"><small>Playbook v1 is locked: direction from the 09:45 signal only · entry 09:45-12:00 · stop 0.10-0.35 ATR (widened to the minimum, rejected above the maximum) · exit 10R or 15:55 · cost 1 point · one trade a day. Dates, weekdays and the real price level are hidden. Charts: TradingView Lightweight Charts (Apache-2.0).</small></div>
+
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const api = (p, body) => fetch(p, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {cache:"no-store"}).then(r => r.json());
+const hhmm = t => { const d = new Date(t * 1000); return String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); };
+const TICK = 0.25, COST = 1.0;
+
+const chart = LightweightCharts.createChart($("chart"), {
+  layout: { background: { color: "#0f1115" }, textColor: "#9aa3b2" },
+  grid: { vertLines: { color: "#1c2029" }, horzLines: { color: "#1c2029" } },
+  timeScale: { timeVisible: true, secondsVisible: false, tickMarkFormatter: t => hhmm(t) },
+  localization: { timeFormatter: t => hhmm(t) },
+  crosshair: { mode: 0 }, autoSize: true,
+});
+const series = chart.addCandlestickSeries({ upColor: "#26a69a", downColor: "#ef5350", borderVisible: false, wickUpColor: "#26a69a", wickDownColor: "#ef5350" });
+
+let S = {};          // state of the current day
+let tf = 1, timer = null, tool = null, pending = null;
+const hlines = [], rects = [];
+
+function log(action, detail = "") { api("/api/action", { day_id: S.id, action, detail: String(detail) }); }
+function msg(t) { $("msg").textContent = t; }
+
+async function start() {
+  const st = await api("/api/state");
+  $("progress").textContent = `${st.done.length} / ${st.days.length} days done`;
+  if (!st.next) { $("dayid").textContent = "All days done — run score.py"; return; }
+  const meta = await api("/api/meta?day=" + st.next);
+  S = { id: st.next, meta, K: meta.reveal_start, bars: [], trade: null, closed: false, checked: 0 };
+  $("dayid").textContent = S.id;
+  $("dir").innerHTML = meta.side === 1 ? '<span class="long">▲ LONG day</span>' : '<span class="short">▼ SHORT day</span>';
+  $("atr").textContent = meta.atr; $("smin").textContent = meta.stop_min; $("smax").textContent = meta.stop_max;
+  $("enter").textContent = meta.side === 1 ? "Enter LONG at this close" : "Enter SHORT at this close";
+  $("enter").className = meta.side === 1 ? "go-long" : "go-short";
+  $("result").textContent = ""; ["enter", "notrade", "b1", "b5", "play"].forEach(b => $(b).disabled = false);
+  $("ff").disabled = true; $("next").disabled = true;
+  hlines.splice(0).forEach(l => series.removePriceLine(l)); rects.length = 0;
+  if (S.lines) S.lines.forEach(l => series.removePriceLine(l));
+  S.lines = [series.createPriceLine({ price: meta.open0900, color: "#6ea8fe", lineWidth: 1, lineStyle: 2, title: "09:00 open" })];
+  log("open day");
+  await reveal(0, true);
+  chart.timeScale().fitContent();
+}
+
+async function reveal(n, first = false) {
+  if (S.closed && !first && !S.trade) return;
+  S.K = Math.min(S.K + n, S.meta.n);
+  S.bars = await api(`/api/bars?day=${S.id}&upto=${S.K}`);       // only the revealed bars ever reach the page
+  render();
+  if (S.trade && !S.trade.done) resolveStep();
+  if (S.K >= S.meta.n) stopPlay();
+}
+
+function agg(bars) {
+  if (tf === 1) return bars.map(b => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] }));
+  const out = []; let cur = null;
+  for (const b of bars) {
+    const t = Math.floor(b[0] / (tf * 60)) * tf * 60;
+    if (!cur || cur.time !== t) { cur = { time: t, open: b[1], high: b[2], low: b[3], close: b[4] }; out.push(cur); }
+    else { cur.high = Math.max(cur.high, b[2]); cur.low = Math.min(cur.low, b[3]); cur.close = b[4]; }
+  }
+  return out;
+}
+
+function render() {
+  const data = agg(S.bars); series.setData(data);
+  const last = S.bars[S.bars.length - 1];
+  $("clock").textContent = last ? hhmm(last[0] + 60) : "--:--";
+  const sig = S.bars[S.meta.reveal_start - 1];
+  const mk = [];
+  if (sig) mk.push({ time: Math.floor(sig[0] / (tf * 60)) * tf * 60, position: S.meta.side === 1 ? "belowBar" : "aboveBar",
+                     color: S.meta.side === 1 ? "#26a69a" : "#ef5350", shape: S.meta.side === 1 ? "arrowUp" : "arrowDown", text: "09:45 signal" });
+  if (S.trade) mk.push({ time: Math.floor(S.bars[S.trade.idx][0] / (tf * 60)) * tf * 60, position: "inBar", color: "#ffd166", shape: "circle", text: "entry" });
+  series.setMarkers(mk.sort((a, b) => a.time - b.time));
+  const t = last ? last[0] + 60 : 0;
+  $("enter").disabled = !!S.trade || S.closed || t > S.meta.t1200;
+  drawOverlay();
+}
+
+// ---------- entry and resolution (playbook 2-3)
+async function enter() {
+  if (S.trade || S.closed) return;
+  const i = S.K - 1, bar = S.bars[i];
+  if (bar[0] + 60 > S.meta.t1200) return alert("No entry after 12:00.");
+  const side = S.meta.side, e = bar[4];
+  const sIn = prompt(`${side === 1 ? "LONG" : "SHORT"} at ${e}. Stop price (beyond the sweep extreme, 2 ticks)?`);
+  if (sIn === null) return;
+  let stop = Number(sIn);
+  if (!isFinite(stop) || (side === 1 && stop >= e) || (side === -1 && stop <= e)) return alert("The stop must be on the other side of the entry.");
+  const sweep = stop + side * 2 * TICK;
+  let dist = Math.abs(e - stop), widened = false;
+  if (dist > S.meta.stop_max + 1e-9) { log("entry rejected", `stop ${dist.toFixed(2)} > 0.35 ATR`); return alert(`Stop ${dist.toFixed(2)} pts is over 0.35 ATR (${S.meta.stop_max}). No trade with this stop.`); }
+  if (dist < S.meta.stop_min) { dist = S.meta.stop_min; stop = +(e - side * dist).toFixed(2); widened = true; alert(`Stop widened to the minimum 0.10 ATR: ${stop}`); }
+  let conf = prompt("Confidence 1, 2 or 3?"); if (!["1", "2", "3"].includes((conf || "").trim())) return alert("Entry cancelled: confidence must be 1, 2 or 3.");
+  const reason = (prompt("One-line reason:") || "").trim(); if (!reason) return alert("Entry cancelled: a reason is required.");
+  stopPlay();
+  // screenshot BEFORE anything else is revealed (chart + drawings)
+  const c1 = chart.takeScreenshot(), ov = $("overlay"), c = document.createElement("canvas");
+  c.width = c1.width; c.height = c1.height; const g = c.getContext("2d"); g.drawImage(c1, 0, 0); g.drawImage(ov, 0, 0, c1.width, c1.height);
+  const shot = await api("/api/shot", { day_id: S.id, png: c.toDataURL("image/png") });
+  S.trade = { side, idx: i, e, stop, dist, sweep, widened, conf: conf.trim(), reason, shot: shot.file, done: false, from: i + 1 };
+  S.lines.push(series.createPriceLine({ price: e, color: "#ffd166", lineWidth: 1, title: "entry" }));
+  S.lines.push(series.createPriceLine({ price: stop, color: "#ef5350", lineWidth: 1, title: "stop" }));
+  S.lines.push(series.createPriceLine({ price: +(e + side * 10 * dist).toFixed(2), color: "#26a69a", lineWidth: 1, lineStyle: 2, title: "10R" }));
+  log("enter", `${hhmm(bar[0] + 60)} entry ${e} stop ${stop} conf ${conf} ${reason}`);
+  $("notrade").disabled = true; $("ff").disabled = false; msg("In the trade: reveal bars to see the outcome.");
+  render();
+}
+
+function resolveStep() {
+  const T = S.trade;
+  for (let i = Math.max(T.from, 0); i < S.bars.length; i++) {
+    const b = S.bars[i]; T.from = i + 1;
+    if (b[0] >= S.meta.t1555) { return finish(T.side * (S.bars[i - 1][4] - T.e) / T.dist, "15:55"); }
+    if ((T.side === 1 && b[3] <= T.stop) || (T.side === -1 && b[2] >= T.stop)) return finish(-1, "stop");
+    const tg = T.e + T.side * 10 * T.dist;
+    if ((T.side === 1 && b[2] >= tg) || (T.side === -1 && b[3] <= tg)) return finish(10, "10R");
+    if (b[0] + 60 >= S.meta.t1555) return finish(T.side * (b[4] - T.e) / T.dist, "15:55");
+  }
+}
+
+async function finish(gross, how) {
+  const T = S.trade; T.done = true; const R = gross - COST / T.dist;
+  stopPlay(); $("ff").disabled = true;
+  $("result").innerHTML = `Result: <span class="${R >= 0 ? "long" : "short"}">${R >= 0 ? "+" : ""}${R.toFixed(2)}R</span> (${how})`;
+  await api("/api/journal", { day_id: S.id, direction: S.meta.side === 1 ? "long" : "short", traded: "Y", skip_reason: "",
+    sweep_level: T.sweep.toFixed(2), entry: T.e, stop: T.stop, stop_atr: (T.dist / S.meta.atr).toFixed(3), confidence: T.conf, reason: T.reason,
+    screenshot: T.shot, result_R: R.toFixed(3), entry_time: hhmm(S.bars[T.idx][0] + 60), entry_index: T.idx, stop_widened: T.widened ? "Y" : "N", exit: how });
+  log("result", `${R.toFixed(3)} ${how}`); S.closed = true; $("next").disabled = false;
+  ["b1", "b5", "play"].forEach(b => $(b).disabled = false);
+}
+
+async function noTrade() {
+  if (S.trade || S.closed) return;
+  const why = (prompt("Why no trade today?") || "").trim(); if (!why) return;
+  stopPlay();
+  await api("/api/journal", { day_id: S.id, direction: S.meta.side === 1 ? "long" : "short", traded: "N", skip_reason: why });
+  log("no trade", why); S.closed = true; $("enter").disabled = true; $("notrade").disabled = true; $("next").disabled = false;
+  msg("Logged as no trade.");
+}
+
+// ---------- playback
+function stopPlay() { if (timer) clearInterval(timer); timer = null; $("play").textContent = "▶ play"; }
+$("play").onclick = () => {
+  if (timer) return stopPlay();
+  timer = setInterval(() => reveal(1), 1000 / +$("speed").value); $("play").textContent = "⏸ pause";
+};
+$("speed").oninput = () => { $("spv").textContent = $("speed").value + " bars/s"; if (timer) { stopPlay(); $("play").click(); } };
+$("b1").onclick = () => reveal(1);
+$("b5").onclick = () => reveal(5);
+$("ff").onclick = async () => { while (S.trade && !S.trade.done && S.K < S.meta.n) await reveal(5); };
+$("enter").onclick = enter;
+$("notrade").onclick = noTrade;
+$("next").onclick = () => { stopPlay(); start(); };
+document.querySelectorAll(".tf").forEach(b => b.onclick = () => {
+  tf = +b.dataset.tf; document.querySelectorAll(".tf").forEach(x => x.classList.toggle("on", x === b)); render(); chart.timeScale().fitContent(); log("timeframe", tf);
+});
+
+// ---------- drawing: horizontal line and box
+$("hline").onclick = () => { tool = tool === "h" ? null : "h"; pending = null; $("hline").classList.toggle("on", tool === "h"); $("rect").classList.remove("on"); };
+$("rect").onclick = () => { tool = tool === "r" ? null : "r"; pending = null; $("rect").classList.toggle("on", tool === "r"); $("hline").classList.remove("on"); };
+$("clear").onclick = () => { hlines.splice(0).forEach(l => series.removePriceLine(l)); rects.length = 0; drawOverlay(); };
+chart.subscribeClick(p => {
+  if (!tool || !p.point) return;
+  const price = series.coordinateToPrice(p.point.y), time = chart.timeScale().coordinateToTime(p.point.x);
+  if (price === null) return;
+  if (tool === "h") { hlines.push(series.createPriceLine({ price, color: "#c9a227", lineWidth: 1, title: "" })); tool = null; $("hline").classList.remove("on"); return; }
+  if (time === null) return;
+  if (!pending) { pending = { time, price }; msg("Box: click the second corner."); return; }
+  rects.push({ t1: pending.time, p1: pending.price, t2: time, p2: price }); pending = null; tool = null; $("rect").classList.remove("on"); msg(""); drawOverlay();
+});
+function drawOverlay() {
+  const cv = $("overlay"), w = $("wrap"); cv.width = w.clientWidth; cv.height = w.clientHeight;
+  const g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height);
+  const ts = chart.timeScale(), snap = t => Math.floor(t / (tf * 60)) * tf * 60;
+  for (const r of rects) {
+    const x1 = ts.timeToCoordinate(snap(r.t1)), x2 = ts.timeToCoordinate(snap(r.t2)), y1 = series.priceToCoordinate(r.p1), y2 = series.priceToCoordinate(r.p2);
+    if ([x1, x2, y1, y2].some(v => v === null)) continue;
+    g.fillStyle = "rgba(110,168,254,0.12)"; g.strokeStyle = "rgba(110,168,254,0.8)";
+    g.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+    g.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+  }
+}
+chart.timeScale().subscribeVisibleTimeRangeChange(drawOverlay);
+window.addEventListener("resize", drawOverlay);
+start();
+</script>
+</body>
+</html>

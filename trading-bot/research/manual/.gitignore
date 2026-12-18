@@ -1,0 +1,7 @@
+# generated on the PC: hidden key, day files, your journal and screenshots stay local
+key/
+data/
+journal.csv
+actions.csv
+shots/
+__pycache__/
