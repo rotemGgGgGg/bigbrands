@@ -24,9 +24,9 @@ def main(path):
             g = df[df.d == d]
             if not len(g): continue
             err, ok = 0.0, True
+            if any(not ((g.m >= m0) & (g.m <= m1)).any() for _, (p, m0, m1) in checks): continue   # no bars in a window: not this day
             for kind, (p, m0, m1) in checks:
                 w = g[(g.m >= m0) & (g.m <= m1)]
-                if not len(w): ok = False; err += 999; continue
                 e = abs(w.l.min() - p) if kind == "low" else abs(w.h.max() - p) if kind == "high" else \
                     (0.0 if w.l.min() <= p <= w.h.max() else min(abs(w.l.min() - p), abs(w.h.max() - p)))
                 err += e; ok &= e <= float(tol)
