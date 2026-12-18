@@ -6,7 +6,7 @@ with --yes, and never above $3. The key comes from DATABENTO_API_KEY (set in you
     python hodlod\\stage3_fetch.py          price only
     python hodlod\\stage3_fetch.py --yes    download and merge
 This file only fetches data; the rules live in stage3_forward.py (hash-locked)."""
-import os, sys, io, csv, json, datetime as dt
+import os, sys, io, csv, datetime as dt
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "multi"))
 import databento_nq as DB                                   # key handling and retries
@@ -18,13 +18,9 @@ MAX_USD = 3.0
 if __name__ == "__main__":
     old = dict(np.load(F)) if os.path.exists(F) else None
     start = FIRST if old is None or not len(old["t"]) else dt.datetime(1970, 1, 1) + dt.timedelta(minutes=int(old["t"].max())) - dt.timedelta(days=2)
-    try:
-        rng = json.loads(DB.call("metadata.get_dataset_range", {"dataset": "GLBX.MDP3"}, timeout=60))
-        end = rng.get("end") or rng.get("end_date")
-    except SystemExit:
-        raise
-    except Exception:
-        end = (dt.date.today() - dt.timedelta(days=1)).isoformat()
+    # the end of the request = yesterday (UTC). Asking Databento for its latest minute (metadata.get_dataset_range) does
+    # not answer on this API path, and an end past what it has is refused, so yesterday is the safe end.
+    end = (dt.datetime.utcnow().date() - dt.timedelta(days=1)).isoformat()
     Q = dict(dataset="GLBX.MDP3", symbols="NQ.v.0", stype_in="continuous", schema="ohlcv-1m", start=start.strftime("%Y-%m-%dT%H:%M"), end=end)
     cost = float(DB.call("metadata.get_cost", Q, timeout=120))
     print(f"NQ 1-minute {Q['start']} -> {end}: ${cost:.2f}")
