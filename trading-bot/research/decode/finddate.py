@@ -25,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("--low", "--high", "--at"): ap.add_argument(k, action="append", default=[])
     ap.add_argument("--tol", type=float, default=4.0); ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--show", help="YYYY-MM-DD: print that day's 1-minute bars 09:28-10:15 New York, to compare with the chart")
     a = ap.parse_args()
     z = dict(np.load(os.path.join(DATA, "NQ.npz")))
     fw = os.path.join(DATA, "NQ_forward.npz")
@@ -33,6 +34,12 @@ def main():
     t = pd.to_datetime(z["t"].astype(np.int64) * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None)
     df = pd.DataFrame({"h": z["h"], "l": z["l"]}, index=t); df = df[~df.index.duplicated(keep="last")].sort_index()
     df["d"] = df.index.normalize(); df["m"] = df.index.hour * 60 + df.index.minute
+    if a.show:
+        g = df[df.d == pd.Timestamp(a.show)]; g = g[(g.m >= 568) & (g.m <= 615)]
+        z2 = pd.DataFrame({k: z[k] for k in ("o", "c")}, index=t); z2 = z2[~z2.index.duplicated(keep="last")]
+        print(f"{a.show} 1-minute bars (New York):")
+        for ts, r in g.iterrows(): print(f"  {ts:%H:%M}  O {z2.o[ts]:9.2f}  H {r.h:9.2f}  L {r.l:9.2f}  C {z2.c[ts]:9.2f}")
+        return
     checks = [("low", x) for x in map(parse, a.low)] + [("high", x) for x in map(parse, a.high)] + [("at", x) for x in map(parse, a.at)]
     if not checks: sys.exit("give at least one --low / --high / --at")
     lo_all = min(x[1] for _, x in checks); hi_all = max(x[2] for _, x in checks)
