@@ -2,7 +2,8 @@
 his descriptions with FIXED settings (he does not publish his; ours are set here before any run and never tuned), then
 put through our gates. Run once:   python book2\\strange7.py   -> book2\\RESULTS.md
 
-Data: $EDGE_DATA/duka/XAUUSD.npz and USDJPY.npz (Dukascopy 1-minute, UTC) and databento/NQ.npz. New York time.
+Data: $EDGE_DATA/duka/XAUUSD.npz and USDJPY.npz (Dukascopy 1-minute, UTC; if USDJPY is missing, databento/6J.npz -
+CME yen futures - inverted) and databento/NQ.npz. New York time.
 Costs per round trip (price units): gold 0.35, USDJPY 0.015, NQ 0.87. Swaps are NOT modelled (he lost strategies to them):
 every overnight hold is flagged. Results are in R (1R = the initial stop distance), cost included.
 Periods: choose 2012-2019 · confirm 2020-2023 · holdout 2024-2026.
@@ -37,9 +38,15 @@ def say(x=""): print(x, flush=True); OUT.append(x)
 
 def load(mk):
     p = DATA + ("databento/NQ.npz" if mk == "NQ" else f"duka/{mk}.npz")
+    inv = False
+    if mk == "USDJPY" and not os.path.exists(p) and os.path.exists(DATA + "databento/6J.npz"):
+        p, inv = DATA + "databento/6J.npz", True               # CME yen futures (USD per JPY), inverted to USDJPY
     z = np.load(p)
     t = pd.to_datetime(z["t"].astype(np.int64) * 60, unit="s", utc=True).tz_convert("America/New_York").tz_localize(None)
     df = pd.DataFrame({k: z[k].astype(float) for k in "ohlc"}, index=t)
+    if inv:
+        df = pd.DataFrame({"o": 1 / df.o, "h": 1 / df.l, "l": 1 / df.h, "c": 1 / df.c}, index=df.index)   # 1/x swaps high and low
+        print("USDJPY from Databento 6J (inverted)", flush=True)
     df = df[~df.index.duplicated(keep="last")].sort_index()
     return df[df.index >= "2011-10-01"]
 
