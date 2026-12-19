@@ -72,9 +72,9 @@
     const items = Object.entries(c).map(([id, q]) => ({ p: find(id), q })).filter((x) => x.p);
     if (!items.length) {
       body.innerHTML = `<div class="bb-cart-empty">
-        <div class="bb-cart-empty-icon">🛒</div>
+        
         <p>העגלה ריקה</p>
-        <a class="btn-cta primary" href="products.html">לצפייה במוצרים</a>
+        <a class="btn" href="products.html">לצפייה במוצרים</a>
       </div>`;
       foot.innerHTML = "";
       return;

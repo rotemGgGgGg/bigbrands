@@ -565,15 +565,15 @@
   function build() {
     root = document.createElement("div");
     root.innerHTML = `
-      <button class="cbot-launch" id="cbotLaunch" aria-label="פתח עוזר קנייה חכם">
-        <span class="cbot-spark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L19 9.5l-4.1 2.9L16 18l-4-2.7L8 18l1.1-5.6L5 9.5l5.1-1.7z"/></svg></span>
-        <span class="cbot-label">עוזר חכם</span>
+      <button class="cbot-launch" id="cbotLaunch" aria-label="פתיחת צ'אט">
+        <span class="cbot-spark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.600L4 20l1.400-4.500A7.500 7.500 0 1 1 20 12Z"/></svg></span>
+        <span class="cbot-label">צ'אט</span>
         <span class="cbot-dot"></span>
       </button>
-      <section class="cbot" id="cbot" role="dialog" aria-label="עוזר קנייה BIG BRANDS">
+      <section class="cbot" id="cbot" role="dialog" aria-label="צ'אט BIG BRANDS">
         <header class="cbot-head">
           <span class="cbot-ava"><img src="${logo}" alt="BIG BRANDS" onerror="this.style.display='none'"/></span>
-          <div class="cbot-htxt"><b>העוזר החכם של BIG BRANDS</b><span>מקוון · משיב תוך שניות</span></div>
+          <div class="cbot-htxt"><b>BIG BRANDS</b><span>מענה אוטומטי · מלאי, מחירים ומשלוחים</span></div>
           <button class="cbot-x" id="cbotClose" aria-label="סגור"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </header>
         <div class="cbot-body" id="cbotBody"></div>
@@ -582,7 +582,7 @@
             <input class="cbot-in" id="cbotIn" placeholder="למשל: מחשב לעסק עד 1500…" autocomplete="off" aria-label="הודעה" />
             <button class="cbot-send" type="submit" aria-label="שליחה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
           </form>
-          <div class="cbot-hint">מופעל על ידי BIG BRANDS · המלצות מהמלאי בזמן אמת</div>
+          <div class="cbot-hint">מענה אוטומטי. לנציג אנושי: WhatsApp או טלפון</div>
         </footer>
       </section>`;
     document.body.appendChild(root);
@@ -604,20 +604,21 @@
   function close() { document.documentElement.classList.remove("cbot-open"); }
   const scroll = () => { body.scrollTop = body.scrollHeight; };
 
+  const clean = (t) => String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/[ \t]{2,}/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
   function botBubble(html) {
     const row = document.createElement("div"); row.className = "cbot-row bot";
-    row.innerHTML = `<span class="cbot-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L19 9.5l-4.1 2.9L16 18l-4-2.7L8 18l1.1-5.6L5 9.5l5.1-1.7z"/></svg></span><div class="cbot-bub">${html}</div>`;
+    row.innerHTML = `<div class="cbot-bub">${clean(html)}</div>`;
     body.appendChild(row); scroll();
   }
   function userBubble(text) {
     const row = document.createElement("div"); row.className = "cbot-row user";
-    row.innerHTML = `<div class="cbot-bub">${esc(text)}</div>`;
+    row.innerHTML = `<div class="cbot-bub">${esc(clean(text))}</div>`;
     body.appendChild(row); scroll();
   }
   function chips(arr) {
     const wrap = document.createElement("div"); wrap.className = "cbot-chips";
     arr.forEach((c) => {
-      const b = document.createElement("button"); b.className = "cbot-chip"; b.textContent = c;
+      const b = document.createElement("button"); b.className = "cbot-chip"; b.type = "button"; b.textContent = clean(c);
       b.addEventListener("click", () => userSay(c)); wrap.appendChild(b);
     });
     body.appendChild(wrap); scroll();
@@ -632,7 +633,7 @@
   }
   function typing() {
     const row = document.createElement("div"); row.className = "cbot-row bot"; row.id = "cbotTyping";
-    row.innerHTML = `<span class="cbot-mini"></span><div class="cbot-bub cbot-typing"><i></i><i></i><i></i></div>`;
+    row.innerHTML = `<div class="cbot-bub cbot-typing"><i></i><i></i><i></i></div>`;
     body.appendChild(row); scroll(); return row;
   }
   function botSay(fn, delay) {
@@ -642,7 +643,7 @@
 
   function greet() {
     botSay(() => {
-      botBubble(`שלום 👋 אני העוזר החכם של <b>BIG BRANDS</b>. אני מכיר את כל המלאי, המחירים והתנאים — תשאלו אותי כל דבר.`);
+      botBubble(`שלום, כאן המענה האוטומטי של <b>BIG BRANDS</b>. אפשר לשאול על מלאי, מחירים, משלוחים ואחריות.`);
       setTimeout(() => botSay(() => {
         botBubble(`אפשר לכתוב לי חופשי, למשל: <i>"מחשב נייד לעסק עד 1500"</i> או <i>"מה זה מחודש?"</i>`);
         chips(["המלצה לפי תקציב 💰", "מחשב לעסק 💼", "יד שנייה משתלם ♻️", "משלוח ואחריות 🚚", "דבר עם נציג 💬"]);
