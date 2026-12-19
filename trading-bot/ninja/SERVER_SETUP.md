@@ -22,8 +22,9 @@ Then in a Command Prompt:
 
 ## 3. NinjaTrader
 Follow ninja/ALGOBOOK.md "One-time setup" steps 2-5 (Tradovate connection, compile AlgoBook.cs from
-C:\bigbrands\trading-bot\ninja\AlgoBook.cs, MNQ 1-minute chart, 7 instances on Sim101). Contracts per leg:
-    cd C:\bigbrands\trading-bot\research
+C:\bigbrands\trading-bot\ninja\AlgoBook.cs, MNQ 1-minute chart, 7 instances on Sim101). Contracts per leg: run this on
+your PC (it needs the research data, which is not on the server) and type the table into the 7 instances:
+    cd C:\Users\User\bigbrands\trading-bot\research
     python lab\algo_sizes.py 50000 normal
 Tradovate: if Flow on your PC uses the same login, check that both can stay connected at once; if one kicks the other,
 keep only the server connected during market hours.
