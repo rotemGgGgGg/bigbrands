@@ -70,6 +70,10 @@ const _PRODUCTS = [
     desc:`מחשב נייח עסקי מחודש של HP מסדרת EliteDesk 800 — שקט, קומפקטי ואמין, אידיאלי למשרד ולעבודה מהבית. במחיר מבצע חד-פעמי, משתלם במיוחד לרכישה עכשיו.`,
     specs:`מחשב נייח SFF | Intel Core i5-10500 | 16GB DDR4 | 256GB NVMe SSD | Intel UHD Graphics | Windows 11 Pro | אחריות ביג ברנדס 12 חודשים`,
     image:"assets/products/u12.png" },
+  { id:"u15", brand:"Lenovo", series:"ThinkStation", name:"Lenovo ThinkStation P340 Tiny (i5-10500T)", category:"יד שנייה", status:"stock", price:1639, badge:"מחודש",
+    desc:`מחשב נייח זעיר מחודש של Lenovo מסדרת ThinkStation — מארז קומפקטי של ליטר אחד שנכנס מתחת למסך או לדלפק. מתאים למשרד, לעמדת קבלה ולעבודה עם שני מסכים.`,
+    specs:`Tiny PC (1 ליטר) | Intel Core i5-10500T (6 ליבות) | 16GB DDR4 | 256GB NVMe SSD | Intel UHD Graphics 630 | HDMI + DisplayPort | USB-C | Windows 11`,
+    image:"assets/products/u15.png" },
 
   /* ── מחשבים חדשים ── */
   { id:"n1", brand:"HP", name:"HP Laptop 14-ep1018nj (Core 7)", category:"מחשבים חדשים", status:"stock", price:2900, badge:"חדש",
