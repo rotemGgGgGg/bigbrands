@@ -21,8 +21,10 @@ Source: Lucid human support, written answers, 19 Dec 2026 (after the Lucid AI ag
 From the site / AI agent (not contradicted): 50K / 100K / 150K targets $3k / $6k / $9k, MLL $2k / $3k / $4.5k,
 DLL $1.2k / $1.8k / $2.7k; payout min $500, up to 50 % of profit, caps $2k / $2.5k / $3k; 5 payouts then live; split 90 %.
 
-Still open: does a trade copier across one's OWN accounts count as "coordinated trading"? Do platform-native strategies
-(NinjaTrader strategy / ATM inside the platform, not an external API) count as "manual execution"?
+Follow-up answers (Lucid human support, 19 Dec 2026):
+- A trade copier across one's OWN accounts is allowed ("as long as it is you").
+- Execution must be manual: a strategy running inside the platform (NinjaTrader strategy, auto orders) is NOT allowed.
+  On Lucid every entry is clicked by a person; signals may come from our code, and a copier may mirror the click.
 
 What it means for our research:
 - prop_factory.py default (PF_INTRA=1, DLL counts the open loss) matches rule 1: the post-fix 50K result stands.

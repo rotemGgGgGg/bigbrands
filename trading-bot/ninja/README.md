@@ -25,4 +25,6 @@ The strategy decides on the close of the bars ending 10:00, 10:30 ... 15:30 New 
 3. Stop after 40 trades if: average slippage > 0.5 pt per side, or the average trade is negative.
 
 Notes: half-day sessions (no 16:00 bar) are not stored as noise days - the same as the research data.
-Lucid support (Dec 2026) said no rule bans bots; ask again for Flex before going live.
+Lucid human support (19 Dec 2026): execution must be MANUAL - this strategy may NOT place orders on a Lucid account.
+On Lucid use it on Sim101 as a signal only and click the orders yourself (a copier to your own accounts is allowed).
+See research/pipe/LUCID_RULES.md.
