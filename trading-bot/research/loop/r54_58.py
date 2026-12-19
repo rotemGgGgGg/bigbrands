@@ -11,6 +11,7 @@ import battery as B
 import r21_s1_poc_ifvg as S1
 import r19_qclose as Q
 import r34_voltarget as VT
+import rolls as RL
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 R0, C1559, X1555, A03, R1030 = 930, 1319, 1314, 540, 990
@@ -75,10 +76,11 @@ def r58(sym, cost_mult=1.0, late=0, control=False, **k):
 
 
 def r56(sym, cost_mult=1.0, late=0, control=False, **k):
-    S = S1.load(sym); cost = S1.COSTS[sym] * cost_mult; out = []
+    S = S1.load(sym); cost = S1.COSTS[sym] * cost_mult; out = []; G = RL.gaps(sym, S)
     for s in S:
         if s["d"].year < 2012 or not vx(pct(s["d"]), "lo" if control else "hi"): continue
-        e = float(s["o"][late]); x = float(s["o"][A03 + late]); out.append((s["d"], x / e - 1, cost / e))
+        e = float(s["o"][late]); x = float(s["o"][A03 + late]) - G.get(s["d"], 0.0)     # roll fix (loop/rolls.py)
+        out.append((s["d"], x / e - 1, cost / e))
     return out
 
 

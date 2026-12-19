@@ -77,7 +77,7 @@ if __name__ == "__main__":
                          rr=round(float(w.mean() / -l.mean()), 2) if len(w) and len(l) else None))
     active = F[BOOK][(F[BOOK] != 0).any(axis=1)]; cm = active.where(active != 0).corr(min_periods=30).values
     corr_avg = float(np.nanmean(cm[np.triu_indices_from(cm, 1)]))
-    out = dict(name="The Algo v2", status="Backtest 2012-2026; on paper since 1 Dec 2026.", generated=pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+    out = dict(name="The Algo v2", status="Backtest 2012-2026, contract rolls fixed 19 Dec 2026; on paper since 1 Dec 2026.", generated=pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
                r_unit=dict(definition="1R = the book's planned daily volatility = 10%/sqrt(252) = 0.63% of the account", pct_of_account=round(RUNIT * 100, 3)),
                legs=legs, weights="Equal risk: each leg sized by 1 / its 2012-19 daily volatility; the book is scaled to 10% a year with its previous 60-day volatility.",
                compare={"OLD": dict(legs=A5.OLD, sharpe=round(sh(old), 2), s2023_26=round(shp(old, 2023, 2026), 2)),

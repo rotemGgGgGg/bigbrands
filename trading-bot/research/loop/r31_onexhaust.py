@@ -5,17 +5,20 @@ import os, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import battery as B
 import r21_s1_poc_ifvg as S1
+import rolls as RL
 OUT = []
 def say(x=""): print(x, flush=True); OUT.append(x)
 R0, X12 = 930, 1079
 
 
 def trades(sym, cost_mult=1.0, late=0, control=False, detail=False):
-    S = S1.load(sym); cost = S1.COSTS[sym] * cost_mult; out = []
+    S = S1.load(sym); cost = S1.COSTS[sym] * cost_mult; out = []; G = RL.gaps(sym, S)
     onr = [float(s["h"][:R0].max() - s["l"][:R0].min()) for s in S]
+    for i in range(1, len(S)):
+        if S[i]["d"] in G: onr[i] = onr[i - 1]                              # keep the gap out of the next 20 days' average
     for i in range(21, len(S)):
         s = S[i]
-        if s["d"].year < 2012: continue
+        if s["d"].year < 2012 or s["d"] in G: continue                     # roll session: the gap fakes the overnight range (loop/rolls.py)
         q = onr[i] / np.mean(onr[i - 20:i])
         if (not 0.75 <= q <= 1.25) if control else (q <= 1.5): continue
         side = -int(np.sign(float(s["o"][R0]) - float(s["o"][0])))
