@@ -75,7 +75,7 @@ const DEF = {
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, stopPts: 10, rr: 2, sym: "NQ", btMinR: 5, btMaxR: 24, btCap: 300, btCenter: true, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
-  vwapBands: false, volOp: 30, fp: false, fpMode: "profile", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
+  vwapBands: false, volOp: 30, avp: false, avpDays: 3, avpTransp: 90, avpUp: "#e74747ff", avpDn: "#8fb89aff", avpBlue: "#5a8cffff", avpLbl: true, avpSig: true, avpEps: 0.0011, avpLam: 0.59, avpStop: 0.4, avpTgt: 1.5, fp: false, fpMode: "profile", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
   tools: structuredClone(TOOLDEF), inds: [], favs: ["trend", "hline", "rect", "fib", "long", "short"], favOn: true, favPos: { x: 64, y: 58 }, mode: "flow",
 };
 Object.assign(DEF, PRESETS.deep); delete DEF.name; delete DEF.sub; DEF.stTitle = false; DEF.volBars = false; DEF.sessLines = false; DEF.liveDot = false; DEF.watermark = false;
@@ -364,7 +364,7 @@ function openIndicators() {
     const R = indResults(bars());
     ov.innerHTML = `<div class="dlg small inddlg"><h2>Indicators<button data-x>×</button></h2>
       <div class="indl"><div class="mh">BUILT-IN</div>${Object.keys(LIB).map((k) => `<div class="mi" data-add="${k}">${ico("ind", 16)}<span>${LIBNAMES[k]}</span></div>`).join("")}
-        <div class="mh">ORDER FLOW</div>${[["bt", "Big Trades"], ["dvp", "Session volume profile"], ["vwap", "VWAP"], ["fp", "Footprint"], ["ladder", "Price ladder"], ["volBars", "Volume bars"]].map(([k, t]) => `<div class="mi" data-tg2="${k}"><span class="ck">${S[k] ? "✓" : ""}</span><span>${t}</span></div>`).join("")}
+        <div class="mh">ORDER FLOW</div>${[["avp", "AVP zones + 10:00 pierce signal"], ["bt", "Big Trades"], ["dvp", "Session volume profile"], ["vwap", "VWAP"], ["fp", "Footprint"], ["ladder", "Price ladder"], ["volBars", "Volume bars"]].map(([k, t]) => `<div class="mi" data-tg2="${k}"><span class="ck">${S[k] ? "✓" : ""}</span><span>${t}</span></div>`).join("")}
         <div class="mh">YOUR SCRIPTS</div><div class="mi" data-new>${ico("code", 16)}<span>New script…</span></div></div>
       <div class="indr"><div class="mh">ON THE CHART</div>${S.inds.length ? S.inds.map((d, j) => { const res = R.find((x) => x.d.id === d.id); return `<div class="indrow"><span class="${d.on === false ? "off" : ""}">${(res && res.r && res.r.name) || d.name}${res && res.err ? `<em> · error: ${res.err}</em>` : ""}</span><button data-tog="${j}" title="Show / hide">${ico(d.on === false ? "eyeoff" : "eye", 15)}</button><button data-ed="${j}" title="Edit">${ico("code", 15)}</button><button data-del="${j}" title="Remove">${ico("trash", 15)}</button></div>`; }).join("") : `<p class="note">Nothing yet. Pick one on the left, or write your own script.</p>`}</div></div>`;
   };
@@ -374,14 +374,14 @@ function openIndicators() {
     if (t.dataset.x !== undefined) { ov.remove(); return; }
     if (t.dataset.add) { S.inds.push({ id: uid(), name: LIBNAMES[t.dataset.add], src: LIB[t.dataset.add], params: {}, on: true }); }
     if (t.dataset.tg2) { S[t.dataset.tg2] = !S[t.dataset.tg2]; syncTogs(); }
-    if (t.dataset.new !== undefined) { const d = { id: uid(), name: "My script", src: 'indicator("My script", overlay=true)\nlen = input(20, "Length")\nplot(ta.ema(close, len), "EMA", color.orange)', params: {}, on: true }; S.inds.push(d); sv(SKEY, S); ov.remove(); scriptEditor(d); return; }
+    if (t.dataset.new !== undefined) { const d = { id: uid(), name: "My script", src: 'indicator("My script", overlay=true)\nlen = input(20, "Length")\nplot(ta.ema(close, len), "EMA", color.orange)', params: {}, on: true }; S.inds.push(d); sv(SKEY, S); ov.remove(); scriptEditor(d, true); return; }
     if (t.dataset.tog) { const d = S.inds[+t.dataset.tog]; d.on = d.on === false; }
     if (t.dataset.ed) { sv(SKEY, S); ov.remove(); scriptEditor(S.inds[+t.dataset.ed]); return; }
     if (t.dataset.del) S.inds.splice(+t.dataset.del, 1);
     sv(SKEY, S); dirty = true; render();
   });
 }
-function scriptEditor(d) {
+function scriptEditor(d, isNew) {
   document.querySelector(".ov.scrov")?.remove(); const ov = document.createElement("div"); ov.className = "ov scrov"; document.body.append(ov); const orig = structuredClone(d);
   const inputsOf = () => { try { return ES.run(ES.parse(d.src), bars(), d.params || {}, (t) => sessStart(t)).inputs; } catch { return []; } };
   ov.innerHTML = `<div class="dlg small scrdlg"><h2>${ico("code", 16)} Edge Script<button data-x>×</button></h2>
@@ -390,11 +390,72 @@ function scriptEditor(d) {
     <div class="foot"><button class="btn ghost" data-cancel>Cancel</button><button class="btn" data-ok>Save</button></div></div>`;
   const ta = ov.querySelector("textarea"), err = ov.querySelector(".screrr"), ins = ov.querySelector(".scrin");
   const check = () => { try { const r = ES.run(ES.parse(ta.value), bars(), d.params || {}, (t) => sessStart(t)); err.textContent = `OK · ${r.name} · ${r.plots.length} plot${r.plots.length === 1 ? "" : "s"}${r.overlay ? "" : " · in a pane"}`; err.className = "screrr ok"; d.src = ta.value; d.name = r.name;
-      ins.innerHTML = r.inputs.map((x) => `<label>${x.title}<input type="number" step="any" data-in="${x.title.replace(/"/g, "&quot;")}" value="${x.v}"></label>`).join(""); dirty = true; return true; } catch (e2) { err.textContent = "Error: " + (e2.message || e2); err.className = "screrr bad"; return false; } };
+      ins.innerHTML = r.inputs.map((x) => `<label>${x.title}<input type="number" step="any" data-in="${x.title.replace(/"/g, "&quot;")}" value="${x.v}"></label>`).join(""); dirty = true; return true; } catch (e2) { const full = /^\s*var\s|^\s*(if|for|while)\s|=>\s*$|\barray\.|\bbox\.|\btable\.|\blabel\.new|\bline\.new/m.test(ta.value);
+      err.textContent = full ? "This is a full Pine program (var / if / for / arrays / boxes / tables). Edge Script runs one-line indicators only - ask Claude to build it in natively (AVP already is: Indicators -> AVP zones)." : "Error: " + (e2.message || e2); err.className = "screrr bad"; return false; } };
   ta.addEventListener("input", check); ta.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Tab") { e.preventDefault(); const p = ta.selectionStart; ta.value = ta.value.slice(0, p) + "  " + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = p + 2; } });
   ins.addEventListener("input", (e) => { const k = e.target.dataset.in; if (!k) return; d.params = { ...(d.params || {}), [k]: +e.target.value }; dirty = true; });
-  ov.addEventListener("click", (e) => { if (e.target.closest("[data-ok]")) { if (check()) { sv(SKEY, S); ov.remove(); } } else if (e.target.closest("[data-cancel],[data-x]")) { Object.assign(d, orig); sv(SKEY, S); ov.remove(); dirty = true; } });
+  ov.addEventListener("click", (e) => { if (e.target.closest("[data-ok]")) { if (check()) { sv(SKEY, S); ov.remove(); } } else if (e.target.closest("[data-cancel],[data-x]")) { if (isNew) S.inds = S.inds.filter((x) => x !== d); else Object.assign(d, orig); sv(SKEY, S); ov.remove(); dirty = true; } });
   check(); ta.focus();
+}
+
+// ------------------------------------------------------------------ AVP zones + the 10:00 pierce signal (native port of the user's
+// Pine v6 indicator "μ ± kλσ̄", research/prop/avp_pierce.py round 33). Runs on the 1-minute data whatever the chart's time frame.
+// Session 18:00 -> 17:00 NY. μ, σ = volume-weighted mean / sd of hlc3 over 18:00 -> 16:00. At each new session: B = C(1 ± ε)
+// (C = the last close before 18:00), L_k± = μ ± k·S, S = λ · mean of the last 3 σ, each zone ± 0.10 S tall.
+// Signal: first touch of an L1 zone of the day (from 09:30), inside 09:45-10:05, coming from outside; price trades through the
+// whole zone within 30 min -> fade it at the far edge. Stop 0.4 S, target 1.5 x stop, out after 90 min or 15:55. One a day.
+let avpCache = { key: "", R: null };
+function avpCompute() {
+  const key = JSON.stringify([D.ver, S.avpEps, S.avpLam, S.avpStop, S.avpTgt]); if (key === avpCache.key) return avpCache.R;
+  const EPS = S.avpEps ?? 0.0011, LAM = S.avpLam ?? 0.59, N = 3, HH = 0.1, stopK = S.avpStop ?? 0.4, tgtR = S.avpTgt ?? 1.5;
+  const sess = [], sigs = []; let ss = null, sv = 0, spv = 0, sp2v = 0, sp = 0, sp2 = 0, nb = 0, prevC = null; const hist = []; let cur = null;
+  let tUp = false, tDn = false, aUp = 0, aDn = 0, fUp = 0, fDn = 0, dUp = 0, dDn = 0, traded = false, pos = null, prevClose = null;
+  for (const k of D.keys) {
+    const b = D.bars.get(k); if (b.o == null) continue; const s0 = sessStart(k), m = nyMin(k);
+    if (s0 !== ss) {
+      if (nb > 0) { const mu = sv > 0 ? spv / sv : sp / nb, sg = Math.sqrt(Math.max(sv > 0 ? sp2v / sv - mu * mu : sp2 / nb - mu * mu, 0)); hist.push(sg);
+        if (hist.length >= N && prevC != null) { const Sx = LAM * hist.slice(-N).reduce((a, x) => a + x, 0) / N; cur = { t0: s0, t1: s0 + 23 * 3600000, M: mu, S: Sx, C: prevC, B: [prevC * (1 - EPS), prevC * (1 + EPS)] }; sess.push(cur); } else cur = null; }
+      ss = s0; sv = spv = sp2v = sp = sp2 = 0; nb = 0; tUp = tDn = false; aUp = aDn = 0; traded = false;
+    }
+    const tp = (b.h + b.l + b.c) / 3;
+    if (m < 960 || m >= 1080) { sv += b.v; spv += tp * b.v; sp2v += tp * tp * b.v; sp += tp; sp2 += tp * tp; nb++; }
+    // signal (RTH only)
+    if (cur && m >= 570 && m < 960) {
+      const Sx = cur.S, M = cur.M, sl = stopK * Sx, upLo = M + Sx - HH * Sx, upHi = M + Sx + HH * Sx, dnLo = M - Sx - HH * Sx, dnHi = M - Sx + HH * Sx, inWin = m >= 585 && m < 605;
+      if (pos && k > pos.t) { const hitS = pos.side > 0 ? b.l <= pos.sl : b.h >= pos.sl, hitT = pos.side > 0 ? b.h >= pos.tp : b.l <= pos.tp;
+        if (hitS) pos.r = -1; else if (hitT) pos.r = tgtR; else if (k >= pos.end || m >= 955) pos.r = (b.c - pos.e) * pos.side / sl;
+        if (pos.r != null) { pos.tx = k; pos.px = pos.r === -1 ? pos.sl : pos.r === tgtR ? pos.tp : b.c; pos = null; } }
+      if (!tUp && b.h >= upLo && b.l <= upHi) { tUp = true; if (inWin && prevClose != null && (prevClose < upLo || prevClose > upHi)) { aUp = prevClose < upLo ? -1 : 1; fUp = aUp === -1 ? upHi : upLo; dUp = k + 30 * 60000; } }
+      if (!tDn && b.h >= dnLo && b.l <= dnHi) { tDn = true; if (inWin && prevClose != null && (prevClose < dnLo || prevClose > dnHi)) { aDn = prevClose < dnLo ? -1 : 1; fDn = aDn === -1 ? dnHi : dnLo; dDn = k + 30 * 60000; } }
+      if (!traded && !pos) { let side = 0, far = 0;
+        if (aUp && k <= dUp && (aUp === -1 ? b.h > fUp : b.l < fUp)) { side = aUp; far = fUp; } else if (aDn && k <= dDn && (aDn === -1 ? b.h > fDn : b.l < fDn)) { side = aDn; far = fDn; }
+        if (side) { traded = true; pos = { side, e: far, sl: far - side * sl, tp: far + side * tgtR * sl, t: k, end: k + 90 * 60000, r: null }; sigs.push(pos);
+          if (side > 0 ? b.l <= pos.sl : b.h >= pos.sl) { pos.r = -1; pos.tx = k; pos.px = pos.sl; pos = null; } } }
+    }
+    prevClose = b.c; prevC = b.c;
+  }
+  const done = sigs.filter((x) => x.r != null), R = { sess, sigs, n: done.length, w: done.filter((x) => x.r > 0).length, sum: done.reduce((a, x) => a + x.r, 0) };
+  avpCache = { key, R }; return R;
+}
+function drawAvp(G) {
+  const R = avpCompute(); if (!R.sess.length || !G.N) return; const days = S.avpDays ?? 3, lastT = G.A[G.N - 1].t, tA = G.tOf(G.i0), tB = G.tOf(G.i1) + G.tfms, op = 1 - (S.avpTransp ?? 90) / 100;
+  const zones = (z) => [["B", z.B[0], z.B[1], S.avpBlue], ...[1, 2, 3].flatMap((k) => [[`L${k}+`, z.M + k * z.S - 0.1 * z.S, z.M + k * z.S + 0.1 * z.S, S.avpUp], [`L${k}−`, z.M - k * z.S - 0.1 * z.S, z.M - k * z.S + 0.1 * z.S, S.avpDn]])];
+  ctx.font = `10.5px ${MONOF}`; ctx.textBaseline = "middle";
+  for (const z of R.sess.slice(-days)) {
+    const t1 = z.t1 > lastT ? Math.min(z.t1, lastT + 2 * G.tfms) : z.t1; if (t1 < tA || z.t0 > tB) continue;
+    const x0 = Math.max(G.PX0, G.x(G.iOf(z.t0)) - V.barW / 2), x1 = Math.min(G.PX1, G.x(G.iOf(t1)));
+    for (const [nm, lo, hi, col] of zones(z)) { const y0 = G.y(hi), y1 = G.y(lo); ctx.fillStyle = rgba(withA(col, Math.max(0.04, op))); ctx.fillRect(x0, y0, x1 - x0, Math.max(1, y1 - y0));
+      if (S.avpLbl && x1 > x0 + 20) { ctx.fillStyle = rgba(withA(col, 0.9)); ctx.textAlign = "left"; ctx.fillText(nm, x1 + 4, (y0 + y1) / 2); } }
+  }
+  if (S.avpSig) for (const s of R.sigs) {
+    if (s.t < tA - 90 * 60000 || s.t > tB) continue; const xa = G.x(G.iOf(s.t)), xb = G.x(G.iOf(s.tx ?? Math.min(s.end, lastT))), col = s.side > 0 ? "#1e9e6a" : "#d64545";
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = "rgba(242,54,69,.9)"; line(xa, G.y(s.sl), xb, G.y(s.sl)); ctx.strokeStyle = "rgba(38,166,154,.9)"; line(xa, G.y(s.tp), xb, G.y(s.tp)); ctx.setLineDash([]);
+    ctx.strokeStyle = "#ffd400"; line(xa, G.y(s.e), xb, G.y(s.e));
+    const txt = `${s.side > 0 ? "BUY" : "SELL"} ${fmtP(s.e)}`; ctx.font = `600 11px ${FONTF}`; const w = ctx.measureText(txt).width + 12, yy = G.y(s.e) + (s.side > 0 ? 14 : -14);
+    ctx.fillStyle = col; rr(xa - w / 2, yy - 9, w, 18, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(txt, xa, yy);
+    if (s.r != null) { const t2 = `${s.r > 0 ? "W" : "L"} ${s.r.toFixed(2)}R`, w2 = ctx.measureText(t2).width + 10, y2 = G.y(s.px) + (s.side > 0 ? -14 : 14); ctx.fillStyle = s.r > 0 ? "rgba(38,166,154,.85)" : "rgba(242,54,69,.85)"; rr(xb - w2 / 2, y2 - 8, w2, 16, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(t2, xb, y2); }
+  }
+  ctx.textAlign = "left";
 }
 
 // ------------------------------------------------------------------ shell
@@ -511,6 +572,7 @@ function draw() {
   if (S.vgrid) { ctx.strokeStyle = rgba(S.gridColor); for (const [xx] of tl) { const X = Math.round(xx) + 0.5; line(X, PY0, X, PY1); } }
   if (S.vwap) drawVwap(G);
   drawInds(G, false);
+  if (S.avp) drawAvp(G);
   if (S.dvp && A.length) { const last = D.keys[D.keys.length - 1]; drawProfile(G, { t1: sessStart(last), t2: last + 60000 }, true); }
   if (!S.hideDr) for (const d of DR) if (d.type === "vp") drawProfile(G, d, false, d.id === V.sel);
   if (S.watermark && G.N) drawWatermark(G);
@@ -779,7 +841,7 @@ function drawVwap(G) {
       for (let i = G.i0; i <= G.i1; i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
   }
 }
-window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => indResults(bars()), ladderVol: () => ladderVol(), fpOf: (b) => fpOf(b), bars: () => bars() };            // read-only hook for the self-tests
+window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => indResults(bars()), avp: () => avpCompute(), ladderVol: () => ladderVol(), fpOf: (b) => fpOf(b), bars: () => bars() };            // read-only hook for the self-tests
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
 function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
@@ -934,7 +996,7 @@ function legend(G) {
   const v = (lab, val, c = col) => `<span>${lab}:</span><i style="color:${c}">${val}</i>`;
   const html = `<div style="color:${lt}">` + (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="opacity:.6">· ${tfName(S.tf)} · ${D.src || "—"}</span></div>` : "")
     + (S.stValues && b ? `<div class="ohlc">${v("O", fmtP(b.o))}${v("H", fmtP(b.h))}${v("L", fmtP(b.l))}${v("C", fmtP(b.c))}${S.stChange ? v("%V", ((b.c - b.o) / b.o * 100).toFixed(2) + "%", lt) : ""}${v("ΣV", Math.round(b.v), lt)}${v("ΔV", Math.round(dv), rgba(dv >= 0 ? S.legendUp : S.legendDn))}</div>` : "")
-    + (S.stInd ? [["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("")
+    + (S.stInd ? [["avp", (() => { const R = avpCompute(); return `μ ± kλσ̄ · AVP · ${R.n} trades${R.n ? ` · win ${Math.round(100 * R.w / R.n)}% · ${(R.sum / R.n).toFixed(2)}R avg · ${R.sum.toFixed(1)}R` : ""}`; })(), "avp"], ["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("")
       + (S.inds || []).map((d2, j) => `<div class="ind${d2.on === false ? " off" : ""}">${d2.name}${Object.keys(d2.params || {}).length ? ` <span style="opacity:.6">${Object.values(d2.params).join(" ")}</span>` : ""}<button data-ieye="${j}" title="Show / hide">${ico(d2.on === false ? "eyeoff" : "eye", 14)}</button><button data-ied="${j}" title="Edit script">${ico("code", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
   const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm._t !== st) { sm._t = st; sm.innerHTML = `${D.src === "NinjaTrader" ? '<img src="/img/brands/ninjatrader.png" alt="">' : ""}${st}`; }
@@ -1219,6 +1281,9 @@ const TABS = [
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["solid", "Solid disc, number outside"], ["ring", "Ring, number inside"], ["fill", "Soft fill"]]], ["Centre on the candle (off = at the time of the trade)", "check", "btCenter"], ["Show text", "check", "showText"], ["Text colour (ring / fill)", "color", "btText"], ["Smallest bubble (px radius)", "num", "btMinR"], ["Biggest bubble (px radius)", "num", "btMaxR"], ["Contracts for the biggest bubble", "num", "btCap"], ["SIZES NEVER CHANGE WITH ZOOM: a bubble\u2019s size comes only from its contracts", "note"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["VWAP bands (1 and 2 standard deviations)", "check", "vwapBands"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
+  ["avp", "AVP zones", "vp", [["AVP (your Pine indicator, built in)", [["Show", "check", "avp"], ["Days to show", "num", "avpDays"], ["Fill transparency %", "range", "avpTransp", 0, 100], ["Upper / lower zones", "colors", "avpUp", "avpDn"], ["Blue zone", "color", "avpBlue"], ["Zone labels", "check", "avpLbl"]]],
+    ["MODEL", [["ε  blue half-height (share of price)", "num", "avpEps"], ["λ  ladder step (x mean σ)", "num", "avpLam"]]],
+    ["10:00 PIERCE SIGNAL", [["Show signals + results", "check", "avpSig"], ["Stop (x ladder step S)", "num", "avpStop"], ["Target (x stop)", "num", "avpTgt"], ["Window 09:45-10:05 NY, pierce within 30 min, out after 90 min or 15:55, one a day. Trades and win % show in the status line.", "note"]]]]],
   ["fp", "Footprint", "candles", [["FOOTPRINT", [["Show", "check", "fp"], ["Style", "select", "fpMode", [["profile", "Bid / ask bars (strong rows stand out)"], ["bidask", "Volume heat + bid x ask"], ["delta", "Delta colour + bid x ask"]]], ["Imbalance ratio (diagonal)", "num", "fpImb"], ["Delta + volume row under each candle", "check", "fpDelta"], ["Heat colours (heat style)", "select", "fpRamp", [["thermal", "Thermal"], ["fire", "Fire"], ["aurora", "Aurora"], ["grey", "Grey"]]]]],
     ["HOW TO READ IT", [["Left = sold at bid, right = bought at ask, each against the biggest side in that candle. Bold = imbalance, side bar = 3+ stacked, box = POC, thin left line = 70 % value area. Numbers appear when you zoom in.", "note"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
