@@ -38,6 +38,26 @@ const PRESETS = {
     cross: "#ffb00066", crossLabel: "#2a1f00ff", crossLabelText: "#ffffffff", scaleText: "#ffcf66ff", scaleLine: "#ffb00022", gridColor: "#ffb0000a", legendText: "#ffcf66ff", legendUp: "#ffb000ff", legendDn: "#ff4d2eff", upLabel: "#ffb000ff", dnLabel: "#ff4d2eff",
     bodyUp: "#ffb000ff", bodyDn: "#ff4d2eff", showBorder: false, wickUp: "#ffb000ff", wickDn: "#ff4d2eff", askColor: "#ffb000ff", bidColor: "#ff4d2eff", btStyle: "ring", showText: true },
 };
+// 22 Dec 2026: Deep+ (Deep on pure black), Cobalt (blue), Obsidian / Emerald / Mono, and the two modes Mira (light) and Flow+.
+const _P = (base, o) => ({ ...PRESETS[base], ...o });
+Object.assign(PRESETS, {
+  deepplus: _P("deep", { name: "Deep+", sub: "Deep on pure black", bg: "#000000ff", uiGlass: "#000000d9", uiBlur: 16, uiEdge: "#ffffff12", crossLabel: "#1c1c1cff", gridColor: "#ffffff06", scaleLine: "#ffffff12" }),
+  cobalt: _P("deep", { name: "Cobalt", sub: "deep blue glass, electric blue / coral", bg: "#020611ff", uiGlass: "#081226b8", uiBlur: 20, uiText: "#e8f0ffff", uiText2: "#7f93b8ff", uiEdge: "#5b8cff24", accent: "#3d8bffff",
+    longBtn: "#2563ebff", shortBtn: "#e11d48ff", cross: "#8fb4ff80", crossLabel: "#10224aff", scaleText: "#c4d4f2ff", scaleLine: "#5b8cff24", gridColor: "#5b8cff0a", legendText: "#e8f0ffff",
+    legendUp: "#3d8bffff", legendDn: "#ff5c7aff", bodyUp: "#3d8bffff", bodyDn: "#ff5c7aff", wickUp: "#3d8bffff", wickDn: "#ff5c7aff", askColor: "#3d8bffff", bidColor: "#ff5c7aff" , upLabel: "#3d8bffff", dnLabel: "#ff5c7aff"}),
+  obsidian: _P("deep", { name: "Obsidian", sub: "grey candles, green / red bubbles", bg: "#000000ff", uiGlass: "#0a0a0ad0", uiBlur: 18, uiText: "#ededeeff", uiText2: "#8d8d93ff", uiEdge: "#ffffff14", accent: "#ededeeff",
+    longBtn: "#22c55eff", shortBtn: "#ef4444ff", legendUp: "#d4d4d8ff", legendDn: "#71717aff", bodyUp: "#d4d4d8ff", bodyDn: "#52525bff", showBorder: false, wickUp: "#a1a1aaff", wickDn: "#71717aff", askColor: "#22c55eff", bidColor: "#ef4444ff" , upLabel: "#22c55eff", dnLabel: "#ef4444ff"}),
+  emerald: _P("deep", { name: "Emerald", sub: "green / white on black", bg: "#020402ff", uiGlass: "#050a06d0", uiBlur: 18, uiText: "#ecfdf0ff", uiText2: "#7c9a85ff", uiEdge: "#4ade8020", accent: "#4ade80ff",
+    longBtn: "#16a34aff", shortBtn: "#e4e4e7ff", legendUp: "#4ade80ff", legendDn: "#f4f4f5ff", bodyUp: "#4ade80ff", bodyDn: "#f4f4f5ff", wickUp: "#4ade80ff", wickDn: "#f4f4f5ff", askColor: "#4ade80ff", bidColor: "#f4f4f5ff" , upLabel: "#4ade80ff", dnLabel: "#a1a1aaff"}),
+  mono: _P("deep", { name: "Mono", sub: "black and white glass", bg: "#050505ff", uiGlass: "#ffffff0d", uiBlur: 24, uiText: "#f5f5f5ff", uiText2: "#8a8a8aff", uiEdge: "#ffffff1f", accent: "#ffffffff",
+    longBtn: "#f5f5f5ff", shortBtn: "#3f3f46ff", legendUp: "#f5f5f5ff", legendDn: "#8a8a8aff", bodyUp: "#f5f5f5ff", bodyDn: "#3f3f46ff", wickUp: "#f5f5f5ff", wickDn: "#71717aff", askColor: "#f5f5f5ff", bidColor: "#8a8a8aff" , upLabel: "#f5f5f5ff", dnLabel: "#71717aff"}),
+  mira: _P("deep", { name: "Mira", sub: "light, clean, white", bg: "#ffffffff", uiGlass: "#ffffffd9", uiBlur: 20, uiText: "#131722ff", uiText2: "#6b7280ff", uiEdge: "#0000001a", accent: "#131722ff",
+    longBtn: "#26a69aff", shortBtn: "#ef5350ff", cross: "#13172266", crossLabel: "#131722ff", crossLabelText: "#ffffffff", scaleText: "#131722ff", scaleLine: "#0000001a", gridColor: "#0000000a", legendText: "#131722ff",
+    legendUp: "#26a69aff", legendDn: "#ef5350ff", bodyUp: "#26a69aff", bodyDn: "#ef5350ff", wickUp: "#26a69aff", wickDn: "#ef5350ff", askColor: "#26a69aff", bidColor: "#ef5350ff", upLabel: "#26a69aff", dnLabel: "#ef5350ff", orbs: false }),
+  flowplus: _P("deep", { name: "Flow+", sub: "order-flow pro: black, green / white, red trading", bg: "#030303ff", uiGlass: "#0b0b0be6", uiBlur: 12, uiText: "#e6e6e6ff", uiText2: "#8b8b8bff", uiEdge: "#ffffff14", accent: "#ff2a2aff",
+    longBtn: "#e6e6e6ff", shortBtn: "#ff2a2aff", legendUp: "#3dff3dff", legendDn: "#ffffffff", bodyUp: "#3dff3dff", bodyDn: "#ffffffff", wickUp: "#3dff3dff", wickDn: "#ffffffff", askColor: "#3dff3dff", bidColor: "#ffffffff", upLabel: "#3dff3dff", dnLabel: "#ff2a2aff", orbs: false }),
+});
+for (const k in PRESETS) PRESETS[k].btStyle = "solid";
 const DEF = {
   url: "ws://127.0.0.1:8765", demo: false, tf: 1, magnet: false, hideDr: false,
   glass: true, fakeBt: false, volBars: true, watermark: true, sessLines: true, liveDot: true,
@@ -50,7 +70,7 @@ const DEF = {
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
-  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, rr: 2, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
+  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, stopPts: 10, rr: 2, sym: "NQ", btMinR: 5, btMaxR: 24, btCap: 300, btCenter: true, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   fp: false, fpMode: "bidask", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
   tools: structuredClone(TOOLDEF),
 };
@@ -68,6 +88,7 @@ if (!PRESETS[S.theme]) { applyPreset(S, "deep"); sv(SKEY, S); }
 if ((S.uiv || 0) < 5) { S.glass = true; S.uiv = 5; sv(SKEY, S); }
 if ((S.uiv || 0) < 6) { applyPreset(S, "pulse"); Object.assign(S, { cvd: true, ladder: true, caption: true, glass: false, uiv: 6 }); sv(SKEY, S); }   // the order-flow terminal redesign, once
 if ((S.uiv || 0) < 4) { if (S.theme === "deep") { S.showText = true; S.bidColor = "#8a4fe0ff"; } S.uiv = 4; sv(SKEY, S); }   // the Deepcharts look, once
+if ((S.uiv || 0) < 7) { S.btStyle = "solid"; S.cvd = false; S.glass = true; S.exec = "AUTO"; S.stopPts = Math.max(1, Math.round((S.stopTicks || 40) * 0.25)); S.uiv = 7; sv(SKEY, S); }   // 22 Dec 2026: bubbles fixed, CVD off, stop in points
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -206,7 +227,7 @@ document.getElementById("app").innerHTML = `
 <div class="bottom glass">
   <button class="sq" id="sqbtn" title="Theme"></button>
   <span class="chip tpl" id="tplbtn"><svg viewBox="0 0 24 24"><path d="M4 18L9 6M9 18l5-12M14 18l5-12"/></svg>Templates</span>
-  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="cvd"><span class="r"></span>CVD</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span>
+  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span>
   <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
@@ -215,7 +236,7 @@ const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(par
 const LUM = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const onColor = (bg) => (LUM(bg) > 0.45 ? "#0b0b0bff" : "#ffffffff");
 const glassOf = () => (S.glass ? withA(S.uiGlass, Math.min(alphaOf(S.uiGlass), 0.55)) : S.uiGlass);
-const bgOf = () => (S.glass ? withA(S.bg, Math.min(alphaOf(S.bg), 0.6)) : S.bg);
+const bgOf = () => (S.glass && LUM(S.bg) < 0.5 ? withA(S.bg, Math.min(alphaOf(S.bg), 0.6)) : S.bg);
 function applyUi() {
   const r = document.documentElement.style, set = (k, v) => r.setProperty(k, v), gl = glassOf();
   set("--bg", rgba(withA(S.bg, 1))); set("--glass", rgba(gl)); set("--glass-2", rgba(withA(mix(gl, "#ffffff", 0.035), Math.min(S.glass ? 0.82 : 1, alphaOf(gl) + 0.25)))); set("--blur", (S.glass ? Math.max(18, S.uiBlur) : S.uiBlur) + "px");
@@ -279,7 +300,7 @@ function drawOrbs(W, H) {
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); if ((S.orbs || S.glass) && S.orbPower > 0) drawOrbs(W, H); ctx.fillStyle = rgba(bgOf()); ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = LUM(S.bg) < 0.5 ? "#000" : "#fff"; ctx.fillRect(0, 0, W, H); if (S.orbs && S.orbPower > 0 && LUM(S.bg) < 0.5) drawOrbs(W, H); ctx.fillStyle = rgba(bgOf()); ctx.fillRect(0, 0, W, H);
   const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
   const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
   ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
@@ -486,30 +507,41 @@ function timeLabels(G) {
 }
 let BIGS = []; window.__bigs = () => BIGS.map(([x, y]) => [x, y]);
 function drawBigs(G) {
+  // 22 Dec 2026 fix: a bubble's size depends ONLY on its contracts (square root, from Filter min to "biggest bubble"), never on
+  // the zoom or on which other bubbles are on screen - before, both changed the sizes as you zoomed or scrolled.
   BIGS = []; if (!G.N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
   const vis = D.bigs.filter((g) => g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax) && g.ts >= t0 && g.ts < t1);
-  const mean = vis.reduce((a, g) => a + g.s, 0) / (vis.length || 1), sd = Math.sqrt(vis.reduce((a, g) => a + (g.s - mean) ** 2, 0) / (vis.length || 1)) || 1, scale = Math.max(1, Math.min(3, V.barW / 5));
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `600 10px ${FONTF}`;
-  const labels = []; if (S.btStyle === "ring") vis.sort((a, b) => a.s - b.s);          // big ones on top
+  const cap = Math.max(S.filterMin + 1, S.btCap || 300), rMin = S.btMinR || 5, rMax = Math.max(rMin, S.btMaxR || 24);
+  vis.sort((a, b) => a.s - b.s);                                   // the big ones drawn last, on top
+  const labels = [];
   for (const g of vis) {
-    const f = Math.max(0, Math.min(1, (g.s - S.filterMin) / (S.stdDev * sd))), r = (S.minSize + (S.maxSize - S.minSize) * f) * scale, xx = G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
-    if (S.btStyle === "ring") {                                   // ring + a faint fill, the contract count inside
+    const f = Math.sqrt(Math.max(0, Math.min(1, (g.s - S.filterMin) / (cap - S.filterMin)))), r = rMin + (rMax - rMin) * f;
+    const xx = S.btCenter ? G.x(Math.floor(G.iOf(g.ts) + 1e-9)) : G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
+    if (S.btStyle === "solid") {                                    // flat disc + soft halo, the number outside (buys above, sells below)
+      ctx.fillStyle = rgba(withA(col, 0.13)); ctx.beginPath(); ctx.arc(xx, yy, r + Math.max(2, r * 0.28), 0, 7); ctx.fill();
+      ctx.fillStyle = rgba(withA(col, 0.92 * alphaOf(col))); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 1; ctx.stroke();
+      if (S.showText) labels.push([g.s, xx, g.a < 0 ? yy + r + 9 : yy - r - 9, Math.round(g.s), col]);
+    } else if (S.btStyle === "ring") {
       ctx.fillStyle = rgba(withA(col, 0.16 + 0.14 * f)); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
       ctx.strokeStyle = rgba(col); ctx.lineWidth = Math.max(1.4, Math.min(2.6, r / 6)); ctx.stroke(); ctx.lineWidth = 1;
-      if (S.showText && r >= 7) labels.push([r, xx, yy, Math.round(g.s)]);
-      BIGS.push([xx, yy, r, g]); continue; }
-    const op = (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col), gr = ctx.createRadialGradient(xx - r * 0.3, yy - r * 0.3, r * 0.1, xx, yy, r);
-    gr.addColorStop(0, rgba(withA(col, Math.min(1, op * 1.9)))); gr.addColorStop(1, rgba(withA(col, op * 0.55))); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
-    ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.3 + 0.5 * f) * alphaOf(col))); ctx.lineWidth = 0.75; ctx.stroke(); ctx.lineWidth = 1;
-    if (S.showText && r >= 9) { ctx.fillStyle = rgba(S.btText); ctx.fillText(String(Math.round(g.s)), xx, yy); }
+      if (S.showText && r >= 8) labels.push([g.s, xx, yy, Math.round(g.s), null, r]);
+    } else {
+      const op = (S.minOp + (S.maxOp - S.minOp) * f) / 100 * alphaOf(col), gr = ctx.createRadialGradient(xx - r * 0.3, yy - r * 0.3, r * 0.1, xx, yy, r);
+      gr.addColorStop(0, rgba(withA(col, Math.min(1, op * 1.9)))); gr.addColorStop(1, rgba(withA(col, op * 0.55))); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
+      ctx.strokeStyle = rgba(withA(col, Math.min(1, 0.3 + 0.5 * f) * alphaOf(col))); ctx.lineWidth = 0.75; ctx.stroke(); ctx.lineWidth = 1;
+      if (S.showText && r >= 9) labels.push([g.s, xx, yy, Math.round(g.s), null, r]);
+    }
     BIGS.push([xx, yy, r, g]);
   }
-  if (labels.length) {
-    labels.sort((a, b) => b[0] - a[0]); const placed = [];
-    for (const [r, xx, yy, n] of labels) {
-      const fs = Math.max(8, Math.min(14, r * (n >= 100 ? 0.62 : 0.8))); ctx.font = `700 ${fs}px ${FONTF}`; const w = ctx.measureText(String(n)).width / 2 + 2, h = fs / 2 + 1;
+  if (labels.length) {                                              // biggest first; a label that would overlap one already drawn is skipped
+    labels.sort((a, b) => b[0] - a[0]); const placed = []; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const [, xx, yy, n, col, r] of labels) {
+      const fs = col ? 11 : Math.max(8, Math.min(14, r * (n >= 100 ? 0.62 : 0.8))); ctx.font = `700 ${fs}px ${FONTF}`; const w = ctx.measureText(String(n)).width / 2 + 2, h = fs / 2 + 1;
       if (placed.some(([x, y, pw, ph]) => Math.abs(x - xx) < w + pw && Math.abs(y - yy) < h + ph)) continue;
-      placed.push([xx, yy, w, h]); ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillText(String(n), xx + 0.6, yy + 1.2); ctx.fillStyle = rgba(S.btText); ctx.fillText(String(n), xx, yy + 0.5);
+      placed.push([xx, yy, w, h]);
+      if (col) { ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillText(String(n), xx + 0.6, yy + 0.8); ctx.fillStyle = rgba(col); ctx.fillText(String(n), xx, yy); }
+      else { ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillText(String(n), xx + 0.6, yy + 1.2); ctx.fillStyle = rgba(S.btText); ctx.fillText(String(n), xx, yy + 0.5); }
     }
   }
   ctx.textAlign = "left";
@@ -589,7 +621,14 @@ function simPos(d) {
 const usd = (v) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v));
 const SIMTXT = { stop: "Stopped", target: "Target hit", open: "Open", end: "Closed at box end", wait: "Not filled" };
 const simLine = (d, c) => { const m = S.posSim ? simPos(d) : null; if (!m) return ""; if (m.tE == null) return "<br>Status <b>Not filled</b>"; const pl = (m.px - d.e) * d.side; return `<br>Status <b>${SIMTXT[m.res]}</b> · ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} pts · ${usd(pl * c.n * (S.exec === "NQ" ? 20 : 2))}`; };
-const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = S.exec === "NQ" ? 20 : 2, n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew }; };
+// Position size from risk: contracts = floor(risk $ / (stop points x $ per point)). "Auto" counts in micros and writes every 10 micros as 1 mini
+// (same risk, a tenth of the commissions). The risk shown is the real one after rounding down, never more than the risk asked.
+const SYMS = { NQ: { mini: "NQ", micro: "MNQ", pv: 20, mpv: 2, logo: "nasdaq" }, ES: { mini: "ES", micro: "MES", pv: 50, mpv: 5, logo: "sp500" } };
+const PV = { NQ: 20, MNQ: 2, ES: 50, MES: 5 };
+const family = () => (S.sym === "ES" || S.sym === "MES" ? SYMS.ES : SYMS.NQ);
+const execPv = () => (S.exec === "AUTO" ? family().mpv : PV[S.exec] || family().mpv);
+const sizeTxt = (n) => { const F = family(); if (S.exec !== "AUTO") return `${n} ${PV[S.exec] ? S.exec : F.micro}`; const big = Math.floor(n / 10), sm = n % 10; return [big ? `${big} ${F.mini}` : "", sm ? `${sm} ${F.micro}` : ""].filter(Boolean).join(" + ") || `0 ${F.micro}`; };
+const posCalc = (d) => { const pts = Math.abs(d.e - d.sl), pv = execPv(), n = pts > 0 ? Math.floor(S.risk / (pts * pv)) : 0, rew = Math.abs(d.tp - d.e); return { pts, n, pv, risk: n * pts * pv, reward: n * rew * pv, rr: pts ? rew / pts : 0, rew, txt: sizeTxt(n) }; };
 const stOf = (d) => ({ ...(S.tools[d.type] || {}), ...(d.s || {}) });
 function stroke(s) { ctx.strokeStyle = rgba(s.color); ctx.lineWidth = s.width || 1; ctx.setLineDash((DASH[s.dash] || []).map((v) => v * Math.max(1, (s.width || 1) * 0.8))); ctx.lineCap = s.dash === "dot" ? "round" : "butt"; }
 function label(txt, xx, yy, s, align = "left", bg) { if (!txt) return; ctx.font = `${s.bold ? "600 " : ""}${s.fontSize || 12}px ${FONTF}`; ctx.textAlign = align; ctx.textBaseline = "middle"; if (bg && alphaOf(bg) > 0) { const w = ctx.measureText(txt).width + 10, X = align === "center" ? xx - w / 2 : align === "right" ? xx - w : xx - 5; ctx.fillStyle = rgba(bg); rr(X, yy - (s.fontSize || 12) * 0.8, w, (s.fontSize || 12) * 1.6, 3); ctx.fill(); } ctx.fillStyle = rgba(s.textColor || "#ffffffff"); ctx.fillText(txt, xx, yy); ctx.textAlign = "left"; }
@@ -641,8 +680,8 @@ function drawShape(G, d, sel, creating) {
     const tag = (txt, yy, col) => { const w = ctx.measureText(txt).width + 14; ctx.fillStyle = rgba(col); rr(L + Wd / 2 - w / 2, yy - 10, w, 20, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(txt, L + Wd / 2, yy); };
     tag(`Target ${c.rew.toFixed(2)} (${Math.round(c.rew / D.tick)}) · $${Math.round(c.reward)}`, yt + (d.side > 0 ? -14 : 14), S.tpColor);
     tag(`Stop ${c.pts.toFixed(2)} (${Math.round(c.pts / D.tick)}) · $${Math.round(c.risk)}`, ys + (d.side > 0 ? 14 : -14), S.slColor);
-    const pl = sm && sm.tE != null ? (sm.px - d.e) * d.side : null, plTxt = pl == null ? "" : ` · ${SIMTXT[sm.res]} ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} (${usd(pl * c.n * (S.exec === "NQ" ? 20 : 2))}, ${c.pts ? (pl / c.pts).toFixed(2) : "0"}R)`;
-    tag(`${d.side > 0 ? "Long" : "Short"} ${c.n} ${S.exec} · R:R ${c.rr.toFixed(2)}${sm && sm.res === "wait" ? " · Not filled" : plTxt}`, ye, pl == null ? "#2a2d36ee" : withA(pl >= 0 ? S.tpColor : S.slColor, 0.93));
+    const pl = sm && sm.tE != null ? (sm.px - d.e) * d.side : null, plTxt = pl == null ? "" : ` · ${SIMTXT[sm.res]} ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} (${usd(pl * c.n * c.pv)}, ${c.pts ? (pl / c.pts).toFixed(2) : "0"}R)`;
+    tag(`${d.side > 0 ? "Long" : "Short"} ${c.txt} · R:R ${c.rr.toFixed(2)}${sm && sm.res === "wait" ? " · Not filled" : plTxt}`, ye, pl == null ? "#2a2d36ee" : withA(pl >= 0 ? S.tpColor : S.slColor, 0.93));
     ctx.textAlign = "left"; H(L, ye, true); H(L + Wd, ye); H(L, yt); H(L, ys);
   }
   ctx.setLineDash([]); ctx.lineWidth = 1; ctx.lineCap = "butt";
@@ -665,18 +704,23 @@ function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") ||
 let panelKey = "";
 function panel() {
   const tp = $("#tp"); tp.hidden = !S.panel; $("#tpsw").classList.toggle("on", S.panel); if (!S.panel) return;
-  const d = selPos(), c = d ? posCalc(d) : null, key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopTicks, S.rr, d && [d.e, d.sl, d.tp, d.side]]);
+  const d = selPos(), c = d ? posCalc(d) : null, F = family(), key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopPts, S.rr, S.sym, d && [d.e, d.sl, d.tp, d.side]]);
   if (key === panelKey && tp.innerHTML) return; panelKey = key; const focus = document.activeElement?.dataset?.k;
-  tp.innerHTML = `<div class="f"><b>${D.sym}</b><span>${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}</span></div>
-    <div class="f">Risk $<input data-k="risk" type="number" min="1" step="10" value="${S.risk}"></div>
-    <div class="g2"><div class="f">Exec<select data-k="exec"><option${S.exec === "MNQ" ? " selected" : ""}>MNQ</option><option${S.exec === "NQ" ? " selected" : ""}>NQ</option></select></div><div class="f">R:R<input data-k="rr" type="number" min="0.5" step="0.5" value="${S.rr}"></div></div>
-    <div class="f">Stop ticks<input data-k="stopTicks" type="number" min="1" step="1" value="${S.stopTicks}"></div>
-    <div class="hdr"><span>BUY</span><span>SELL</span></div>
-    <div class="g2"><button class="bt g" data-act="long">LONG</button><button class="bt p" data-act="short">SHORT</button></div>
-    <div class="g2"><button class="bt g" data-act="longc">LONG @ click</button><button class="bt p" data-act="shortc">SHORT @ click</button></div>
-    <div class="g2"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button></div>
-    <button class="bt of" data-act="clear">Remove positions</button>
-    <div class="res">${c ? `${d.side > 0 ? "LONG" : "SHORT"} · entry <b>${fmtP(d.e)}</b><br>Stop <b>${fmtP(d.sl)}</b> · ${c.pts.toFixed(2)} pts · ${Math.round(c.pts / D.tick)} ticks<br>Target <b>${fmtP(d.tp)}</b> · R:R ${c.rr.toFixed(2)}<br><b>${c.n} ${S.exec}</b> → risk $${Math.round(c.risk)} · reward $${Math.round(c.reward)}${simLine(d, c)}` : "No position. LONG / SHORT draws one at the last price; drag its lines on the chart."}</div>
+  // the size you would trade right now, from the stop you typed (before a position is drawn)
+  const pvNow = execPv(), nNow = S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * pvNow)) : 0, real = nNow * S.stopPts * pvNow;
+  const ex = [["AUTO", "Auto"], [F.micro, F.micro], [F.mini, F.mini]];
+  tp.innerHTML = `<div class="tph"><b>${D.sym}</b><span>${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}</span></div>
+    <div class="tpin"><label><span>Risk</span><i>$</i><input data-k="risk" type="number" min="1" step="10" value="${S.risk}"></label><label><span>Stop</span><input data-k="stopPts" type="number" min="0.25" step="0.25" value="${S.stopPts}"><i>pts</i></label></div>
+    <div class="tpseg" data-seg="exec">${ex.map(([v, t]) => `<button data-v="${v}" class="${S.exec === v ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="tpsize"><b>${sizeTxt(nNow)}</b><span>risk $${Math.round(real)}${real < S.risk ? ` <em>(of $${S.risk})</em>` : ""} · ${Math.round(S.stopPts / D.tick)} ticks</span></div>
+    <div class="tpseg sm" data-seg="rr"><span>R:R</span>${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}">${v}</button>`).join("")}</div>
+    <div class="tpbig"><button class="bt g" data-act="long"><b>BUY</b><small>market</small></button><button class="bt p" data-act="short"><b>SELL</b><small>market</small></button></div>
+    <div class="g2"><button class="bt o" data-act="longc">Buy @ click</button><button class="bt o" data-act="shortc">Sell @ click</button></div>
+    <div class="g3"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button><button class="bt of" data-act="clear">Clear</button></div>
+    ${c ? `<div class="res"><div class="rr1"><b class="${d.side > 0 ? "lg" : "sh"}">${d.side > 0 ? "LONG" : "SHORT"}</b><span>${c.txt}</span></div>
+      <div class="rr2"><span>Entry</span><b>${fmtP(d.e)}</b></div><div class="rr2"><span>Stop</span><b>${fmtP(d.sl)}</b><em>${c.pts.toFixed(2)} pts · -$${Math.round(c.risk)}</em></div>
+      <div class="rr2"><span>Target</span><b>${fmtP(d.tp)}</b><em>R:R ${c.rr.toFixed(2)} · +$${Math.round(c.reward)}</em></div>${simLine(d, c) ? `<div class="rr3">${simLine(d, c).replace(/^<br>/, "")}</div>` : ""}</div>`
+      : `<div class="res empty">BUY / SELL draws the position at the last price, @ click where you click. Size follows your risk and stop.</div>`}
     <div class="note">Display only - nothing is sent to a broker.</div>`;
   if (focus) { const f = tp.querySelector(`[data-k="${focus}"]`); if (f) { f.focus(); const v = f.value; f.value = ""; f.value = v; } }
 }
@@ -754,7 +798,7 @@ function hit(G, mx, my) {
   }
   return null;
 }
-function newPos(side, e, t1, t2) { const G = geo(), sl = snapP(e - side * S.stopTicks * D.tick), tp = snapP(e + side * S.rr * Math.abs(e - sl)); snap(); const d = { id: uid(), type: "pos", side, e: snapP(e), sl, tp, t1, t2: t2 ?? t1 + 25 * G.tfms }; DR.push(d); V.sel = d.id; commit(); dirty = true; return d; }
+function newPos(side, e, t1, t2) { const G = geo(), sl = snapP(e - side * S.stopPts), tp = snapP(e + side * S.rr * Math.abs(e - sl)); snap(); const d = { id: uid(), type: "pos", side, e: snapP(e), sl, tp, t1, t2: t2 ?? t1 + 25 * G.tfms }; DR.push(d); V.sel = d.id; commit(); dirty = true; return d; }
 function straight(e, d) { if ((e.shiftKey || V.shift) && d.type === "trend") d.p2 = d.p1; }
 function finishCreate() {
   const c = V.create; V.create = null; if (!c) return; const d = c.d;
@@ -926,7 +970,7 @@ const TABS = [
   ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]], ["TEXT", [["Text colour", "color", "legendText"], ["Values up / down", "colors", "legendUp", "legendDn"]]]]],
   ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
-  ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["ring", "Ring (Deepcharts)"], ["fill", "Filled"]]], ["Show text", "check", "showText"], ["Text colour", "color", "btText"], ["Standard dev.", "num", "stdDev"], ["Minimum size", "num", "minSize"], ["Maximum size", "num", "maxSize"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
+  ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["solid", "Solid disc, number outside"], ["ring", "Ring, number inside"], ["fill", "Soft fill"]]], ["Centre on the candle (off = at the time of the trade)", "check", "btCenter"], ["Show text", "check", "showText"], ["Text colour (ring / fill)", "color", "btText"], ["Smallest bubble (px radius)", "num", "btMinR"], ["Biggest bubble (px radius)", "num", "btMaxR"], ["Contracts for the biggest bubble", "num", "btCap"], ["SIZES NEVER CHANGE WITH ZOOM: a bubble\u2019s size comes only from its contracts", "note"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
   ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["INTEGRATIONS", [["", "integrations"]]], ["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"], ["Fake bubbles - big trades on any candles, just to look", "check", "fakeBt"]]]]],
@@ -996,6 +1040,8 @@ $("#tpsw").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dir
 $("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"); if (eye) tg(eye.dataset.eye); if (g) openSettings(g.dataset.gear); });
 $("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } dirty = true; });
 $("#tp").addEventListener("click", (e) => {
+  const sg = e.target.closest("[data-seg] button"); if (sg) { const k = sg.closest("[data-seg]").dataset.seg; S[k] = k === "rr" ? +sg.dataset.v : sg.dataset.v; sv(SKEY, S);
+    const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panelKey = ""; dirty = true; return; }
   const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return; const G = geo(), d = selPos(), lastT = G.N ? G.A[G.N - 1].t : Date.now();
   if ((a === "long" || a === "short") && D.last != null) newPos(a === "long" ? 1 : -1, D.last, lastT - 14 * G.tfms, lastT + Math.max(2, S.mRight - 2) * G.tfms);
   if (a === "longc") setTool("long"); if (a === "shortc") setTool("short");
@@ -1015,7 +1061,12 @@ $("#dtb").addEventListener("click", (e) => {
   dirty = true;
 });
 $("#indbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Big Trades (aggregated)", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-", { t: "Fixed-range volume profile - draw it", ic: "vp", f: () => setTool("vp") }, { t: "Indicator settings…", ic: "gear", f: () => openSettings("vp") }]); };
-$("#sym").onclick = () => openSettings("conn");
+// Symbols: one FlowBridge per NinjaTrader chart, each on its own port (NQ 8765, MNQ 8766, ES 8767, MES 8768).
+const SYMPORT = { NQ: 8765, MNQ: 8766, ES: 8767, MES: 8768 };
+function symChip() { const el = $("#sym"); if (!el) return; const F = family(); el.innerHTML = `<img src="/img/markets/${F.logo}.png" alt=""><b>${S.sym}1!</b>`; }
+function setSym(sy) { if (!SYMPORT[sy]) return; S.sym = sy; const F = family(); if (S.exec !== "AUTO" && !PV[S.exec]) S.exec = "AUTO"; if (S.exec !== "AUTO" && ![F.mini, F.micro].includes(S.exec)) S.exec = F.micro;
+  S.url = S.url.replace(/:(\d+)(\/?)$/, `:${SYMPORT[sy]}$2`); sv(SKEY, S); symChip(); panelKey = ""; location.reload(); }
+$("#sym").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [...Object.keys(SYMPORT).map((sy) => ({ t: `${sy}1!  ·  ${{ NQ: "E-mini Nasdaq-100", MNQ: "Micro E-mini Nasdaq-100", ES: "E-mini S&P 500", MES: "Micro E-mini S&P 500" }[sy]}  ·  port ${SYMPORT[sy]}`, ck: S.sym === sy, f: () => setSym(sy) })), "-", { t: "Connection settings…", f: () => openSettings("conn") }]); };
 $("#setbtn").onclick = () => openSettings("ui");
 
 // ------------------------------------------------------------------ command palette (Cmd / Ctrl + K): every action, typed
@@ -1024,7 +1075,7 @@ function paletteItems() {
   return [
     ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
     ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
-    tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("cvd", "CVD pane (session cumulative delta)"), tog("ladder", "Price ladder: sold / bought per price"), tog("caption", "Panel caption line"), tog("fpDelta", "Footprint delta row"),
+    tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("ladder", "Price ladder: sold / bought per price"), tog("caption", "Panel caption line"), tog("fpDelta", "Footprint delta row"),
     ...[["bidask", "volume heat + bid x ask"], ["delta", "delta colour + bid x ask"]].map(([m, t]) => ({ g: "Footprint", t: `Footprint: ${t}`, k: S.fpMode === m ? "current" : "", f: () => { S.fpMode = m; sv(SKEY, S); dirty = true; } })),
     ...Object.keys(FP_RAMPS).map((r) => ({ g: "Footprint", t: `Footprint heat: ${r}`, k: S.fpRamp === r ? "current" : "", f: () => { S.fpRamp = r; sv(SKEY, S); dirty = true; } })),
     ...[2, 3, 4].map((r) => ({ g: "Footprint", t: `Footprint imbalance ${r}:1`, k: S.fpImb === r ? "current" : "", f: () => { S.fpImb = r; sv(SKEY, S); dirty = true; } })),
@@ -1070,7 +1121,7 @@ $("#sqbtn").onclick = () => openSettings("ui"); $("#tplbtn").onclick = () => ope
 $("#golive").onclick = () => { V.off = 0; V.auto = true; dirty = true; };
 
 // ------------------------------------------------------------------ start
-applyUi(); setTf(S.tf); setTool("cross"); syncTogs();
+applyUi(); setTf(S.tf); setTool("cross"); syncTogs(); symChip();
 new ResizeObserver(() => (dirty = true)).observe(document.body);
 setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); dirty = true; }, 500);
 (function loop() { if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); })();

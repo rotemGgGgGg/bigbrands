@@ -272,3 +272,33 @@ body.is-glass .symchip { background: rgba(255,255,255,.07); border-color: rgba(2
 body.is-glass .dlg, body.is-glass .menu, body.is-glass .cpop, body.is-glass .cmdk { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), var(--glass-2); border-color: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.6); }
 body.is-glass .tool:hover { background: rgba(255,255,255,.08); }
 body.is-glass .tool.on { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 4px 16px -4px var(--acc); }
+
+/* ------------------------------------------------------------ trading panel v2 (22 Dec 2026): risk + stop in, size out */
+.tph { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 2px 4px; }
+.tph b { font: 600 13px var(--mono); color: var(--text); } .tph span { color: var(--text-3); font: 11px var(--mono); }
+.tpin { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tpin label { display: flex; align-items: center; gap: 4px; padding: 7px 9px 6px; border-radius: 10px; background: var(--hover); border: 1px solid var(--edge); position: relative; }
+.tpin label:focus-within { border-color: var(--acc); }
+.tpin span { position: absolute; top: 3px; left: 9px; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+.tpin input { width: 100%; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: 600 16px var(--mono); padding: 10px 0 0; -moz-appearance: textfield; }
+.tpin input::-webkit-outer-spin-button, .tpin input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.tpin i { font-style: normal; color: var(--text-3); font: 11px var(--mono); padding-top: 10px; }
+.tpseg { display: flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--hover); border: 1px solid var(--edge); }
+.tpseg button { flex: 1; height: 26px; border: 0; border-radius: 7px; background: none; color: var(--text-2); font: 500 11.5px var(--mono); cursor: pointer; }
+.tpseg button:hover { color: var(--text); background: var(--hover); }
+.tpseg button.on { color: var(--text); background: var(--active); box-shadow: inset 0 0 0 1px var(--edge-2); }
+.tpseg.sm span { align-self: center; padding: 0 6px 0 4px; color: var(--text-3); font: 10px var(--mono); letter-spacing: .08em; }
+.tpsize { text-align: center; padding: 8px 4px 2px; }
+.tpsize b { display: block; font: 600 22px var(--mono); color: var(--text); letter-spacing: -.02em; }
+.tpsize span { color: var(--text-3); font: 11px var(--mono); } .tpsize em { font-style: normal; opacity: .7; }
+.tpbig { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tpbig .bt { height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 12px; }
+.tpbig .bt b { font-size: 15px; letter-spacing: .08em; } .tpbig .bt small { font-size: 10px; font-weight: 500; opacity: .75; letter-spacing: .04em; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; } .g3 .bt { height: 28px; font-size: 11px; }
+.res .rr1 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.res .rr1 b.lg { color: var(--green-hi); } .res .rr1 b.sh { color: var(--purple-hi); }
+.res .rr2 { display: grid; grid-template-columns: 52px auto 1fr; gap: 6px; align-items: baseline; }
+.res .rr2 em { font-style: normal; text-align: right; color: var(--text-3); font: 10.5px var(--mono); }
+.res .rr3 { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--edge); }
+.res.empty { line-height: 1.5; color: var(--text-3); }
+#tp:not([hidden]) { gap: 8px; }
