@@ -71,7 +71,7 @@ const DEF = {
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, stopPts: 10, rr: 2, sym: "NQ", btMinR: 5, btMaxR: 24, btCap: 300, btCenter: true, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
-  fp: false, fpMode: "bidask", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
+  vwapBands: false, volOp: 30, fp: false, fpMode: "profile", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
   tools: structuredClone(TOOLDEF),
 };
 Object.assign(DEF, PRESETS.deep); delete DEF.name; delete DEF.sub; DEF.stTitle = false; DEF.volBars = false; DEF.sessLines = false; DEF.liveDot = false; DEF.watermark = false;
@@ -89,6 +89,7 @@ if ((S.uiv || 0) < 5) { S.glass = true; S.uiv = 5; sv(SKEY, S); }
 if ((S.uiv || 0) < 6) { applyPreset(S, "pulse"); Object.assign(S, { cvd: true, ladder: true, caption: true, glass: false, uiv: 6 }); sv(SKEY, S); }   // the order-flow terminal redesign, once
 if ((S.uiv || 0) < 4) { if (S.theme === "deep") { S.showText = true; S.bidColor = "#8a4fe0ff"; } S.uiv = 4; sv(SKEY, S); }   // the Deepcharts look, once
 if ((S.uiv || 0) < 7) { S.btStyle = "solid"; S.cvd = false; S.glass = true; S.exec = "AUTO"; S.stopPts = Math.max(1, Math.round((S.stopTicks || 40) * 0.25)); S.uiv = 7; sv(SKEY, S); }   // 22 Dec 2026: bubbles fixed, CVD off, stop in points
+if ((S.uiv || 0) < 8) { S.fpMode = "profile"; S.uiv = 8; sv(SKEY, S); }   // the readable footprint
 if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -321,7 +322,7 @@ function draw() {
     if (S.showBody) { ctx.fillStyle = rgba(up ? S.bodyUp : S.bodyDn); ctx.fillRect(lx, t, bw, h); }
     if (S.showBorder && bw > 2) { ctx.strokeStyle = rgba(up ? S.borderUp : S.borderDn); ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
   }
-  if (S.bt) drawBigs(G);
+  if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
@@ -378,36 +379,50 @@ function fpOf(bar) {
 const ramp = (r, q) => { const R = FP_RAMPS[r] || FP_RAMPS.thermal, z = Math.max(0, Math.min(1, q)) * (R.length - 1), i = Math.min(R.length - 2, Math.floor(z)); return mix(R[i] + "ff", R[i + 1] + "ff", z - i); };
 const kfmt = (v) => (v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + "k" : String(Math.round(v)));
 function drawFootprint(G) {
+  // 22 Dec 2026 redesign. Each candle becomes a column of price rows: sold at bid grows LEFT from the middle, bought at ask grows
+  // RIGHT, both against the biggest single side in that candle, so the strong rows stand out at a glance. Bold colour = diagonal
+  // imbalance (ask at p >= ratio x bid one tick lower, and the mirror); 3+ in a row = stacked, marked with a bar on the outer
+  // edge. Accent box = the candle's POC; the thin line on the left = its 70 % value area; open -> close drawn on the left edge.
   const { A, x, y, i0, i1 } = G, tickH = Math.abs(y(0) - y(D.tick)), cw = Math.max(2, V.barW - 2);
-  const grp = cw >= 54 ? Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))) : 1, rowH = tickH * grp, text = cw >= 54 && rowH >= 9;   // rows grouped so numbers fit
-  ctx.textBaseline = "middle"; ctx.font = `${Math.min(11, Math.max(8, rowH - 2))}px ${S.monoFont || "JetBrains Mono, monospace"}`;
+  const grp = cw >= 54 ? Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))) : Math.max(1, Math.ceil(2 / Math.max(tickH, 0.01))), rowH = tickH * grp, text = cw >= 54 && rowH >= 9;
+  const fs = Math.min(11, Math.max(8, rowH - 2)), mode = S.fpMode || "profile";
+  ctx.textBaseline = "middle";
   for (let i = i0; i <= i1; i++) {
-    const b = A[i], f0 = fpOf(b); if (!f0.lv.size) continue; const xc = x(i), lx = Math.round(xc - cw / 2);
-    let f = f0;
-    if (grp > 1) { const lv = new Map(); let mx = 1, poc = null, pv = -1;
-      for (const [t, [bi, as]] of f0.lv) { const g = Math.floor(t / grp), L = lv.get(g) || [0, 0]; L[0] += bi; L[1] += as; lv.set(g, L); }
-      for (const [g, [bi, as]] of lv) { mx = Math.max(mx, bi + as); if (bi + as > pv) { pv = bi + as; poc = g; } }
-      f = { lv, dl: f0.dl, vol: f0.vol, poc, mx }; }
-    for (const [t, [bi, as]] of f.lv) {
-      const p = (t * grp + (grp - 1) / 2) * D.tick, yy = y(p), top = Math.round(yy - rowH / 2), h = Math.max(1, Math.round(rowH) - (rowH > 4 ? 1 : 0)), tot = bi + as;
-      if (S.fpMode === "delta") { const d = as - bi; ctx.fillStyle = rgba(withA(d >= 0 ? S.askColor : S.bidColor, 0.15 + 0.75 * Math.min(1, Math.abs(d) / Math.max(1, f.mx * 0.6)))); }
-      else ctx.fillStyle = rgba(withA(ramp(S.fpRamp, Math.sqrt(tot / f.mx)), text ? 0.3 : 0.95));
-      ctx.fillRect(lx, top, cw, h);
-      if (t === f.poc) { ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1; ctx.strokeRect(lx + 0.5, top + 0.5, cw - 1, h - 1); }
+    const b = A[i], f0 = fpOf(b); if (!f0.lv.size) continue; const xc = x(i), lx = Math.round(xc - cw / 2), half = cw / 2 - 1;
+    const lv = new Map(); for (const [t, [bi, as]] of f0.lv) { const g = Math.floor(t / grp), L = lv.get(g) || [0, 0]; L[0] += bi; L[1] += as; lv.set(g, L); }
+    const ks = [...lv.keys()].sort((p, q) => p - q); let mxS = 1, mxT = 1, poc = ks[0], pv = -1, tot = 0;
+    for (const g of ks) { const [bi, as] = lv.get(g); mxS = Math.max(mxS, bi, as); mxT = Math.max(mxT, bi + as); tot += bi + as; if (bi + as > pv) { pv = bi + as; poc = g; } }
+    // value area of this candle (70 %), grown from the POC toward the bigger neighbour
+    let va0 = ks.indexOf(poc), va1 = va0, acc = pv; while (acc < 0.7 * tot && (va0 > 0 || va1 < ks.length - 1)) { const up = va1 < ks.length - 1 ? lv.get(ks[va1 + 1])[0] + lv.get(ks[va1 + 1])[1] : -1, dn = va0 > 0 ? lv.get(ks[va0 - 1])[0] + lv.get(ks[va0 - 1])[1] : -1; if (up >= dn) { va1++; acc += up; } else { va0--; acc += dn; } }
+    const imb = ks.map((g) => { const [bi, as] = lv.get(g), dn = lv.get(g - 1), up = lv.get(g + 1); return [up && bi >= S.fpImb * Math.max(1, up[1]) && bi >= 5, dn && as >= S.fpImb * Math.max(1, dn[0]) && as >= 5]; });
+    const yTop = y((ks[ks.length - 1] * grp + grp) * D.tick - D.tick / 2), yBot = y(ks[0] * grp * D.tick - D.tick / 2);
+    ctx.fillStyle = rgba(withA(S.uiText, 0.035)); ctx.fillRect(lx, Math.round(yTop), cw, Math.max(1, Math.round(yBot - yTop)));
+    ks.forEach((g, j) => {
+      const [bi, as] = lv.get(g), p = (g * grp + (grp - 1) / 2) * D.tick, yy = y(p), top = Math.round(yy - rowH / 2), h = Math.max(1, Math.round(rowH) - (rowH > 4 ? 1 : 0)), [iB, iA] = imb[j];
+      if (mode === "profile") {
+        const wb = half * bi / mxS, wa = half * as / mxS;
+        ctx.fillStyle = rgba(withA(S.bidColor, iB ? 0.9 : 0.32)); ctx.fillRect(xc - wb, top, wb, h);
+        ctx.fillStyle = rgba(withA(S.askColor, iA ? 0.9 : 0.32)); ctx.fillRect(xc, top, wa, h);
+      } else if (mode === "delta") { const d = as - bi; ctx.fillStyle = rgba(withA(d >= 0 ? S.askColor : S.bidColor, 0.15 + 0.75 * Math.min(1, Math.abs(d) / Math.max(1, mxT * 0.6)))); ctx.fillRect(lx, top, cw, h); }
+      else { ctx.fillStyle = rgba(withA(ramp(S.fpRamp, Math.sqrt((bi + as) / mxT)), text ? 0.35 : 0.95)); ctx.fillRect(lx, top, cw, h); }
+      if (g === poc) { ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1; ctx.strokeRect(lx + 0.5, top + 0.5, cw - 1, h - 1); }
       if (text) {
-        const dn = f.lv.get(t - 1), up = f.lv.get(t + 1), imbA = dn && as >= S.fpImb * Math.max(1, dn[0]) && as >= 5, imbB = up && bi >= S.fpImb * Math.max(1, up[1]) && bi >= 5;
-        ctx.textAlign = "right"; ctx.fillStyle = imbB ? rgba(S.bidColor) : rgba(withA(S.uiText, 0.72)); ctx.font = `${imbB ? 700 : 400} ${Math.min(11, Math.max(8, rowH - 2))}px JetBrains Mono, monospace`; ctx.fillText(kfmt(bi), xc - 4, yy);
-        ctx.textAlign = "center"; ctx.fillStyle = rgba(withA(S.uiText2, 0.5)); ctx.fillText("x", xc, yy);
-        ctx.textAlign = "left"; ctx.fillStyle = imbA ? rgba(S.askColor) : rgba(S.uiText); ctx.font = `${imbA ? 700 : 400} ${Math.min(11, Math.max(8, rowH - 2))}px JetBrains Mono, monospace`; ctx.fillText(kfmt(as), xc + 4, yy);
+        ctx.font = `${iB ? 700 : 500} ${fs}px ${MONOF}`; ctx.textAlign = "right"; ctx.fillStyle = rgba(iB && mode !== "profile" ? S.bidColor : S.uiText); ctx.fillText(kfmt(bi), xc - 3, yy);
+        ctx.font = `${iA ? 700 : 500} ${fs}px ${MONOF}`; ctx.textAlign = "left"; ctx.fillStyle = rgba(iA && mode !== "profile" ? S.askColor : S.uiText); ctx.fillText(kfmt(as), xc + 3, yy);
       }
-    }
-    const up = b.c >= b.o; ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); ctx.lineWidth = 2; line(lx - 1, y(b.o), lx - 1, y(b.c)); ctx.lineWidth = 1;   // open -> close on the cell's left edge
-    if (S.fpDelta) { const yy = G.PY1 - 22; ctx.textAlign = "center"; ctx.font = `600 10px JetBrains Mono, monospace`; ctx.fillStyle = rgba(f.dl >= 0 ? S.askColor : S.bidColor);
-      if (cw >= 26) { ctx.fillText((f.dl > 0 ? "+" : "") + kfmt(Math.abs(f.dl)).replace(/^/, f.dl < 0 ? "-" : ""), xc, yy); ctx.fillStyle = rgba(S.uiText2); ctx.font = `10px JetBrains Mono, monospace`; ctx.fillText(kfmt(f.vol), xc, yy + 12); }
+    });
+    // stacked imbalances: 3 or more rows in a row on one side
+    for (const side of [0, 1]) { let run = 0; for (let j = 0; j <= ks.length; j++) { const on = j < ks.length && imb[j][side]; if (on) { run++; continue; } if (run >= 3) { const a0 = ks[j - run], a1 = ks[j - 1], ya = y((a1 * grp + grp) * D.tick - D.tick / 2), yb = y(a0 * grp * D.tick - D.tick / 2);
+      ctx.fillStyle = rgba(side ? S.askColor : S.bidColor); ctx.fillRect(side ? lx + cw - 2 : lx, Math.round(ya), 2, Math.max(2, Math.round(yb - ya))); } run = 0; } }
+    // value area on the left edge, open -> close beside it
+    const vaT = y((ks[va1] * grp + grp) * D.tick - D.tick / 2), vaB = y(ks[va0] * grp * D.tick - D.tick / 2); ctx.fillStyle = rgba(withA(S.uiText2, 0.8)); ctx.fillRect(lx - 3, Math.round(vaT), 1, Math.max(1, Math.round(vaB - vaT)));
+    const up = b.c >= b.o; ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); ctx.lineWidth = 2; line(lx - 1, y(b.o), lx - 1, y(b.c)); ctx.lineWidth = 1;
+    if (S.fpDelta) { const yy = G.PY1 - 22, dl = f0.dl; ctx.textAlign = "center"; ctx.font = `600 10px ${MONOF}`; ctx.fillStyle = rgba(dl >= 0 ? S.askColor : S.bidColor);
+      if (cw >= 26) { ctx.fillText((dl > 0 ? "+" : dl < 0 ? "-" : "") + kfmt(Math.abs(dl)), xc, yy); ctx.fillStyle = rgba(S.uiText2); ctx.font = `10px ${MONOF}`; ctx.fillText(kfmt(f0.vol), xc, yy + 12); }
       else { ctx.fillRect(lx, yy - 3, cw, 6); } }
   }
+  ctx.textAlign = "left";
 }
-
 
 // ------------------------------------------------------------------ CVD pane, price ladder, panel caption
 // CVD: cumulative (ask - bid) volume, reset at 18:00 NY each session; one step per bar, zero line, last value on the axis.
@@ -497,7 +512,7 @@ function drawSessions(G) {
 function drawVolume(G) {
   let mx = 0; for (let i = G.i0; i <= G.i1; i++) mx = Math.max(mx, G.A[i].v); if (!mx) return;
   const h = G.PH * 0.1, bw = Math.max(1, Math.round(V.barW * 0.72));
-  for (let i = G.i0; i <= G.i1; i++) { const b = G.A[i], hh = Math.max(1, (b.v / mx) * h), X = Math.round(G.x(i) - bw / 2); ctx.fillStyle = rgba(withA(b.c >= b.o ? S.upLabel : S.dnLabel, 0.13)); ctx.fillRect(X, G.PY1 - hh, bw, hh); }
+  for (let i = G.i0; i <= G.i1; i++) { const b = G.A[i], hh = Math.max(1, (b.v / mx) * h), X = Math.round(G.x(i) - bw / 2); ctx.fillStyle = rgba(withA(b.c >= b.o ? S.upLabel : S.dnLabel, (S.volOp ?? 30) / 100)); ctx.fillRect(X, G.PY1 - hh, bw, hh); }
 }
 function timeLabels(G) {
   const out = []; if (!G.N) return out; const minPx = 80, every = [1, 2, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440].find((m) => (m / S.tf) * V.barW >= minPx) || 1440;
@@ -505,7 +520,7 @@ function timeLabels(G) {
   for (let i = G.i0; i <= G.i1; i++) { const t = G.A[i].t, m = nyMin(t), day = NYD.format(t), nd = lastDay && day !== lastDay; if (m % every === 0 || nd) { const xx = G.x(i); if (!out.length || xx - out[out.length - 1][0] > minPx * 0.8) out.push([xx, nd ? day : hm(t)]); } lastDay = day; }
   return out;
 }
-let BIGS = []; window.__bigs = () => BIGS.map(([x, y]) => [x, y]);
+let BIGS = []; window.__bigs = () => BIGS.map(([x, y, r, g]) => [x, y, r, g.ts, g.s, g.p]);
 function drawBigs(G) {
   // 22 Dec 2026 fix: a bubble's size depends ONLY on its contracts (square root, from Filter min to "biggest bubble"), never on
   // the zoom or on which other bubbles are on screen - before, both changed the sizes as you zoomed or scrolled.
@@ -552,7 +567,16 @@ function drawVwap(G) {
   ctx.strokeStyle = rgba(S.vwapColor); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); let prev = null;
   for (let i = G.i0; i <= G.i1; i++) { const e = pts.get(G.A[i].t); if (!e) { prev = null; continue; } const xx = G.x(i), yy = G.y(e[0]); if (prev === e[1]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); prev = e[1]; }
   ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
+  if (S.vwapBands) {                                               // volume-weighted standard deviation bands, same session reset
+    const bd = new Map(); let ss2 = null, sw = 0, swp = 0, swp2 = 0;
+    for (const k of D.keys) { if (S.vwapSess === "RTH" && !inRth(k)) continue; const s0 = S.vwapSess === "RTH" ? NYD.format(k) : sessStart(k); if (s0 !== ss2) { ss2 = s0; sw = 0; swp = 0; swp2 = 0; }
+      for (const [t, [bi, as]] of D.bars.get(k).lv) { const q = bi + as, pr = t * D.tick; sw += q; swp += q * pr; swp2 += q * pr * pr; }
+      if (sw) { const m = swp / sw; bd.set(Math.floor(k / G.tfms) * G.tfms, [m, Math.sqrt(Math.max(0, swp2 / sw - m * m)), ss2]); } }
+    for (const n of [1, 2]) for (const sg of [1, -1]) { ctx.strokeStyle = rgba(withA(S.vwapColor, n === 1 ? 0.55 : 0.35)); ctx.beginPath(); let pr = null;
+      for (let i = G.i0; i <= G.i1; i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
+  }
 }
+window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), ladderVol: () => ladderVol(), fpOf: (b) => fpOf(b), bars: () => bars() };            // read-only hook for the self-tests
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
 function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
@@ -712,7 +736,7 @@ function panel() {
   tp.innerHTML = `<div class="tph"><b>${D.sym}</b><span>${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}</span></div>
     <div class="tpin"><label><span>Risk</span><i>$</i><input data-k="risk" type="number" min="1" step="10" value="${S.risk}"></label><label><span>Stop</span><input data-k="stopPts" type="number" min="0.25" step="0.25" value="${S.stopPts}"><i>pts</i></label></div>
     <div class="tpseg" data-seg="exec">${ex.map(([v, t]) => `<button data-v="${v}" class="${S.exec === v ? "on" : ""}">${t}</button>`).join("")}</div>
-    <div class="tpsize"><b>${sizeTxt(nNow)}</b><span>risk $${Math.round(real)}${real < S.risk ? ` <em>(of $${S.risk})</em>` : ""} · ${Math.round(S.stopPts / D.tick)} ticks</span></div>
+    <div class="tpsize${nNow ? "" : " zero"}"><b>${sizeTxt(nNow)}</b><span>${nNow ? `risk $${Math.round(real)}${real < S.risk ? ` <em>(of $${S.risk})</em>` : ""} · ${Math.round(S.stopPts / D.tick)} ticks` : `stop too wide for $${S.risk}: one ${S.exec === "AUTO" ? family().micro : S.exec} risks $${Math.round(S.stopPts * pvNow)}`}</span></div>
     <div class="tpseg sm" data-seg="rr"><span>R:R</span>${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}">${v}</button>`).join("")}</div>
     <div class="tpbig"><button class="bt g" data-act="long"><b>BUY</b><small>market</small></button><button class="bt p" data-act="short"><b>SELL</b><small>market</small></button></div>
     <div class="g2"><button class="bt o" data-act="longc">Buy @ click</button><button class="bt o" data-act="shortc">Sell @ click</button></div>
@@ -966,12 +990,14 @@ const TABS = [
     ["GLASS PANELS", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Borders", "color", "uiEdge"]]],
     ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
     ["TIP", [["Orbs only show through a chart background with some transparency (Canvas tab) - the Aurora preset sets both.", "note"]]]]],
-  ["symbol", "Symbol", "candles", [["CANDLES (colour + transparency each)", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]], ["CHART LAYERS", [["Volume bars", "check", "volBars"], ["Symbol watermark", "check", "watermark"], ["Session open markers (Globex 18:00 / RTH 09:30)", "check", "sessLines"], ["Live price dot", "check", "liveDot"]]]]],
+  ["symbol", "Symbol", "candles", [["CANDLES (colour + transparency each)", [["Body", "pair", "showBody", "bodyUp", "bodyDn"], ["Borders", "pair", "showBorder", "borderUp", "borderDn"], ["Wick", "pair", "showWick", "wickUp", "wickDn"]]], ["CHART LAYERS", [["Volume bars", "check", "volBars"], ["Volume bars opacity", "range", "volOp", 5, 100], ["Symbol watermark", "check", "watermark"], ["Session open markers (Globex 18:00 / RTH 09:30)", "check", "sessLines"], ["Live price dot", "check", "liveDot"]]]]],
   ["status", "Status line", "ind", [["INSTRUMENT", [["Title", "check", "stTitle"], ["Chart values", "check", "stValues"], ["Bar change values", "check", "stChange"], ["Volume", "check", "stVolume"]]], ["INDICATORS", [["Titles", "check", "stInd"]]], ["TEXT", [["Text colour", "color", "legendText"], ["Values up / down", "colors", "legendUp", "legendDn"]]]]],
   ["scales", "Scales and lines", "ruler", [["PRICE LABELS & LINES", [["Last price line", "check", "lastLine"], ["Countdown to bar close", "check", "countdown"], ["Last price label up / down", "colors", "upLabel", "dnLabel"]]], ["SCALES", [["Text colour + size", "colornum", "scaleText", "scaleSize"], ["Scale border", "color", "scaleLine"], ["Crosshair label / its text", "colors", "crossLabel", "crossLabelText"]]]]],
   ["canvas", "Canvas", "rect", [["CHART BASIC STYLES", [["Background", "color", "bg"], ["Vertical grid lines", "checkcolor", "vgrid", "gridColor"], ["Horizontal grid lines", "checkcolor", "hgrid", "gridColor"], ["Cursor lines", "color", "cross"], ["Cursor line style", "select", "crossDash", DASHES]]], ["MARGINS", [["Top %", "num", "mTop"], ["Bottom %", "num", "mBot"], ["Right (bars)", "num", "mRight"]]]]],
   ["bt", "Big Trades", "eye", [["DATA SETTINGS", [["Show", "check", "bt"], ["Input data", "select", "aggMode", [["ts", "Aggregate trades (same time + side)"], ["100ms", "Aggregate within 100 ms"], ["none", "Single prints (no aggregation)"]]], ["Filter min", "num", "filterMin"], ["Filter max (0 = none)", "num", "filterMax"]]], ["PLOT SETTINGS", [["Bubble style", "select", "btStyle", [["solid", "Solid disc, number outside"], ["ring", "Ring, number inside"], ["fill", "Soft fill"]]], ["Centre on the candle (off = at the time of the trade)", "check", "btCenter"], ["Show text", "check", "showText"], ["Text colour (ring / fill)", "color", "btText"], ["Smallest bubble (px radius)", "num", "btMinR"], ["Biggest bubble (px radius)", "num", "btMaxR"], ["Contracts for the biggest bubble", "num", "btCap"], ["SIZES NEVER CHANGE WITH ZOOM: a bubble\u2019s size comes only from its contracts", "note"], ["Minimum opacity", "range", "minOp"], ["Maximum opacity", "range", "maxOp"], ["Ask / Bid colour", "colors", "askColor", "bidColor"]]]]],
-  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
+  ["vp", "Volume Profile", "vp", [["SESSION PROFILE (D-VP)", [["Show", "check", "dvp"], ["Session", "select", "dvpSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH only (09:30-16:00)"]]]]], ["DRAWN PROFILE", [["Profile width (% of the range)", "range", "vpWidth", 10, 100], ["Range box", "color", "vpBox"], ["Value area labels", "select", "vpLabelMode", [["full", "Full - Value Area High / Low + POC prices"], ["simple", "Simple - small Shorts (VAH) / Longs (VAL)"], ["off", "Off"]]]]], ["VALUE AREA", [["% Value area", "num", "va"], ["Inside / outside", "colors", "inColor", "outColor"], ["VAH / VAL lines", "color", "vaLine"], ["Extend right (drawn profiles, follows the chart)", "select", "vpExtend", [["off", "Off"], ["va", "VAH / VAL"], ["all", "VAH / VAL + POC"]]]]], ["POINT OF CONTROL", [["Colour", "color", "pocColor"]]], ["PEAK AND VALLEY", [["Valleys (LVN)", "checkcolor", "valleys", "valleyColor"], ["Sensitivity", "range", "sens", 5, 80], ["Max valleys", "num", "maxValleys"]]], ["VWAP / DELTA", [["VWAP line on chart", "check", "vwap"], ["VWAP session", "select", "vwapSess", [["ETH", "Full session (from 18:00)"], ["RTH", "RTH (from 09:30)"]]], ["VWAP colour", "color", "vwapColor"], ["VWAP bands (1 and 2 standard deviations)", "check", "vwapBands"], ["Delta + / −", "colors", "deltaPos", "deltaNeg"]]]]],
+  ["fp", "Footprint", "candles", [["FOOTPRINT", [["Show", "check", "fp"], ["Style", "select", "fpMode", [["profile", "Bid / ask bars (strong rows stand out)"], ["bidask", "Volume heat + bid x ask"], ["delta", "Delta colour + bid x ask"]]], ["Imbalance ratio (diagonal)", "num", "fpImb"], ["Delta + volume row under each candle", "check", "fpDelta"], ["Heat colours (heat style)", "select", "fpRamp", [["thermal", "Thermal"], ["fire", "Fire"], ["aurora", "Aurora"], ["grey", "Grey"]]]]],
+    ["HOW TO READ IT", [["Left = sold at bid, right = bought at ask, each against the biggest side in that candle. Bold = imbalance, side bar = 3+ stacked, box = POC, thin left line = 70 % value area. Numbers appear when you zoom in.", "note"]]]]],
   ["trading", "Trading", "long", [["POSITION TOOL", [["Target / stop", "colors", "tpColor", "slColor"], ["Zone opacity", "range", "posAlpha"], ["Simulate the fill (traded area + result)", "check", "posSim"], ["Traded area opacity", "range", "posFill"], ["Entry → exit line", "check", "posPath"], ["Line colour", "color", "posPathColor"], ["Default stop (ticks)", "num", "stopTicks"], ["Default R:R", "num", "rr"], ["Show trading panel", "check", "panel"]]]]],
   ["conn", "Connection", "full", [["INTEGRATIONS", [["", "integrations"]]], ["DATA", [["FlowBridge address", "text", "url"], ["Demo data (no NinjaTrader)", "check", "demo"], ["Fake bubbles - big trades on any candles, just to look", "check", "fakeBt"]]]]],
 ];
@@ -1076,7 +1102,7 @@ function paletteItems() {
     ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
     ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
     tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("ladder", "Price ladder: sold / bought per price"), tog("caption", "Panel caption line"), tog("fpDelta", "Footprint delta row"),
-    ...[["bidask", "volume heat + bid x ask"], ["delta", "delta colour + bid x ask"]].map(([m, t]) => ({ g: "Footprint", t: `Footprint: ${t}`, k: S.fpMode === m ? "current" : "", f: () => { S.fpMode = m; sv(SKEY, S); dirty = true; } })),
+    ...[["profile", "bid / ask bars (strong rows stand out)"], ["bidask", "volume heat + bid x ask"], ["delta", "delta colour + bid x ask"]].map(([m, t]) => ({ g: "Footprint", t: `Footprint: ${t}`, k: S.fpMode === m ? "current" : "", f: () => { S.fpMode = m; sv(SKEY, S); dirty = true; } })),
     ...Object.keys(FP_RAMPS).map((r) => ({ g: "Footprint", t: `Footprint heat: ${r}`, k: S.fpRamp === r ? "current" : "", f: () => { S.fpRamp = r; sv(SKEY, S); dirty = true; } })),
     ...[2, 3, 4].map((r) => ({ g: "Footprint", t: `Footprint imbalance ${r}:1`, k: S.fpImb === r ? "current" : "", f: () => { S.fpImb = r; sv(SKEY, S); dirty = true; } })),
     tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
