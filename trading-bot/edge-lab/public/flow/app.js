@@ -7,6 +7,10 @@ const TOOLDEF = {
   vline: { color: "#2962ffff", width: 1, dash: "solid" },
   rect: { color: "#2962ffff", width: 1, dash: "solid", border: true, fill: "#2962ff26", mid: false, extR: false, text: "", textColor: "#ffffffff", fontSize: 12 },
   text: { text: "Text", textColor: "#ffffffff", fontSize: 14, bold: false, bg: "#00000000" },
+  ray: { color: "#2962ffff", width: 2, dash: "solid", extL: false, extR: true, arrow: false, info: true, text: "", textColor: "#ffffffff", fontSize: 12 },
+  arrow: { color: "#ff9800ff", width: 2, dash: "solid", extL: false, extR: false, arrow: true, info: false, text: "", textColor: "#ffffffff", fontSize: 12 },
+  hray: { color: "#2962ffff", width: 1, dash: "solid", axis: true, text: "", textColor: "#ffffffff", fontSize: 12 },
+  fib: { color: "#787b86ff", width: 1, dash: "solid", levels: "0, 0.236, 0.382, 0.5, 0.618, 0.786, 1", extR: false, labels: true, bgFill: true, textColor: "#d1d4dcff", fontSize: 11 },
 };
 // Theme presets: each sets the interface and the chart surface (not the candles - those stay in the Symbol tab).
 const THEME_KEYS = ["bg", "uiGlass", "uiBlur", "uiText", "uiText2", "uiEdge", "accent", "longBtn", "shortBtn", "orbs", "orbA", "orbB", "orbC", "orbPower",
@@ -72,7 +76,7 @@ const DEF = {
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
   panel: true, risk: 300, exec: "MNQ", stopTicks: 40, stopPts: 10, rr: 2, sym: "NQ", btMinR: 5, btMaxR: 24, btCap: 300, btCenter: true, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   vwapBands: false, volOp: 30, fp: false, fpMode: "profile", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
-  tools: structuredClone(TOOLDEF),
+  tools: structuredClone(TOOLDEF), inds: [], favs: ["trend", "hline", "rect", "fib", "long", "short"], favOn: true, favPos: { x: 64, y: 58 }, mode: "flow",
 };
 Object.assign(DEF, PRESETS.deep); delete DEF.name; delete DEF.sub; DEF.stTitle = false; DEF.volBars = false; DEF.sessLines = false; DEF.liveDot = false; DEF.watermark = false;
 function applyPreset(obj, id) { const P = PRESETS[id]; if (!P) return; for (const k of THEME_KEYS) if (k in P) obj[k] = P[k]; obj.theme = id; }
@@ -127,6 +131,14 @@ const ICON = {
   unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>', reset: '<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
   front: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/>',
 };
+Object.assign(ICON, {
+  ray: '<path d="M4 19L21 4"/><circle cx="4" cy="19" r="1.6"/><circle cx="11" cy="13" r="1.6"/>',
+  arrow: '<path d="M4 20L19 5"/><path d="M11 5h8v8"/>',
+  hray: '<path d="M7 12h14"/><circle cx="5" cy="12" r="1.8"/>',
+  fib: '<path d="M3 5h18M3 9h18M3 12h18M3 15h18M3 19h18" opacity=".55"/><path d="M5 19L19 5"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+});
 const ico = (k, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}">${ICON[k] || ""}</svg>`;
 
 // ------------------------------------------------------------------ data
@@ -196,6 +208,195 @@ function profileOf(a, b, rth, grp) {
   return { lo, grp, tot, del, poc, vah: i1, val: i0, max: Math.max(...tot), dmax: Math.max(1, ...del.map(Math.abs)), vwap: v ? pv / v : null, valleys, all };
 }
 
+// ------------------------------------------------------------------ Edge Script: a small Pine-like language for indicators
+// One statement per line:  name = expr  |  plot(expr, "title", color=..., linewidth=2)  |  hline(price, "title", color=...)
+// indicator("Name", overlay=true|false)  |  // comments.  Series: open high low close volume hl2 hlc3 ohlc4 bar_index.
+// Functions: ta.sma ema rma wma stdev highest lowest atr rsi vwap change crossover crossunder, math.abs max min sqrt log pow round,
+// nz, input / input.int / input.float (number, "title"), color.red/green/... and color.new(c, transp), "#rrggbb", x[n] = n bars ago.
+// Operators: + - * / %  == != > < >= <=  and or not  cond ? a : b. Everything is computed on whole series at once (no loops).
+const ES = (() => {
+  const COLORS = { red: "#f23645", green: "#089981", blue: "#2962ff", orange: "#ff9800", yellow: "#ffeb3b", purple: "#9c27b0", aqua: "#00bcd4", teal: "#26a69a", white: "#ffffff", black: "#000000", gray: "#787b86", silver: "#b2b5be", lime: "#00e676", fuchsia: "#e040fb", maroon: "#880e4f", navy: "#311b92", olive: "#808000" };
+  function lex(src) {
+    const T = []; let i = 0;
+    while (i < src.length) {
+      const c = src[i];
+      if (c === " " || c === "\t" || c === "\r") { i++; continue; }
+      if (c === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
+      if (c === "\n") { T.push({ t: "nl" }); i++; continue; }
+      if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) { let j = i; while (j < src.length && /[0-9.eE]/.test(src[j])) j++; T.push({ t: "num", v: parseFloat(src.slice(i, j)) }); i = j; continue; }
+      if (c === '"' || c === "'") { let j = i + 1; while (j < src.length && src[j] !== c) j++; T.push({ t: "str", v: src.slice(i + 1, j) }); i = j + 1; continue; }
+      if (c === "#" && /[0-9a-fA-F]{6}/.test(src.slice(i + 1, i + 7))) { const n = /[0-9a-fA-F]{8}/.test(src.slice(i + 1, i + 9)) ? 9 : 7; T.push({ t: "col", v: src.slice(i, i + n) }); i += n; continue; }
+      if (/[A-Za-z_]/.test(c)) { let j = i; while (j < src.length && /[A-Za-z0-9_.]/.test(src[j])) j++; const w = src.slice(i, j); T.push(["and", "or", "not", "true", "false", "na"].includes(w) ? { t: "kw", v: w } : { t: "id", v: w }); i = j; continue; }
+      const two = src.slice(i, i + 2); if (["==", "!=", ">=", "<=", ":="].includes(two)) { T.push({ t: "op", v: two === ":=" ? "=" : two }); i += 2; continue; }
+      if ("+-*/%()[],=<>?:".includes(c)) { T.push({ t: "op", v: c }); i++; continue; }
+      throw new Error(`unexpected "${c}"`);
+    }
+    T.push({ t: "nl" }); return T;
+  }
+  function parse(src) {
+    const T = lex(src); let k = 0; const pk = () => T[k], nx = () => T[k++], is = (t, v) => T[k] && T[k].t === t && (v === undefined || T[k].v === v);
+    const want = (t, v) => { if (!is(t, v)) throw new Error(`expected ${v || t}`); return nx(); };
+    const BP = { "?": 1, or: 2, and: 3, "==": 4, "!=": 4, ">": 4, "<": 4, ">=": 4, "<=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6 };
+    function prim() {
+      const t = nx(); if (!t) throw new Error("unexpected end");
+      if (t.t === "num") return { k: "num", v: t.v }; if (t.t === "str") return { k: "str", v: t.v }; if (t.t === "col") return { k: "col", v: t.v };
+      if (t.t === "kw" && (t.v === "true" || t.v === "false")) return { k: "num", v: t.v === "true" ? 1 : 0 }; if (t.t === "kw" && t.v === "na") return { k: "num", v: NaN };
+      if (t.t === "kw" && t.v === "not") return { k: "un", op: "not", a: expr(7) };
+      if (t.t === "op" && t.v === "-") return { k: "un", op: "-", a: expr(7) }; if (t.t === "op" && t.v === "+") return expr(7);
+      if (t.t === "op" && t.v === "(") { const e = expr(0); want("op", ")"); return e; }
+      if (t.t === "id") {
+        if (is("op", "(")) { nx(); const args = [], kw = {}; while (!is("op", ")")) { if (is("id") && T[k + 1] && T[k + 1].t === "op" && T[k + 1].v === "=") { const n = nx().v; nx(); kw[n] = expr(0); } else args.push(expr(0)); if (is("op", ",")) nx(); else break; } want("op", ")"); return { k: "call", f: t.v, args, kw }; }
+        return { k: "id", v: t.v };
+      }
+      throw new Error(`unexpected ${t.v ?? t.t}`);
+    }
+    function expr(min) {
+      let a = prim();
+      for (;;) {
+        if (is("op", "[")) { nx(); const n = expr(0); want("op", "]"); a = { k: "hist", a, n }; continue; }
+        const t = pk(); const op = t && (t.t === "op" || t.t === "kw") ? t.v : null; const bp = op ? BP[op] : undefined; if (bp === undefined || bp <= min) break; nx();
+        if (op === "?") { const b = expr(0); want("op", ":"); const c = expr(0); a = { k: "tern", c: a, a: b, b: c }; continue; }
+        a = { k: "bin", op, a, b: expr(bp) };
+      }
+      return a;
+    }
+    const st = [];
+    while (k < T.length) {
+      if (is("nl")) { nx(); continue; }
+      if (is("id") && T[k + 1] && T[k + 1].t === "op" && T[k + 1].v === "=") { const n = nx().v; nx(); st.push({ k: "set", n, e: expr(0) }); }
+      else st.push({ k: "do", e: expr(0) });
+      if (!is("nl")) throw new Error(`unexpected ${pk().v ?? pk().t}`); nx();
+    }
+    return st;
+  }
+  // ---- series maths (Float64Array; NaN = na)
+  const N_ = (x, n) => (typeof x === "number" ? new Float64Array(n).fill(x) : x);
+  const map2 = (a, b, f, n) => { if (typeof a === "number" && typeof b === "number") return f(a, b); const A = N_(a, n), B = N_(b, n), o = new Float64Array(n); for (let i = 0; i < n; i++) o[i] = f(A[i], B[i]); return o; };
+  const map1 = (a, f, n) => { if (typeof a === "number") return f(a); const o = new Float64Array(n); for (let i = 0; i < n; i++) o[i] = f(a[i]); return o; };
+  const lenOf = (v) => Math.max(1, Math.round(typeof v === "number" ? v : v[v.length - 1]));
+  const sma = (s, L, n) => { s = N_(s, n); const o = new Float64Array(n).fill(NaN); let sum = 0, c = 0; for (let i = 0; i < n; i++) { const v = s[i]; if (Number.isFinite(v)) { sum += v; c++; } if (i >= L) { const w = s[i - L]; if (Number.isFinite(w)) { sum -= w; c--; } } if (i >= L - 1 && c === L) o[i] = sum / L; } return o; };
+  const emaG = (s, L, n, alpha) => { s = N_(s, n); const o = new Float64Array(n).fill(NaN); let e = NaN, seed = 0, c = 0; for (let i = 0; i < n; i++) { const v = s[i]; if (!Number.isFinite(v)) { o[i] = e; continue; } if (!Number.isFinite(e)) { seed += v; c++; if (c === L) { e = seed / L; o[i] = e; } continue; } e = alpha * v + (1 - alpha) * e; o[i] = e; } return o; };
+  const wma = (s, L, n) => { s = N_(s, n); const o = new Float64Array(n).fill(NaN), den = L * (L + 1) / 2; for (let i = L - 1; i < n; i++) { let a = 0; for (let j = 0; j < L; j++) a += s[i - j] * (L - j); o[i] = a / den; } return o; };
+  const roll = (s, L, n, f) => { s = N_(s, n); const o = new Float64Array(n).fill(NaN); for (let i = L - 1; i < n; i++) o[i] = f(s.subarray(i - L + 1, i + 1)); return o; };
+  const shift = (s, m, n) => { if (typeof s === "number") return s; const o = new Float64Array(n).fill(NaN); for (let i = m; i < n; i++) o[i] = s[i - m]; return o; };
+  function run(st, A, params, sessKey) {
+    const n = A.length, cols = (f) => Float64Array.from(A, f);
+    const env = { open: cols((b) => b.o), high: cols((b) => b.h), low: cols((b) => b.l), close: cols((b) => b.c), volume: cols((b) => b.v), bar_index: cols((_, i) => i) };
+    env.hl2 = map2(env.high, env.low, (a, b) => (a + b) / 2, n); env.hlc3 = cols((b) => (b.h + b.l + b.c) / 3); env.ohlc4 = cols((b) => (b.o + b.h + b.l + b.c) / 4);
+    const out = { name: "Script", overlay: true, plots: [], hlines: [], inputs: [] };
+    const colorOf = (v) => (typeof v === "string" ? v : null);
+    const F = {
+      "ta.sma": (s, L) => sma(s, lenOf(L), n), "ta.ema": (s, L) => emaG(s, lenOf(L), n, 2 / (lenOf(L) + 1)), "ta.rma": (s, L) => emaG(s, lenOf(L), n, 1 / lenOf(L)), "ta.wma": (s, L) => wma(s, lenOf(L), n),
+      "ta.stdev": (s, L) => roll(s, lenOf(L), n, (w) => { let m = 0; for (const v of w) m += v; m /= w.length; let q = 0; for (const v of w) q += (v - m) ** 2; return Math.sqrt(q / w.length); }),
+      "ta.highest": (s, L) => roll(s, lenOf(L), n, (w) => Math.max(...w)), "ta.lowest": (s, L) => roll(s, lenOf(L), n, (w) => Math.min(...w)),
+      "ta.change": (s, m = 1) => map2(s, shift(s, lenOf(m), n), (a, b) => a - b, n),
+      "ta.atr": (L) => { const tr = new Float64Array(n); for (let i = 0; i < n; i++) tr[i] = i ? Math.max(env.high[i] - env.low[i], Math.abs(env.high[i] - env.close[i - 1]), Math.abs(env.low[i] - env.close[i - 1])) : env.high[i] - env.low[i]; return emaG(tr, lenOf(L), n, 1 / lenOf(L)); },
+      "ta.rsi": (s, L) => { s = N_(s, n); const up = new Float64Array(n), dn = new Float64Array(n); for (let i = 1; i < n; i++) { const d = s[i] - s[i - 1]; up[i] = Math.max(d, 0); dn[i] = Math.max(-d, 0); } const a = emaG(up, lenOf(L), n, 1 / lenOf(L)), b = emaG(dn, lenOf(L), n, 1 / lenOf(L)); return map2(a, b, (u, d) => (d === 0 ? 100 : 100 - 100 / (1 + u / d)), n); },
+      "ta.vwap": (s) => { s = N_(s ?? env.hlc3, n); const o = new Float64Array(n); let pv = 0, v = 0, ss = null; for (let i = 0; i < n; i++) { const k = sessKey(A[i].t); if (k !== ss) { ss = k; pv = 0; v = 0; } pv += s[i] * A[i].v; v += A[i].v; o[i] = v ? pv / v : NaN; } return o; },
+      "ta.crossover": (a, b) => { const A1 = N_(a, n), B1 = N_(b, n), o = new Float64Array(n); for (let i = 1; i < n; i++) o[i] = A1[i] > B1[i] && A1[i - 1] <= B1[i - 1] ? 1 : 0; return o; },
+      "ta.crossunder": (a, b) => { const A1 = N_(a, n), B1 = N_(b, n), o = new Float64Array(n); for (let i = 1; i < n; i++) o[i] = A1[i] < B1[i] && A1[i - 1] >= B1[i - 1] ? 1 : 0; return o; },
+      "math.abs": (a) => map1(a, Math.abs, n), "math.sqrt": (a) => map1(a, Math.sqrt, n), "math.log": (a) => map1(a, Math.log, n), "math.round": (a) => map1(a, Math.round, n),
+      "math.max": (a, b) => map2(a, b, Math.max, n), "math.min": (a, b) => map2(a, b, Math.min, n), "math.pow": (a, b) => map2(a, b, Math.pow, n),
+      nz: (a, v = 0) => map1(a, (x) => (Number.isFinite(x) ? x : v), n),
+      "color.new": (c, tr = 0) => { const h = String(c).slice(0, 7), a = Math.round(Math.max(0, Math.min(100, 100 - (typeof tr === "number" ? tr : 0))) * 2.55); return h + a.toString(16).padStart(2, "0"); },
+    };
+    const ev = (e) => {
+      switch (e.k) {
+        case "num": return e.v; case "str": return e.v; case "col": return e.v;
+        case "id": { if (e.v in env) return env[e.v]; if (e.v.startsWith("color.") && COLORS[e.v.slice(6)]) return COLORS[e.v.slice(6)]; throw new Error(`unknown name "${e.v}"`); }
+        case "un": { const a = ev(e.a); return e.op === "-" ? map1(a, (x) => -x, n) : map1(a, (x) => (x ? 0 : 1), n); }
+        case "hist": return shift(ev(e.a), lenOf(ev(e.n)), n);
+        case "tern": { const c = ev(e.c), a = ev(e.a), b = ev(e.b); if (typeof c === "number") return c ? a : b; const A1 = N_(a, n), B1 = N_(b, n), o = new Float64Array(n); for (let i = 0; i < n; i++) o[i] = c[i] ? A1[i] : B1[i]; return o; }
+        case "bin": { const a = ev(e.a), b = ev(e.b), O = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "%": (x, y) => x % y, "==": (x, y) => +(x === y), "!=": (x, y) => +(x !== y), ">": (x, y) => +(x > y), "<": (x, y) => +(x < y), ">=": (x, y) => +(x >= y), "<=": (x, y) => +(x <= y), and: (x, y) => +(!!x && !!y), or: (x, y) => +(!!x || !!y) }[e.op]; return map2(a, b, O, n); }
+        case "call": {
+          const f = e.f, args = e.args.map(ev), kw = Object.fromEntries(Object.entries(e.kw).map(([k2, v]) => [k2, ev(v)]));
+          if (f === "indicator") { out.name = String(args[0] ?? kw.title ?? "Script"); if ("overlay" in kw) out.overlay = !!kw.overlay; return 0; }
+          if (f === "input" || f === "input.int" || f === "input.float") { const title = String(args[1] ?? kw.title ?? `input ${out.inputs.length + 1}`), def = args[0] ?? kw.defval ?? 0; const v = params && title in params ? params[title] : def; out.inputs.push({ title, def, v }); return v; }
+          if (f === "plot") { out.plots.push({ s: N_(args[0], n), title: String(args[1] ?? kw.title ?? `plot ${out.plots.length + 1}`), color: colorOf(args[2] ?? kw.color) || "#2962ff", width: Math.max(1, Math.min(4, +(kw.linewidth ?? 1.5))) }); return 0; }
+          if (f === "hline") { out.hlines.push({ p: +args[0], title: String(args[1] ?? kw.title ?? ""), color: colorOf(args[2] ?? kw.color) || "#787b86" }); return 0; }
+          if (F[f]) return F[f](...args); throw new Error(`unknown function "${f}"`);
+        }
+      }
+      throw new Error("bad expression");
+    };
+    for (const s of st) { if (s.k === "set") env[s.n] = ev(s.e); else ev(s.e); }
+    return out;
+  }
+  return { parse, run };
+})();
+const LIB = {
+  ema: 'indicator("EMA", overlay=true)\nlen = input(20, "Length")\nplot(ta.ema(close, len), "EMA", color.orange)',
+  sma: 'indicator("SMA", overlay=true)\nlen = input(50, "Length")\nplot(ta.sma(close, len), "SMA", color.blue)',
+  bb: 'indicator("Bollinger Bands", overlay=true)\nlen = input(20, "Length")\nmult = input(2, "StdDev")\nbasis = ta.sma(close, len)\ndev = mult * ta.stdev(close, len)\nplot(basis, "Basis", color.orange)\nplot(basis + dev, "Upper", color.blue)\nplot(basis - dev, "Lower", color.blue)',
+  keltner: 'indicator("Keltner Channels", overlay=true)\nlen = input(20, "Length")\nmult = input(2, "ATR x")\nmid = ta.ema(close, len)\nplot(mid, "Mid", color.teal)\nplot(mid + mult * ta.atr(len), "Upper", color.gray)\nplot(mid - mult * ta.atr(len), "Lower", color.gray)',
+  donchian: 'indicator("Donchian", overlay=true)\nlen = input(20, "Length")\nplot(ta.highest(high, len), "Upper", color.green)\nplot(ta.lowest(low, len), "Lower", color.red)',
+  rsi: 'indicator("RSI", overlay=false)\nlen = input(14, "Length")\nplot(ta.rsi(close, len), "RSI", color.purple)\nhline(70, "Overbought", color.gray)\nhline(30, "Oversold", color.gray)',
+  atr: 'indicator("ATR", overlay=false)\nlen = input(14, "Length")\nplot(ta.atr(len), "ATR", color.red)',
+  emacross: 'indicator("EMA 9 / 21", overlay=true)\nfast = ta.ema(close, input(9, "Fast"))\nslow = ta.ema(close, input(21, "Slow"))\nplot(fast, "Fast", color.lime)\nplot(slow, "Slow", color.fuchsia)',
+};
+const LIBNAMES = { ema: "EMA", sma: "SMA", bb: "Bollinger Bands", keltner: "Keltner Channels", donchian: "Donchian Channel", rsi: "RSI (pane)", atr: "ATR (pane)", emacross: "EMA 9 / 21" };
+let indCache = { key: "", R: [] };
+function indResults(A) {
+  const key = JSON.stringify([D.ver, S.tf, A.length, (S.inds || []).map((d) => [d.id, d.src, d.params, d.on])]);
+  if (key === indCache.key) return indCache.R;
+  const R = (S.inds || []).filter((d) => d.on !== false).map((d) => { try { return { d, r: ES.run(ES.parse(d.src), A, d.params || {}, (t) => sessStart(t)) }; } catch (err) { return { d, err: String(err.message || err) }; } });
+  indCache = { key, R }; return R;
+}
+const paneOn = () => S.cvd || indResults(bars()).some((x) => x.r && !x.r.overlay);
+function drawInds(G, pane) {
+  const R = indResults(G.A); if (!R.length) return;
+  if (!pane) { for (const { r } of R) { if (!r || !r.overlay) continue; for (const pl of r.plots) polyline(G, pl, (v) => G.y(v)); for (const h of r.hlines) { ctx.strokeStyle = h.color; ctx.setLineDash([4, 4]); const yy = Math.round(G.y(h.p)) + 0.5; line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); } } return; }
+  const P = R.filter((x) => x.r && !x.r.overlay); if (!P.length) return;
+  const top = G.PY1 + TS, bot = top + CH - 6; let lo = Infinity, hi = -Infinity;
+  for (const { r } of P) { for (const pl of r.plots) for (let i = G.i0; i <= G.i1; i++) { const v = pl.s[i]; if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } for (const h of r.hlines) { lo = Math.min(lo, h.p); hi = Math.max(hi, h.p); } }
+  if (!isFinite(lo)) return; if (hi - lo < 1e-9) { hi += 1; lo -= 1; } const pad = (hi - lo) * 0.08; lo -= pad; hi += pad; const yy = (v) => top + 6 + (hi - v) / (hi - lo) * (bot - top - 6);
+  ctx.save(); ctx.strokeStyle = rgba(S.scaleLine); line(G.PX0, top + 0.5, G.PX1 + PS, top + 0.5); ctx.beginPath(); ctx.rect(G.PX0, top, G.PX1 - G.PX0, CH); ctx.clip();
+  for (const { r } of P) { for (const h of r.hlines) { ctx.strokeStyle = h.color; ctx.setLineDash([3, 4]); const y0 = Math.round(yy(h.p)) + 0.5; line(G.PX0, y0, G.PX1, y0); ctx.setLineDash([]); } for (const pl of r.plots) polyline(G, pl, yy); }
+  ctx.restore();
+  ctx.font = `10.5px ${MONOF}`; ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillStyle = rgba(S.uiText2); ctx.fillText(P.map((x) => x.r.name).join(" · ").toUpperCase(), G.PX0 + 8, top + 12);
+  for (const { r } of P) for (const pl of r.plots) { const v = pl.s[G.N - 1]; if (!Number.isFinite(v)) continue; const ly = Math.max(top + 10, Math.min(bot, yy(v))); ctx.fillStyle = pl.color; rr(G.PX1 + 1, ly - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = onColor(h8(pl.color)); ctx.fillText(v.toFixed(2), G.PX1 + 8, ly); }
+}
+function polyline(G, pl, Y) { ctx.strokeStyle = pl.color; ctx.lineWidth = pl.width; ctx.beginPath(); let pen = false; for (let i = Math.max(0, G.i0 - 1); i <= Math.min(G.N - 1, G.i1 + 1); i++) { const v = pl.s[i]; if (!Number.isFinite(v)) { pen = false; continue; } const X = G.x(i), YY = Y(v); if (pen) ctx.lineTo(X, YY); else { ctx.moveTo(X, YY); pen = true; } } ctx.stroke(); ctx.lineWidth = 1; }
+function openIndicators() {
+  S.inds = S.inds || []; closeMenus(); document.querySelector(".ov.indov")?.remove();
+  const ov = document.createElement("div"); ov.className = "ov indov"; document.body.append(ov);
+  const render = () => {
+    const R = indResults(bars());
+    ov.innerHTML = `<div class="dlg small inddlg"><h2>Indicators<button data-x>×</button></h2>
+      <div class="indl"><div class="mh">BUILT-IN</div>${Object.keys(LIB).map((k) => `<div class="mi" data-add="${k}">${ico("ind", 16)}<span>${LIBNAMES[k]}</span></div>`).join("")}
+        <div class="mh">ORDER FLOW</div>${[["bt", "Big Trades"], ["dvp", "Session volume profile"], ["vwap", "VWAP"], ["fp", "Footprint"], ["ladder", "Price ladder"], ["volBars", "Volume bars"]].map(([k, t]) => `<div class="mi" data-tg2="${k}"><span class="ck">${S[k] ? "✓" : ""}</span><span>${t}</span></div>`).join("")}
+        <div class="mh">YOUR SCRIPTS</div><div class="mi" data-new>${ico("code", 16)}<span>New script…</span></div></div>
+      <div class="indr"><div class="mh">ON THE CHART</div>${S.inds.length ? S.inds.map((d, j) => { const res = R.find((x) => x.d.id === d.id); return `<div class="indrow"><span class="${d.on === false ? "off" : ""}">${(res && res.r && res.r.name) || d.name}${res && res.err ? `<em> · error: ${res.err}</em>` : ""}</span><button data-tog="${j}" title="Show / hide">${ico(d.on === false ? "eyeoff" : "eye", 15)}</button><button data-ed="${j}" title="Edit">${ico("code", 15)}</button><button data-del="${j}" title="Remove">${ico("trash", 15)}</button></div>`; }).join("") : `<p class="note">Nothing yet. Pick one on the left, or write your own script.</p>`}</div></div>`;
+  };
+  render();
+  ov.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-add],[data-tg2],[data-new],[data-tog],[data-ed],[data-del],[data-x]"); if (!t && e.target === ov) { ov.remove(); return; } if (!t) return;
+    if (t.dataset.x !== undefined) { ov.remove(); return; }
+    if (t.dataset.add) { S.inds.push({ id: uid(), name: LIBNAMES[t.dataset.add], src: LIB[t.dataset.add], params: {}, on: true }); }
+    if (t.dataset.tg2) { S[t.dataset.tg2] = !S[t.dataset.tg2]; syncTogs(); }
+    if (t.dataset.new !== undefined) { const d = { id: uid(), name: "My script", src: 'indicator("My script", overlay=true)\nlen = input(20, "Length")\nplot(ta.ema(close, len), "EMA", color.orange)', params: {}, on: true }; S.inds.push(d); sv(SKEY, S); ov.remove(); scriptEditor(d); return; }
+    if (t.dataset.tog) { const d = S.inds[+t.dataset.tog]; d.on = d.on === false; }
+    if (t.dataset.ed) { sv(SKEY, S); ov.remove(); scriptEditor(S.inds[+t.dataset.ed]); return; }
+    if (t.dataset.del) S.inds.splice(+t.dataset.del, 1);
+    sv(SKEY, S); dirty = true; render();
+  });
+}
+function scriptEditor(d) {
+  document.querySelector(".ov.scrov")?.remove(); const ov = document.createElement("div"); ov.className = "ov scrov"; document.body.append(ov); const orig = structuredClone(d);
+  const inputsOf = () => { try { return ES.run(ES.parse(d.src), bars(), d.params || {}, (t) => sessStart(t)).inputs; } catch { return []; } };
+  ov.innerHTML = `<div class="dlg small scrdlg"><h2>${ico("code", 16)} Edge Script<button data-x>×</button></h2>
+    <div class="scrb"><textarea spellcheck="false">${d.src.replace(/</g, "&lt;")}</textarea><div class="scrin"></div><div class="screrr"></div>
+    <p class="note">Pine-like: <code>len = input(20, "Length")</code>, <code>plot(ta.ema(close, len), "EMA", color.orange)</code>, <code>indicator("Name", overlay=false)</code> puts it in a pane under the chart. ta.sma ema rma wma stdev highest lowest atr rsi vwap change crossover crossunder, math.*, nz, x[1] = one bar ago, cond ? a : b.</p></div>
+    <div class="foot"><button class="btn ghost" data-cancel>Cancel</button><button class="btn" data-ok>Save</button></div></div>`;
+  const ta = ov.querySelector("textarea"), err = ov.querySelector(".screrr"), ins = ov.querySelector(".scrin");
+  const check = () => { try { const r = ES.run(ES.parse(ta.value), bars(), d.params || {}, (t) => sessStart(t)); err.textContent = `OK · ${r.name} · ${r.plots.length} plot${r.plots.length === 1 ? "" : "s"}${r.overlay ? "" : " · in a pane"}`; err.className = "screrr ok"; d.src = ta.value; d.name = r.name;
+      ins.innerHTML = r.inputs.map((x) => `<label>${x.title}<input type="number" step="any" data-in="${x.title.replace(/"/g, "&quot;")}" value="${x.v}"></label>`).join(""); dirty = true; return true; } catch (e2) { err.textContent = "Error: " + (e2.message || e2); err.className = "screrr bad"; return false; } };
+  ta.addEventListener("input", check); ta.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Tab") { e.preventDefault(); const p = ta.selectionStart; ta.value = ta.value.slice(0, p) + "  " + ta.value.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = p + 2; } });
+  ins.addEventListener("input", (e) => { const k = e.target.dataset.in; if (!k) return; d.params = { ...(d.params || {}), [k]: +e.target.value }; dirty = true; });
+  ov.addEventListener("click", (e) => { if (e.target.closest("[data-ok]")) { if (check()) { sv(SKEY, S); ov.remove(); } } else if (e.target.closest("[data-cancel],[data-x]")) { Object.assign(d, orig); sv(SKEY, S); ov.remove(); dirty = true; } });
+  check(); ta.focus();
+}
+
 // ------------------------------------------------------------------ shell
 document.getElementById("app").innerHTML = `
 <canvas id="cv"></canvas>
@@ -205,7 +406,7 @@ document.getElementById("app").innerHTML = `
   <button class="tb ic" id="volbtn" title="Volume bars"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4"/></svg></button>
   <button class="tb ic" id="setbtn" title="Settings">${ico("gear")}</button>
   <button class="tb ic" id="tpbtn" title="Trading panel"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></button>
-  <div class="mid"><img class="wm" src="/img/edge-lab-wordmark.png" alt="Edge Lab"><span class="msep"></span><button class="symchip" id="sym" title="Symbol / connection"><img src="/img/brands/nasdaq.png" alt=""><b>NQ1!</b></button><button class="tfchip" id="tfbtn">1m</button></div>
+  <div class="mid"><img class="wm" src="/img/edge-lab-wordmark.png" alt="Edge Lab"><span class="msep"></span><button class="symchip" id="sym" title="Symbol / connection"><img src="/img/brands/nasdaq.png" alt=""><b>NQ1!</b></button><button class="tfchip" id="tfbtn">1m</button><span class="msep"></span><div class="modeseg" id="modeseg"></div></div>
   <div class="sp"></div>
   <button class="tb ic" id="undobtn" title="Undo (Ctrl+Z)">${ico("undo")}</button>
   <button class="tb ic" id="cmdbtn" title="Command palette (${/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl"} K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
@@ -216,14 +417,15 @@ document.getElementById("app").innerHTML = `
 <div class="left glass">
   ${[["cursor", "Cursor"], ["cross", "Crosshair"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
   <div class="ltsep"></div>
-  ${[["trend", "Trend line - Shift = straight"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure - click, move, click (or Shift + click anywhere)"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
+  ${[["trend", "Trend line - Shift = straight"], ["ray", "Ray"], ["arrow", "Arrow"], ["hline", "Horizontal line"], ["hray", "Horizontal ray"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["fib", "Fib retracement"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure - click, move, click (or Shift + click anywhere)"]].map(([k, t]) => `<button class="tool" data-tool="${k}" title="${t}">${ico(k, 20)}</button>`).join("")}
   <div class="ltsep"></div>
   <button class="tool tog" id="magbtn" title="Magnet: snap to open / high / low / close (or hold Ctrl)">${ico("magnet", 20)}</button>
   <button class="tool tog" id="hidebtn" title="Hide all drawings">${ico("eye", 20)}</button>
+  <button class="tool tog" id="favbtn" title="Favorites bar (right-click any tool above to add or remove it)">${ico("star", 20)}</button>
   <button class="tool" id="trash" title="Remove all drawings">${ico("trash", 20)}</button>
 </div>
 <div class="legend" id="legend"></div><div class="srcmark" id="srcmark"></div><button class="golive" id="golive" title="Back to the live edge">▶</button><div class="hint" id="hint"></div>
-<div class="dtb glass" id="dtb" hidden></div>
+<div class="dtb glass" id="dtb" hidden></div><div class="favbar glass" id="favbar" hidden></div>
 <aside class="tp glass" id="tp"></aside>
 <div class="bottom glass">
   <button class="sq" id="sqbtn" title="Theme"></button>
@@ -257,7 +459,7 @@ function applyUi() {
 const V = { barW: 11, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
 const PS = 86, TS = 26, L0 = 40, T0 = 40, B0 = 34, LW = 168, CH = 96;   // LW ladder width, CH cvd pane height
 function geo() {
-  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP - (S.ladder ? LW : 0), PY0 = T0, PY1 = H - B0 - TS - (S.cvd ? CH : 0), PW = PX1 - PX0;
+  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP - (S.ladder ? LW : 0), PY0 = T0, PY1 = H - B0 - TS - (paneOn() ? CH : 0), PW = PX1 - PX0;
   const A = bars(), N = A.length, tfms = S.tf * 60000, right = N - 1 + S.mRight - V.off;
   const x = (i) => PX1 - (right - i) * V.barW - V.barW / 2, ix = (px) => right - (PX1 - px - V.barW / 2) / V.barW;
   const i0 = Math.max(0, Math.floor(ix(PX0))), i1 = Math.min(N - 1, Math.ceil(ix(PX1)));
@@ -308,6 +510,7 @@ function draw() {
   if (S.hgrid) { ctx.strokeStyle = rgba(S.gridColor); for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = Math.round(y(p)) + 0.5; line(PX0, yy, PX1, yy); } }
   if (S.vgrid) { ctx.strokeStyle = rgba(S.gridColor); for (const [xx] of tl) { const X = Math.round(xx) + 0.5; line(X, PY0, X, PY1); } }
   if (S.vwap) drawVwap(G);
+  drawInds(G, false);
   if (S.dvp && A.length) { const last = D.keys[D.keys.length - 1]; drawProfile(G, { t1: sessStart(last), t2: last + 60000 }, true); }
   if (!S.hideDr) for (const d of DR) if (d.type === "vp") drawProfile(G, d, false, d.id === V.sel);
   if (S.watermark && G.N) drawWatermark(G);
@@ -345,7 +548,7 @@ function draw() {
   const plab = (p, bg, fg = onColor(bg), sub) => { const yy = y(p); if (yy < PY0 - 10 || yy > PY1 + 10) return; ctx.fillStyle = rgba(bg); rr(PX1 + 1, yy - 9, PS - 3, sub ? 30 : 18, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "left"; ctx.fillText(fmtP(p), PX1 + 8, yy); if (sub) ctx.fillText(sub, PX1 + 8, yy + 13); };
   const tlab = (t, bg, fg = onColor(bg)) => { const xx = x(G.iOf(t)); if (xx < PX0 || xx > PX1) return; const lab = `${NYD.format(t)}  ${hm(t)}`; const w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(bg); rr(xx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(fg); ctx.textAlign = "center"; ctx.fillText(lab, xx, PY1 + TS / 2); };
   if (D.last != null && A.length) { const up = A[A.length - 1].c >= A[A.length - 1].o; plab(D.last, up ? S.upLabel : S.dnLabel, onColor(up ? S.upLabel : S.dnLabel), S.countdown ? mmss(Math.max(0, A[A.length - 1].t + G.tfms - (D.lastTs || Date.now()))) : null); }
-  if (!S.hideDr) for (const d of DR) { if (d.type === "pos") { plab(d.tp, S.tpColor); plab(d.sl, S.slColor); } if (d.type === "hline" && stOf(d).axis) plab(d.p, stOf(d).color); }
+  if (!S.hideDr) for (const d of DR) { if (d.type === "pos") { plab(d.tp, S.tpColor); plab(d.sl, S.slColor); } if ((d.type === "hline" || d.type === "hray") && stOf(d).axis) plab(d.p, stOf(d).color); }
   const mk = V.create ? V.create.d : DR.find((d) => d.id === V.sel);
   if (mk && !S.hideDr) { const B = "#2962ffff";
     if (mk.type === "vp") { const a = Math.min(mk.t1, mk.t2), b = Math.max(mk.t1, mk.t2); tlab(a, B); if (b > a) tlab(b, B); }
@@ -355,7 +558,7 @@ function draw() {
     if (my >= PY0 && my <= PY1 && mx >= PX0) { ctx.fillStyle = rgba(S.crossLabel); rr(PX1 + 1, my - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "left"; ctx.fillText(fmtP(G.py(my)), PX1 + 8, my); }
     if (mx >= PX0 && mx <= PX1 && my >= PY0 && G.N) { const ci = Math.round(G.ix(mx)), cx = x(ci), t = G.tOf(ci), lab = `${NYD.format(t)}  ${hm(t)}`, w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(S.crossLabel); rr(cx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "center"; ctx.fillText(lab, cx, PY1 + TS / 2); }
   }
-  if (S.cvd) drawCvd(G); if (S.ladder) drawLadder(G); if (S.caption) drawCaption(G);
+  if (S.cvd) drawCvd(G); else drawInds(G, true); if (S.ladder) drawLadder(G); if (S.caption) drawCaption(G);
   ctx.textAlign = "left";
   $("#hint").textContent = G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
   legend(G); panel(); dtb(); clock();
@@ -576,7 +779,7 @@ function drawVwap(G) {
       for (let i = G.i0; i <= G.i1; i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
   }
 }
-window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), ladderVol: () => ladderVol(), fpOf: (b) => fpOf(b), bars: () => bars() };            // read-only hook for the self-tests
+window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => indResults(bars()), ladderVol: () => ladderVol(), fpOf: (b) => fpOf(b), bars: () => bars() };            // read-only hook for the self-tests
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
 function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
@@ -661,14 +864,26 @@ function drawShape(G, d, sel, creating) {
   const H = (px, py, start) => { if (!sel) return; ctx.setLineDash([]); ctx.lineWidth = 1.5; const big = start && creating; ctx.fillStyle = big ? "#2962ff" : "#000"; ctx.strokeStyle = "#2962ff"; ctx.beginPath(); ctx.arc(px, py, big ? 5 : 4.5, 0, 7); ctx.fill(); ctx.stroke(); if (big) { ctx.beginPath(); ctx.arc(px, py, 10, 0, 7); ctx.strokeStyle = "rgba(41,98,255,.45)"; ctx.stroke(); } ctx.lineWidth = 1; };
   if (d.type === "hline") { const yy = Math.round(y(d.p)) + 0.5; stroke(s); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); label(s.text, G.PX0 + 8, yy - 10, s); H((G.PX0 + G.PX1) / 2, yy); }
   else if (d.type === "vline") { const xx = Math.round(x(iOf(d.t1))) + 0.5; stroke(s); line(xx, G.PY0, xx, G.PY1); ctx.setLineDash([]); H(xx, (G.PY0 + G.PY1) / 2); }
-  else if (d.type === "trend") {
+  else if (d.type === "hray") { const xx = x(iOf(d.t1)), yy = Math.round(y(d.p)) + 0.5; stroke(s); line(xx, yy, G.PX1, yy); ctx.setLineDash([]); label(s.text, xx + 8, yy - 10, s); H(xx, yy, true); }
+  else if (d.type === "fib") {
+    const ax = x(iOf(d.t1)), bx = x(iOf(d.t2)), L = Math.min(ax, bx), R = s.extR ? G.PX1 : Math.max(ax, bx), lv = String(s.levels || "").split(",").map(Number).filter((v) => Number.isFinite(v)).sort((a, b) => a - b);
+    const pAt = (f) => d.p2 + (d.p1 - d.p2) * f, FC = ["#787b86", "#f23645", "#ff9800", "#4caf50", "#089981", "#00bcd4", "#787b86", "#2962ff", "#9c27b0"];
+    lv.forEach((f, k) => { const yy = Math.round(y(pAt(f))) + 0.5, col = FC[k % FC.length];
+      if (s.bgFill && k < lv.length - 1) { ctx.fillStyle = col + "14"; const y2 = y(pAt(lv[k + 1])); ctx.fillRect(L, Math.min(yy, y2), R - L, Math.abs(y2 - yy)); }
+      ctx.strokeStyle = col; ctx.lineWidth = s.width || 1; ctx.setLineDash((DASH[s.dash] || []).slice()); line(L, yy, R, yy); ctx.setLineDash([]);
+      if (s.labels) { ctx.font = `${s.fontSize || 11}px ${FONTF}`; ctx.fillStyle = col; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(`${f} (${fmtP(pAt(f))})`, L - 6, yy); ctx.textAlign = "left"; } });
+    ctx.strokeStyle = rgba(withA(s.color, 0.6)); ctx.setLineDash([3, 3]); line(ax, y(d.p1), bx, y(d.p2)); ctx.setLineDash([]);
+    H(ax, y(d.p1), true); H(bx, y(d.p2));
+  }
+  else if (d.type === "trend" || d.type === "ray" || d.type === "arrow") {
+    const s0 = s; { const s = { ...s0, extR: d.type === "ray" ? true : s0.extR, arrow: d.type === "arrow" ? true : s0.arrow };
     const ax = x(iOf(d.t1)), ay = y(d.p1), bx = x(iOf(d.t2)), by = y(d.p2), dx = bx - ax, dy = by - ay; let sx = ax, sy = ay, ex = bx, ey = by;
     if (s.extL && dx) { sx = G.PX0; sy = ay + (G.PX0 - ax) * dy / dx; } if (s.extR && dx) { ex = G.PX1; ey = ay + (G.PX1 - ax) * dy / dx; }
     stroke(s); line(sx, sy, ex, ey); ctx.setLineDash([]);
     if (s.arrow) { const a = Math.atan2(by - ay, bx - ax), L = 8 + (s.width || 1) * 2; ctx.fillStyle = rgba(s.color); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - L * Math.cos(a - 0.4), by - L * Math.sin(a - 0.4)); ctx.lineTo(bx - L * Math.cos(a + 0.4), by - L * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); }
     if (s.info && (sel || creating)) { const dp = d.p2 - d.p1, bars = Math.round(iOf(d.t2) - iOf(d.t1)), ang = Math.round(-Math.atan2(by - ay, bx - ax) * 180 / Math.PI); label(`${dp >= 0 ? "+" : ""}${dp.toFixed(2)} (${Math.round(dp / D.tick)} t) · ${bars} bars · ${ang}°`, bx + 12, by, { fontSize: 11, textColor: "#ffffffff" }, "left", "#2962ffd9"); }
     if (s.text) label(s.text, (ax + bx) / 2, (ay + by) / 2 - 12, s, "center");
-    H(ax, ay, true); H(bx, by);
+    H(ax, ay, true); H(bx, by); }
   }
   else if (d.type === "rect") {
     const ax = x(iOf(d.t1)), ay = y(d.p1), bx0 = x(iOf(d.t2)), bx = s.extR ? G.PX1 : bx0, by = y(d.p2), X = Math.min(ax, bx), Y = Math.min(ay, by), Wd = Math.abs(bx - ax), Hh = Math.abs(by - ay);
@@ -719,10 +934,11 @@ function legend(G) {
   const v = (lab, val, c = col) => `<span>${lab}:</span><i style="color:${c}">${val}</i>`;
   const html = `<div style="color:${lt}">` + (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="opacity:.6">· ${tfName(S.tf)} · ${D.src || "—"}</span></div>` : "")
     + (S.stValues && b ? `<div class="ohlc">${v("O", fmtP(b.o))}${v("H", fmtP(b.h))}${v("L", fmtP(b.l))}${v("C", fmtP(b.c))}${S.stChange ? v("%V", ((b.c - b.o) / b.o * 100).toFixed(2) + "%", lt) : ""}${v("ΣV", Math.round(b.v), lt)}${v("ΔV", Math.round(dv), rgba(dv >= 0 ? S.legendUp : S.legendDn))}</div>` : "")
-    + (S.stInd ? [["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("") : "") + "</div>";
+    + (S.stInd ? [["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("")
+      + (S.inds || []).map((d2, j) => `<div class="ind${d2.on === false ? " off" : ""}">${d2.name}${Object.keys(d2.params || {}).length ? ` <span style="opacity:.6">${Object.values(d2.params).join(" ")}</span>` : ""}<button data-ieye="${j}" title="Show / hide">${ico(d2.on === false ? "eyeoff" : "eye", 14)}</button><button data-ied="${j}" title="Edit script">${ico("code", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
   const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm._t !== st) { sm._t = st; sm.innerHTML = `${D.src === "NinjaTrader" ? '<img src="/img/brands/ninjatrader.png" alt="">' : ""}${st}`; }
-  $("#golive").style.right = (S.panel ? 244 : 0) + (S.ladder ? LW : 0) + PS + 6 + "px"; $("#golive").style.bottom = (S.cvd ? CH : 0) + 62 + "px"; $("#srcmark").style.bottom = (S.cvd ? CH : 0) + 62 + (S.fp && S.fpDelta ? 34 : 0) + "px"; $("#golive").hidden = V.off === 0 && V.auto;
+  $("#golive").style.right = (S.panel ? 244 : 0) + (S.ladder ? LW : 0) + PS + 6 + "px"; $("#golive").style.bottom = (paneOn() ? CH : 0) + 62 + "px"; $("#srcmark").style.bottom = (paneOn() ? CH : 0) + 62 + (S.fp && S.fpDelta ? 34 : 0) + "px"; $("#golive").hidden = V.off === 0 && V.auto;
 }
 function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") || [...DR].reverse().find((d) => d.type === "pos"); }
 let panelKey = "";
@@ -798,21 +1014,26 @@ function demo() {
 // ------------------------------------------------------------------ drawings: history, hit test, create, edit
 const hist = []; const commit = () => sv(DKEY, DR); const snap = () => { hist.push(JSON.stringify(DR)); if (hist.length > 100) hist.shift(); };
 function undo() { if (!hist.length) return; DR = JSON.parse(hist.pop()); V.sel = null; sv(DKEY, DR); dirty = true; }
-const ONE_CLICK = ["hline", "vline", "text", "long", "short"];
+const ONE_CLICK = ["hline", "vline", "text", "long", "short", "hray"];
 function hit(G, mx, my) {
   if (S.hideDr) return null; const near = (a, b, r = 6) => Math.abs(a - b) < r;
   for (const d of [...DR].reverse()) {
     const s = stOf(d);
     if (d.type === "hline") { if (near(my, G.y(d.p))) return { d, part: "body" }; }
+    else if (d.type === "hray") { if (near(my, G.y(d.p)) && mx > G.x(G.iOf(d.t1)) - 6) return { d, part: "body" }; }
+    else if (d.type === "fib") { const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), ay = G.y(d.p1), by = G.y(d.p2), R = s.extR ? G.PX1 : Math.max(ax, bx);
+      if (Math.hypot(mx - ax, my - ay) < 8) return { d, part: "a" }; if (Math.hypot(mx - bx, my - by) < 8) return { d, part: "b" };
+      if (mx > Math.min(ax, bx) - 4 && mx < R + 4 && my > Math.min(ay, by) - 4 && my < Math.max(ay, by) + 4) return { d, part: "body" }; }
     else if (d.type === "vline") { if (near(mx, G.x(G.iOf(d.t1)))) return { d, part: "body" }; }
     else if (d.type === "text") { ctx.font = `${s.bold ? "600 " : ""}${s.fontSize}px ${FONTF}`; const xx = G.x(G.iOf(d.t1)), yy = G.y(d.p1), w = ctx.measureText(s.text || "Text").width; if (mx > xx - 6 && mx < xx + w + 6 && Math.abs(my - yy) < s.fontSize) return { d, part: "body" }; }
     else if (d.type === "vp") { const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), P = profileOf(d.t1, d.t2 + G.tfms - 1, false, 1), top = P ? G.y((P.lo + P.tot.length) * D.tick) : G.PY0, bot = P ? G.y(P.lo * D.tick - D.tick) : G.PY1;
       if (my > top - 8 && my < bot + 8) { if (near(mx, ax)) return { d, part: "a" }; if (near(mx, bx)) return { d, part: "b" }; if (mx > Math.min(ax, bx) && mx < Math.max(ax, bx)) return { d, part: "body" }; } }
-    else if (d.type === "trend" || d.type === "rect") {
+    else if (d.type === "trend" || d.type === "rect" || d.type === "ray" || d.type === "arrow") {
+      const s2 = d.type === "ray" ? { ...s, extR: true } : s; { const s = s2;
       const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), ay = G.y(d.p1), by = G.y(d.p2);
       if (Math.hypot(mx - ax, my - ay) < 8) return { d, part: "a" }; if (Math.hypot(mx - bx, my - by) < 8) return { d, part: "b" };
       if (d.type === "rect") { if (Math.hypot(mx - ax, my - by) < 8) return { d, part: "ab" }; if (Math.hypot(mx - bx, my - ay) < 8) return { d, part: "ba" }; const X1 = Math.min(ax, s.extR ? G.PX1 : bx), X2 = Math.max(ax, s.extR ? G.PX1 : bx); if (mx > X1 && mx < X2 && my > Math.min(ay, by) && my < Math.max(ay, by)) return { d, part: "body" }; }
-      else { const L = Math.hypot(bx - ax, by - ay) || 1, t = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / (L * L); if ((t > 0 || s.extL) && (t < 1 || s.extR) && Math.abs((by - ay) * mx - (bx - ax) * my + bx * ay - by * ax) / L < 5) return { d, part: "body" }; }
+      else { const L = Math.hypot(bx - ax, by - ay) || 1, t = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / (L * L); if ((t > 0 || s.extL) && (t < 1 || s.extR) && Math.abs((by - ay) * mx - (bx - ax) * my + bx * ay - by * ax) / L < 5) return { d, part: "body" }; } }
     } else if (d.type === "pos") {
       const ax = G.x(G.iOf(d.t1)), bx = G.x(G.iOf(d.t2)), L = Math.min(ax, bx), R = Math.max(ax, bx);
       if (mx < L - 6 || mx > R + 6) continue;
@@ -823,7 +1044,7 @@ function hit(G, mx, my) {
   return null;
 }
 function newPos(side, e, t1, t2) { const G = geo(), sl = snapP(e - side * S.stopPts), tp = snapP(e + side * S.rr * Math.abs(e - sl)); snap(); const d = { id: uid(), type: "pos", side, e: snapP(e), sl, tp, t1, t2: t2 ?? t1 + 25 * G.tfms }; DR.push(d); V.sel = d.id; commit(); dirty = true; return d; }
-function straight(e, d) { if ((e.shiftKey || V.shift) && d.type === "trend") d.p2 = d.p1; }
+function straight(e, d) { if ((e.shiftKey || V.shift) && ["trend", "ray", "arrow"].includes(d.type)) d.p2 = d.p1; }
 function finishCreate() {
   const c = V.create; V.create = null; if (!c) return; const d = c.d;
   if (d.type === "ruler") { V.ruler = d; if (!c.keepTool) setTool("cross"); return; }
@@ -854,7 +1075,7 @@ cv.addEventListener("mousedown", (e) => {
     else { snap(); const d = { id: uid(), type: tool, t1: P.t, p1: P.p, p: P.p, s: {} }; DR.push(d); V.sel = d.id; commit(); if (tool === "text") textEditor(d); }
     setTool("cross"); return;
   }
-  if (["trend", "rect", "vp", "ruler"].includes(tool)) { const tt = tool === "vp" ? P.tc : P.t; V.create = { d: { id: uid(), type: tool, t1: tt, p1: P.p, t2: tt, p2: P.p, s: {}, ...(tool === "vp" ? { c: 1 } : {}) }, mx, my, dragging: false, down: true }; return; }
+  if (["trend", "rect", "vp", "ruler", "ray", "arrow", "fib"].includes(tool)) { const tt = tool === "vp" ? P.tc : P.t; V.create = { d: { id: uid(), type: tool, t1: tt, p1: P.p, t2: tt, p2: P.p, s: {}, ...(tool === "vp" ? { c: 1 } : {}) }, mx, my, dragging: false, down: true }; return; }
   if (e.shiftKey && (tool === "cross" || tool === "cursor")) { V.create = { d: { id: uid(), type: "ruler", t1: P.t, p1: P.p, t2: P.t, p2: P.p, s: {} }, mx, my, dragging: false, down: true, keepTool: true }; return; }   // TradingView: Shift + click = measure
   const h = hit(G, mx, my);
   if (h) { V.sel = h.d.id; if (e.altKey) { cloneDr(h.d, 0); } if (!h.d.lock) { snap(); V.drag = { kind: "edit", h: e.altKey ? { d: DR[DR.length - 1], part: "body" } : h, orig: structuredClone(e.altKey ? DR[DR.length - 1] : h.d), P0: P, my0: my }; } dirty = true; return; }
@@ -872,6 +1093,7 @@ window.addEventListener("mousemove", (e) => {
   else if (d.kind === "edit") {
     const o = d.orig, x = d.h.d, part = d.h.part, dt = P.t - d.P0.t, dp = snapP(G.py(my) - G.py(d.my0));
     if (x.type === "hline") x.p = snapP(o.p + dp);
+    else if (x.type === "hray") { x.p = snapP(o.p + dp); x.t1 = o.t1 + dt; }
     else if (x.type === "vline") x.t1 = o.t1 + dt;
     else if (x.type === "text") { x.t1 = o.t1 + dt; x.p1 = snapP(o.p1 + dp); }
     else if (x.type === "pos") { if (part === "tp") x.tp = P.p; else if (part === "sl") x.sl = P.p; else if (part === "w") x.t2 = Math.max(o.t1 + G.tfms, P.t); else { x.e = snapP(o.e + dp); x.sl = snapP(o.sl + dp); x.tp = snapP(o.tp + dp); x.t1 = o.t1 + dt; x.t2 = o.t2 + dt; } }
@@ -926,7 +1148,7 @@ function menu(x, y, items) {
   m.onclick = (ev) => { const i = ev.target.closest(".mi")?.dataset.i; if (i == null) return; m.remove(); items[i].f?.(); dirty = true; };
   setTimeout(() => document.addEventListener("mousedown", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("mousedown", off); } }), 0);
 }
-const NAMES = { trend: "Trend line", hline: "Horizontal line", vline: "Vertical line", rect: "Rectangle", text: "Text", vp: "Volume profile" };
+const NAMES = { long: "Long position", short: "Short position", ruler: "Measure", cross: "Crosshair", cursor: "Cursor", trend: "Trend line", hline: "Horizontal line", vline: "Vertical line", rect: "Rectangle", text: "Text", vp: "Volume profile", ray: "Ray", arrow: "Arrow", hray: "Horizontal ray", fib: "Fib retracement" };
 function ctxMenu(cx, cy, G, mx, my, d) {
   const p = snapP(G.py(my)), t = G.tOf(Math.round(G.ix(mx)));
   if (d) return menu(cx, cy, [{ h: NAMES[d.type] || (d.side > 0 ? "Long position" : "Short position") }, { t: "Settings…", ic: "gear", f: () => openDrawSettings(d) },
@@ -967,6 +1189,7 @@ const swatch = (k, v) => `<span class="swc" data-col="${k}"><i style="background
 function field(obj, [lab, type, a, b, c]) {
   const ck = (k) => `<input class="cb" type="checkbox" data-k="${k}" ${obj[k] ? "checked" : ""}>`;
   if (type === "pair") return `<div class="row"><label>${ck(a)}${lab}</label><div class="ctl">${swatch(b, obj[b])}${swatch(c, obj[c])}</div></div>`;
+  if (type === "modes") return `<div class="modebtns">${Object.entries(MODES).map(([k, M]) => `<button class="pset ${S.mode === k ? "on" : ""}" data-modebtn="${k}"><b>${M.name}</b><small>${{ flow: "order flow, systematic", mira: "light and clean", flowplus: "pro order flow: footprint, profile, ladder" }[k]}</small></button>`).join("")}</div>`;
   if (type === "presets") return `<div class="presets">${Object.entries(PRESETS).map(([id, P]) => `<button class="pset ${obj.theme === id ? "on" : ""}" data-preset="${id}"><span class="strip"><i style="background:${rgba(withA(P.bg, 1))}"></i><i style="background:${rgba(P.accent)}"></i><i style="background:${rgba(P.longBtn)}"></i><i style="background:${rgba(P.shortBtn)}"></i></span><b>${P.name}</b><small>${P.sub}</small></button>`).join("")}</div>`;
   if (type === "integrations") { const on = status === "on" && D.src === "NinjaTrader";
     const I = [["ninjatrader.png", "NinjaTrader 8", on ? "connected" : "offline", on], ["tradovate.png", "Tradovate", "Lucid login, inside NinjaTrader", on], ["lucid.png", "Lucid Trading", "prop account", on], ["nasdaq.png", "Nasdaq-100", "NQ / MNQ futures", true],
@@ -986,7 +1209,7 @@ function field(obj, [lab, type, a, b, c]) {
 }
 const DASHES = [["solid", "Solid"], ["dash", "Dashed"], ["dot", "Dotted"]];
 const TABS = [
-  ["ui", "Theme", "palette", [["THEMES (interface, chart, candles and bubbles)", [["", "presets"]]], ["LOOK", [["Glass - see-through panels over glowing orbs (any theme)", "check", "glass"]]], ["GLOWING ORBS (behind the chart and the glass)", [["Show orbs", "check", "orbs"], ["Strength", "range", "orbPower", 0, 100], ["Slow motion", "check", "orbMove"], ["Orb 1 / orb 2", "colors", "orbA", "orbB"], ["Orb 3", "color", "orbC"]]],
+  ["ui", "Theme", "palette", [["MODE (theme + layout in one click)", [["", "modes"]]], ["THEMES (interface, chart, candles and bubbles)", [["", "presets"]]], ["LOOK", [["Glass - see-through panels over glowing orbs (any theme)", "check", "glass"]]], ["GLOWING ORBS (behind the chart and the glass)", [["Show orbs", "check", "orbs"], ["Strength", "range", "orbPower", 0, 100], ["Slow motion", "check", "orbMove"], ["Orb 1 / orb 2", "colors", "orbA", "orbB"], ["Orb 3", "color", "orbC"]]],
     ["GLASS PANELS", [["Panels colour + transparency", "color", "uiGlass"], ["Blur", "range", "uiBlur", 0, 40], ["Borders", "color", "uiEdge"]]],
     ["TEXT & ACCENT", [["Text / secondary text", "colors", "uiText", "uiText2"], ["Accent (tools, switches, focus)", "color", "accent"], ["LONG / SHORT buttons", "colors", "longBtn", "shortBtn"]]],
     ["TIP", [["Orbs only show through a chart background with some transparency (Canvas tab) - the Aurora preset sets both.", "note"]]]]],
@@ -1025,6 +1248,7 @@ function openSettings(tab = "ui") {
   dl.el.addEventListener("click", (e) => {
     if (e.target.closest("[data-fake]")) { dl.el.remove(); fake(); return; }
     if (e.target.closest("[data-fakebt]")) { fakeBubbles(!S.fakeBt); e.target.closest("[data-fakebt]").textContent = S.fakeBt ? "no bubbles" : "fake bubbles"; return; }
+    const mb = e.target.closest("[data-modebtn]"); if (mb) { dl.el.remove(); setMode(mb.dataset.modebtn); return; }
     const pr = e.target.closest("[data-preset]"); if (pr) { applyPreset(S, pr.dataset.preset); applyUi(); syncTogs(); panelKey = ""; dl.render(); dirty = true; }
   });
   dl.el.addEventListener("change", (e) => {
@@ -1042,17 +1266,48 @@ function openDrawSettings(d) {
   const style = { trend: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Extend left", "check", "extL"], ["Extend right", "check", "extR"], ["Arrow at the end", "check", "arrow"], ["Show stats (Δ, bars, angle)", "check", "info"]]]],
     hline: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Price label on the scale", "check", "axis"]]]], vline: [["LINE", [["Line", "linestyle", "color", "width", "dash"]]]],
     rect: [["BORDER", [["Show border", "check", "border"], ["Border", "linestyle", "color", "width", "dash"]]], ["FILL", [["Background (colour + transparency)", "color", "fill"], ["Middle line", "check", "mid"], ["Extend right", "check", "extR"]]]],
-    text: [["TEXT", [["Text", "text", "text"], ["Colour", "color", "textColor"], ["Size", "num", "fontSize"], ["Bold", "check", "bold"], ["Background", "color", "bg"]]]] }[d.type];
+    text: [["TEXT", [["Text", "text", "text"], ["Colour", "color", "textColor"], ["Size", "num", "fontSize"], ["Bold", "check", "bold"], ["Background", "color", "bg"]]]],
+    ray: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Extend left", "check", "extL"], ["Show stats (Δ, bars, angle)", "check", "info"]]]],
+    arrow: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Extend left", "check", "extL"], ["Extend right", "check", "extR"]]]],
+    hray: [["LINE", [["Line", "linestyle", "color", "width", "dash"], ["Price label on the scale", "check", "axis"]]]],
+    fib: [["LEVELS", [["Levels (comma separated)", "text", "levels"], ["Line", "linestyle", "color", "width", "dash"], ["Background between levels", "check", "bgFill"], ["Labels", "check", "labels"], ["Extend right", "check", "extR"]]]] }[d.type];
   const tabs = [["style", "Style", "palette", style]];
   if ("text" in base && d.type !== "text") tabs.push(["text", "Text", "text", [["TEXT", [["Text", "text", "text"], ["Colour", "color", "textColor"], ["Size", "num", "fontSize"]]]]]);
   dialog({ title: NAMES[d.type], tabs, obj, small: true, onLive: () => { d.s = { ...obj }; }, onOk: () => { d.s = { ...obj }; commit(); }, onCancel: () => { d.s = backup; },
     foot: `<button class="btn ghost" data-def>Save as default</button>` }).el.addEventListener("click", (e) => { if (e.target.closest("[data-def]")) { S.tools[d.type] = { ...obj }; sv(SKEY, S); e.target.textContent = "Saved ✓"; } });
 }
 
+// ------------------------------------------------------------------ favorites bar (draggable) and modes
+function favBar() {
+  const el = $("#favbar"); el.hidden = !S.favOn; $("#favbtn").classList.toggle("on", !!S.favOn); if (!S.favOn) return;
+  const W = innerWidth, H = innerHeight; S.favPos = { x: Math.max(48, Math.min(W - 80, S.favPos?.x ?? 64)), y: Math.max(42, Math.min(H - 60, S.favPos?.y ?? 58)) };
+  el.style.left = S.favPos.x + "px"; el.style.top = S.favPos.y + "px";
+  el.innerHTML = `<span class="grip" title="Drag to move">${"<i></i>".repeat(6)}</span>` + (S.favs || []).map((k) => `<button class="tool" data-tool="${k}" title="${NAMES[k] || k}">${ico(k, 18)}</button>`).join("") + (S.favs?.length ? "" : `<span class="favhint">Right-click a tool on the left to pin it here</span>`);
+  el.querySelectorAll(".tool[data-tool]").forEach((b) => { b.onclick = () => { V.create = null; setTool(V.tool === b.dataset.tool && b.dataset.tool !== "cross" ? "cross" : b.dataset.tool); }; b.classList.toggle("on", b.dataset.tool === V.tool); });
+  el.querySelector(".grip").onmousedown = (e) => { e.preventDefault(); const sx = e.clientX - S.favPos.x, sy = e.clientY - S.favPos.y;
+    const mv = (ev) => { S.favPos = { x: ev.clientX - sx, y: ev.clientY - sy }; el.style.left = S.favPos.x + "px"; el.style.top = S.favPos.y + "px"; };
+    const up = () => { removeEventListener("mousemove", mv); removeEventListener("mouseup", up); favBar(); sv(SKEY, S); }; addEventListener("mousemove", mv); addEventListener("mouseup", up); };
+}
+const MODES = {
+  flow: { name: "Flow", theme: "pulse", set: { bt: true, ladder: true, fp: false, dvp: false, vwap: false, volBars: false, panel: true } },
+  mira: { name: "Mira", theme: "mira", set: { bt: true, ladder: false, fp: false, dvp: false, vwap: true, volBars: true, panel: true } },
+  flowplus: { name: "Flow+", theme: "flowplus", set: { bt: true, ladder: true, fp: true, dvp: true, vwap: true, volBars: false, panel: true } },
+};
+function modeSeg() { const el = $("#modeseg"); if (!el) return; el.innerHTML = Object.entries(MODES).map(([k, M]) => `<button data-mode="${k}" class="${S.mode === k ? "on" : ""}">${M.name}</button>`).join(""); }
+function setMode(m) {
+  const M = MODES[m]; if (!M) return; document.querySelector(".modeload")?.remove();
+  const ov = document.createElement("div"); ov.className = "modeload"; ov.innerHTML = `<div><span class="spin"></span>Loading ${M.name}…</div>`; document.body.append(ov);
+  setTimeout(() => { applyPreset(S, M.theme); Object.assign(S, M.set); S.mode = m; sv(SKEY, S); applyUi(); syncTogs(); panelKey = ""; modeSeg(); dirty = true;
+    requestAnimationFrame(() => setTimeout(() => ov.remove(), 220)); }, 380);
+}
+
 // ------------------------------------------------------------------ toolbar wiring
 const tfName = (m) => (m < 60 ? `${m} Min` : `${m / 60} Hour`), tfShort = (m) => (m < 60 ? `${m}m` : `${m / 60}h`);
 function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; const tb = $("#tfbtn"); if (tb) tb.textContent = tfShort(m); document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
 function setTool(t) { V.tool = t; if (t !== "cross" && t !== "cursor") V.sel = null; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
+document.querySelectorAll(".left .tool[data-tool]").forEach((b) => b.addEventListener("contextmenu", (e) => { e.preventDefault(); const k = b.dataset.tool; S.favs = S.favs || []; const i = S.favs.indexOf(k); if (i >= 0) S.favs.splice(i, 1); else S.favs.push(k); S.favOn = true; sv(SKEY, S); favBar(); }));
+$("#favbtn").onclick = () => { S.favOn = !S.favOn; sv(SKEY, S); favBar(); };
+$("#modeseg").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b && b.dataset.mode !== S.mode) setMode(b.dataset.mode); });
 function syncTogs() { document.querySelectorAll(".chip[data-tg]").forEach((c) => c.classList.toggle("on", !!S[c.dataset.tg])); $("#magbtn").classList.toggle("on", S.magnet); $("#hidebtn").classList.toggle("on", S.hideDr); $("#hidebtn").innerHTML = ico(S.hideDr ? "eyeoff" : "eye", 20); dirty = true; }
 document.querySelectorAll(".tf").forEach((b) => (b.onclick = () => setTf(+b.dataset.tf)));
 document.querySelectorAll(".tool[data-tool]").forEach((b) => (b.onclick = () => { V.create = null; setTool(V.tool === b.dataset.tool && b.dataset.tool !== "cross" ? "cross" : b.dataset.tool); }));
@@ -1063,7 +1318,8 @@ $("#undobtn").onclick = undo;
 $("#fsbtn").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 document.querySelectorAll(".chip[data-tg]").forEach((c) => (c.onclick = () => tg(c.dataset.tg)));
 $("#tpsw").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
-$("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"); if (eye) tg(eye.dataset.eye); if (g) openSettings(g.dataset.gear); });
+$("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"), ie = e.target.closest("[data-ieye]"), ied = e.target.closest("[data-ied]"); if (eye) tg(eye.dataset.eye); if (g) openSettings(g.dataset.gear);
+  if (ie) { const d2 = S.inds[+ie.dataset.ieye]; d2.on = d2.on === false; sv(SKEY, S); dirty = true; } if (ied) scriptEditor(S.inds[+ied.dataset.ied]); });
 $("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } dirty = true; });
 $("#tp").addEventListener("click", (e) => {
   const sg = e.target.closest("[data-seg] button"); if (sg) { const k = sg.closest("[data-seg]").dataset.seg; S[k] = k === "rr" ? +sg.dataset.v : sg.dataset.v; sv(SKEY, S);
@@ -1086,7 +1342,7 @@ $("#dtb").addEventListener("click", (e) => {
   if (act === "del") { snap(); DR = DR.filter((x) => x !== d); V.sel = null; commit(); }
   dirty = true;
 });
-$("#indbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Big Trades (aggregated)", ck: S.bt, f: () => tg("bt") }, { t: "Session volume profile (D-VP)", ck: S.dvp, f: () => tg("dvp") }, { t: "VWAP", ck: S.vwap, f: () => tg("vwap") }, "-", { t: "Fixed-range volume profile - draw it", ic: "vp", f: () => setTool("vp") }, { t: "Indicator settings…", ic: "gear", f: () => openSettings("vp") }]); };
+$("#indbtn").onclick = () => openIndicators();
 // Symbols: one FlowBridge per NinjaTrader chart, each on its own port (NQ 8765, MNQ 8766, ES 8767, MES 8768).
 const SYMPORT = { NQ: 8765, MNQ: 8766, ES: 8767, MES: 8768 };
 function symChip() { const el = $("#sym"); if (!el) return; const F = family(); el.innerHTML = `<img src="/img/markets/${F.logo}.png" alt=""><b>${S.sym}1!</b>`; }
@@ -1100,13 +1356,15 @@ function paletteItems() {
   const tog = (k, t) => ({ g: "Toggle", t: `${t}`, k: S[k] ? "on" : "off", f: () => tg(k) });
   return [
     ...[1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ g: "Timeframe", t: `Timeframe ${m < 60 ? m + "m" : m / 60 + "h"}`, k: S.tf === m ? "current" : "", f: () => setTf(m) })),
-    ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
+    ...[["cross", "Crosshair"], ["cursor", "Cursor"], ["trend", "Trend line"], ["ray", "Ray"], ["arrow", "Arrow"], ["hray", "Horizontal ray"], ["fib", "Fib retracement"], ["hline", "Horizontal line"], ["vline", "Vertical line"], ["rect", "Rectangle"], ["text", "Text"], ["vp", "Fixed-range volume profile"], ["long", "Long position"], ["short", "Short position"], ["ruler", "Measure"]].map(([k, t]) => ({ g: "Tool", t, f: () => setTool(k) })),
     tog("glass", "Glass look"), tog("fp", "Footprint (bid x ask per price)"), tog("ladder", "Price ladder: sold / bought per price"), tog("caption", "Panel caption line"), tog("fpDelta", "Footprint delta row"),
     ...[["profile", "bid / ask bars (strong rows stand out)"], ["bidask", "volume heat + bid x ask"], ["delta", "delta colour + bid x ask"]].map(([m, t]) => ({ g: "Footprint", t: `Footprint: ${t}`, k: S.fpMode === m ? "current" : "", f: () => { S.fpMode = m; sv(SKEY, S); dirty = true; } })),
     ...Object.keys(FP_RAMPS).map((r) => ({ g: "Footprint", t: `Footprint heat: ${r}`, k: S.fpRamp === r ? "current" : "", f: () => { S.fpRamp = r; sv(SKEY, S); dirty = true; } })),
     ...[2, 3, 4].map((r) => ({ g: "Footprint", t: `Footprint imbalance ${r}:1`, k: S.fpImb === r ? "current" : "", f: () => { S.fpImb = r; sv(SKEY, S); dirty = true; } })),
     tog("bt", "Big Trades"), tog("dvp", "Session volume profile (D-VP)"), tog("vwap", "VWAP"), tog("volBars", "Volume bars"), tog("watermark", "Symbol watermark"), tog("sessLines", "Session open markers"), tog("liveDot", "Live price dot"), tog("magnet", "Magnet"), tog("hideDr", "Hide drawings"),
     { g: "Toggle", t: "Trading panel", k: S.panel ? "on" : "off", f: () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; } },
+    ...Object.entries(MODES).map(([k, M]) => ({ g: "Mode", t: `Mode: ${M.name}`, k: S.mode === k ? "current" : "", f: () => setMode(k) })),
+    { g: "Indicators", t: "Indicators and scripts…", f: openIndicators },
     ...Object.entries(PRESETS).map(([id, P]) => ({ g: "Theme", t: `Theme: ${P.name}`, k: S.theme === id ? "current" : P.sub, f: () => { applyPreset(S, id); sv(SKEY, S); applyUi(); syncTogs(); panelKey = ""; } })),
     ...TABS.map(([id, nm]) => ({ g: "Settings", t: `Settings: ${nm}`, f: () => openSettings(id) })),
     { g: "Chart", t: faking ? "Back to live data" : "Fake candles (just to look)", f: fake },
@@ -1147,7 +1405,8 @@ $("#sqbtn").onclick = () => openSettings("ui"); $("#tplbtn").onclick = () => ope
 $("#golive").onclick = () => { V.off = 0; V.auto = true; dirty = true; };
 
 // ------------------------------------------------------------------ start
-applyUi(); setTf(S.tf); setTool("cross"); syncTogs(); symChip();
+applyUi(); setTf(S.tf); setTool("cross"); syncTogs(); symChip(); favBar(); modeSeg();
+addEventListener("resize", () => favBar());
 new ResizeObserver(() => (dirty = true)).observe(document.body);
 setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); dirty = true; }, 500);
 (function loop() { if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); })();
