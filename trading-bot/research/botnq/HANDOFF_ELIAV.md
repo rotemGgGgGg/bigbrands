@@ -116,3 +116,17 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
   that day: his live trade was another trade (entry rule or data differ), or the by-eye reading / date is wrong. A trade record is needed.
 - 12 Nov - 15 Dec: the best exit (+4 scaled / stop 300 scaled) has one loser, on 26 Nov - a US holiday his bots did not trade. On the days
   he traded it has none, as he showed. (The "losers 12.11-15.12" column of exit_fit.md counts that holiday.)
+
+## CENTS, TARGET MODEL, MANAGEMENT (23 Dec 2026: cents.py, manage_fit.py, be_ticks.py and their .md files)
+- Cents: the five results with cents after 23 Nov are one MFFU account (the balances add up exactly). Fees mod $0.50 are 44, 44, 20, 22, 22
+  cents, so with MNQ only and one fee the total contracts were NOT the same every day. The number itself cannot be solved: 224 of 281 possible
+  fees fit, contracts repeat every 25, and random cents fit one fee + one target as well as his do. MFFU's real MNQ fee would narrow it.
+- November calendar (15 days, one free number per model): A fixed target and size R2 -0.08; B k x range R2 -0.08, so B does NOT win.
+  k x 5-day average range R2 +0.27 (leave-one-out +0.16, p 0.022; without 9 Nov +0.44, p 0.003). Best of 7 models, weak evidence.
+  With the cents this points to contracts (or target) that follow recent daily volatility, not the range being broken.
+- Management on 1-minute bars: 1H structure + stop to entry after +1 point (+4 / stop 300) = 1,041 trades, 0 losers, 279 at entry, so
+  **762 winners**, net 92 % of v1. The number equals his 762, but it is one cell of ~300 tried and assumes he does not count trades closed at entry.
+- On real ticks (Dec 2025 - Dec 2026, 336 trades with 1H structure) that rule does not behave so: wins 40 % instead of 75 %, 202 instead of 84
+  closed at entry or slightly below, half the points. 1-minute bars hide the return to entry inside the minute. If his new version was built
+  on a bar backtest, its 0 losers may be this same artefact. No management: 99 % wins on ticks as well, 2 losers of ~330 points each.
+- Before commission the v1 bot made +646 points in 575 trades on ticks = 1.1 points a trade; at $1.34 a round trip MNQ (0.67 points) little is left.

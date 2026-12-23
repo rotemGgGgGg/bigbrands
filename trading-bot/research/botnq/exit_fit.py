@@ -14,7 +14,7 @@ X = pd.DataFrame({k: z[k].astype(float) for k in "ohlcv"}, index=t); X = X[X.ind
 o, h, l, c = (X[k].values for k in "ohlc"); ix = X.index; ses = (ix + pd.Timedelta("6h")).normalize(); m = np.asarray(((ix - ses).total_seconds() // 60).astype(int)); sv = ses.values
 b0 = np.flatnonzero(np.r_[True, sv[1:] != sv[:-1]]); b1 = np.r_[b0[1:], len(sv)]
 M = {k: MF.tf_map(X, r) for k, r in (("mss5m", "5min"), ("mss15m", "15min"), ("mss1h", "1h"), ("mss4h", "4h"))}
-rows, F, G, L = [], [], [], []; hist = []
+rows, F, G, L, FR, GR = [], [], [], [], [], []; hist = []
 for a, b in zip(b0, b1):
     d = pd.Timestamp(sv[a]); mm = m[a:b]
     if b - a < 600 or d.weekday() >= 5: continue
@@ -32,9 +32,9 @@ for a, b in zip(b0, b1):
                 if len(f) < 5: continue
                 p = hist[-1]; g30 = np.searchsorted(mm, 570); rec = dict(d=d, bot=bot, m=int(mm[k]), s=s, px=px, rng=hi - lo, adr=np.mean([q[0] for q in hist[-5:]]), atr1=np.mean(hh[k-60:k] - ll[k-60:k]), bar=f[0], last=(cc[en-1] - px) * s,
                     day=(px - oo[0]) * s > 0, yclose=(px - p[1]) * s > 0, yday=(p[1] - p[2]) * s > 0, week=(px - hist[-5][1]) * s > 0, o930=(px - oo[min(g30, k)]) * s > 0 if k > g30 else False, yhilo=(px > p[3]) if s == 1 else (px < p[4]), **{q: v[a+k-1] == s for q, v in M.items()})
-                dd.append((rec, np.maximum.accumulate(f), np.maximum.accumulate(g)))
+                dd.append((rec, np.maximum.accumulate(f), np.maximum.accumulate(g), f, g))
         dd.sort(key=lambda q: q[0]["m"])
-        for i, (rec, f, g) in enumerate(dd): rec.update(nth=i, nday=len(dd), sameprev=i > 0 and dd[i-1][0]["s"] == rec["s"], nbot=sum(q[0]["bot"] == rec["bot"] for q in dd[:i])); rows.append(rec); F.append(f); G.append(g)
+        for i, (rec, f, g, fr, gr) in enumerate(dd): rec.update(nth=i, nday=len(dd), sameprev=i > 0 and dd[i-1][0]["s"] == rec["s"], nbot=sum(q[0]["bot"] == rec["bot"] for q in dd[:i])); rows.append(rec); F.append(f); G.append(g); FR.append(fr); GR.append(gr)
     hist.append((dr, cc[-1], oo[0], hh.max(), ll.min()))
 T = pd.DataFrame(rows); n = len(T); q = T.px.values / 27000; W = T.d >= pd.Timestamp("2023-10-23")
 def run(tp, sl):
