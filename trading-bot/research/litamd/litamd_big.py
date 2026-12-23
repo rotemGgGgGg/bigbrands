@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from litamd_bt import run, resample, load as load_csv
 
 PV, COST = 20.0, 15.0
+FADE = "fade" in sys.argv
 mins = lambda t: t.hour * 60 + t.minute
 
 def load():
@@ -84,10 +85,11 @@ fmt = lambda s: f"n={s['n']:5d} win {s['win']:4.0f}% avg ${s['avg']:7.1f} ({s['R
 def main():
     T0 = time.time(); ts1, b1 = load(); lines = []
     P = lambda s="": (print(s), lines.append(s))
-    P(f"# LIT AMD big test - {datetime.now():%Y-%m-%d %H:%M}\n\nData {ts1[0]} -> {ts1[-1]} ({len(ts1):,} 1m bars). 1 NQ-equivalent, ${COST:.0f} costs per trade.\n")
+    P(f"# LIT AMD big test{' - FADED' if FADE else ''} - {datetime.now():%Y-%m-%d %H:%M}\n\nData {ts1[0]} -> {ts1[-1]} ({len(ts1):,} 1m bars). 1 NQ-equivalent, ${COST:.0f} costs per trade.\n")
     TR = {}
     for m in (1, 5):
         ts, bars = resample(ts1, b1, m); O, H, L, C, sigs = run(ts, bars, {"piv": 3, "sweep": True})
+        if FADE: sigs = [(i, -d, k, 2 * C[i] - (z if z is not None else (L[i] if d == 1 else H[i])) + (2 if d == 1 else -2)) for i, d, k, z in sigs]   # opposite side, same risk
         P(f"{m}m chart: {len(sigs):,} raw signals ({time.time()-T0:.0f}s)")
         for (fn, F), (xn, X) in itertools.product(FL.items(), EX.items()): TR[(m, fn, xn)] = sim_all(ts, O, H, L, C, sigs, X, F)
         if m == 1: base = (ts, O, H, L, C, sigs)
@@ -133,6 +135,6 @@ def main():
         res.append(sum(t[2] for t in sim_all(ts, O, H, L, C, fake, EX["2R"], dict(FL["all RTH"], kinds=("poi",)))))
     res.sort(); P(f"real ${real:.0f} vs random median ${res[150]:.0f}, 95th ${res[285]:.0f} -> random beats real {sum(r >= real for r in res)/3:.0f}% of the time")
     P(f"\nTested {len(keys)} combos. Rule: trade it only if the walk-forward total AND the out-of-sample total are clearly > 0 AND the placebo is beaten in >= 95 % of runs.\n({time.time()-T0:.0f}s)")
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "big_report.md"), "w").write("\n".join(lines) + "\n")
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "big_fade_report.md" if FADE else "big_report.md"), "w").write("\n".join(lines) + "\n")
 
 if __name__ == "__main__": main()

@@ -12,3 +12,10 @@ Big test on the PC (litamd_big.py), Databento NQ 1-min 2011-01-02 -> 2026-11-27 
 Baseline lost in 15 of 16 years (2022: +$1,080). Lost in up months AND down months, longs AND shorts.
 Placebo: random entries lose even more (-$423k median) - the signals are less bad than random, not good.
 The 2-month result (Oct-Dec 2026, shorts +$14k) was a falling market plus luck across 136 combos.
+
+## Scale-in / scale-out by signal (scaling.py, PC run, 2011-2026)
+User's rules (1m, RTH, add 1 MNQ with the signal, take 1 off against, 4 against in a row = flip, cap 10): -$115,808,
+2 of 16 years positive. Placebo with the same signal times and RANDOM directions: median -$22,545 (= costs); random beats
+the real directions 100 % of 200 runs -> on 1m RTH the signal direction is reliably WRONG (~$90k worse than random).
+24h versions with small caps made +$31k..+$64k: NQ's 16-year up-drift held 97 % of the time, not the signal.
+Next: `python scaling.py fade` and `python litamd_big.py fade` = do the opposite of every signal (same rules / same risk).

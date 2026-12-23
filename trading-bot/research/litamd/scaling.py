@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from litamd_bt import run, resample
 from litamd_big import load
 PV, SIDE = 2.0, 1.5
+FADE = "fade" in sys.argv
 mins = lambda t: t.hour * 60 + t.minute
 
 def engine(ts, O, C, sigs, N, cap, rth):
@@ -43,11 +44,12 @@ def engine(ts, O, C, sigs, N, cap, rth):
 def main():
     T0 = time.time(); ts1, b1 = load(); out = []
     P = lambda s="": (print(s), out.append(s))
-    P(f"# LIT AMD scale-in / scale-out test\n\nData {ts1[0]} -> {ts1[-1]}, 1 MNQ per signal, $1.50/side costs.\n")
+    P(f"# LIT AMD scale-in / scale-out test{' - FADED (opposite of every signal)' if FADE else ''}\n\nData {ts1[0]} -> {ts1[-1]}, 1 MNQ per signal, $1.50/side costs.\n")
     P(f"{'chart':5s} {'mode':4s} {'N':>2s} {'cap':>4s} {'total $':>10s} {'maxDD $':>9s} {'max pos':>7s} {'in mkt':>7s} {'contracts':>9s} {'costs $':>8s}  years +/-")
     best = None
     for m in (1, 5):
         ts, bars = resample(ts1, b1, m); O, H, L, C, sigs = run(ts, bars, {"piv": 3, "sweep": True})
+        if FADE: sigs = [(i, -d) + tuple(r) for i, d, *r in sigs]   # do the OPPOSITE of every signal
         for rth, N, cap in itertools.product((True, False), (2, 3, 4, 5), (5, 10, 999)):
             r = engine(ts, O, C, sigs, N, cap, rth); pos = sum(v > 0 for v in r["years"].values())
             P(f"{m}m    {'RTH' if rth else '24h':4s} {N:2d} {cap if cap < 999 else 'inf':>4} {r['tot']:10.0f} {r['dd']:9.0f} {r['maxp']:7d} {r['inmk']:6.0f}% {r['traded']:9d} {r['cost']:8.0f}  {pos}/{len(r['years'])}")
@@ -62,6 +64,6 @@ def main():
         fake = [(i, random.choice((1, -1))) for i, *_ in sigs]; res.append(engine(ts, O, C, fake, 4, 10, True)["tot"])
     res.sort(); P(f"real ${r['tot']:.0f} vs random-direction median ${res[100]:.0f}, 95th ${res[190]:.0f} -> random beats real {sum(x >= r['tot'] for x in res)/2:.0f}% of the time")
     P(f"\n({time.time()-T0:.0f}s)")
-    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scaling_report.md"), "w").write("\n".join(out) + "\n")
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scaling_fade_report.md" if FADE else "scaling_report.md"), "w").write("\n".join(out) + "\n")
 
 if __name__ == "__main__": main()
