@@ -19,3 +19,11 @@ User's rules (1m, RTH, add 1 MNQ with the signal, take 1 off against, 4 against 
 the real directions 100 % of 200 runs -> on 1m RTH the signal direction is reliably WRONG (~$90k worse than random).
 24h versions with small caps made +$31k..+$64k: NQ's 16-year up-drift held 97 % of the time, not the signal.
 Next: `python scaling.py fade` and `python litamd_big.py fade` = do the opposite of every signal (same rules / same risk).
+
+## FADE (do the opposite) - PC run 2011-2026
+- Scale-in fade, 1m RTH: every version positive, +$48k..+$67k, maxDD $14k..$22k, 6-8 of 16 years positive.
+  User's rules faded (4 in a row, cap 10): +$57,788; placebo (random directions, same times) median -$22,545, 95th +$12,002
+  -> beaten 100 % of runs. BUT: 2011-2017 negative every year, 2018+ mostly positive, 2025 alone = +$37,006 (64 % of it).
+- Bracket fade (stop + target, litamd_big fade): walk-forward -$25,790, out-of-sample -$5,415, baseline -$77,860 -> fails.
+- Reading: the signal's direction really is informative (reliably wrong), but the profit only shows with averaging-in and
+  no stop, it is concentrated in 2025, and a $14k+ drawdown does not fit a 25K Apex ($1,000 room). Not tradeable as is.
