@@ -1138,7 +1138,7 @@ function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") ||
 let panelKey = "";
 function panel() {
   const tp = $("#tp"); tp.hidden = !S.panel; $("#tpsw").classList.toggle("on", S.panel); if (!S.panel) return;
-  const d = selPos(), c = d ? posCalc(d) : null, F = family(), LB = liveBrs(), key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopPts, S.rr, S.sym, d && [d.e, d.sl, d.tp, d.side], T.on, ARMED, S.tacct, T.accts, T.msg, status, LB.map((b) => [b.id, b.st, b.e, b.sl, b.tp, b.qty, b.lmt]), [...T.pos.values()].map((p) => [p.sym, p.q, p.avg]), S.dayLoss, S.autoBE, LB.map((b) => [b.tr, b.be, b.rz]), (() => { const q = T.pnl.get(S.tacct); return q && [Math.round(q.r), q.lim, q.lock]; })()]);
+  const d = selPos(), c = d ? posCalc(d) : null, F = family(), LB = liveBrs(), key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopPts, S.rr, S.sym, d && [d.e, d.sl, d.tp, d.side], T.on, ARMED, S.tacct, T.accts, T.msg, Math.floor((performance.now() - T.msgT) / 15000), status, LB.map((b) => [b.id, b.st, b.e, b.sl, b.tp, b.qty, b.lmt]), [...T.pos.values()].map((p) => [p.sym, p.q, p.avg]), S.dayLoss, S.autoBE, LB.map((b) => [b.tr, b.be, b.rz]), (() => { const q = T.pnl.get(S.tacct); return q && [Math.round(q.r), q.lim, q.lock]; })()]);
   if (key === panelKey && tp.innerHTML) { livePnl(); return; } panelKey = key; const focus = document.activeElement?.dataset?.k;
   // the size you would trade right now, from the stop you typed (before a position is drawn)
   const pvNow = execPv(), nNow = S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * pvNow)) : 0, real = nNow * S.stopPts * pvNow;
@@ -1149,7 +1149,7 @@ function panel() {
     <div class="tpsize${nNow ? "" : " zero"}"><b>${sizeTxt(nNow)}</b><span>${nNow ? `risk $${Math.round(real)}${real < S.risk ? ` <em>(of $${S.risk})</em>` : ""} · ${Math.round(S.stopPts / D.tick)} ticks` : `stop too wide for $${S.risk}: one ${S.exec === "AUTO" ? family().micro : S.exec} risks $${Math.round(S.stopPts * pvNow)}`}</span></div>
     <div class="tpseg sm" data-seg="rr"><span>R:R</span>${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}">${v}</button>`).join("")}</div>
     ${ordersHtml()}
-    <div class="tpbig${ARMED ? " armed" : ""}"><button class="bt g" data-act="long"><b>BUY</b><small>${ARMED ? "LIVE · market" : "market"}</small></button><button class="bt p" data-act="short"><b>SELL</b><small>${ARMED ? "LIVE · market" : "market"}</small></button></div>
+    <div class="tpbig${ARMED ? " armed" : ""}"><button class="bt g" data-act="long"><b>BUY</b><small>${ARMED ? "LIVE · market" : T.on ? "plan only · press ARM" : "market"}</small></button><button class="bt p" data-act="short"><b>SELL</b><small>${ARMED ? "LIVE · market" : T.on ? "plan only · press ARM" : "market"}</small></button></div>
     ${liveHtml(LB)}
     <div class="g2"><button class="bt o" data-act="longc">Buy @ click</button><button class="bt o" data-act="shortc">Sell @ click</button></div>
     <div class="g3"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button><button class="bt of" data-act="clear">Clear</button></div>
@@ -1593,7 +1593,7 @@ $("#tp").addEventListener("click", (e) => {
     return; }
   const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return; const G = geo(), d = selPos(), lastT = G.N ? G.A[G.N - 1].t : Date.now();
   if (a === "abe") { S.autoBE = !S.autoBE; sv(SKEY, S); panelKey = ""; dirty = true; return; }
-  if (a === "arm") { if (ARMED) ARMED = false; else if (tLocked()) tmsg("Daily loss limit hit - locked until 18:00 New York", true); else if (T.on && S.tacct && confirm(`ARM live orders on account "${S.tacct}"?\n\nBUY / SELL will send REAL orders through NinjaTrader with a stop of ${S.stopPts} pts and a target of ${(S.stopPts * S.rr).toFixed(2)} pts.\nDaily max loss: $${S.dayLoss || "none"}.`)) { ARMED = true; tsend({ cmd: "lim", acct: S.tacct, usd: +S.dayLoss || 0 }); } panelKey = ""; dirty = true; return; }
+  if (a === "arm") { if (ARMED) ARMED = false; else if (tLocked()) tmsg("Daily loss limit hit - locked until 18:00 New York", true); else if (T.on && S.tacct && confirm(`ARM live orders on account "${S.tacct}"?\n\nBUY / SELL will send REAL orders through NinjaTrader with a stop of ${S.stopPts} pts and a target of ${(S.stopPts * S.rr).toFixed(2)} pts.\nDaily max loss: $${S.dayLoss || "none"}.`)) { ARMED = true; T.msg = ""; tsend({ cmd: "lim", acct: S.tacct, usd: +S.dayLoss || 0 }); } panelKey = ""; dirty = true; return; }
   if (a === "flat") { if (confirm(`Flatten everything on ${S.tacct}? (closes positions, cancels orders)`)) tsend({ cmd: "flat", acct: S.tacct }); return; }
   if ((a === "long" || a === "short") && ARMED) { sendBracket(a === "long" ? 1 : -1); panelKey = ""; dirty = true; return; }
   if ((a === "long" || a === "short") && D.last != null) newPos(a === "long" ? 1 : -1, D.last, lastT - 14 * G.tfms, lastT + Math.max(2, S.mRight - 2) * G.tfms);
