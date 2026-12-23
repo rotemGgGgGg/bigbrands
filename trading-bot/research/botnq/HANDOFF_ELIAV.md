@@ -4,6 +4,7 @@
 0. **The rebuilt bot's profit depends on a perfect fill (24 Dec 2026, payout/README.md).** Every tick table below fills at the very tick that touches the level.
    10 to 100 ms later, +4 / -60 falls from $3.77 to $0.20-0.87 a trade (not distinguishable from zero), and all six MFFU accounts lose money after fees.
    Random and fixed-hour entries lose too, so the prop structure alone does not pay at MFFU's list prices.
+   A limit order at the edge instead of a stop order does not save it: all 18 account results on the tick year lose (payout/limit_fill.txt).
 1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
    BOT 1: range 00:00-06:00 New York, until 10:00. BOT 2: range 09:00-10:05, until 13:00. All three trades of 16 Dec fit.
    (Not explained: 18 Nov 12:30 long. Extra signal: 16 Nov 10:05 short.)
