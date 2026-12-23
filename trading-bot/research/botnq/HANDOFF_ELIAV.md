@@ -8,6 +8,8 @@
 0b. **His own fills (his_fills.md): the stories print no fill price, only arrows and day totals, so entry distance is bounded, not measured.**
    His bars fit a touch fill (23 of 24) and a fill up to ~2 seconds late (21 of 24) about equally. The day totals of 17, 18 and 19 Nov cannot be exact +3 or +4 trades at any size
    (if shown before fees), and the +$3,647.78 of 23 Nov cannot be +4 at all. So the exit is not simply +3 / +4; what it is remains open.
+0c. **Wide search with realistic fills (wide/README.md, wide/REPORT.md): 77M combinations of the range-edge touch, nothing passes all the rules.** Main track 4 of 20 frozen picks
+   positive on the tick year, none beats 95 % of random entries. One order-flow pick beat the random entries, but its rule without the flow filter loses on the 26 earlier months.
 1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
    BOT 1: range 00:00-06:00 New York, until 10:00. BOT 2: range 09:00-10:05, until 13:00. All three trades of 16 Dec fit.
    (Not explained: 18 Nov 12:30 long. Extra signal: 16 Nov 10:05 short.)
