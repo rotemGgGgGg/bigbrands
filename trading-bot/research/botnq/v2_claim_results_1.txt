@@ -1,0 +1,14 @@
+## A - implied loss size
+v2 average win $188; removed: 993 winners + 22 losers, together worth only $3,000
+  if the removed winners averaged $ 188 (100% of v2's): average loser $  8,334 = 44 v2 wins
+  if the removed winners averaged $ 141 (75% of v2's): average loser $  6,216 = 33 v2 wins
+  if the removed winners averaged $  94 (50% of v2's): average loser $  4,099 = 22 v2 wins
+  if the removed winners averaged $  47 (25% of v2's): average loser $  1,981 = 11 v2 wins
+chance that dropping 1015 of 1777 trades at random drops all 22 losers: 4.0e-06
+
+## B - filter placebo | choose 2023-09-27 -> 2026-11-27 (819 days), unseen 2017-12-26 -> (1486 days)
+target/stop in points at NQ 27,000, else out at 16:00 NY, cost 0.5 pt; 40 no-edge bots per row, ~2.24 trades a day
+ tp/sl    | win% all | avg pts all | filtered: 0 losers in | median losers before->after | unseen loss rate: all -> filtered | unseen avg pts filtered
+ +  5/-120 |  95.29% |      -1.46  |     0% of bots       |   83 ->  14                |  4.84% ->  4.63%                  | -1.78
+ +  5/-300 |  96.99% |      -1.71  |     0% of bots       |   56 ->   7                |  3.03% ->  2.67%                  | -2.10
+ +  5/-600 |  97.21% |      -1.72  |     0% of bots       |   52 ->   6                |  2.78% ->  2.35%                  | -2.14

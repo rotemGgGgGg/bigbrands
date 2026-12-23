@@ -39,6 +39,13 @@ Other days:
 - Latest story (a Wednesday): +224.50 / +267.78 / +271.50 on three accounts, 1L 1S, alerts 17:00 and 17:05 Israel.
 - Streak: no losing trade 12 Nov - 15 Dec 2026; a LOSING DAY on 16 Dec 2026.
 
+## New version announced (story, 23 Dec 2026; his claims)
+- "NQ SYSTEM", new version of both bots; existing customers first, then the wide public. Price still not given.
+- Two months live: realised profit above $17K, of which $5,020 withdrawn, and one loss.
+- About three years of backtest + two months live, one account, old -> new version: trades 1,777 -> 762; wins 98.76 % -> 100 %;
+  losers 22 -> 0; profit ~$146,000 -> ~$143,000; ~$4,000 a month. Also: better order handling, automatic news / holiday calendar.
+- Not given: drawdown, stop, contracts, number of accounts behind the $17K, how much of the new version's record is live.
+
 ## Raw material in this folder
 - GROUND_TRUTH.md - every story read, with the chart notes (times in Israel; NY = Israel - 7 after 1 Nov).
 - trades_fixed.csv - 21 trades read off his story charts (date, side, entry minute, price, timeframe, arrows), with fixes.
@@ -55,12 +62,60 @@ Other days:
   (entries on the breakout minute; small target / far stop or averaging-in).
 - ../pipe/out/eliav_match.md and ../pipe/README.md (12 and 17 Dec 2026): clones over 2018-2026 - a month like his is
   common for any small-target / far-stop bot; no clone with a lasting edge found.
+- v2_claim.py + v2_claim_results_1..4.txt (23 Dec 2026), the new version's numbers:
+  - Arithmetic: the 1,015 removed trades (993 winners + 22 losers) were worth only ~$3,000 together. If the removed winners
+    averaged the same $188 as the kept ones, the average loser was ~$8,300 (44 wins); at half that, ~$4,100 (22 wins).
+  - Filter placebo (no-edge trades, best AND of up to 4 filters keeping 35-50 %): with +2 pt targets / 600 pt stop, which start at
+    the same 22 losers, 55 % of the bots reach 0 losers in the chosen period; all still lose on average on unseen years.
+    With +5..+15 pt targets (closer to his) they start at 52+ losers and none reaches 0. Averaging-in was not tested.
+    So 0 losers after filtering proves nothing by itself, but this does not show that his record is luck either.
+- two_bots.py / two_bots_hist.py (23 Dec 2026): are the 21 trades TWO rules ("BOT NY" + "BOT NY 1")? 1.15 M rules, all in pairs.
+  - Best pair hits 8/21 at <= 3 a day (best single rule 5/21). It beats 200 fake lists at random times (0 % reach it, hold-out too).
+  - Against fakes placed on OTHER fresh 30-min breaks of the same day and side it does not: 94 % of fakes do as well or better,
+    hold-out p 6.5 %. So the search again found "he enters near breaks", not which break.
+  - 38 months: the five best pairs win 91-93 % at +10/-120 (random days about the same) and 95.7-96.3 % at +10/-600,
+    not 98.76 %; no average result is clearly positive, and none gives his three trades of 16 Dec.
+  - Reading: if his rule were in this library, one pair should hit nearly all 21. So the rule uses something not in the library,
+    or the read minutes / prices are off. More combinations of the same features will not settle it; exact trades will.
 
 ## Original story screenshots (added 23 Dec 2026)
 `stories/` = the 15 images the user sent on 2 Dec 2026 (the source of GROUND_TRUTH.md and trades_fixed.csv), at the
 resolution they were sent (phone screen captures of Instagram stories, ~550x970). story_118 = his profile page,
 story_119 = his text post, 120-132 = the chart / P&L stories (3/3 days, 150K evaluation, MFFU live, the November
 calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist in this project.
+
+## THE ENTRY RULE (23 Dec 2026, from the pixel-exact bars) - read this first
+- read_stories.py registers every story chart on our 1-minute data. His arrows float a few pixels OUTSIDE the bar, so the prices in
+  trades_fixed.csv were wrong, and so were several minutes; four trades were missing and one had the wrong side.
+  **trades_exact.csv (25 trades) replaces trades_fixed.csv.** Entry and exit are inside the same bar in all 25.
+- **BOT 1**: high / low of 00:00-06:00 New York; trade the first break of each side until 10:00. 14/14 of his trades, 14 signals, 0 extra.
+  (Range starts 23:15-00:30 fit equally well; the 06:00 end is exact.)
+- **BOT 2**: high / low of 09:00-10:05 New York (start 08:50-09:00 ties); first break until 13:00. 10/11 of his trades, 1 extra signal.
+  10:05 New York = 17:05 Israel = the time of his "BOT NY" alert; the grid found it without using the alert.
+  Not explained: his 18 Nov 12:30 long; extra: 16 Nov 10:05 short.
+- Control (range_verify.md A): the same grids on 300 fake lists never score above -2; real 14.0 and 9.5.
+- Exit is NOT pinned down: a small target (some of his bars leave only 3.5-5 points past the level) and a far stop.
+  +5 with a stop of 80+ gives no loser 12 Nov - 15 Dec, as he showed.
+- Does not fit: 16 Dec. The rules give 07:32 long, 09:52 short, 11:02 short, all winners at +5; his by-eye reads are 06:10 short, 07:25 long and a
+  losing 10:45 long. There is no screenshot of that day. -> UPDATE: there is - see 'The 16.12 loss story' below.
+- History: range_hist.md. Rules, code: h4_break.py, range_bots.py, range_verify.py, range_hist.py.
+- Older sections here and in GROUND_TRUTH / LOOP_STATE that rest on trades_fixed.csv are superseded.
+
+## EXIT AND NEW-VERSION FILTER (23 Dec 2026, exit_fit.py / exit_fit.md) - narrowed, not solved
+- Money test, free of contract size: 22 losers AND net profit = ~778 average wins ($146k / $188). Of 560 exits the best are a target of
+  about 4 points (at NQ 27,000) or 2-3 % of the range, with a stop of ~200-300 points or 1-2 ranges: 20-24 losers, net 791-939 wins,
+  average loser 39-51 wins (~$7,300-9,600). $188 a win = ~2.2-3.3 NQ (22-33 MNQ). These exits are near-equal; none is proven.
+  5/220 fixed: 29 losers, net 1,008. 10/440 fixed: 78 losers, rejected. 5/400 scaled: 23 losers but net 977, a worse money fit.
+- If he changed the size in the new version, the $188 step fails and only the number of losers (22) still constrains the exit.
+- His November day P&L is not number of trades x a constant (rank corr +0.26). It follows the 5-day average range best (+0.65, p 0.009,
+  best of 5 tried): the target or the size may scale with volatility. A lead only (15 days).
+- Filter: no combination of up to 3 of 85 conditions leaves ~762 trades with 0 losers. Best lead: 1H structure (last MSS) agrees with the
+  trade - 1,041 of 1,874 trades and only 4-7 of the 20-24 losers. With early entries only: 730 trades, 1 loser (chosen afterwards).
+  Only bot 1, only bot 2, first of the day, no 3-trade days: 9-15 losers left, rejected.
+- 16 Dec: none of the 560 exits makes any of the three signals lose; each ran 20+ points with at most 12 against. So the exit cannot explain
+  that day: his live trade was another trade (entry rule or data differ), or the by-eye reading / date is wrong. A trade record is needed.
+- 12 Nov - 15 Dec: the best exit (+4 scaled / stop 300 scaled) has one loser, on 26 Nov - a US holiday his bots did not trade. On the days
+  he traded it has none, as he showed. (The "losers 12.11-15.12" column of exit_fit.md counts that holiday.)
 
 ## The 16.12 loss story (story_267_loss_wed_1612.png, sent by the user 16-17 Dec 2026)
 - NQ1! 2-minute chart, "Wednesday", account panel: Total P/L -3,515.18, Net Liq 1,506.16 (the account is still ~+1,500).
