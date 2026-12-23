@@ -70,6 +70,8 @@ export const api = {
     return { ...(a || {}), ...(b ? { book: b } : {}) };
   },
   avp: async () => fetch("data/avp.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  propRules: async () => null,
+  savePropRules: async () => fail("Account rules can be changed only in the local Edge Lab app."),
   async strategy(id) { const s = (await load()).strategies.find((x) => x.id === id); return s || fail("Strategy not found"); },
   sp: async () => (await load()).reg.sp || {},
   async montecarlo(b) {
