@@ -1111,10 +1111,11 @@ function drawShape(G, d, sel, creating) {
     }
     ctx.font = `600 11.5px ${FONTF}`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
     const tag = (txt, yy, col) => { const w = ctx.measureText(txt).width + 14; ctx.fillStyle = rgba(col); rr(L + Wd / 2 - w / 2, yy - 10, w, 20, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(txt, L + Wd / 2, yy); };
-    tag(`Target ${c.rew.toFixed(2)} (${Math.round(c.rew / D.tick)}) · $${Math.round(c.reward)}`, yt + (d.side > 0 ? -14 : 14), S.tpColor);
-    tag(`Stop ${c.pts.toFixed(2)} (${Math.round(c.pts / D.tick)}) · $${Math.round(c.risk)}`, ys + (d.side > 0 ? 14 : -14), S.slColor);
+    const showTxt = sel || creating || V.hov === d.id;              // the numbers only on hover / when selected - clean chart otherwise
+    if (showTxt) tag(`Target ${c.rew.toFixed(2)} (${Math.round(c.rew / D.tick)}) · $${Math.round(c.reward)}`, yt + (d.side > 0 ? -14 : 14), S.tpColor);
+    if (showTxt) tag(`Stop ${c.pts.toFixed(2)} (${Math.round(c.pts / D.tick)}) · $${Math.round(c.risk)}`, ys + (d.side > 0 ? 14 : -14), S.slColor);
     const pl = sm && sm.tE != null ? (sm.px - d.e) * d.side : null, plTxt = pl == null ? "" : ` · ${SIMTXT[sm.res]} ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} (${usd(pl * c.n * c.pv)}, ${c.pts ? (pl / c.pts).toFixed(2) : "0"}R)`;
-    tag(`${d.side > 0 ? "Long" : "Short"} ${c.txt} · R:R ${c.rr.toFixed(2)}${sm && sm.res === "wait" ? " · Not filled" : plTxt}`, ye, pl == null ? "#2a2d36ee" : withA(pl >= 0 ? S.tpColor : S.slColor, 0.93));
+    if (showTxt) tag(`${d.side > 0 ? "Long" : "Short"} ${c.txt} · R:R ${c.rr.toFixed(2)}${sm && sm.res === "wait" ? " · Not filled" : plTxt}`, ye, pl == null ? "#2a2d36ee" : withA(pl >= 0 ? S.tpColor : S.slColor, 0.93));
     ctx.textAlign = "left"; H(L, ye, true); H(L + Wd, ye); H(L, yt); H(L, ys);
   }
   ctx.setLineDash([]); ctx.lineWidth = 1; ctx.lineCap = "butt";
@@ -1368,6 +1369,7 @@ window.addEventListener("mousemove", (e) => {
   const G = geo(), P = pointAt(G, mx, my, e), c = V.create, d = V.drag;
   if (c) { if (c.down && Math.hypot(mx - c.mx, my - c.my) > 4) c.dragging = true; c.d.t2 = c.d.type === "vp" ? P.tc : P.t; c.d.p2 = P.p; straight(e, c.d); return; }
   if (!d && !c) { const hb = BIGS.slice().reverse().find(([x, y, r]) => Math.hypot(mx - x, my - y) <= r + 2); if (hb !== V.hb) { V.hb = hb || null; dirty = true; } }
+  if (!d) { const hh = hit(G, mx, my), hid = hh && hh.d.type === "pos" ? hh.d.id : null; if (hid !== V.hov) { V.hov = hid; dirty = true; } }
   if (!d && LIVEX.some((r) => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h)) { cv.style.cursor = "pointer"; return; }
   if (!d && liveHit(G, mx, my)) { cv.style.cursor = "ns-resize"; return; }
   if (!d) { cv.style.cursor = mx > G.PX1 && mx < G.PX1 + PS ? "ns-resize" : my > G.PY1 && my < G.PY1 + TS ? "ew-resize" : V.tool !== "cross" && V.tool !== "cursor" ? "crosshair" : hit(G, mx, my) ? "pointer" : V.tool === "cross" ? "crosshair" : "default"; return; }
