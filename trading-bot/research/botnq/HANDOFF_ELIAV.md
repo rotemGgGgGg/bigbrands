@@ -9,7 +9,8 @@
    together (gap_fit.md). His own figures disagree too: $146,000 from 1,777 trades, with a loser the size of 16 Dec, needs ~46 losers, not 22
    (if the size was the same in both versions). ADDS were tested too (adds_model.md): equal-size adds do cut the losers to ~26, but each loser then costs
    50-70 winners and the $146,000 shrinks to -$8,000..+$25,000. None of 385 cells gives 16 Dec, 15-30 losers and $100-200k together.
-   Not proof: an unknown condition, unequal adds, or a stop that differs between trades, is still possible.
+   A search of 22.4 billion combinations (big_search.md) found none that meets both published sets, and fake targets fit as well as his do (50-62 % of them).
+   Not proof: an unknown condition, or a stop that differs between trades, is still possible.
 3. **The new version's 100 % is not explained, and should not be trusted live.** CORRECTION: the exact "762 winners, 0 losers" (1H structure + stop to
    entry after +1) was a coincidence. With the touch entry the same rule gives 720-827 winners and 2-10 losers, and the 1H filter removes no more
    losers than chance at the live stop. What stands: any break-even rule tested on bars looks far better than on ticks (75 % against 40 % wins).
@@ -212,3 +213,19 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
 - November day P&L: no cell correlates (best +0.28, chance level for one cell 0.51).
 - The 19-62 point stop on 16 Dec does not depend on the number of entries: it is how far price was from the FIRST entry in the exit bar.
 - The changing cents still say that size (or the NQ / MNQ mix) changes between days; adds are not needed for that.
+
+## BIG SEARCH FOR BOTH SETS (24 Dec 2026: big_base.py, big_search.py, big_ticks.py, gap_dates.py, .md files, big_best.csv)
+- Mandatory first: 27 of 28 charted trades and all three 16 Dec entries. 3.6 million window pairs -> 10,368 left. All of them enter on the TOUCH (1, 2 or 4 ticks
+  through reach 26 at most) and end the night range exactly at 06:00. Not pinned: start 23:10-00:25, bot 2 range 08:50-09:15 to 10:01-10:09,
+  trading until 10:00 or later (bot 1) and 12:30 or later (bot 2).
+- Then 540 representative window pairs x 2,184 exits x 19,008 filters = 22.4 billion nominal; 8.8 million old-version candidates pass the mandatory part
+  (which rules out every direction filter and more). The new version was searched around the best old ones only, so a joint fit elsewhere could be missed.
+- Old version: 124,213 candidates have the right trades and losers, 20,365 also the money at the 16 Dec size - so matching those numbers identifies nothing.
+  With 0 losers from 25 July 2025 to 15 Dec 2026 as well: none. The fewest is 2.
+- New version: the fewest losers at ~762 trades is 1 in the 120 best families, never 0. Both sets together: no pass.
+- Closest: +1 % of the range / -40, stop to +0.5 after +1, no CPI / NFP days: 1,739 trades, 25 losers, 12 of them in his no-loss period, 16 Dec -$3,744.
+  New: 1H structure, no CPI, no holidays, no narrow ranges, doubling at -10: 791 trades, 2 losers, 93 % of the old profit.
+- Placebo, same search: 16 targets with fake numbers (50 % fit as well or better), 16 with fake dates (62 %). The fit is no evidence for Eliav's bot.
+- Ticks, one year, $1.34 a round trip: old +$0.45 a trade (+-0.55, not different from zero), 56.6 % of trades positive after the fee against 98.6 % on bars.
+  New +$2.99 per first MNQ (+-1.58), 264 of 265 positive, the one loser 100 points; its filters were picked for few losers, so do not trust it forward.
+- final_table.md: the plain rules over 38 months after the fee: +3/-60 $1.62 a trade, +4/-60 $2.53, with 1H structure $2.01 and $3.08.
