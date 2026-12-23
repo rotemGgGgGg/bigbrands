@@ -1144,30 +1144,32 @@ function panel() {
   // the size you would trade right now, from the stop you typed (before a position is drawn)
   const pvNow = execPv(), nNow = S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * pvNow)) : 0, real = nNow * S.stopPts * pvNow;
   const ex = [["AUTO", "Auto"], [F.micro, F.micro], [F.mini, F.mini]];
-  tp.innerHTML = `<div class="tph"><b>${D.sym}</b><span>${S.tf < 60 ? S.tf + "m" : S.tf / 60 + "h"}</span></div>
+  // 23 Dec 2026 clean panel: today's P&L big on top, then the account + ARM, risk / stop -> size, BUY / SELL, the open
+  // trades, and one quiet row of extras. Planning text lives on the chart (the Long / Short tool, on hover).
+  tp.innerHTML = `${heroHtml()}${ordersHtml()}
     <div class="tpin"><label><span>Risk</span><i>$</i><input data-k="risk" type="number" min="1" step="10" value="${S.risk}"></label><label><span>Stop</span><input data-k="stopPts" type="number" min="0.25" step="0.25" value="${S.stopPts}"><i>pts</i></label></div>
-    <div class="tpseg" data-seg="exec">${ex.map(([v, t]) => `<button data-v="${v}" class="${S.exec === v ? "on" : ""}">${t}</button>`).join("")}</div>
-    <div class="tpsize${nNow ? "" : " zero"}"><b>${sizeTxt(nNow)}</b><span>${nNow ? `risk $${Math.round(real)}${real < S.risk ? ` <em>(of $${S.risk})</em>` : ""} · ${Math.round(S.stopPts / D.tick)} ticks` : `stop too wide for $${S.risk}: one ${S.exec === "AUTO" ? family().micro : S.exec} risks $${Math.round(S.stopPts * pvNow)}`}</span></div>
-    <div class="tpseg sm" data-seg="rr"><span>R:R</span>${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}">${v}</button>`).join("")}</div>
-    ${ordersHtml()}
-    <div class="tpbig${ARMED ? " armed" : ""}"><button class="bt g" data-act="long"><b>BUY</b><small>${ARMED ? "LIVE · market" : T.on ? "plan only · press ARM" : "market"}</small></button><button class="bt p" data-act="short"><b>SELL</b><small>${ARMED ? "LIVE · market" : T.on ? "plan only · press ARM" : "market"}</small></button></div>
+    <div class="tpsize${nNow ? "" : " zero"}"><b>${sizeTxt(nNow)}</b><span>${nNow ? `$${Math.round(real)} risk · target $${Math.round(real * S.rr)}` : `stop too wide for $${S.risk}`}</span></div>
+    <div class="tprow"><div class="tpseg" data-seg="exec">${ex.map(([v, t]) => `<button data-v="${v}" class="${S.exec === v ? "on" : ""}">${t}</button>`).join("")}</div>
+      <div class="tpseg sm" data-seg="rr">${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}" title="Reward : risk">${v}R</button>`).join("")}</div></div>
+    <div class="tpbig${ARMED ? " armed" : ""}"><button class="bt g" data-act="long"><b>Buy</b><small>${ARMED ? "live" : T.on ? "plan · press ARM" : "plan"}</small></button><button class="bt p" data-act="short"><b>Sell</b><small>${ARMED ? "live" : T.on ? "plan · press ARM" : "plan"}</small></button></div>
     ${liveHtml(LB)}
-    <div class="g2"><button class="bt o" data-act="longc">Buy @ click</button><button class="bt o" data-act="shortc">Sell @ click</button></div>
-    <div class="g3"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button><button class="bt of" data-act="clear">Clear</button></div>
-    ${c ? `<div class="res"><div class="rr1"><b class="${d.side > 0 ? "lg" : "sh"}">${d.side > 0 ? "LONG" : "SHORT"}</b><span>${c.txt}</span></div>
-      <div class="rr2"><span>Entry</span><b>${fmtP(d.e)}</b></div><div class="rr2"><span>Stop</span><b>${fmtP(d.sl)}</b><em>${c.pts.toFixed(2)} pts · -$${Math.round(c.risk)}</em></div>
-      <div class="rr2"><span>Target</span><b>${fmtP(d.tp)}</b><em>R:R ${c.rr.toFixed(2)} · +$${Math.round(c.reward)}</em></div>${simLine(d, c) ? `<div class="rr3">${simLine(d, c).replace(/^<br>/, "")}</div>` : ""}</div>`
-      : ARMED ? "" : `<div class="res empty">BUY / SELL draws the position at the last price, @ click where you click. Size follows your risk and stop.</div>`}
-    <div class="note">${ARMED ? `LIVE: BUY / SELL send real orders to ${S.tacct}. Stop + target sit in NinjaTrader.` : "Display only - nothing is sent to a broker."}</div>`;
+    <div class="tpx"><button data-act="longc" title="${ARMED ? "Next chart click = buy limit there" : "Draw a long where you click"}">Buy @ click</button><button data-act="shortc" title="${ARMED ? "Next chart click = sell limit there" : "Draw a short where you click"}">Sell @ click</button>${T.on ? `<button data-act="abe" class="${S.autoBE ? "on" : ""}" title="Stop to entry once the trade is +1R">Auto BE${S.autoBE ? " on" : ""}</button>` : ""}<button data-act="clear" title="Remove the drawn plans">Clear</button></div>`;
   livePnl();
   if (focus) { const f = tp.querySelector(`[data-k="${focus}"]`); if (f) { f.focus(); const v = f.value; f.value = ""; f.value = v; } }
 }
 function ordersHtml() {
   if (!T.on) return status === "on" ? `<div class="tord off">Orders off · NinjaTrader → FlowBridge settings → Orders → Trading enabled</div>` : "";
   const msg = T.msg && performance.now() - T.msgT < 15000 ? `<div class="tmsg${T.bad ? " bad" : ""}">${T.msg}</div>` : "";
-  return `<div class="tord"><select data-tacct>${T.accts.map((a) => `<option${a === S.tacct ? " selected" : ""}>${a}</option>`).join("")}</select>
-    <button class="arm${ARMED ? " on" : ""}" data-act="arm"${tLocked() ? " disabled" : ""}>${tLocked() ? "LOCKED" : ARMED ? "ARMED" : "ARM"}</button><button class="bt of flat" data-act="flat" title="Close everything on this account">Flatten</button></div>
-    ${dayHtml()}${msg}`;
+  return `<div class="tord${ARMED ? " live" : ""}"><select data-tacct>${T.accts.map((a) => `<option${a === S.tacct ? " selected" : ""}>${a}</option>`).join("")}</select>
+    <button class="arm${ARMED ? " on" : ""}" data-act="arm"${tLocked() ? " disabled" : ""}>${tLocked() ? "LOCKED" : ARMED ? "ARMED" : "ARM"}</button><button class="flat" data-act="flat" title="Close everything on this account">Flatten</button></div>
+    ${msg}`;
+}
+function heroHtml() {
+  const q = T.pnl.get(S.tacct), lim = q?.lim || 0, tot = q ? q.r + q.u : null, used = lim && tot != null ? Math.min(1, Math.max(0, -tot / lim)) : 0;
+  const big = tot == null ? "—" : `${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+  return `<div class="hero${tot == null ? "" : tot >= 0 ? " up" : " dn"}${q?.lock ? " lock" : ""}"><div class="hl"><span>Today</span><span>${T.on ? S.tacct.split(" ")[0].slice(0, 16) : D.sym}</span></div>
+    <b data-day>${big}</b>${T.on ? `<div class="tbar"><i data-daybar style="width:${(used * 100).toFixed(1)}%"></i></div>
+    <div class="hs">${q?.lock ? "Locked until 18:00 New York" : `<label>Max loss $<input data-k="dayLoss" type="number" min="0" step="50" value="${S.dayLoss}"></label>`}<span>${lim ? (tot != null && tot < 0 ? `$${Math.max(0, lim + tot).toFixed(0)} left` : `limit $${lim}`) : "no limit"}</span></div>` : ""}</div>`;
 }
 function dayHtml() {
   const q = T.pnl.get(S.tacct), lim = q?.lim || 0, tot = q ? q.r + q.u : null, used = lim && tot != null ? Math.min(1, Math.max(0, -tot / lim)) : 0;
@@ -1183,7 +1185,7 @@ function liveHtml(LB) {
 }
 const brPnl = (b) => (b.st === "open" && D.last != null ? (D.last - b.e) * b.side * b.qty * (PV[b.sym] || 1) : null);
 function livePnl() {
-  const q = T.pnl.get(S.tacct), dEl = document.querySelector("[data-day]"); if (q && dEl) { const tot = q.r + q.u; dEl.textContent = (tot >= 0 ? "+" : "-") + "$" + Math.abs(tot).toFixed(0); dEl.className = tot >= 0 ? "up" : "dn"; const bar = document.querySelector("[data-daybar]"); if (bar && q.lim) bar.style.width = (Math.min(1, Math.max(0, -tot / q.lim)) * 100).toFixed(1) + "%"; }
+  const q = T.pnl.get(S.tacct), dEl = document.querySelector("[data-day]"); if (q && dEl) { const tot = q.r + q.u; dEl.textContent = `${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toLocaleString("en-US", { maximumFractionDigits: 0 })}`; const hb = dEl.closest(".hero"); if (hb) { hb.classList.toggle("up", tot >= 0); hb.classList.toggle("dn", tot < 0); } const bar = document.querySelector("[data-daybar]"); if (bar && q.lim) bar.style.width = (Math.min(1, Math.max(0, -tot / q.lim)) * 100).toFixed(1) + "%"; }
   for (const el of document.querySelectorAll("[data-pnl]")) { const b = T.brs.get(el.dataset.pnl), v = b && brPnl(b); el.textContent = v == null ? "" : `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; el.className = v == null ? "" : v >= 0 ? "up" : "dn"; }
   for (const el of document.querySelectorAll("[data-ppnl]")) { const p = T.pos.get(S.tacct + "|" + el.dataset.ppnl), v = p && D.last != null ? (D.last - p.avg) * p.q * (PV[p.sym] || 1) : null; el.textContent = v == null ? "" : `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; el.className = v == null ? "" : v >= 0 ? "up" : "dn"; }
 }

@@ -373,3 +373,25 @@ body.is-glass .tfchip { background: rgba(255,255,255,.05); border: 1px solid rgb
 .tmg button.on { border-color: #22c55e; color: #22c55e; } .tmg button:disabled { opacity: .35; cursor: not-allowed; } .tmg em { margin-left: auto; font-style: normal; color: #22c55e; }
 .tdr label, .tdr em, .tabe, .tmg button, .tmg em { white-space: nowrap; } .tdr label { font-size: 10px; } .tdr em { font-size: 10px; }
 .tmg button { padding: 0 7px; }
+/* 23 Dec 2026 · clean trading panel: today's P&L as the hero */
+#tp .hero { padding: 14px 14px 12px; border-radius: 14px; background: var(--hover); border: 1px solid var(--edge); display: flex; flex-direction: column; gap: 6px; }
+#tp .hero .hl { display: flex; justify-content: space-between; font: 500 12px Inter, system-ui, sans-serif; color: var(--text-3); }
+#tp .hero b { font: 600 40px/1.05 Inter, system-ui, sans-serif; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; font-feature-settings: "ss01", "tnum"; color: var(--text); }
+#tp .hero.up b { color: #22c55e; } #tp .hero.dn b { color: #ff5c5c; }
+#tp .hero.lock { border-color: #ff5c5c; } #tp .hero.lock .hs { color: #ff5c5c; font-weight: 600; }
+#tp .hero .tbar { height: 3px; } #tp .hero .hs { display: flex; justify-content: space-between; align-items: center; font: 12px Inter, system-ui, sans-serif; color: var(--text-3); }
+#tp .hero .hs label { display: flex; align-items: center; gap: 2px; } #tp .hero .hs input { width: 48px; height: 20px; border: 0; border-bottom: 1px solid var(--edge); background: transparent; color: var(--text); font: 600 12px Inter, system-ui, sans-serif; padding: 0 2px; -moz-appearance: textfield; }
+#tp .hero .hs input::-webkit-inner-spin-button { -webkit-appearance: none; }
+#tp .tord { grid-template-columns: 1fr auto auto; } #tp .tord select { font: 600 12px Inter, system-ui, sans-serif; }
+#tp .tord .flat { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(255,92,92,.45); background: transparent; color: #ff5c5c; font: 600 11.5px Inter, system-ui, sans-serif; cursor: pointer; }
+#tp .tord .flat:hover { background: rgba(255,92,92,.12); }
+#tp .tpsize { padding: 2px 4px 0; } #tp .tpsize b { font: 600 22px Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+#tp .tpsize span { font: 12px Inter, system-ui, sans-serif; }
+#tp .tprow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #tp .tprow .tpseg button { font-size: 11px; padding: 0 2px; }
+#tp .tpbig .bt b { font: 700 16px Inter, system-ui, sans-serif; letter-spacing: 0; } #tp .tpbig .bt small { font: 500 10.5px Inter, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+#tp .tpx { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; padding-top: 2px; }
+#tp .tpx button { background: none; border: 0; padding: 2px 0; color: var(--text-3); font: 500 12px Inter, system-ui, sans-serif; cursor: pointer; } #tp .tpx button:hover { color: var(--text); } #tp .tpx button.on { color: #22c55e; }
+#tp .tmsg { font: 12px Inter, system-ui, sans-serif; }
+#tp .tlive { font: 12px Inter, system-ui, sans-serif; padding: 8px 10px; border-radius: 10px; } #tp .tlive b { font-weight: 600; } #tp .tlive i { font-size: 13px; }
+#tp .tlive button, #tp .tmg button { font: 600 11px Inter, system-ui, sans-serif; height: 24px; }
+#tp .tmg { flex-wrap: wrap; } #tp .tmg em { font: 600 11.5px Inter, system-ui, sans-serif; white-space: nowrap; }

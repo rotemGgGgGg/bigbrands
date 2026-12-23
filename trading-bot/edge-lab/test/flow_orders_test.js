@@ -76,7 +76,7 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await p.evaluate(() => { window.__sent.length = 0; }); await p.click(`#tp [data-tact="trail"][data-id="${id2}"]`); await p.waitForTimeout(80);
   ok('Trail again = off (pts 0)', await p.evaluate(() => window.__sent[0]?.cmd === 'trail' && window.__sent[0]?.pts === 0));
   await feed([{ k: 'pnl', acct: 'Sim101', r: -180, u: -40, lim: 300, lock: false }]); await p.waitForTimeout(300);
-  ok('Today P&L shown (-$220 of $300)', /-\$220/.test(await p.textContent('#tp')));
+  ok('Today P&L shown (-$220 of $300)', /[-−]\$220/.test(await p.textContent('#tp')));
   await feed([{ k: 'pnl', acct: 'Sim101', r: -310, u: 0, lim: 300, lock: true }]); await p.waitForTimeout(300);
   ok('loss limit hit: disarmed, ARM shows LOCKED and is disabled', !(await p.evaluate(() => window.__orders.armed())) && await p.evaluate(() => { const b = document.querySelector('#tp [data-act="arm"]'); return b.disabled && /LOCKED/.test(b.textContent); }));
   await p.evaluate(() => { window.__sent.length = 0; }); await p.click('#tp [data-act="long"]'); await p.waitForTimeout(100);
