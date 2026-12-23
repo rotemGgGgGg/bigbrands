@@ -61,3 +61,13 @@ Other days:
 resolution they were sent (phone screen captures of Instagram stories, ~550x970). story_118 = his profile page,
 story_119 = his text post, 120-132 = the chart / P&L stories (3/3 days, 150K evaluation, MFFU live, the November
 calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist in this project.
+
+## The 16.12 loss story (story_267_loss_wed_1612.png, sent by the user 16-17 Dec 2026)
+- NQ1! 2-minute chart, "Wednesday", account panel: Total P/L -3,515.18, Net Liq 1,506.16 (the account is still ~+1,500).
+- His text (summary): a significant loss for the bots, "takes me 10 days of profit"; in the backtests of the last 25
+  months the bot never lost until today (incl. 2 months live); MFFU withdrawals over 16K; everything under control.
+- Arrows read by eye (Israel time, NY = -7): ~14:00 blue under ~26,230 + red ~26,245; ~15:00 blue ~26,370, ~15:15 red
+  ~26,400 (two small wins); ~17:20 a BLUE arrow under ~26,140 (a long after 10:05 NY) with no exit arrow, and the day's
+  low ~26,045 at ~18:05, then a rally to 26,600. -> the loss looks like that long, stopped somewhere above ~26,045,
+  i.e. a stop of <= ~95 points, and ~$3,900 lost (net of the two wins) -> ~$41 a point = ~2 NQ / ~20 MNQ.
+- That long sits at a low after a drop - not a range breakout. To check against the 1-min / 1-s data.
