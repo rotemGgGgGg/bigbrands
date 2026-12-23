@@ -98,7 +98,15 @@ if (new URLSearchParams(location.search).get("demo") === "1") S.demo = true;
 const NYF = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false });
 const NYD = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
 const NYS = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-const nyMin = (ms) => { const [h, m] = NYF.format(ms).split(":").map(Number); return (h % 24) * 60 + m; };
+// New York minute of the day. Intl formatting is slow (a few µs), and the loops call this for every minute of history, so the
+// New York offset is worked out once per UTC hour (it only moves at the clock change) and cached.
+const nyOffC = new Map(), nyDayC = new Map();
+const nyMin = (ms) => {
+  const hr = Math.floor(ms / 3600000); let o = nyOffC.get(hr);
+  if (o === undefined) { const t = hr * 3600000, [h, m] = NYF.format(t).split(":").map(Number); o = ((((h % 24) * 60 + m) - Math.floor(t / 60000) % 1440) % 1440 + 1440) % 1440; nyOffC.set(hr, o); }
+  return ((Math.floor(ms / 60000) + o) % 1440 + 1440) % 1440;
+};
+const nyDay = (ms) => { const hr = Math.floor(ms / 3600000); let d = nyDayC.get(hr); if (d === undefined) { d = NYD.format(hr * 3600000); nyDayC.set(hr, d); } return d; };
 const hm = (ms) => NYF.format(ms).replace(/^24/, "00");
 const uid = () => Math.random().toString(36).slice(2, 9);
 const $ = (s, el = document) => el.querySelector(s);
@@ -106,7 +114,8 @@ let FONTF = "sans-serif"; const MONOF = '"JetBrains Mono", ui-monospace, Menlo, 
 
 // ------------------------------------------------------------------ colours (#rrggbbaa everywhere)
 const h8 = (h) => (h && h.length === 7 ? h + "ff" : h || "#000000ff");
-const rgba = (h) => { h = h8(h); const n = parseInt(h.slice(1, 7), 16), a = parseInt(h.slice(7, 9), 16) / 255; return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`; };
+const rgbaC = new Map();                                    // thousands of calls a frame with a few dozen colours: cache them
+const rgba = (h) => { let r = rgbaC.get(h); if (r) return r; const x = h8(h), n = parseInt(x.slice(1, 7), 16), a = parseInt(x.slice(7, 9), 16) / 255; r = `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`; if (rgbaC.size > 4000) rgbaC.clear(); rgbaC.set(h, r); return r; };
 const alphaOf = (h) => parseInt(h8(h).slice(7, 9), 16) / 255;
 const withA = (h, a) => h8(h).slice(0, 7) + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
 const DASH = { solid: [], dash: [7, 5], dot: [1, 4], dashdot: [8, 4, 1, 4] };
@@ -142,39 +151,92 @@ Object.assign(ICON, {
 const ico = (k, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}">${ICON[k] || ""}</svg>`;
 
 // ------------------------------------------------------------------ data
-const D = { tick: 0.25, pv: 20, sym: "—", src: "", bars: new Map(), keys: [], bigs: [], last: null, lastTs: null, agg: null, book: { a: new Map(), b: new Map() }, ver: 0, odd: 0 };
+const D = { tick: 0.25, pv: 20, sym: "—", src: "", bars: new Map(), keys: [], bigs: [], last: null, lastTs: null, agg: null, book: { a: new Map(), b: new Map() }, ver: 0, odd: 0,
+  hv: 0, log: [], logK: null, logBase: 0, trimmed: false, hist: null };
+// 22 Dec 2026 speed rework. Every change to a 1-minute bar is logged as (version, minute) - one entry per run of trades in the
+// same minute - so the caches (candles per time frame, footprints, CVD, VWAP) redo only the minutes that changed instead of
+// the whole history on every trade. D.hv = a slower copy of D.ver (4x a second) for the heavy whole-day things
+// (profile, ladder, AVP, script indicators).
+const lowerBound = (K, t) => { let lo = 0, hi = K.length; while (lo < hi) { const m = (lo + hi) >> 1; if (K[m] < t) lo = m + 1; else hi = m; } return lo; };
+function touch(k) {
+  if (D.logK === k) return; D.logK = k; D.log.push(D.ver, k);
+  if (D.log.length > 16384) { D.log.splice(0, 8192); D.trimmed = true; }
+}
+// smallest minute changed after version v: -Infinity = unknown (rebuild all), Infinity = nothing changed
+function changedFrom(v) {
+  if (v === D.ver) return Infinity; if (v < D.logBase) return -Infinity;
+  const L = D.log; let lo = Infinity, j = L.length - 2;
+  for (; j >= 0 && L[j] > v; j -= 2) lo = Math.min(lo, L[j + 1]);
+  if (j >= 0) lo = Math.min(lo, L[j + 1]);                  // the minute being written at v may have kept changing
+  else if (D.trimmed) return -Infinity;
+  return lo;
+}
+function resetData() {
+  D.bars = new Map(); D.keys = []; D.bigs = []; D.last = null; D.lastTs = null; D.agg = null; D.odd = 0; D.ver++; D.hv = D.ver;
+  D.log = []; D.logK = null; D.logBase = D.ver; D.trimmed = false;
+}
 function bar1(ms) {
   const k = Math.floor(ms / 60000) * 60000; let b = D.bars.get(k);
-  if (!b) { b = { t: k, o: null, h: -Infinity, l: Infinity, c: null, v: 0, lv: new Map(), pv: 0 }; D.bars.set(k, b); const K = D.keys; K.push(k); if (K.length > 1 && K[K.length - 2] > k) K.sort((x, y) => x - y); }
+  if (!b) { b = { t: k, o: null, h: -Infinity, l: Infinity, c: null, v: 0, lv: new Map(), pv: 0 }; D.bars.set(k, b); const K = D.keys; if (!K.length || K[K.length - 1] < k) K.push(k); else K.splice(lowerBound(K, k), 0, k); }
   return b;
+}
+// a plain 1-minute candle (older days, no trades): no footprint, only OHLC + volume. The first real trade in that minute
+// replaces it with trade data.
+function candle(m) {
+  if (!(m.h > 0) || !(m.l > 0)) return;
+  const b = bar1(m.t); if (b.o != null && !b.cb) return;          // that minute already has trades: keep them
+  b.cb = 1; b.o = m.o; b.h = m.h; b.l = m.l; b.c = m.c; b.v = m.v || 0; b.pv = ((m.h + m.l + m.c) / 3) * b.v; b.lv = new Map();
+  D.ver++; touch(b.t);
 }
 function print(ts, p, s, a) {
   if (!(p > 0) || !(s > 0)) return;
   if (D.last != null && Math.abs(p / D.last - 1) > 0.0025) { if (++D.odd < 50) return; }
   D.odd = 0;
-  const b = bar1(ts); if (b.o == null) b.o = p; b.h = Math.max(b.h, p); b.l = Math.min(b.l, p); b.c = p; b.v += s; b.pv += p * s;
+  const b = bar1(ts); if (b.cb) { b.cb = 0; b.o = null; b.h = -Infinity; b.l = Infinity; b.v = 0; b.pv = 0; b.lv = new Map(); }
+  if (b.o == null) b.o = p; b.h = Math.max(b.h, p); b.l = Math.min(b.l, p); b.c = p; b.v += s; b.pv += p * s;
   const t = Math.round(p / D.tick), L = b.lv.get(t) || [0, 0]; if (a < 0) L[0] += s; else if (a > 0) L[1] += s; else { L[0] += s / 2; L[1] += s / 2; } b.lv.set(t, L);
-  D.last = p; D.lastTs = ts; D.ver++;
+  D.last = p; D.lastTs = ts; D.ver++; touch(b.t);
   const g = D.agg, win = S.aggMode === "100ms" ? 100 : 0;
   if (g && S.aggMode !== "none" && g.a === a && ts - g.ts <= win) { g.s += s; g.pw += p * s; g.n++; g.t1 = ts; g.lo = Math.min(g.lo, p); g.hi = Math.max(g.hi, p); return; }
   flushAgg(); D.agg = { ts, a, s, pw: p * s, n: 1, t1: ts, lo: p, hi: p };
 }
 function flushAgg() { const g = D.agg; D.agg = null; if (g && g.s >= 5) { D.bigs.push({ ts: g.ts, p: g.pw / g.s, s: g.s, a: g.a, n: g.n, t1: g.t1, lo: g.lo, hi: g.hi }); if (D.bigs.length > 300000) D.bigs.splice(0, 60000); } }
 const MON = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-function onMsgs(arr) {
-  for (const m of arr) {
-    if (m.k === "t") print(m.ts, m.p, m.s, m.a);
-    else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
-    else if (m.k === "i") { D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = String(m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm, yy) => ` ${MON[+mm]}${yy}`); }
+function onMsg(m) {
+  if (Array.isArray(m)) { print(m[0], m[1], m[2], m[3]); if (D.hist) D.hist.n++; return; }   // compact trade [ts, price, size, side]
+  if (m.k === "t") { print(m.ts, m.p, m.s, m.a); if (D.hist) D.hist.n++; }
+  else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
+  else if (m.k === "b") { candle(m); if (D.hist) D.hist.n++; }
+  else if (m.k === "e") { D.hist = null; D.hv = D.ver; }
+  else if (m.k === "i") {
+    D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = String(m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm, yy) => ` ${MON[+mm]}${yy}`);
+    if (m.nt != null || m.nb != null) { if (D.keys.length) resetData(); D.hist = { n: 0, tot: (m.nt || 0) + (m.nb || 0), t0: performance.now() }; }
   }
-  dirty = true;
 }
+function onMsgs(arr) { for (const m of arr) onMsg(m); dirty = true; }
+// WebSocket frames are queued as text and handled a slice at a time (a few ms per screen frame), so a big history never
+// freezes the page: the chart keeps drawing while it loads, and live trades are handled the moment they arrive.
+const INQ = []; let inArr = null, inPos = 0, inSeen = 0;
+function pump(budget) {
+  const t0 = performance.now();
+  while (performance.now() - t0 < budget) {
+    if (!inArr) { if (!INQ.length) break; const txt = INQ.shift(); try { inArr = JSON.parse(txt); } catch { inArr = null; continue; } inPos = 0; if (!Array.isArray(inArr)) { inArr = null; continue; } }
+    const end = Math.min(inArr.length, inPos + 3000); for (; inPos < end; inPos++) onMsg(inArr[inPos]);
+    if (inPos >= inArr.length) inArr = null;
+    dirty = true;
+  }
+}
+const busy = () => INQ.length > 0 || inArr != null;
 let cache = { ver: -1, tf: 0, A: [] };
 function bars() {
   if (cache.ver === D.ver && cache.tf === S.tf) return cache.A;
-  const A = [], ms = S.tf * 60000; let cur = null;
-  for (const k of D.keys) {
-    const b = D.bars.get(k); if (b.o == null) continue; const t = Math.floor(k / ms) * ms;
+  const ms = S.tf * 60000, K = D.keys, from = cache.tf === S.tf ? changedFrom(cache.ver) : -Infinity;
+  let A = cache.A, j = 0;
+  if (from === -Infinity || cache.tf !== S.tf) A = [];
+  else { const t = Math.floor(from / ms) * ms; while (A.length && A[A.length - 1].t >= t) A.pop(); j = lowerBound(K, t); }   // redo only from the first changed bar
+  let cur = A.length ? A[A.length - 1] : null;
+  for (; j < K.length; j++) {
+    const k = K[j], b = D.bars.get(k); if (b.o == null) continue; const t = Math.floor(k / ms) * ms;
     if (!cur || cur.t !== t) { cur = { t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v }; A.push(cur); } else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v; }
   }
   cache = { ver: D.ver, tf: S.tf, A }; return A;
@@ -184,9 +246,9 @@ const inRth = (t) => { const m = nyMin(t); return m >= 570 && m < 960; };
 // volume profile of 1-min data between a and b. grp = ticks per row. Valleys: smoothed over ~3 % of the rows, at least
 // 'sens' % below the lower of the two peaks around them, at least ~8 % of the rows apart, the deepest maxValleys only.
 function profileOf(a, b, rth, grp) {
-  const rows = new Map(); let pv = 0, v = 0;
-  for (const k of D.keys) {
-    if (k < a || k > b || (rth && !inRth(k))) continue;
+  const rows = new Map(); let pv = 0, v = 0; const K = D.keys;
+  for (let j = lowerBound(K, a); j < K.length && K[j] <= b; j++) {
+    const k = K[j]; if (rth && !inRth(k)) continue;
     const bb = D.bars.get(k); for (const [t, [x, y]] of bb.lv) { const g = Math.floor(t / grp), r = rows.get(g) || [0, 0]; r[0] += x; r[1] += y; rows.set(g, r); } pv += bb.pv; v += bb.v;
   }
   if (!rows.size) return null;
@@ -206,6 +268,13 @@ function profileOf(a, b, rth, grp) {
   cand.sort((x, y) => y[0] - x[0]); const valleys = [];
   for (const [, i] of cand) { if (valleys.every((j) => Math.abs(j - i) >= gap)) valleys.push(i); if (valleys.length >= S.maxValleys) break; }
   return { lo, grp, tot, del, poc, vah: i1, val: i0, max: Math.max(...tot), dmax: Math.max(1, ...del.map(Math.abs)), vwap: v ? pv / v : null, valleys, all };
+}
+
+const profMemo = { hv: -1, M: new Map() };
+function profileMemo(a, b, rth, grp) {                    // same profile for the same range until the slow version moves
+  if (profMemo.hv !== D.hv) { profMemo.hv = D.hv; profMemo.M = new Map(); }
+  const key = [a, b, rth, grp, S.va, S.valleys, S.sens, S.maxValleys].join("|"); if (profMemo.M.has(key)) return profMemo.M.get(key);
+  const P = profileOf(a, b, rth, grp); if (profMemo.M.size > 64) profMemo.M.clear(); profMemo.M.set(key, P); return P;
 }
 
 // ------------------------------------------------------------------ Edge Script: a small Pine-like language for indicators
@@ -337,7 +406,7 @@ const LIB = {
 const LIBNAMES = { ema: "EMA", sma: "SMA", bb: "Bollinger Bands", keltner: "Keltner Channels", donchian: "Donchian Channel", rsi: "RSI (pane)", atr: "ATR (pane)", emacross: "EMA 9 / 21" };
 let indCache = { key: "", R: [] };
 function indResults(A) {
-  const key = JSON.stringify([D.ver, S.tf, A.length, (S.inds || []).map((d) => [d.id, d.src, d.params, d.on])]);
+  const key = JSON.stringify([D.hv, S.tf, A.length, (S.inds || []).map((d) => [d.id, d.src, d.params, d.on])]);
   if (key === indCache.key) return indCache.R;
   const R = (S.inds || []).filter((d) => d.on !== false).map((d) => { try { return { d, r: ES.run(ES.parse(d.src), A, d.params || {}, (t) => sessStart(t)) }; } catch (err) { return { d, err: String(err.message || err) }; } });
   indCache = { key, R }; return R;
@@ -406,7 +475,7 @@ function scriptEditor(d, isNew) {
 // whole zone within 30 min -> fade it at the far edge. Stop 0.4 S, target 1.5 x stop, out after 90 min or 15:55. One a day.
 let avpCache = { key: "", R: null };
 function avpCompute() {
-  const key = JSON.stringify([D.ver, S.avpEps, S.avpLam, S.avpStop, S.avpTgt]); if (key === avpCache.key) return avpCache.R;
+  const key = JSON.stringify([D.hv, D.keys.length, S.avpEps, S.avpLam, S.avpStop, S.avpTgt]); if (key === avpCache.key) return avpCache.R;
   const EPS = S.avpEps ?? 0.0011, LAM = S.avpLam ?? 0.59, N = 3, HH = 0.1, stopK = S.avpStop ?? 0.4, tgtR = S.avpTgt ?? 1.5;
   const sess = [], sigs = []; let ss = null, sv = 0, spv = 0, sp2v = 0, sp = 0, sp2 = 0, nb = 0, prevC = null; const hist = []; let cur = null;
   let tUp = false, tDn = false, aUp = 0, aDn = 0, fUp = 0, fDn = 0, dUp = 0, dDn = 0, traded = false, pos = null, prevClose = null;
@@ -561,6 +630,13 @@ function drawOrbs(W, H) {
   blob(w * (0.55 + 0.14 * Math.sin(k / 29)), h * (0.45 + 0.15 * Math.sin(k / 31)), w * 0.24, S.orbC);
   ctx.save(); ctx.globalAlpha = Math.min(1, S.orbPower / 100); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(orbCv, 0, 0, W, H); ctx.restore();
 }
+function candleAt(G, i) {
+  const b = G.A[i], up = b.c >= b.o, xx = Math.round(G.x(i)) + 0.5, bw = Math.max(1, Math.round(V.barW * 0.72)), y = G.y;
+  if (S.showWick) { ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); line(xx, y(b.h), xx, y(b.l)); }
+  const t = Math.round(y(Math.max(b.o, b.c))), bb = Math.round(y(Math.min(b.o, b.c))), h = Math.max(1, bb - t), lx = Math.round(xx - bw / 2);
+  if (S.showBody) { ctx.fillStyle = rgba(up ? S.bodyUp : S.bodyDn); ctx.fillRect(lx, t, bw, h); }
+  if (S.showBorder && bw > 2) { ctx.strokeStyle = rgba(up ? S.borderUp : S.borderDn); ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
+}
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -578,15 +654,8 @@ function draw() {
   if (S.watermark && G.N) drawWatermark(G);
   if (S.sessLines) drawSessions(G);
   if (S.volBars) drawVolume(G);
-  const bw = Math.max(1, Math.round(V.barW * 0.72));
   if (S.fp) drawFootprint(G);
-  else for (let i = i0; i <= i1; i++) {
-    const b = A[i], up = b.c >= b.o, xx = Math.round(x(i)) + 0.5;
-    if (S.showWick) { ctx.strokeStyle = rgba(up ? S.wickUp : S.wickDn); line(xx, y(b.h), xx, y(b.l)); }
-    const t = Math.round(y(Math.max(b.o, b.c))), bb = Math.round(y(Math.min(b.o, b.c))), h = Math.max(1, bb - t), lx = Math.round(xx - bw / 2);
-    if (S.showBody) { ctx.fillStyle = rgba(up ? S.bodyUp : S.bodyDn); ctx.fillRect(lx, t, bw, h); }
-    if (S.showBorder && bw > 2) { ctx.strokeStyle = rgba(up ? S.borderUp : S.borderDn); ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
-  }
+  else for (let i = i0; i <= i1; i++) candleAt(G, i);
   if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
@@ -622,7 +691,7 @@ function draw() {
   }
   if (S.cvd) drawCvd(G); else drawInds(G, true); if (S.ladder) drawLadder(G); if (S.caption) drawCaption(G);
   ctx.textAlign = "left";
-  $("#hint").textContent = G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
+  $("#hint").textContent = D.hist ? `Loading history… ${D.hist.tot ? Math.min(99, Math.floor(100 * D.hist.n / D.hist.tot)) + "%" : ""}` : busy() && INQ.length > 3 ? "Catching up…" : G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
   legend(G); panel(); dtb(); clock();
   const sb = $("#sym"); if (sb._t !== D.sym) { sb._t = D.sym; sb.title = `${D.sym} - ${D.src || "no data"}`; }
 }
@@ -634,7 +703,12 @@ const FP_RAMPS = { thermal: ["#0b1026", "#2b1b6b", "#7a1fa2", "#d1366b", "#f9844
   aurora: ["#04121a", "#0b3d4f", "#11727a", "#23a986", "#8ee07c", "#e9ff9c"], grey: ["#101010", "#2a2a2a", "#4a4a4a", "#777777", "#aaaaaa", "#eeeeee"] };
 let fpCache = { ver: -1, tf: 0, M: new Map() };
 function fpOf(bar) {
-  if (fpCache.ver !== D.ver || fpCache.tf !== S.tf) fpCache = { ver: D.ver, tf: S.tf, M: new Map() };
+  if (fpCache.tf !== S.tf) fpCache = { ver: D.ver, tf: S.tf, M: new Map() };
+  else if (fpCache.ver !== D.ver) {
+    const from = changedFrom(fpCache.ver), ms = S.tf * 60000;
+    if (from === -Infinity) fpCache.M = new Map(); else if (from !== Infinity) { const t = Math.floor(from / ms) * ms; for (const k of fpCache.M.keys()) if (k >= t) fpCache.M.delete(k); }
+    fpCache.ver = D.ver;
+  }
   let f = fpCache.M.get(bar.t); if (f) return f;
   const lv = new Map(), end = bar.t + S.tf * 60000; let dl = 0, vol = 0;
   for (let k = bar.t; k < end; k += 60000) { const b = D.bars.get(k); if (!b) continue; for (const [t, [bi, as]] of b.lv) { const L = lv.get(t) || [0, 0]; L[0] += bi; L[1] += as; lv.set(t, L); dl += as - bi; vol += bi + as; } }
@@ -653,7 +727,7 @@ function drawFootprint(G) {
   const fs = Math.min(11, Math.max(8, rowH - 2)), mode = S.fpMode || "profile";
   ctx.textBaseline = "middle";
   for (let i = i0; i <= i1; i++) {
-    const b = A[i], f0 = fpOf(b); if (!f0.lv.size) continue; const xc = x(i), lx = Math.round(xc - cw / 2), half = cw / 2 - 1;
+    const b = A[i], f0 = fpOf(b); if (!f0.lv.size) { candleAt(G, i); continue; } const xc = x(i), lx = Math.round(xc - cw / 2), half = cw / 2 - 1;
     const lv = new Map(); for (const [t, [bi, as]] of f0.lv) { const g = Math.floor(t / grp), L = lv.get(g) || [0, 0]; L[0] += bi; L[1] += as; lv.set(g, L); }
     const ks = [...lv.keys()].sort((p, q) => p - q); let mxS = 1, mxT = 1, poc = ks[0], pv = -1, tot = 0;
     for (const g of ks) { const [bi, as] = lv.get(g); mxS = Math.max(mxS, bi, as); mxT = Math.max(mxT, bi + as); tot += bi + as; if (bi + as > pv) { pv = bi + as; poc = g; } }
@@ -694,8 +768,11 @@ function drawFootprint(G) {
 let cvdCache = { ver: -1, tf: 0, C: [] };
 function cvdOf(A) {
   if (cvdCache.ver === D.ver && cvdCache.tf === S.tf && cvdCache.C.length === A.length) return cvdCache.C;
-  const C = new Array(A.length); let run = 0, ss = null;
-  for (let i = 0; i < A.length; i++) { const s0 = sessStart(A[i].t); if (s0 !== ss) { ss = s0; run = 0; } run += fpOf(A[i]).dl; C[i] = run; }
+  let i0 = 0; const ms = S.tf * 60000;
+  if (cvdCache.tf === S.tf) { const from = changedFrom(cvdCache.ver); if (from === Infinity) i0 = cvdCache.C.length; else if (from !== -Infinity) { const t = Math.floor(from / ms) * ms; let lo = 0, hi = A.length; while (lo < hi) { const m = (lo + hi) >> 1; if (A[m].t < t) lo = m + 1; else hi = m; } i0 = lo; } }
+  i0 = Math.min(i0, cvdCache.C.length, A.length); const C = i0 ? cvdCache.C : []; C.length = A.length;
+  let run = i0 ? C[i0 - 1] : 0, ss = i0 ? sessStart(A[i0 - 1].t) : null;
+  for (let i = i0; i < A.length; i++) { const s0 = sessStart(A[i].t); if (s0 !== ss) { ss = s0; run = 0; } run += fpOf(A[i]).dl; C[i] = run; }
   cvdCache = { ver: D.ver, tf: S.tf, C }; return C;
 }
 function drawCvd(G) {
@@ -717,9 +794,9 @@ function drawCvd(G) {
 let ladCache = { ver: -1, ss: 0, M: null };
 function ladderVol() {
   const last = D.keys[D.keys.length - 1]; if (last == null) return new Map(); const ss = sessStart(last);
-  if (ladCache.ver === D.ver && ladCache.ss === ss) return ladCache.M;
+  if (ladCache.ver === D.hv && ladCache.ss === ss) return ladCache.M;
   const M = new Map(); for (let j = D.keys.length - 1; j >= 0 && D.keys[j] >= ss; j--) { const b = D.bars.get(D.keys[j]); for (const [t, [bi, as]] of b.lv) { const L = M.get(t) || [0, 0]; L[0] += bi; L[1] += as; M.set(t, L); } }
-  ladCache = { ver: D.ver, ss, M }; return M;
+  ladCache = { ver: D.hv, ss, M }; return M;
 }
 function drawLadder(G) {
   const X0 = G.PX1 + PS, X1 = X0 + LW, top = G.PY0, bot = G.PY1, tickH = Math.abs(G.y(0) - G.y(D.tick)), grp = Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))), rowH = tickH * grp;
@@ -790,7 +867,9 @@ function drawBigs(G) {
   // 22 Dec 2026 fix: a bubble's size depends ONLY on its contracts (square root, from Filter min to "biggest bubble"), never on
   // the zoom or on which other bubbles are on screen - before, both changed the sizes as you zoomed or scrolled.
   BIGS = []; if (!G.N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
-  const vis = D.bigs.filter((g) => g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax) && g.ts >= t0 && g.ts < t1);
+  const Bg = D.bigs; let lo = 0, hi = Bg.length; while (lo < hi) { const m = (lo + hi) >> 1; if (Bg[m].ts < t0) lo = m + 1; else hi = m; }
+  let vis = []; for (let j = lo; j < Bg.length && Bg[j].ts < t1; j++) { const g = Bg[j]; if (g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax)) vis.push(g); }
+  if (vis.length > 2500) { vis.sort((a, b) => b.s - a.s); vis = vis.slice(0, 2500); }   // zoomed far out: the biggest only
   const cap = Math.max(S.filterMin + 1, S.btCap || 300), rMin = S.btMinR || 5, rMax = Math.max(rMin, S.btMaxR || 24);
   vis.sort((a, b) => a.s - b.s);                                   // the big ones drawn last, on top
   const labels = [];
@@ -826,22 +905,41 @@ function drawBigs(G) {
   }
   ctx.textAlign = "left";
 }
+let vwC = { ver: -1, key: "", pts: new Map(), bd: new Map(), st: new Map() };
+function vwapSeries(tfms) {
+  // running sums after every minute are kept (st), so a live trade redoes only its own minute, not the whole session
+  const key = [S.vwapSess, !!S.vwapBands, tfms].join("|"), K = D.keys, rth = S.vwapSess === "RTH";
+  if (vwC.key === key && vwC.ver === D.ver) return vwC;
+  const skip = (k) => rth && !inRth(k), sk = (k) => (rth ? nyDay(k) : sessStart(k));
+  const from = vwC.key === key ? changedFrom(vwC.ver) : -Infinity; let j = K.length, z = [null, 0, 0, 0, 0, 0];
+  if (from !== Infinity && from !== -Infinity) { j = lowerBound(K, from); if (j > 0) { const prev = vwC.st.get(K[j - 1]); if (prev) z = prev.slice(); else j = -1; } }
+  if (from === -Infinity || j < 0) { vwC = { ver: D.ver, key, pts: new Map(), bd: new Map(), st: new Map() }; j = 0; z = [null, 0, 0, 0, 0, 0]; }
+  let [ss, pv, v, sw, swp, swp2] = z;
+  for (; j < K.length; j++) {
+    const k = K[j];
+    if (!skip(k)) {
+      const s0 = sk(k); if (s0 !== ss) { ss = s0; pv = 0; v = 0; sw = 0; swp = 0; swp2 = 0; }
+      const b = D.bars.get(k); pv += b.pv; v += b.v; const tk = Math.floor(k / tfms) * tfms; if (v) vwC.pts.set(tk, [pv / v, ss]);
+      if (S.vwapBands) { for (const [t, [bi, as]] of b.lv) { const q = bi + as, pr = t * D.tick; sw += q; swp += q * pr; swp2 += q * pr * pr; } if (sw) { const m = swp / sw; vwC.bd.set(tk, [m, Math.sqrt(Math.max(0, swp2 / sw - m * m)), ss]); } }
+    }
+    vwC.st.set(k, [ss, pv, v, sw, swp, swp2]);
+  }
+  vwC.ver = D.ver; return vwC;
+}
 function drawVwap(G) {
-  const pts = new Map(); let ss = null, pv = 0, v = 0;
-  for (const k of D.keys) { if (S.vwapSess === "RTH" && !inRth(k)) continue; const s0 = S.vwapSess === "RTH" ? NYD.format(k) : sessStart(k); if (s0 !== ss) { ss = s0; pv = 0; v = 0; } const b = D.bars.get(k); pv += b.pv; v += b.v; if (v) pts.set(Math.floor(k / G.tfms) * G.tfms, [pv / v, ss]); }
+  const VW = vwapSeries(G.tfms), pts = VW.pts;
   ctx.strokeStyle = rgba(S.vwapColor); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); let prev = null;
   for (let i = G.i0; i <= G.i1; i++) { const e = pts.get(G.A[i].t); if (!e) { prev = null; continue; } const xx = G.x(i), yy = G.y(e[0]); if (prev === e[1]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); prev = e[1]; }
   ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
   if (S.vwapBands) {                                               // volume-weighted standard deviation bands, same session reset
-    const bd = new Map(); let ss2 = null, sw = 0, swp = 0, swp2 = 0;
-    for (const k of D.keys) { if (S.vwapSess === "RTH" && !inRth(k)) continue; const s0 = S.vwapSess === "RTH" ? NYD.format(k) : sessStart(k); if (s0 !== ss2) { ss2 = s0; sw = 0; swp = 0; swp2 = 0; }
-      for (const [t, [bi, as]] of D.bars.get(k).lv) { const q = bi + as, pr = t * D.tick; sw += q; swp += q * pr; swp2 += q * pr * pr; }
-      if (sw) { const m = swp / sw; bd.set(Math.floor(k / G.tfms) * G.tfms, [m, Math.sqrt(Math.max(0, swp2 / sw - m * m)), ss2]); } }
+    const bd = VW.bd;
     for (const n of [1, 2]) for (const sg of [1, -1]) { ctx.strokeStyle = rgba(withA(S.vwapColor, n === 1 ? 0.55 : 0.35)); ctx.beginPath(); let pr = null;
       for (let i = G.i0; i <= G.i1; i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
   }
 }
-window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => indResults(bars()), avp: () => avpCompute(), ladderVol: () => ladderVol(), fpOf: (b) => fpOf(b), bars: () => bars() };            // read-only hook for the self-tests
+const fresh = () => { D.hv = D.ver; };
+window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => (fresh(), indResults(bars())), avp: () => (fresh(), avpCompute()), ladderVol: () => (fresh(), ladderVol()), fpOf: (b) => fpOf(b), bars: () => bars(),
+  feed: (txt) => INQ.push(txt), busy: () => busy(), vwap: () => vwapSeries(S.tf * 60000), cvd: () => cvdOf(bars()), msgs: (a) => onMsgs(a) };            // hooks for the self-tests            // read-only hook for the self-tests
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
 function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
@@ -849,7 +947,7 @@ function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r
 // range's low to its high with corner + edge handles when selected or while drawing. No shading over the range.
 function drawProfile2(G, r, daily, selected, creating) {
   const T = D.tick, tickPx = Math.abs(G.y(0) - G.y(T));
-  const P = profileOf(r.t1, daily ? r.t2 - 1 : r.t2 + G.tfms - 1, daily && S.dvpSess === "RTH", 1);    // drawn range: first..last candle, both whole
+  const P = profileMemo(r.t1, daily ? r.t2 - 1 : r.t2 + G.tfms - 1, daily && S.dvpSess === "RTH", 1);    // drawn range: first..last candle, both whole
   const xa = daily ? G.x(G.N - 1) + V.barW * 1.5 : G.x(G.iOf(r.t1)), xb = daily ? G.PX1 - 4 : G.x(G.iOf(r.t2));       // edges on the candle centres (wicks)
   const L = Math.min(xa, xb), R = Math.max(xa, xb);
   if (!P) { if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); } return; }
@@ -992,11 +1090,11 @@ function drawShape(G, d, sel, creating) {
 function legend(G) {
   const el = $("#legend"), j = V.mouse && V.mouse.mx < G.PX1 && V.mouse.mx > G.PX0 ? Math.round(G.ix(V.mouse.mx)) : G.N - 1, b = G.A[Math.max(0, Math.min(G.N - 1, j))];
   const col = rgba(b && b.c >= b.o ? S.legendUp : S.legendDn), lt = rgba(S.legendText);
-  let dv = 0; if (b) { const ms = S.tf * 60000; for (const k of D.keys) { if (k < b.t) continue; if (k >= b.t + ms) break; for (const [x, y] of D.bars.get(k).lv.values()) dv += y - x; } }
+  const dv = b ? fpOf(b).dl : 0;
   const v = (lab, val, c = col) => `<span>${lab}:</span><i style="color:${c}">${val}</i>`;
   const html = `<div style="color:${lt}">` + (S.stTitle ? `<div class="l1"><b>${D.sym}</b><span style="opacity:.6">· ${tfName(S.tf)} · ${D.src || "—"}</span></div>` : "")
     + (S.stValues && b ? `<div class="ohlc">${v("O", fmtP(b.o))}${v("H", fmtP(b.h))}${v("L", fmtP(b.l))}${v("C", fmtP(b.c))}${S.stChange ? v("%V", ((b.c - b.o) / b.o * 100).toFixed(2) + "%", lt) : ""}${v("ΣV", Math.round(b.v), lt)}${v("ΔV", Math.round(dv), rgba(dv >= 0 ? S.legendUp : S.legendDn))}</div>` : "")
-    + (S.stInd ? [["avp", (() => { const R = avpCompute(); return `μ ± kλσ̄ · AVP · ${R.n} trades${R.n ? ` · win ${Math.round(100 * R.w / R.n)}% · ${(R.sum / R.n).toFixed(2)}R avg · ${R.sum.toFixed(1)}R` : ""}`; })(), "avp"], ["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("")
+    + (S.stInd ? [["avp", () => { const R = avpCompute(); return `μ ± kλσ̄ · AVP · ${R.n} trades${R.n ? ` · win ${Math.round(100 * R.w / R.n)}% · ${(R.sum / R.n).toFixed(2)}R avg · ${R.sum.toFixed(1)}R` : ""}`; }, "avp"], ["dvp", `Volume Profile (D) · ${S.dvpSess} · VA ${S.va}%`, "vp"], ["vwap", `VWAP · ${S.vwapSess}`, "vp"]].filter(([k]) => S[k]).map(([k, lab, tab]) => `<div class="ind">${typeof lab === "function" ? lab() : lab}<button data-eye="${k}" title="Hide">${ico("eye", 14)}</button><button data-gear="${tab}" title="Settings">${ico("gear", 14)}</button></div>`).join("")
       + (S.inds || []).map((d2, j) => `<div class="ind${d2.on === false ? " off" : ""}">${d2.name}${Object.keys(d2.params || {}).length ? ` <span style="opacity:.6">${Object.values(d2.params).join(" ")}</span>` : ""}<button data-ieye="${j}" title="Show / hide">${ico(d2.on === false ? "eyeoff" : "eye", 14)}</button><button data-ied="${j}" title="Edit script">${ico("code", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
   const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm._t !== st) { sm._t = st; sm.innerHTML = `${D.src === "NinjaTrader" ? '<img src="/img/brands/ninjatrader.png" alt="">' : ""}${st}`; }
@@ -1047,7 +1145,7 @@ function connect() {
   clearTimeout(retry); if (S.demo) return demo(); setStatus("wait", "connecting…");
   try { ws = new WebSocket(S.url); } catch { setStatus("off", "bad address"); return; }
   ws.onopen = () => { D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
-  ws.onmessage = (e) => { try { onMsgs(JSON.parse(e.data)); } catch { /* bad frame */ } };
+  ws.onmessage = (e) => { INQ.push(e.data); };          // handled by pump() in the draw loop, a slice per frame
   ws.onclose = () => { setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
 let demoT = null, faking = false;
@@ -1063,7 +1161,7 @@ function fakeBubbles(on) {
 function fake() {
   if (faking) return location.reload();
   faking = true; clearTimeout(retry); if (ws) { ws.onclose = null; try { ws.close(); } catch { /* already closed */ } ws = null; }
-  D.bars = new Map(); D.keys = []; D.bigs = []; D.last = null; D.lastTs = null; D.agg = null; D.ver++; cache = { ver: -1, tf: 0, A: [] };
+  resetData(); cache = { ver: -1, tf: 0, A: [] };
   demo(); D.src = "Fake"; D.sym = "NQ FAKE"; setStatus("wait", "fake candles"); V.off = 0; V.auto = true; dirty = true;
 }
 function demo() {
@@ -1385,10 +1483,10 @@ document.querySelectorAll(".chip[data-tg]").forEach((c) => (c.onclick = () => tg
 $("#tpsw").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
 $("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"), ie = e.target.closest("[data-ieye]"), ied = e.target.closest("[data-ied]"); if (eye) tg(eye.dataset.eye); if (g) openSettings(g.dataset.gear);
   if (ie) { const d2 = S.inds[+ie.dataset.ieye]; d2.on = d2.on === false; sv(SKEY, S); dirty = true; } if (ied) scriptEditor(S.inds[+ied.dataset.ied]); });
-$("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } dirty = true; });
+$("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panel(); dirty = true; });   // size line updates at once, not on the next frame
 $("#tp").addEventListener("click", (e) => {
   const sg = e.target.closest("[data-seg] button"); if (sg) { const k = sg.closest("[data-seg]").dataset.seg; S[k] = k === "rr" ? +sg.dataset.v : sg.dataset.v; sv(SKEY, S);
-    const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panelKey = ""; dirty = true; return; }
+    const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panelKey = ""; panel(); dirty = true; return; }
   const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return; const G = geo(), d = selPos(), lastT = G.N ? G.A[G.N - 1].t : Date.now();
   if ((a === "long" || a === "short") && D.last != null) newPos(a === "long" ? 1 : -1, D.last, lastT - 14 * G.tfms, lastT + Math.max(2, S.mRight - 2) * G.tfms);
   if (a === "longc") setTool("long"); if (a === "shortc") setTool("short");
@@ -1473,7 +1571,18 @@ $("#golive").onclick = () => { V.off = 0; V.auto = true; dirty = true; };
 applyUi(); setTf(S.tf); setTool("cross"); syncTogs(); symChip(); favBar(); modeSeg();
 addEventListener("resize", () => favBar());
 new ResizeObserver(() => (dirty = true)).observe(document.body);
-setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); dirty = true; }, 500);
-(function loop() { if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); })();
+setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); if (document.hidden && busy()) pump(60); dirty = true; }, 500);
+// Each frame: handle queued data for a few ms (more while a history loads), move the slow version at most 4x a second
+// (every 1.5 s while loading), and redraw only when something changed (at most 4x a second while loading).
+let hvT = 0, drawT = 0;
+(function loop() {
+  const now = performance.now();
+  if (busy()) pump(D.hist || INQ.length > 2 ? 40 : 14);
+  const loading = !!D.hist || INQ.length > 2;
+  if (D.hist && !busy() && now - D.hist.t0 > 600000) D.hist = null;     // a bridge that never sent the end marker
+  if (D.hv !== D.ver && now - hvT >= (loading ? 1500 : 250)) { D.hv = D.ver; hvT = now; dirty = true; }
+  if (dirty && (!loading || now - drawT > 250)) { dirty = false; drawT = now; draw(); }
+  requestAnimationFrame(loop);
+})();
 connect();
 if (S.fakeBt) setTimeout(() => fakeBubbles(true), 2500);

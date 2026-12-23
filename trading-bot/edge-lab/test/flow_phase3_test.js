@@ -35,6 +35,7 @@ const OUT = process.argv[2]; const res = []; const ok = (n, p, i = '') => res.pu
   const e1 = await p.textContent('.screrr'); ok('script error is reported, not crashing', /Error/.test(e1), e1);
   await p.fill('.scrdlg textarea', 'indicator("Mid", overlay=true)\nlen = input(10, "Len")\nm = (ta.highest(high, len) + ta.lowest(low, len)) / 2\nplot(m, "mid", color.new(color.aqua, 20), linewidth=2)\nplot(close > m ? m : na, "above", color.lime)'); await p.waitForTimeout(100);
   const e2 = await p.textContent('.screrr'); ok('valid script compiles (inputs, ternary, na, color.new)', /^OK/.test(e2), e2);
+  await p.click('.scrov [data-ok]'); await p.waitForTimeout(150);          // save + close the editor (it covers the toolbar)
   // 5 modes
   await p.click('#modeseg [data-mode="mira"]'); await p.waitForTimeout(900); const m1 = await p.evaluate(() => [window.__flow.S.theme, window.__flow.S.mode]);
   ok('Mira mode switches theme + layout', m1[0] === 'mira' && m1[1] === 'mira', m1.join('/')); await p.screenshot({ path: OUT + '/p3_mira.png' });

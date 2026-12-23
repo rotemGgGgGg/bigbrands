@@ -10,8 +10,9 @@ Display only - no orders. Lucid confirmed (Dec 2026) that a local display app fe
 1. NinjaTrader 8 -> Connections -> add Tradovate with the login from the Lucid dashboard -> connect.
 2. New -> NinjaScript Editor -> Indicators (right-click) -> New Indicator -> name `FlowBridge` -> replace all text
    with `FlowBridge.cs` from this folder -> press F5 (compile). No errors at the bottom = done.
-3. Open an NQ chart, 1 Minute. Data Series settings -> **Tick Replay: ON** (needed for the bubbles / profile of past
-   days) -> Days to load **2** (as in the video).
+3. Open an NQ chart, 1 Minute. Data Series settings -> **Tick Replay: ON** (needed for footprint / bubbles / ladder of
+   the past) -> Days to load **5**. FlowBridge keeps only the last **24 h of trades** ("Tick history (hours)") and sends
+   the older days as plain 1-minute candles ("Candle history (days)", 20) - fast to load, history to scroll back.
 4. Chart -> Indicators -> FlowBridge -> OK. The NinjaScript Output window prints `FlowBridge: listening on ws://127.0.0.1:8765`.
 
 ## Every day
@@ -29,7 +30,17 @@ Start NinjaTrader (the chart with FlowBridge), then Edge Lab, then open **Flow**
 Mouse: wheel = zoom, drag = scroll back, drag the price axis = stretch, double-click = back to live. `Settings` changes
 everything (saved in the browser); `Video defaults` restores them.
 
-Not built (yet): the liquidity heatmap (Deep DOM / Bookmap), footprint, CVD.
+Not built (yet): the liquidity heatmap (Deep DOM / Bookmap).
+
+## Speed (22 Dec 2026 rework)
+Measured with `edge-lab/test/flow_perf_test.js` (20 days of candles + 600k trades = one NQ day, then 160 trades/s live with
+footprint, VWAP + bands, daily profile, ladder, bubbles and CVD all on): history loads in under 1 s, the page never freezes
+more than ~0.2 s while it loads, live 44 fps headless (JS ~10 % of the time; the rest is canvas painting). What changed:
+- every bar change is logged, so candles / footprints / CVD / VWAP redo only the minutes that changed (before: the whole
+  history on every trade, every frame); profile, ladder, AVP and script indicators refresh 4x a second;
+- data is handled a slice per frame, so a big history never locks the page; a reconnect replaces the data (no double volume);
+- FlowBridge keeps trades by time (24 h), sends them as compact arrays (half the bytes), candles for older days, and a new
+  client gets the history and then the live trades with no gap.
 
 ## Speed (live account)
 Measured with a fake bridge (1.2 M trades backlog, 400 trades/s live): trade → parsed in the page p50 1 ms, p95 ≈ 30 ms;
