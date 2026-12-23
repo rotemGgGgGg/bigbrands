@@ -7,9 +7,9 @@ echo Updating code...
 git pull
 
 rem 1) R|Trader Pro (needed for "Rithmic plug-in mode") - found wherever it is installed
-set "RTP="
-for /r "C:\Program Files (x86)\Rithmic" %%f in ("Rithmic Trader Pro.exe") do if exist "%%f" set "RTP=%%f"
-if not defined RTP for /r "C:\Program Files\Rithmic" %%f in ("Rithmic Trader Pro.exe") do if exist "%%f" set "RTP=%%f"
+set "RTP=C:\Program Files (x86)\Rithmic\Rithmic Trader Pro\Rithmic Trader Pro.exe"
+if not exist "%RTP%" for /r "C:\Program Files (x86)\Rithmic" %%f in (*Trader*Pro*.exe) do set "RTP=%%~f"
+if not exist "%RTP%" set "RTP="
 if defined RTP ( tasklist | find /i "Rithmic Trader Pro" >nul || start "" "%RTP%" ) else echo R^|Trader Pro not found - start it by hand.
 
 rem 2) NinjaTrader (reopens the last saved workspace; the connection connects by itself if "Connect on startup" is on)
