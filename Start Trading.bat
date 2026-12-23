@@ -3,8 +3,7 @@ rem ONE CLICK = everything for trading: R|Trader Pro (Rithmic plug-in), NinjaTra
 rem FlowBridge chart), Edge Lab (local server) and Flow in the browser. Put a shortcut to this file on the desktop.
 title Start Trading
 cd /d "%~dp0"
-echo Updating code...
-git pull
+rem (no git pull here: a batch file must not update itself while it runs - update with git pull in CMD)
 
 rem 1) R|Trader Pro (needed for "Rithmic plug-in mode") - found wherever it is installed
 set "RTP=C:\Program Files (x86)\Rithmic\Rithmic Trader Pro\Rithmic Trader Pro.exe"
