@@ -206,7 +206,7 @@ const MON = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", 
 // Orders go to FlowBridge (NinjaTrader), which checks them again and holds the real stop / target orders there. Flow only
 // sends: a bracket (entry + stop and target as POINTS from the fill), moves, close, flatten. Nothing is sent unless the
 // bridge has "Trading enabled" AND you pressed ARM here (arming is never saved: every page load starts disarmed).
-const T = { on: false, accts: [], max: 0, brs: new Map(), pos: new Map(), pnl: new Map(), msg: "", msgT: 0, mv: {} };
+const T = { on: false, accts: [], max: 0, brs: new Map(), pos: new Map(), pnl: new Map(), ords: new Map(), msg: "", msgT: 0, mv: {} };
 const tLocked = () => !!T.pnl.get(S.tacct)?.lock;
 let ARMED = false;
 function tmsg(t, bad) { T.msg = t; T.bad = !!bad; T.msgT = performance.now(); panelKey = ""; dirty = true; }
@@ -235,12 +235,13 @@ function onMsg(m) {
   else if (m.k === "br") { T.brs.set(m.id, m); delete T.mv[m.id + "sl"]; delete T.mv[m.id + "tp"]; delete T.mv[m.id + "e"];
     if (m.st === "rejected") tmsg(`Order rejected: ${m.err || "by the broker"}`, true); else if (m.err) tmsg(m.err, true);
     else if (m.st === "closed") tmsg(`${m.sym} closed ${m.why === "tp" ? "at target" : m.why === "sl" ? "at stop" : "by you"} · ${fmtP(m.x)}`); panelKey = ""; dirty = true; }
-  else if (m.k === "pos") { T.pos.set(m.acct + "|" + m.sym, m); panelKey = ""; }
+  else if (m.k === "pos") { T.pos.set(m.acct + "|" + m.sym, m); panelKey = ""; dirty = true; }
+  else if (m.k === "ords") { T.ords.set(m.acct, m.list || []); for (const k of Object.keys(T.mv)) if (k.startsWith("o|")) delete T.mv[k]; dirty = true; }
   else if (m.k === "pnl") { const was = T.pnl.get(m.acct); T.pnl.set(m.acct, m); if (m.lock && m.acct === S.tacct && ARMED) { ARMED = false; tmsg("Daily loss limit hit - flattened, locked until 18:00 New York", true); }
     if (!was || was.lock !== m.lock || Math.round(was.r) !== Math.round(m.r) || was.lim !== m.lim) panelKey = ""; }
   else if (m.k === "err") { tmsg(m.err, true); T.mv = {}; }
   else if (m.k === "i") {
-    T.on = !!m.trade; T.accts = m.accts || []; T.max = m.max || 0; if (!T.accts.includes(S.tacct)) S.tacct = T.accts[0] || ""; T.brs = new Map(); T.pos = new Map(); T.pnl = new Map(); panelKey = "";
+    T.on = !!m.trade; T.accts = m.accts || []; T.max = m.max || 0; if (!T.accts.includes(S.tacct)) S.tacct = T.accts[0] || ""; T.brs = new Map(); T.pos = new Map(); T.pnl = new Map(); T.ords = new Map(); panelKey = "";
     D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = String(m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm, yy) => ` ${MON[+mm]}${yy}`);
     if (m.nt != null || m.nb != null) { if (D.keys.length) resetData(); D.hist = { n: 0, tot: (m.nt || 0) + (m.nb || 0), t0: performance.now() }; }
   }
@@ -628,6 +629,7 @@ function geo() {
   let lo = Infinity, hi = -Infinity; for (let i = i0; i <= i1; i++) { lo = Math.min(lo, A[i].l); hi = Math.max(hi, A[i].h); }
   if (!isFinite(lo)) { lo = (D.last ?? 100) - 10; hi = (D.last ?? 100) + 10; }
   if (V.auto && typeof T !== "undefined") for (const b of T.brs.values()) if ((b.st === "open" || b.st === "pending") && b.acct === S.tacct) for (const v of [b.sl, b.tp, b.e || b.lmt]) if (v > 0 && Math.abs(v - (D.last ?? v)) < 0.03 * v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }   // live stop / target always on screen
+  if (V.auto && typeof T !== "undefined") { const vs = [...(T.ords.get(S.tacct) || []).map((o) => o.px), ...[...T.pos.values()].filter((q) => q.acct === S.tacct && q.q).map((q) => q.avg)]; for (const v of vs) if (v > 0 && Math.abs(v - (D.last ?? v)) < 0.03 * v) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
   if (hi - lo < D.tick * 8) { const c = (hi + lo) / 2; lo = c - D.tick * 4; hi = c + D.tick * 4; }
   const PH = PY1 - PY0; let top = PY0 + PH * S.mTop / 100, bot = PY0 + PH * (1 - S.mBot / 100);
   if (!V.auto) { lo = V.yLo; hi = V.yHi; top = PY0; bot = PY1; }
@@ -1196,6 +1198,14 @@ function liveLines() {
     if (eP) out.push({ b, w: "e", p: mv("e", eP), drag: b.st === "pending" && !!b.lmt, col: "#d1d4dcff", txt: `${b.side > 0 ? "LONG" : "SHORT"} ${b.qty} ${b.sym}${b.st === "pending" ? " · LIMIT" : ""}` });
     if (b.sl) { const p = mv("sl", b.sl); out.push({ b, w: "sl", p, drag: true, col: S.slColor, txt: `SL ${fmtP(p)}${eP ? ` · ${(p - eP) * b.side >= 0 ? "+" : "-"}$${Math.abs((p - eP) * b.side * b.qty * pv).toFixed(0)}` : ""}` }); }
     if (b.tp) { const p = mv("tp", b.tp); out.push({ b, w: "tp", p, drag: true, col: S.tpColor, txt: `TP ${fmtP(p)}${eP ? ` · +$${Math.abs((p - eP) * b.qty * pv).toFixed(0)}` : ""}` }); } }
+  // positions and working orders Flow did not open itself (or lost after a FlowBridge reload): drawn too, never hidden
+  const own = new Set(liveBrs().filter((b) => b.acct === S.tacct).map((b) => b.id)), posOf = {};
+  for (const q of T.pos.values()) { if (q.acct !== S.tacct || !q.q || (q.sym !== fam.mini && q.sym !== fam.micro)) continue; posOf[q.sym] = q;
+    if (liveBrs().some((b) => b.acct === S.tacct && b.sym === q.sym && b.st === "open")) continue;
+    out.push({ b: { id: "pos|" + q.sym, sym: q.sym, side: Math.sign(q.q), qty: Math.abs(q.q), st: "open", e: q.avg, pos: true }, w: "e", p: q.avg, drag: false, col: "#d1d4dcff" }); }
+  for (const o of T.ords.get(S.tacct) || []) { if (o.br && own.has(o.br)) continue; if (o.sym !== fam.mini && o.sym !== fam.micro) continue;
+    const q = posOf[o.sym], b = { id: "o|" + o.oid, oid: o.oid, sym: o.sym, side: q ? Math.sign(q.q) : -o.side, qty: o.qty, st: "open", e: q ? q.avg : 0, ordOnly: true }, w = o.type === "STP" ? "sl" : "tp";
+    const p = V.drag?.kind === "order" && V.drag.id === b.id && V.drag.px != null ? V.drag.px : T.mv[b.id + w] ?? o.px; out.push({ b, w, p, drag: true, col: w === "sl" ? S.slColor : S.tpColor }); }
   return out;
 }
 // TradingView-style tags on the line: [signed size] [P&L in USD] [x] for the trade, [size] [SL / TP and its $] for the exits,
@@ -1206,13 +1216,13 @@ function drawLive(G) {
   LIVEX = []; const L = liveLines(); if (!L.length) return; ctx.save(); ctx.textBaseline = "middle";
   const LONG = "#089981ff", SHORT = "#f23645ff", DARK = "#131722f2";
   for (const l of L) {
-    const y0 = Math.round(G.y(l.p)) + 0.5, off = y0 < G.PY0 + 12 ? -1 : y0 > G.PY1 - 12 ? 1 : 0, yy = off < 0 ? G.PY0 + 14.5 : off > 0 ? G.PY1 - 14.5 : y0; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt;
+    const y0 = Math.round(G.y(l.p)) + 0.5, off = y0 < G.PY0 + 12 ? -1 : y0 > G.PY1 - 12 ? 1 : 0, yy = off < 0 ? G.PY0 + 14.5 : off > 0 ? G.PY1 - 14.5 : y0; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e || null : b.lmt;
     const lc = l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.w === "sl" ? SHORT : LONG;
     if (!off) { ctx.strokeStyle = rgba(lc); ctx.lineWidth = 2; ctx.setLineDash(b.st === "open" ? [] : [6, 4]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); ctx.lineWidth = 1; }   // off screen: only the tag, pinned to the edge
     // segments: [text, background]
     let segs;
     if (l.w === "e") { const v = brPnl(b); segs = [[`${b.side > 0 ? "" : "−"}${b.qty}`, b.side > 0 ? LONG : SHORT], [b.st === "open" ? (v == null ? "—" : usdT(v)) : `${b.side > 0 ? "BUY" : "SELL"} LMT ${fmtP(l.p)}`, b.st === "open" ? (v >= 0 ? "#0a7a5cff" : "#a3202dff") : DARK], ["×", DARK]]; }
-    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${off ? (off < 0 ? "↑ " : "↓ ") : ""}${l.w.toUpperCase()}${off ? " " + fmtP(l.p) : ""}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#a3202dff" : "#0a7a5cff"]]; }
+    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${off ? (off < 0 ? "↑ " : "↓ ") : ""}${b.ordOnly ? (l.w === "sl" ? "STOP" : "LIMIT") : l.w.toUpperCase()}${off ? " " + fmtP(l.p) : ""}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#a3202dff" : "#0a7a5cff"]]; if (b.ordOnly) segs.push(["×", DARK]); }
     ctx.font = `700 13px ${FONTF}`; const pad = 10, h = 24, ws = segs.map(([t]) => ctx.measureText(t).width + pad * 2), W = ws.reduce((a, c) => a + c, 0);
     let X = Math.round(G.PX0 + (G.PX1 - G.PX0) * 0.62 - W / 2); X = Math.max(G.PX0 + 4, Math.min(X, G.PX1 - W - 6));
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 10; ctx.fillStyle = "#000"; rr(X, yy - h / 2, W, h, 4); ctx.fill(); ctx.restore();
@@ -1351,7 +1361,7 @@ cv.addEventListener("mousedown", (e) => {
   V.ruler = null;
   if (mx > G.PX1 && mx < G.PX1 + PS && my < G.PY1) { V.drag = { kind: "yscale", my, lo: G.py(G.PY1), hi: G.py(G.PY0) }; return; }
   if (my > G.PY1 && my < G.PY1 + TS) { V.drag = { kind: "xscale", mx, w: V.barW }; return; }
-  const xb = LIVEX.find((r) => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h); if (xb) { tsend({ cmd: "close", id: xb.id }); return; }   // x on the trade tag
+  const xb = LIVEX.find((r) => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h); if (xb) { if (xb.id.startsWith("pos|")) { if (confirm(`Close the whole ${xb.id.slice(4)} position at market?`)) tsend({ cmd: "flatsym", acct: S.tacct, sym: xb.id.slice(4) }); } else if (xb.id.startsWith("o|")) tsend({ cmd: "cxo", acct: S.tacct, oid: xb.id.slice(2) }); else tsend({ cmd: "close", id: xb.id }); return; }   // x on a tag
   const lh = liveHit(G, mx, my); if (lh) { V.drag = { kind: "order", id: lh.b.id, w: lh.w, p0: lh.p, px: null }; return; }
   const tool = V.tool;
   if (ONE_CLICK.includes(tool)) {
@@ -1395,7 +1405,7 @@ window.addEventListener("mousemove", (e) => {
 });
 window.addEventListener("mouseup", () => {
   const c = V.create; if (c) { c.down = false; if (c.dragging) finishCreate(); return; }
-  if (V.drag?.kind === "order") { const o = V.drag; if (o.px != null && o.px !== o.p0) { T.mv[o.id + o.w] = o.px; if (!tsend({ cmd: "mv", id: o.id, w: o.w, px: o.px })) T.mv = {}; } }
+  if (V.drag?.kind === "order") { const o = V.drag; if (o.px != null && o.px !== o.p0) { T.mv[o.id + o.w] = o.px; const msg = o.id.startsWith("o|") ? { cmd: "mvo", acct: S.tacct, oid: o.id.slice(2), px: o.px } : { cmd: "mv", id: o.id, w: o.w, px: o.px }; if (!tsend(msg)) T.mv = {}; } }
   if (V.drag?.kind === "edit") { if (JSON.stringify(V.drag.orig) === JSON.stringify(V.drag.h.d)) hist.pop(); commit(); }
   V.drag = null; dirty = true;
 });

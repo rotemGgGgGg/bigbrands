@@ -93,6 +93,19 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await p.evaluate(() => { window.__sent.length = 0; }); const nDr = await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => /draw/i.test(k)) || 'null') || '[]').length);
   await p.click('.left .tool[data-tool="short"]').catch(async () => { await p.evaluate(() => document.querySelector('.tool[data-tool="short"]').click()); }); await p.mouse.click(650, 500); await p.waitForTimeout(150);
   ok('armed + left-rail Short tool: nothing sent (only draws)', (await p.evaluate(() => window.__sent.filter((x) => x.cmd === 'br').length)) === 0);
+  // a position + stop Flow did not open (or lost after a bridge reload) is still drawn, draggable and cancellable
+  await p.evaluate(() => { for (const b of window.__orders.T.brs.values()) b.st = 'closed'; });
+  const l3 = await p.evaluate(() => window.__flow.D.last);
+  await feed([{ k: 'pos', acct: 'Sim101', sym: 'MNQ', q: -6, avg: l3 + 5 }, { k: 'ords', acct: 'Sim101', list: [{ oid: 'NT77', sym: 'MNQ', side: 1, qty: 6, type: 'STP', px: l3 + 12, br: '' }] }]); await p.waitForTimeout(400);
+  const L3 = await p.evaluate(() => window.__orders.lines().filter((l) => /^pos\||^o\|/.test(l[0])));
+  ok('foreign position + its stop drawn as lines', L3.length === 2 && L3.some((l) => l[0] === 'pos|MNQ' && l[2] === l3 + 5) && L3.some((l) => l[0] === 'o|NT77' && l[2] === l3 + 12), JSON.stringify(L3));
+  await p.evaluate(() => { window.__sent.length = 0; });
+  const ys = await p.evaluate((v) => { const G = window.__flow.geo(); const r = document.querySelector('#cv').getBoundingClientRect(); return [r.left + G.PX0 + 150, r.top + G.y(v), r.top + G.y(v + 3)]; }, l3 + 12);
+  await p.mouse.move(ys[0], ys[1]); await p.mouse.down(); await p.mouse.move(ys[0], ys[2], { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(150);
+  ok('dragging a foreign stop sends mvo for that NinjaTrader order', await p.evaluate(() => window.__sent.some((x) => x.cmd === 'mvo' && x.oid === 'NT77' && x.acct === 'Sim101')), JSON.stringify(await p.evaluate(() => window.__sent)));
+  const xs = await p.evaluate(() => window.__orders.x().find((r) => r.id === 'o|NT77')); const rc = await p.evaluate(() => document.querySelector('#cv').getBoundingClientRect().toJSON());
+  if (xs) { await p.evaluate(() => { window.__sent.length = 0; }); await p.mouse.click(rc.left + xs.x + xs.w / 2, rc.top + xs.y + xs.h / 2); await p.waitForTimeout(120); }
+  ok('x on a foreign order cancels it (cxo)', await p.evaluate(() => window.__sent.some((x) => x.cmd === 'cxo' && x.oid === 'NT77')));
   // disconnect disarms
   await p.evaluate(() => window.__ws.close()); await p.waitForTimeout(200); ok('disconnect disarms', !(await p.evaluate(() => window.__orders.armed())));
   ok('no JavaScript errors', errs.length === 0, errs.slice(0, 3).join(' | '));

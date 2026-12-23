@@ -287,6 +287,9 @@ namespace NinjaTrader.NinjaScript.Indicators
                 else if (cmd == "be") { Br b = GetBr(id); if (b == null || b.St != "open") FailMsg(id, "breakeven needs an open trade"); else MoveBr(id, "sl", b.Fill); }
                 else if (cmd == "trail") { Br b = GetBr(id); double pts = num("pts"); if (b == null || b.St != "open") FailMsg(id, "trail needs an open trade"); else { b.Trail = pts > 0 ? pts : 0; PushBr(b); } }
                 else if (cmd == "part") HalfOut(id);
+                else if (cmd == "mvo") MoveOrder(v.ContainsKey("acct") ? v["acct"] : "", v.ContainsKey("oid") ? v["oid"] : "", num("px"));
+                else if (cmd == "cxo") CancelOrder(v.ContainsKey("acct") ? v["acct"] : "", v.ContainsKey("oid") ? v["oid"] : "");
+                else if (cmd == "flatsym") { string an, sy; v.TryGetValue("acct", out an); v.TryGetValue("sym", out sy); var a = AllowedAccts().FirstOrDefault(x => x.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase)); var i = ResolveSym(sy ?? ""); if (a == null || i == null) FailMsg("", "cannot close " + sy); else a.Flatten(new[] { i }); }
                 else if (cmd == "lim") { string an; v.TryGetValue("acct", out an); double u = num("usd"); lock (lockDay) flowLim[an ?? ""] = u > 0 ? u : 0; PushPnl(true); }
             }
             catch (Exception ex) { FailMsg(id, ex.Message); }
@@ -343,6 +346,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         {
             Br hit = null;
             lock (brLock) foreach (var b in brs.Values) if (e.Order == b.E || e.Order == b.Sl || e.Order == b.Tp || e.Order == b.X || b.Parts.Contains(e.Order) || b.Adds.Contains(e.Order)) { hit = b; break; }
+            if (SameIndex(e.Order.Instrument)) PushOrders(true);
             if (hit == null) return;
             var o = e.Order; var st = e.OrderState; bool bad = st == OrderState.Rejected || st == OrderState.Cancelled;
             if (o == hit.E)
@@ -419,6 +423,45 @@ namespace NinjaTrader.NinjaScript.Indicators
             PushBr(b);
         }
 
+        // every working order on this index (Flow's own and any other: DOM, chart trader, an old session), so Flow can draw,
+        // move and cancel them - nothing is ever left invisible
+        private int ordT;
+        private void PushOrders(bool force)
+        {
+            if (!force && Environment.TickCount - ordT < 400) return; ordT = Environment.TickCount;
+            foreach (var a in AllowedAccts())
+            {
+                Order[] os; lock (a.Orders) os = a.Orders.Where(o => IsWorking(o) && SameIndex(o.Instrument)).ToArray();
+                var sb = new StringBuilder(); bool first = true;
+                foreach (var o in os)
+                {
+                    string br = ""; lock (brLock) foreach (var b in brs.Values) if (o == b.Sl || o == b.Tp || o == b.E) { br = b.Id; break; }
+                    bool stp = o.OrderType == OrderType.StopMarket || o.OrderType == OrderType.StopLimit;
+                    int side = o.OrderAction == OrderAction.Buy || o.OrderAction == OrderAction.BuyToCover ? 1 : -1;
+                    if (!first) sb.Append(','); first = false;
+                    sb.Append(string.Format(IC, "{{\"oid\":\"{0}\",\"sym\":\"{1}\",\"side\":{2},\"qty\":{3},\"type\":\"{4}\",\"px\":{5},\"br\":\"{6}\"}}",
+                        Esc(o.OrderId), o.Instrument.MasterInstrument.Name, side, o.Quantity - o.Filled, stp ? "STP" : o.OrderType == OrderType.Limit ? "LMT" : "MKT", stp ? o.StopPrice : o.LimitPrice, Esc(br)));
+                }
+                OutMsg(string.Format(IC, "{{\"k\":\"ords\",\"acct\":\"{0}\",\"list\":[{1}]}}", Esc(a.Name), sb.ToString()));
+            }
+        }
+        private Order FindOrder(Account a, string oid) { lock (a.Orders) return a.Orders.FirstOrDefault(o => o.OrderId == oid && IsWorking(o)); }
+        private void MoveOrder(string an, string oid, double px)
+        {
+            var a = AllowedAccts().FirstOrDefault(x => x.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase)); var o = a == null ? null : FindOrder(a, oid);
+            if (o == null) { FailMsg("", "that order is no longer working"); PushOrders(true); return; }
+            px = Rt(o.Instrument, px);
+            if (o.OrderType == OrderType.StopMarket || o.OrderType == OrderType.StopLimit) o.StopPriceChanged = px; else o.LimitPriceChanged = px;
+            lock (brLock) foreach (var b in brs.Values) { if (o == b.Sl) b.SlPx = px; if (o == b.Tp) b.TpPx = px; }
+            a.Change(new[] { o });
+        }
+        private void CancelOrder(string an, string oid)
+        {
+            var a = AllowedAccts().FirstOrDefault(x => x.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase)); var o = a == null ? null : FindOrder(a, oid);
+            if (o == null) { FailMsg("", "that order is no longer working"); PushOrders(true); return; }
+            a.Cancel(new[] { o });
+        }
+
         private Br GetBr(string id) { Br b; lock (brLock) brs.TryGetValue(id, out b); return b; }
 
         // half out at market; the stop and target keep protecting the rest
@@ -446,7 +489,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                 if (!double.IsNaN(want) && (want - b.SlPx) * b.Side > 0 && (px - want) * b.Side > 0)
                 { b.TrailT = Environment.TickCount; b.SlPx = Rt(b.Inst, want); b.Sl.StopPriceChanged = b.SlPx; b.Acct.Change(new[] { b.Sl }); PushBr(b); }
             }
-            PushPnl(false);
+            PushPnl(false); PushOrders(false);
         }
         private void PushPnl(bool force)
         {
@@ -518,7 +561,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                     Send(ns, "[{\"k\":\"e\"}]");
                     var rt = new Thread(() => ReadLoop(c)) { IsBackground = true, Name = "FlowBridgeRead" }; rt.Start();
                     // never let the order / P&L side drop the chart connection: an error here is printed and shown in Flow
-                    if (TradingEnabled) { try { HookAccounts(); PushAllState(); } catch (Exception ex) { FailMsg("", "orders state: " + ex.Message); } try { PushPnl(true); } catch (Exception ex) { FailMsg("", "P&L: " + ex.Message); } }
+                    if (TradingEnabled) { try { HookAccounts(); PushAllState(); PushOrders(true); } catch (Exception ex) { FailMsg("", "orders state: " + ex.Message); } try { PushPnl(true); } catch (Exception ex) { FailMsg("", "P&L: " + ex.Message); } }
                     while (true)
                     {
                         string[] p;
