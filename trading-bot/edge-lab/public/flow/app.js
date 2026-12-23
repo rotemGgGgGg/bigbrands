@@ -1204,15 +1204,16 @@ function drawLive(G) {
   const LONG = "#089981ff", SHORT = "#f23645ff", DARK = "#131722f2";
   // shaded zones entry -> stop (red) and entry -> target (green), so the trade is visible at a glance
   for (const l of L) { if (l.w === "e") continue; const e = L.find((q) => q.b === l.b && q.w === "e"); if (!e) continue; const y1 = G.y(e.p), y2 = G.y(l.p);
-    ctx.fillStyle = rgba(withA(l.w === "sl" ? SHORT : LONG, 0.13)); ctx.fillRect(G.PX0, Math.min(y1, y2), G.PX1 - G.PX0, Math.abs(y2 - y1)); }
+    const zx = G.PX0 + (G.PX1 - G.PX0) * 0.5, ya = Math.max(G.PY0, Math.min(y1, y2)), yb = Math.min(G.PY1, Math.max(y1, y2));   // right half only, clipped to the chart
+    if (yb > ya) { ctx.fillStyle = rgba(withA(l.w === "sl" ? SHORT : LONG, 0.1)); ctx.fillRect(zx, ya, G.PX1 - zx, yb - ya); } }
   for (const l of L) {
-    const yy = Math.round(G.y(l.p)) + 0.5; if (yy < G.PY0 - 2 || yy > G.PY1 + 2) continue; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt;
+    const y0 = Math.round(G.y(l.p)) + 0.5, off = y0 < G.PY0 + 12 ? -1 : y0 > G.PY1 - 12 ? 1 : 0, yy = off < 0 ? G.PY0 + 14.5 : off > 0 ? G.PY1 - 14.5 : y0; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt;
     const lc = l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.w === "sl" ? SHORT : LONG;
-    ctx.strokeStyle = rgba(lc); ctx.lineWidth = 2; ctx.setLineDash(b.st === "open" ? [] : [6, 4]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); ctx.lineWidth = 1;
+    if (!off) { ctx.strokeStyle = rgba(lc); ctx.lineWidth = 2; ctx.setLineDash(b.st === "open" ? [] : [6, 4]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); ctx.lineWidth = 1; }   // off screen: only the tag, pinned to the edge
     // segments: [text, background]
     let segs;
     if (l.w === "e") { const v = brPnl(b); segs = [[`${b.side > 0 ? "" : "−"}${b.qty}`, b.side > 0 ? LONG : SHORT], [b.st === "open" ? (v == null ? "—" : usdT(v)) : `${b.side > 0 ? "BUY" : "SELL"} LMT ${fmtP(l.p)}`, b.st === "open" ? (v >= 0 ? "#0a7a5cff" : "#a3202dff") : DARK], ["×", DARK]]; }
-    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${l.w.toUpperCase()}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#a3202dff" : "#0a7a5cff"]]; }
+    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${off ? (off < 0 ? "↑ " : "↓ ") : ""}${l.w.toUpperCase()}${off ? " " + fmtP(l.p) : ""}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#a3202dff" : "#0a7a5cff"]]; }
     ctx.font = `700 13px ${FONTF}`; const pad = 10, h = 24, ws = segs.map(([t]) => ctx.measureText(t).width + pad * 2), W = ws.reduce((a, c) => a + c, 0);
     let X = Math.round(G.PX0 + (G.PX1 - G.PX0) * 0.62 - W / 2); X = Math.max(G.PX0 + 4, Math.min(X, G.PX1 - W - 6));
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 10; ctx.fillStyle = "#000"; rr(X, yy - h / 2, W, h, 4); ctx.fill(); ctx.restore();
@@ -1220,7 +1221,7 @@ function drawLive(G) {
       if (t === "×") LIVEX.push({ x, y: yy - h / 2, w: ws[i], h, id: b.id }); x += ws[i]; });
     ctx.strokeStyle = rgba(lc); ctx.lineWidth = 1.5; ctx.strokeRect(X + 0.75, yy - h / 2 + 0.75, W - 1.5, h - 1.5); ctx.lineWidth = 1;
     // price tag on the axis
-    ctx.fillStyle = rgba(l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.col); rr(G.PX1 + 1, yy - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.fillText(fmtP(l.p), G.PX1 + 8, yy);
+    if (!off) ctx.fillStyle = rgba(l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.col); if (off) continue; rr(G.PX1 + 1, yy - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.fillText(fmtP(l.p), G.PX1 + 8, yy);
   }
   ctx.restore(); ctx.textAlign = "left";
 }
