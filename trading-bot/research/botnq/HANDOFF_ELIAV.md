@@ -39,6 +39,13 @@ Other days:
 - Latest story (a Wednesday): +224.50 / +267.78 / +271.50 on three accounts, 1L 1S, alerts 17:00 and 17:05 Israel.
 - Streak: no losing trade 12 Nov - 15 Dec 2026; a LOSING DAY on 16 Dec 2026.
 
+## New version announced (story, 23 Dec 2026; his claims)
+- "NQ SYSTEM", new version of both bots; existing customers first, then the wide public. Price still not given.
+- Two months live: realised profit above $17K, of which $5,020 withdrawn, and one loss.
+- About three years of backtest + two months live, one account, old -> new version: trades 1,777 -> 762; wins 98.76 % -> 100 %;
+  losers 22 -> 0; profit ~$146,000 -> ~$143,000; ~$4,000 a month. Also: better order handling, automatic news / holiday calendar.
+- Not given: drawdown, stop, contracts, number of accounts behind the $17K, how much of the new version's record is live.
+
 ## Raw material in this folder
 - GROUND_TRUTH.md - every story read, with the chart notes (times in Israel; NY = Israel - 7 after 1 Nov).
 - trades_fixed.csv - 21 trades read off his story charts (date, side, entry minute, price, timeframe, arrows), with fixes.
@@ -55,3 +62,18 @@ Other days:
   (entries on the breakout minute; small target / far stop or averaging-in).
 - ../pipe/out/eliav_match.md and ../pipe/README.md (12 and 17 Dec 2026): clones over 2018-2026 - a month like his is
   common for any small-target / far-stop bot; no clone with a lasting edge found.
+- v2_claim.py + v2_claim_results_1..4.txt (23 Dec 2026), the new version's numbers:
+  - Arithmetic: the 1,015 removed trades (993 winners + 22 losers) were worth only ~$3,000 together. If the removed winners
+    averaged the same $188 as the kept ones, the average loser was ~$8,300 (44 wins); at half that, ~$4,100 (22 wins).
+  - Filter placebo (no-edge trades, best AND of up to 4 filters keeping 35-50 %): with +2 pt targets / 600 pt stop, which start at
+    the same 22 losers, 55 % of the bots reach 0 losers in the chosen period; all still lose on average on unseen years.
+    With +5..+15 pt targets (closer to his) they start at 52+ losers and none reaches 0. Averaging-in was not tested.
+    So 0 losers after filtering proves nothing by itself, but this does not show that his record is luck either.
+- two_bots.py / two_bots_hist.py (23 Dec 2026): are the 21 trades TWO rules ("BOT NY" + "BOT NY 1")? 1.15 M rules, all in pairs.
+  - Best pair hits 8/21 at <= 3 a day (best single rule 5/21). It beats 200 fake lists at random times (0 % reach it, hold-out too).
+  - Against fakes placed on OTHER fresh 30-min breaks of the same day and side it does not: 94 % of fakes do as well or better,
+    hold-out p 6.5 %. So the search again found "he enters near breaks", not which break.
+  - 38 months: the five best pairs win 91-93 % at +10/-120 (random days about the same) and 95.7-96.3 % at +10/-600,
+    not 98.76 %; no average result is clearly positive, and none gives his three trades of 16 Dec.
+  - Reading: if his rule were in this library, one pair should hit nearly all 21. So the rule uses something not in the library,
+    or the read minutes / prices are off. More combinations of the same features will not settle it; exact trades will.
