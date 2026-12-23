@@ -318,6 +318,25 @@ route("GET", "/api/avp", (req, res) => {
   try { send(res, 200, JSON.parse(fs.readFileSync(path.join(LAB, "avp.json"), "utf8"))); } catch { send(res, 200, {}); }
 });
 
+// Prop account rules: the researched profiles (rules_mffu.json) and the user's corrections (rules_user.json), both read by payout/sim.mjs.
+const RULES_DIR = process.env.PROP_RULES_DIR || path.join(RESEARCH, "botnq", "payout");
+const rulesFile = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RULES_DIR, f), "utf8")); } catch { return d; } };
+route("GET", "/api/prop-rules", (req, res) => send(res, 200, { ...rulesFile("rules_mffu.json", {}), user: rulesFile("rules_user.json", {}) }));
+route("PUT", "/api/prop-rules", async (req, res) => {
+  const b = await body(req), base = Object.hasOwn(rulesFile("rules_mffu.json", {}).profiles || {}, b.profile) ? rulesFile("rules_mffu.json", {}).profiles[b.profile] : null;
+  if (!base || typeof b.values !== "object" || !b.values) return fail(res, 400, "Unknown account profile");
+  const next = {};
+  for (const [k, v] of Object.entries(b.values)) {
+    if (k === "name" || !Object.hasOwn(base, k)) return fail(res, 400, `Unknown rule: ${k}`);
+    const ok = k.endsWith("_loss_type") ? ["eod", "intraday", "static"].includes(v) : k === "above_buffer_only" ? typeof v === "boolean" : v === null ? base[k].value === null || ["reset", "payout_cap", "max_payouts", "fund_lock", "eval_lock", "max_accounts"].includes(k) : typeof v === "number" && Number.isFinite(v) && v >= 0 && (!["split", "eval_consistency"].includes(k) || (v > 0 && v <= 1));
+    if (!ok) return fail(res, 400, `Not a valid value for ${k}`);
+    next[k] = { value: v, confirmed: new Date().toISOString() };
+  }
+  const all = { ...rulesFile("rules_user.json", {}), [b.profile]: next }, f = path.join(RULES_DIR, "rules_user.json"), tmp = `${f}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(all, null, 1)); fs.renameSync(tmp, f); store.log("prop", "Prop account rules saved", { profile: b.profile });
+  send(res, 200, { user: all });
+});
+
 route("POST", "/api/montecarlo", async (req, res) => {
   const b = await body(req);
   let returns, label;

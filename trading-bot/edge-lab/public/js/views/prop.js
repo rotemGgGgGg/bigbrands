@@ -4,6 +4,8 @@ import { GOAL, STRATS, ACCOUNTS } from "../prop/strategies.js";
 import { esc } from "../util.js";
 import { state } from "../state.js";
 import { icon } from "../icons.js";
+import { api } from "../api.js";
+import { mountRules } from "../prop/rules.js";
 
 const ST = { lead: ["live", "Lead"], weak: ["watch", "Weak"], info: ["reviewed", "Info"], dead: ["dead", "Dead"] };
 const pct = (v) => (v == null ? "—" : `${v.toFixed(1)}%`);
@@ -79,6 +81,8 @@ export default async function prop(main) {
       <p class="al-note">Simulated random entries · 2025–26 · not a payout promise.</p>
     </section>
 
+    <section class="al-sec" id="ph-rules" hidden></section>
+
     <section class="al-sec">
       <span class="al-pill">THE LEADS</span><h2>Two setups survived.</h2>
       <div class="ph-leads">${leads.map(lead).join("")}</div>
@@ -107,5 +111,6 @@ export default async function prop(main) {
         </tbody></table></div><p class="al-note">a = 2023–24 · b = 2025–26 · c = 2020–22 unseen</p></div>
     </section>
   </div>`;
+  api.propRules().then((d) => { const el = main.querySelector("#ph-rules"); if (el && d?.profiles) mountRules(el, d); }).catch(() => { /* server without the rules file: the section stays hidden */ });
   state.context = `Prop Hunt page: ${STRATS.length} strategies, ${leads.length} research leads. Direction stopped 04 Dec 2026 after rounds 19–30.`;
 }

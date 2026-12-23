@@ -1171,3 +1171,14 @@ body { background: radial-gradient(1200px 600px at 70% -10%, rgba(var(--accent-r
   .ak-row { grid-template-columns: 1fr 1fr; } .ak-row > div:nth-child(odd) { border-left: 0; } .ak-row > div:nth-child(n+3) { border-top: 1px solid var(--border); } }
 
 .th-preset.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent-glow); color: var(--fg); }
+
+/* Prop Hunt: account rules */
+.ph-rules-tabs { margin: 0 0 14px; flex-wrap: wrap; }
+.ph-rules-t { min-width: 0; }
+.ph-rules-t th, .ph-rules-t td { text-align: left !important; }
+.ph-rules-t td:first-child small { display: block; margin-top: 3px; color: var(--fg-2); font-size: 12px; }
+.ph-rules-t input[type=number], .ph-rules-t select { width: 128px; height: 32px; padding: 0 10px; color: var(--fg); background: #0c0c0c; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.ph-rules-t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); }
+.ph-rules-t a { color: var(--fg-2); } .ph-rules-t a.warn { color: var(--fg); font-weight: 600; }
+.ph-rules-foot { display: flex; align-items: center; gap: 14px; margin-top: 18px; color: var(--fg-2); }
+@media (max-width: 720px) { .ph-rules-t input[type=number], .ph-rules-t select { width: 92px; } .ph-rules-t th, .ph-rules-t td { padding: 10px 5px; } }

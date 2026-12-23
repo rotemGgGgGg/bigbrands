@@ -1,0 +1,57 @@
+smallest timestamp step in ns, per file: [4000000, 100, 4000000, 4000000]
+    0 ms | trades 575 | fill worse than the level: mean 0.05, median 0.00, 90 % -0.00 pts | win 97.7% | after commission +1.88 pts = $+3.77 | t 4.7 | winners' median time 0.9 s
+   10 ms | trades 575 | fill worse than the level: mean 1.37, median 0.50, 90 % 4.50 pts | win 95.0% | after commission +0.10 pts = $+0.20 | t 0.2 | winners' median time 4.5 s
+   20 ms | trades 575 | fill worse than the level: mean 1.17, median 0.50, 90 % 3.50 pts | win 95.1% | after commission +0.21 pts = $+0.43 | t 0.4 | winners' median time 5.2 s
+   50 ms | trades 575 | fill worse than the level: mean 1.15, median 0.50, 90 % 3.40 pts | win 95.5% | after commission +0.44 pts = $+0.87 | t 0.8 | winners' median time 5.9 s
+  100 ms | trades 575 | fill worse than the level: mean 1.20, median 0.50, 90 % 4.00 pts | win 95.5% | after commission +0.44 pts = $+0.87 | t 0.8 | winners' median time 6.6 s
+  250 ms | trades 575 | fill worse than the level: mean 1.35, median 0.75, 90 % 4.75 pts | win 96.0% | after commission +0.77 pts = $+1.54 | t 1.5 | winners' median time 7.2 s
+  500 ms | trades 575 | fill worse than the level: mean 1.50, median 0.75, 90 % 5.75 pts | win 95.5% | after commission +0.44 pts = $+0.87 | t 0.8 | winners' median time 7.7 s
+ 1000 ms | trades 575 | fill worse than the level: mean 1.77, median 1.00, 90 % 7.15 pts | win 94.4% | after commission -0.23 pts = $-0.47 | t -0.4 | winners' median time 8.5 s
+   0 ms rapid50  pass 72% | first payout 53% | paid per account $7365 | net a month $1037 | reshuffled $533 to $1945, above zero 100% | worst run 3
+   0 ms rapid100 pass 67% | first payout 49% | paid per account $9923 | net a month $1397 | reshuffled $462 to $2803, above zero 100% | worst run 3
+   0 ms rapid150 pass 67% | first payout 49% | paid per account $14906 | net a month $2121 | reshuffled $949 to $4291, above zero 100% | worst run 3
+   0 ms pro50    pass 72% | first payout 40% | paid per account $1098 | net a month $324 | reshuffled $62 to $827, above zero 97% | worst run 3
+   0 ms pro100   pass 67% | first payout 40% | paid per account $1543 | net a month $465 | reshuffled $-1 to $1131, above zero 95% | worst run 3
+   0 ms pro150   pass 67% | first payout 42% | paid per account $2449 | net a month $525 | reshuffled $34 to $1729, above zero 96% | worst run 2
+  10 ms rapid50  pass 28% | first payout 10% | paid per account $128 | net a month $-331 | reshuffled $-501 to $434, above zero 24% | worst run 19
+  10 ms rapid100 pass 22% | first payout 8% | paid per account $114 | net a month $-635 | reshuffled $-854 to $518, above zero 16% | worst run 20
+  10 ms rapid150 pass 22% | first payout 9% | paid per account $179 | net a month $-815 | reshuffled $-1111 to $856, above zero 19% | worst run 20
+  10 ms pro50    pass 28% | first payout 12% | paid per account $154 | net a month $-252 | reshuffled $-551 to $157, above zero 14% | worst run 14
+  10 ms pro100   pass 22% | first payout 9% | paid per account $123 | net a month $-564 | reshuffled $-868 to $213, above zero 11% | worst run 17
+  10 ms pro150   pass 22% | first payout 9% | paid per account $188 | net a month $-759 | reshuffled $-1159 to $371, above zero 14% | worst run 17
+  20 ms rapid50  pass 19% | first payout 2% | paid per account $14 | net a month $-300 | reshuffled $-470 to $562, above zero 28% | worst run 16
+  20 ms rapid100 pass 16% | first payout 0% | paid per account $0 | net a month $-645 | reshuffled $-785 to $682, above zero 22% | worst run 21
+  20 ms rapid150 pass 16% | first payout 0% | paid per account $0 | net a month $-786 | reshuffled $-1005 to $1018, above zero 24% | worst run 17
+  20 ms pro50    pass 19% | first payout 5% | paid per account $41 | net a month $-255 | reshuffled $-508 to $207, above zero 21% | worst run 14
+  20 ms pro100   pass 16% | first payout 2% | paid per account $21 | net a month $-396 | reshuffled $-799 to $207, above zero 17% | worst run 14
+  20 ms pro150   pass 16% | first payout 2% | paid per account $32 | net a month $-591 | reshuffled $-1104 to $368, above zero 18% | worst run 15
+  50 ms rapid50  pass 27% | first payout 2% | paid per account $14 | net a month $-242 | reshuffled $-428 to $873, above zero 42% | worst run 14
+  50 ms rapid100 pass 19% | first payout 0% | paid per account $0 | net a month $-432 | reshuffled $-729 to $1127, above zero 32% | worst run 15
+  50 ms rapid150 pass 19% | first payout 0% | paid per account $0 | net a month $-562 | reshuffled $-944 to $1775, above zero 34% | worst run 15
+  50 ms pro50    pass 27% | first payout 5% | paid per account $41 | net a month $-70 | reshuffled $-455 to $271, above zero 28% | worst run 8
+  50 ms pro100   pass 19% | first payout 2% | paid per account $21 | net a month $-331 | reshuffled $-677 to $340, above zero 24% | worst run 10
+  50 ms pro150   pass 19% | first payout 2% | paid per account $32 | net a month $-452 | reshuffled $-932 to $527, above zero 25% | worst run 12
+ 100 ms rapid50  pass 28% | first payout 2% | paid per account $14 | net a month $-69 | reshuffled $-463 to $870, above zero 47% | worst run 14
+ 100 ms rapid100 pass 20% | first payout 0% | paid per account $0 | net a month $-254 | reshuffled $-779 to $1098, above zero 35% | worst run 16
+ 100 ms rapid150 pass 20% | first payout 0% | paid per account $0 | net a month $-323 | reshuffled $-1013 to $1525, above zero 38% | worst run 16
+ 100 ms pro50    pass 28% | first payout 5% | paid per account $41 | net a month $-97 | reshuffled $-500 to $243, above zero 31% | worst run 10
+ 100 ms pro100   pass 20% | first payout 2% | paid per account $21 | net a month $-189 | reshuffled $-773 to $388, above zero 27% | worst run 12
+ 100 ms pro150   pass 20% | first payout 2% | paid per account $32 | net a month $-209 | reshuffled $-1080 to $604, above zero 28% | worst run 11
+ 250 ms rapid50  pass 34% | first payout 6% | paid per account $53 | net a month $-145 | reshuffled $-353 to $997, above zero 69% | worst run 10
+ 250 ms rapid100 pass 26% | first payout 5% | paid per account $56 | net a month $-325 | reshuffled $-630 to $1379, above zero 55% | worst run 10
+ 250 ms rapid150 pass 26% | first payout 5% | paid per account $83 | net a month $-438 | reshuffled $-819 to $2189, above zero 59% | worst run 10
+ 250 ms pro50    pass 34% | first payout 9% | paid per account $86 | net a month $-76 | reshuffled $-342 to $371, above zero 51% | worst run 9
+ 250 ms pro100   pass 26% | first payout 7% | paid per account $114 | net a month $-229 | reshuffled $-558 to $501, above zero 44% | worst run 9
+ 250 ms pro150   pass 26% | first payout 7% | paid per account $174 | net a month $-269 | reshuffled $-784 to $802, above zero 48% | worst run 9
+ 500 ms rapid50  pass 9% | first payout 0% | paid per account $0 | net a month $140 | reshuffled $-452 to $692, above zero 35% | worst run 16
+ 500 ms rapid100 pass 5% | first payout 0% | paid per account $0 | net a month $92 | reshuffled $-762 to $841, above zero 24% | worst run 16
+ 500 ms rapid150 pass 5% | first payout 0% | paid per account $0 | net a month $178 | reshuffled $-993 to $1308, above zero 28% | worst run 16
+ 500 ms pro50    pass 9% | first payout 0% | paid per account $0 | net a month $-226 | reshuffled $-482 to $209, above zero 23% | worst run 14
+ 500 ms pro100   pass 5% | first payout 0% | paid per account $0 | net a month $-13 | reshuffled $-771 to $249, above zero 19% | worst run 14
+ 500 ms pro150   pass 5% | first payout 0% | paid per account $0 | net a month $22 | reshuffled $-1065 to $320, above zero 19% | worst run 15
+1000 ms rapid50  pass 12% | first payout 0% | paid per account $0 | net a month $-297 | reshuffled $-563 to $389, above zero 27% | worst run 21
+1000 ms rapid100 pass 5% | first payout 0% | paid per account $0 | net a month $-563 | reshuffled $-929 to $438, above zero 16% | worst run 21
+1000 ms rapid150 pass 5% | first payout 0% | paid per account $0 | net a month $-752 | reshuffled $-1209 to $748, above zero 18% | worst run 21
+1000 ms pro50    pass 12% | first payout 0% | paid per account $0 | net a month $-283 | reshuffled $-630 to $109, above zero 12% | worst run 19
+1000 ms pro100   pass 5% | first payout 0% | paid per account $0 | net a month $-540 | reshuffled $-966 to $97, above zero 8% | worst run 19
+1000 ms pro150   pass 5% | first payout 0% | paid per account $0 | net a month $-729 | reshuffled $-1312 to $211, above zero 11% | worst run 19
