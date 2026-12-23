@@ -1,0 +1,5 @@
+closest combination on ticks, 2025-12-16 -> 2026-12-11 | (1, 0, 360, 600) (2, 540, 602, 840)
+OLD +1.0% of range / -40, stop to +0.5 after +1 | no CPI/NFP: 530 trades; ticks: profit after fee in 56.6%, above entry 89.2%, real losers (worse than -5 pts) 3, average +0.23 pts = $+0.45 (+-0.55), total $+240, average big loser 40 pts, worst -40, average win after fee 1.12 pts, median target 1.84 | same trades on bars: above entry 98.3%, $+1.08 (one-unit fee)
+NEW +1.0% of range / -40, double at -10 | with mss1h, no CPI, no holidays, range pct 20%-100%: 265 trades; ticks: profit after fee in 99.6%, above entry 99.6%, real losers (worse than -5 pts) 1, average +1.49 pts = $+2.99 (+-1.58), total $+792, average big loser 100 pts, worst -100, average win after fee 1.89 pts, median target 2.12 | same trades on bars: above entry 100.0%, $+3.55 (one-unit fee)
+OLD on 38 months of bars, before fees: 1739 trades, 25 losers, 98.56%, +0.75 pts a trade; closing at +0.5: 3%
+NEW on 38 months of bars, before fees: 791 trades, 2 losers, 99.75%, +1.54 pts a trade; closing at +0.5: 0%

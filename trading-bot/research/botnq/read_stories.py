@@ -22,12 +22,14 @@ ST = {120: (None, 1, (28700, 216), (28000, 679), (14, 101), (18, 356), (99, 205,
  128: ("2026-11-25", 2, (26000, 177), (25000, 497), (12, 73), (18, 202), (60, 140, 270, 590)),
  129: ("2026-11-30", 2, (27300, 125), (26800, 522), (15, 132), (18, 219), (64, 145, 270, 580)),
  130: ("2026-12-01", 2, (27600, 178), (27000, 568), (12, 93), (18, 263), (99, 140, 312, 600)),
- 132: ("2026-12-02", 2, (27400, 317), (27200, 471), (15, 119), (18, 209), (43, 130, 250, 590))}
+ 132: ("2026-12-02", 2, (27400, 317), (27200, 471), (15, 119), (18, 209), (43, 130, 250, 590)),
+ 267: ("2026-12-16", 2, (26680, 138), (26040, 574), (15, 93), (18, 163), (39, 120, 240, 580))}
+NAME = {267: "story_267_loss_wed_1612.png"}
 OV = sys.argv[1] if len(sys.argv) > 1 else None; rows = []
 def runs(ink):                                                    # longest vertical ink run group per column: top, bottom
     top = np.where(ink.any(0), ink.argmax(0), -1); bot = np.where(ink.any(0), ink.shape[0] - 1 - ink[::-1].argmax(0), -1); return top, bot
 for s, (day, w, p1, p2, t1, t2, box) in ST.items():
-    im = np.asarray(Image.open(os.path.join(H, "stories", f"story_{s}.png")).convert("RGB")).astype(int); x0, y0, x1, y1 = box
+    im = np.asarray(Image.open(os.path.join(H, "stories", NAME.get(s, f"story_{s}.png"))).convert("RGB")).astype(int); x0, y0, x1, y1 = box
     A = im[y0:y1, x0:x1]; R, G, B = A[..., 0], A[..., 1], A[..., 2]
     red = (R - G > 55) & (R - B > 45); blue = (B - R > 55) & (B - G > 25); ink = (A.max(2) < 110) & (A.max(2) - A.min(2) < 40)
     lab, n = nd.label(ink, np.ones((3, 3))); sz = nd.sum(ink, lab, range(1, n + 1)); big = np.argsort(-sz)[:12]                 # the price series: big blobs
