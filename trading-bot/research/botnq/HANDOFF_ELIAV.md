@@ -77,3 +77,9 @@ Other days:
     not 98.76 %; no average result is clearly positive, and none gives his three trades of 16 Dec.
   - Reading: if his rule were in this library, one pair should hit nearly all 21. So the rule uses something not in the library,
     or the read minutes / prices are off. More combinations of the same features will not settle it; exact trades will.
+
+## Original story screenshots (added 23 Dec 2026)
+`stories/` = the 15 images the user sent on 2 Dec 2026 (the source of GROUND_TRUTH.md and trades_fixed.csv), at the
+resolution they were sent (phone screen captures of Instagram stories, ~550x970). story_118 = his profile page,
+story_119 = his text post, 120-132 = the chart / P&L stories (3/3 days, 150K evaluation, MFFU live, the November
+calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist in this project.
