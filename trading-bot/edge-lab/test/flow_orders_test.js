@@ -41,6 +41,13 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await feed([{ k: 'br', id, acct: 'Sim101', sym: 'MNQ', side: 1, qty: 1, st: 'open', e: last, sl: mv[0].px, tp: last + 20, x: 0, why: '', err: '', lmt: 0 }]);
   // the target cannot be dragged through: the bridge refuses, Flow shows the message and snaps back
   await feed([{ k: 'err', id, err: 'target must stay above the price' }]); await p.waitForTimeout(300); ok('bridge refusal shown in the panel', /target must stay above/.test(await p.textContent('#tp')));
+  // the x on the trade tag (TradingView style) closes it
+  await p.evaluate(() => { window.__sent.length = 0; }); await p.waitForTimeout(150);
+  const xr = await p.evaluate(() => { const r = document.querySelector('#cv').getBoundingClientRect(); const L = window.__orders.lines(); return L.length ? null : null; });
+  const hasX = await p.evaluate(() => typeof window.__orders.x === 'function' ? window.__orders.x() : null);
+  if (hasX && hasX.length) { const r = await p.evaluate(() => document.querySelector('#cv').getBoundingClientRect().toJSON()); await p.mouse.click(r.left + hasX[0].x + hasX[0].w / 2, r.top + hasX[0].y + hasX[0].h / 2); await p.waitForTimeout(120); }
+  ok('the x on the trade tag sends close', await p.evaluate((i) => window.__sent.some((x) => x.cmd === 'close' && x.id === i), id), JSON.stringify(hasX));
+  await p.evaluate(() => { window.__sent.length = 0; });
   // close
   await p.click('#tp [data-close]'); await p.waitForTimeout(100); ok('Close sends close for that trade', await p.evaluate((i) => window.__sent.some((x) => x.cmd === 'close' && x.id === i), id));
   await feed([{ k: 'br', id, acct: 'Sim101', sym: 'MNQ', side: 1, qty: 1, st: 'closed', e: last, sl: last - 15, tp: last + 20, x: last + 1, why: 'manual', err: '', lmt: 0 }]); await p.waitForTimeout(300);
@@ -78,6 +85,10 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await p.evaluate(() => { window.__sent.length = 0; }); await p.click('#tp [data-act="arm"]'); await p.waitForTimeout(150);
   ok('ARM sends the daily max loss to the bridge', await p.evaluate(() => window.__sent.some((x) => x.cmd === 'lim' && x.acct === 'Sim101' && x.usd === 300)));
   await p.screenshot({ path: OUT + '/orders_manage.png' });
+  // delay check: trades that happened 3 s before they arrived -> LATE; a gap with fresh trades -> quiet market
+  await p.evaluate(() => { const now = Date.now(), a = []; for (let i = 0; i < 20; i++) a.push([now - 50, window.__flow.D.last, 1, 1]); window.__ws.onmessage({ data: JSON.stringify(a) }); }); await p.waitForTimeout(150);
+  await p.evaluate(() => { const now = Date.now(); window.__ws.onmessage({ data: JSON.stringify([[now - 3200, window.__flow.D.last, 1, 1]]) }); }); await p.waitForTimeout(700);
+  ok('trade 3 s old on arrival -> footer says LATE (real delay)', /LATE/.test(await p.textContent('#clock')), await p.textContent('#clock'));
   // disconnect disarms
   await p.evaluate(() => window.__ws.close()); await p.waitForTimeout(200); ok('disconnect disarms', !(await p.evaluate(() => window.__orders.armed())));
   ok('no JavaScript errors', errs.length === 0, errs.slice(0, 3).join(' | '));

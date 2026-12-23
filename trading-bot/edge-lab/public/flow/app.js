@@ -227,7 +227,7 @@ function sendBracket(side, lmtPx) {
 }
 function onMsg(m) {
   if (Array.isArray(m)) { if (m.length && typeof m[0] === "object") { m.forEach(onMsg); return; }       // a nested batch: handle what is inside
-    print(m[0], m[1], m[2], m[3]); if (D.hist) D.hist.n++; return; }   // compact trade [ts, price, size, side]
+    print(m[0], m[1], m[2], m[3]); if (D.hist) D.hist.n++; else lagNote(m[0]); return; }   // compact trade [ts, price, size, side]
   if (m.k === "t") { print(m.ts, m.p, m.s, m.a); if (D.hist) D.hist.n++; }
   else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
   else if (m.k === "b") { candle(m); if (D.hist) D.hist.n++; }
@@ -692,7 +692,6 @@ function draw() {
   if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp" && !(ARMED && d.type === "pos")) drawShape(G, d, d.id === V.sel);   // armed: only the real trade is drawn
-  drawLive(G);
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
   if (V.magPt && (V.create || V.drag?.kind === "edit" || V.tool !== "cross")) { const X = G.x(G.iOf(V.magPt.t)), Y = G.y(V.magPt.p); ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, 6, 0, 7); ctx.stroke(); ctx.fillStyle = rgba(S.accent); ctx.beginPath(); ctx.arc(X, Y, 2, 0, 7); ctx.fill(); ctx.lineWidth = 1; }
@@ -706,7 +705,8 @@ function draw() {
     const { mx, my } = V.mouse, cx = Math.round(x(Math.round(G.ix(mx)))) + 0.5; ctx.strokeStyle = rgba(S.cross); ctx.setLineDash(DASH[S.crossDash] || DASH.dash); line(PX0, Math.round(my) + 0.5, PX1, Math.round(my) + 0.5); line(cx, PY0, cx, PY1); ctx.setLineDash([]);
   }
   ctx.restore();
-  ctx.strokeStyle = rgba(S.scaleLine); line(PX1 + 0.5, PY0, PX1 + 0.5, PY1); line(PX0, PY1 + 0.5, PX1, PY1 + 0.5);
+  ctx.strokeStyle = rgba(S.scaleLine); line(PX1 + 0.5, PY0, PX1 + 0.5, PY1);
+  ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW + PS, G.PH); ctx.clip(); drawLive(G); ctx.restore(); line(PX0, PY1 + 0.5, PX1, PY1 + 0.5);
   ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.textBaseline = "middle"; ctx.fillStyle = rgba(S.scaleText); ctx.textAlign = "left";
   for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = y(p); if (yy > PY0 + 8 && yy < PY1 - 8) ctx.fillText(fmtP(p), PX1 + 8, yy); }
   ctx.textAlign = "center"; for (const [xx, lab] of tl) if (xx > PX0 + 20 && xx < PX1 - 20) ctx.fillText(lab, xx, PY1 + TS / 2);
@@ -1195,18 +1195,33 @@ function liveLines() {
     if (b.tp) { const p = mv("tp", b.tp); out.push({ b, w: "tp", p, drag: true, col: S.tpColor, txt: `TP ${fmtP(p)}${eP ? ` · +$${Math.abs((p - eP) * b.qty * pv).toFixed(0)}` : ""}` }); } }
   return out;
 }
+// TradingView-style tags on the line: [signed size] [P&L in USD] [x] for the trade, [size] [SL / TP and its $] for the exits,
+// plus a coloured price tag on the axis. The x closes the trade at market (the stop and target are cancelled with it).
+let LIVEX = [];
+const usdT = (v) => `${v >= 0 ? "+" : "-"}${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
 function drawLive(G) {
-  const L = liveLines(); if (!L.length) return; ctx.save(); ctx.font = `600 11px ${FONTF}`; ctx.textBaseline = "middle";
-  for (const l of L) { const yy = Math.round(G.y(l.p)) + 0.5; if (yy < G.PY0 - 2 || yy > G.PY1 + 2) continue; const moving = T.mv[l.b.id + l.w] != null;
-    ctx.strokeStyle = rgba(l.col); ctx.lineWidth = l.w === "e" ? 1.5 : 1.2; ctx.setLineDash(l.w === "e" && l.b.st === "open" ? [] : [6, 4]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); ctx.lineWidth = 1;
-    let txt = l.txt; if (l.w === "e" && l.b.st === "open") { const v = brPnl(l.b); if (v != null) txt += `  ${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; } if (moving) txt += " · moving…";
-    const w = ctx.measureText(txt).width + (l.drag ? 26 : 14), X = G.PX1 - w - 8; ctx.fillStyle = rgba(withA(l.col, 0.92)); rr(X, yy - 10, w, 20, 4); ctx.fill();
-    ctx.fillStyle = rgba(onColor(l.col)); ctx.textAlign = "left"; ctx.fillText(txt, X + (l.drag ? 18 : 7), yy);
-    if (l.drag) { ctx.fillStyle = rgba(withA(onColor(l.col), 0.6)); for (const k of [-3, 0, 3]) ctx.fillRect(X + 6, yy + k - 0.5, 7, 1.2); } }
+  LIVEX = []; const L = liveLines(); if (!L.length) return; ctx.save(); ctx.textBaseline = "middle";
+  const LONG = "#089981ff", SHORT = "#f23645ff", DARK = "#131722f2";
+  for (const l of L) {
+    const yy = Math.round(G.y(l.p)) + 0.5; if (yy < G.PY0 - 2 || yy > G.PY1 + 2) continue; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt;
+    ctx.strokeStyle = rgba(l.col); ctx.lineWidth = 1; ctx.setLineDash(l.w === "e" && b.st === "open" ? [] : [4, 3]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]);
+    // segments: [text, background]
+    let segs;
+    if (l.w === "e") { const v = brPnl(b); segs = [[`${b.side > 0 ? "" : "−"}${b.qty}`, b.side > 0 ? LONG : SHORT], [b.st === "open" ? (v == null ? "—" : usdT(v)) : `${b.side > 0 ? "BUY" : "SELL"} LMT ${fmtP(l.p)}`, b.st === "open" ? (v >= 0 ? "#0b5e4ff2" : "#7a1d26f2") : DARK], ["×", DARK]]; }
+    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${l.w.toUpperCase()}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#7a1d26f2" : "#0b5e4ff2"]]; }
+    ctx.font = `600 11.5px ${FONTF}`; const pad = 8, h = 20, ws = segs.map(([t]) => ctx.measureText(t).width + pad * 2), W = ws.reduce((a, c) => a + c, 0);
+    let X = Math.round(G.PX0 + (G.PX1 - G.PX0) * 0.62 - W / 2); X = Math.max(G.PX0 + 4, Math.min(X, G.PX1 - W - 6));
+    ctx.fillStyle = "rgba(0,0,0,.35)"; rr(X + 1, yy - h / 2 + 2, W, h, 3); ctx.fill();
+    let x = X; segs.forEach(([t, bg], i) => { ctx.fillStyle = rgba(bg); ctx.fillRect(x, yy - h / 2, ws[i], h); ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.fillText(t, x + ws[i] / 2, yy + 0.5);
+      if (t === "×") LIVEX.push({ x, y: yy - h / 2, w: ws[i], h, id: b.id }); x += ws[i]; });
+    ctx.strokeStyle = rgba(withA(l.col, 0.9)); ctx.strokeRect(X + 0.5, yy - h / 2 + 0.5, W - 1, h - 1);
+    // price tag on the axis
+    ctx.fillStyle = rgba(l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.col); rr(G.PX1 + 1, yy - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.fillText(fmtP(l.p), G.PX1 + 8, yy);
+  }
   ctx.restore(); ctx.textAlign = "left";
 }
 const liveHit = (G, mx, my) => (mx > G.PX0 && mx < G.PX1 ? liveLines().filter((l) => l.drag).find((l) => Math.abs(G.y(l.p) - my) <= 6) : null);
-window.__orders = { T, armed: () => ARMED, lines: () => liveLines().map((l) => [l.b.id, l.w, l.p]) };     // test hook
+window.__orders = { T, armed: () => ARMED, lines: () => liveLines().map((l) => [l.b.id, l.w, l.p]), x: () => LIVEX };     // test hook
 let dtbKey = "";
 function dtb() {
   const el = $("#dtb"), d = DR.find((x) => x.id === V.sel);
@@ -1221,16 +1236,25 @@ function dtb() {
 }
 // health check (23 Dec 2026): tells WHO froze. "feed" = no data arrived from NinjaTrader for a while (NinjaTrader / FlowBridge
 // side); "page" = this browser tab could not draw (browser side). Last pause of each is kept on screen for 60 s.
-const HL = { conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
+// delay check: (arrival - trade time) for every live trade. The smallest value over ~2 min is the normal offset (PC clock vs
+// exchange + normal path); anything far above it means the trade happened but reached us late = a real delay upstream.
+function lagNote(ts) {
+  const now = Date.now(), lag = now - ts, b = Math.floor(now / 30000); if (HL.lb !== b) { HL.lb = b; HL.lags.push(Infinity); if (HL.lags.length > 4) HL.lags.shift(); }
+  HL.lags[HL.lags.length - 1] = Math.min(HL.lags[HL.lags.length - 1], lag); const base = Math.min(...HL.lags), dl = lag - base;
+  if (dl > 1000 && dl > HL.delay - (performance.now() - HL.delayAt > 60000 ? 1e9 : 0)) { HL.delay = dl; HL.delayAt = performance.now(); }
+}
+const HL = { lags: [], lb: 0, delay: 0, delayAt: 0, conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
 function healthTxt() {
   const now = performance.now(), parts = [];
   if (status === "on" && HL.lastMsg) { const g = now - HL.lastMsg; if (g > 3000) parts.push(`⚠ no data ${(g / 1000).toFixed(0)}s (NinjaTrader)`); }
-  if (HL.feedAt && now - HL.feedAt < 60000) parts.push(`last feed pause ${(HL.feedGap / 1000).toFixed(1)}s (NinjaTrader)`);
+  const late = HL.delayAt && now - HL.delayAt < 60000;
+  if (late) parts.push(`⚠ trades arrived ${(HL.delay / 1000).toFixed(1)}s LATE (NinjaTrader / Rithmic delay)`);
+  else if (HL.feedAt && now - HL.feedAt < 60000) parts.push(`last pause ${(HL.feedGap / 1000).toFixed(1)}s = no trades (quiet market, not a delay)`);
   if (HL.pageAt && now - HL.pageAt < 60000) parts.push(`last page freeze ${(HL.pageGap / 1000).toFixed(1)}s (browser)`);
   if (HL.conn > 1) parts.push(`reconnected ${HL.conn - 1}x`);
   return parts.length ? " · " + parts.join(" · ") : status === "on" ? " · feed ok" : "";
 }
-let clockT = 0; function clock() { const now = Date.now(); if (now - clockT < 500) return; clockT = now; const el = $("#clock"), h = healthTxt(); el.textContent = `${NYS.format(D.lastTs || now)} New York${h}`; el.style.color = /⚠|pause|freeze/.test(h) ? "#ff9f43" : ""; }
+let clockT = 0; function clock() { const now = Date.now(); if (now - clockT < 500) return; clockT = now; const el = $("#clock"), h = healthTxt(); el.textContent = `${NYS.format(D.lastTs || now)} New York${h}`; el.style.color = /⚠|freeze/.test(h) ? "#ff9f43" : ""; }
 
 // ------------------------------------------------------------------ feed
 let ws = null, status = "wait", retry = null;
@@ -1323,6 +1347,7 @@ cv.addEventListener("mousedown", (e) => {
   V.ruler = null;
   if (mx > G.PX1 && mx < G.PX1 + PS && my < G.PY1) { V.drag = { kind: "yscale", my, lo: G.py(G.PY1), hi: G.py(G.PY0) }; return; }
   if (my > G.PY1 && my < G.PY1 + TS) { V.drag = { kind: "xscale", mx, w: V.barW }; return; }
+  const xb = LIVEX.find((r) => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h); if (xb) { tsend({ cmd: "close", id: xb.id }); return; }   // x on the trade tag
   const lh = liveHit(G, mx, my); if (lh) { V.drag = { kind: "order", id: lh.b.id, w: lh.w, p0: lh.p, px: null }; return; }
   const tool = V.tool;
   if (ONE_CLICK.includes(tool)) {
@@ -1342,6 +1367,7 @@ window.addEventListener("mousemove", (e) => {
   const G = geo(), P = pointAt(G, mx, my, e), c = V.create, d = V.drag;
   if (c) { if (c.down && Math.hypot(mx - c.mx, my - c.my) > 4) c.dragging = true; c.d.t2 = c.d.type === "vp" ? P.tc : P.t; c.d.p2 = P.p; straight(e, c.d); return; }
   if (!d && !c) { const hb = BIGS.slice().reverse().find(([x, y, r]) => Math.hypot(mx - x, my - y) <= r + 2); if (hb !== V.hb) { V.hb = hb || null; dirty = true; } }
+  if (!d && LIVEX.some((r) => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h)) { cv.style.cursor = "pointer"; return; }
   if (!d && liveHit(G, mx, my)) { cv.style.cursor = "ns-resize"; return; }
   if (!d) { cv.style.cursor = mx > G.PX1 && mx < G.PX1 + PS ? "ns-resize" : my > G.PY1 && my < G.PY1 + TS ? "ew-resize" : V.tool !== "cross" && V.tool !== "cursor" ? "crosshair" : hit(G, mx, my) ? "pointer" : V.tool === "cross" ? "crosshair" : "default"; return; }
   if (d.kind === "order") { d.px = snapP(G.py(my)); return; }
