@@ -24,3 +24,10 @@ def best(R):                                                       # one target 
 b = best(res); rng = np.random.default_rng(1); f = [best({k: int(2 * rng.integers(0, 25)) for k in D})[0] for _ in range(12)]
 say(f"\none fee + one target for all days: best worst-day miss {b[0]:.1%} (fee ${b[1]/100:.2f}, target {b[2]:.1f}); random cents reach {np.median(f):.1%} (best {min(f):.1%}) -> " + ("informative" if b[0] < min(f) else "no information: random cents fit as well"))
 open(os.path.join(H, "cents.md"), "w").write("\n".join(OUT) + "\n")
+say("\n## NQ + MNQ mix: fee = a x r_NQ + b x r_MNQ (a, b = the day's contract totals); 16.12 (-3,515.18) adds a fee of 18 mod 50")
+R2 = {**res, "16.12": 351518 % 50}
+say("a constant mix also leaves a constant remainder, so the mix (or the size) still changed between days")
+for rn, rm, nm in ((428, 134, "Topstep"), (350, 100, "Lucid, commission only"), (500, 50, "TPT")):
+    c = {k: [(a, b) for a in range(0, 9) for b in range(0, 61) if a + b and (a * rn + b * rm) % 50 == x] for k, x in R2.items()}
+    say(f"   NQ ${rn/100:.2f} + MNQ ${rm/100:.2f} ({nm}): solutions a day (of 548 mixes) " + ", ".join(f"{k} {len(v)}" for k, v in c.items()))
+open(os.path.join(H, "cents.md"), "w").write("\n".join(OUT) + "\n")

@@ -12,3 +12,9 @@ contracts repeat every 25 (total of the day's trades), so the cents alone give N
    $1.56 (2 x (0.39 + 0.37 + 0.02)): 24.11 N = [24, 49, 74] | 25.11 N = [24, 49, 74] | 30.11 N = [20, 45, 70] | 01.12 N = [12, 37, 62] | 02.12 N = [12, 37, 62]
 
 one fee + one target for all days: best worst-day miss 4.7% (fee $2.46, target 3.0); random cents reach 2.6% (best 1.6%) -> no information: random cents fit as well
+
+## NQ + MNQ mix: fee = a x r_NQ + b x r_MNQ (a, b = the day's contract totals); 16.12 (-3,515.18) adds a fee of 18 mod 50
+a constant mix also leaves a constant remainder, so the mix (or the size) still changed between days
+   NQ $4.28 + MNQ $1.34 (Topstep): solutions a day (of 548 mixes) 24.11 21, 25.11 21, 30.11 21, 01.12 21, 02.12 21, 16.12 24
+   NQ $3.50 + MNQ $1.00 (Lucid, commission only): solutions a day (of 548 mixes) 24.11 0, 25.11 0, 30.11 0, 01.12 0, 02.12 0, 16.12 0
+   NQ $5.00 + MNQ $0.50 (TPT): solutions a day (of 548 mixes) 24.11 0, 25.11 0, 30.11 0, 01.12 0, 02.12 0, 16.12 0

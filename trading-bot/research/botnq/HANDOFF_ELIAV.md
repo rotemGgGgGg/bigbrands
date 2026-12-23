@@ -1,5 +1,16 @@
 # Handoff: Eliav's "BOT NQ" - what he shows and sells (as of 23 Dec 2026)
 
+## CONCLUSIONS - read first (updated 23 Dec 2026)
+1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
+   BOT 1: range 00:00-06:00 New York, until 10:00. BOT 2: range 09:00-10:05, until 13:00. All three trades of 16 Dec fit.
+   (Not explained: 18 Nov 12:30 long. Extra signal: 16 Nov 10:05 short.)
+2. **The 100 % of the new version should not be trusted live.** On 1-minute bars, 1H structure + stop to entry after +1 point gives exactly his
+   numbers (762 winners, 0 losers). On real ticks the same rule wins 40 %, not 75 %: bars hide the return to entry inside the minute. IF his
+   new version was built on a bar backtest (likely, not known), its 0 losers are this artefact. An offset does not repair it (stop_ticks.md).
+3. **The live stop is 19-62 points** (16 Dec), not 200-400. With such a stop the rebuilt bot has 55-78 losers in 38 months, not his 22, and about
+   24-35 since 25 July 2025, where he says there were none. So either his bot has a condition we do not know, or his history is flattering.
+4. Every earlier section that uses a stop of 200-400 points, or calls 16 Dec unexplained, is superseded by 16 Dec / touch_fit.md.
+
 Scope: ONLY what the author himself published (public Instagram stories + his lessons), read 3 Dec 2026 onward.
 Nothing here is verified. A story highlight is a curated sample. Our own reverse-engineering results are kept apart
 (see the last section) and are not part of the claims below.
@@ -141,3 +152,20 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
 - That long sits at a low after a drop - not a range breakout. To check against the 1-min / 1-s data.
 - Key consequence for the exit: price rallied to 26,600 later that day, so a stop of 200-300 points would NOT have been
   hit and that long would have won. A real loss there means a stop of roughly <= 95 points (or a time / manual exit).
+
+## 16 DEC SOLVED + TOUCH ENTRY (23 Dec 2026: read_stories.py story 267, touch_fit.py, stop_ticks.py)
+- By pixels the arrows are three sell/buy pairs, not a lone long at 10:20 (that corrects the by-eye reading above):
+  06:02-06:03 sell, bought back 06:08-06:09 | 07:32 long, out in the same bar | 11:02 short, out in the same bar.
+- The 00:00-06:00 low was 26,209.75 and the 06:03 low was 26,209.75: a touch, no break. That is why the '>' version missed it; it also uses up the
+  short side, so the 09:52 short disappears. Price then rose to 26,272 -> this short is the loser, stop between 19 and 62 points.
+  It is also the only trade whose exit is in a later bar.
+- Dollars: +3 points for $188 = 31 MNQ; one 60-point loss less two wins and $1.34 fees = -$3,510; he showed -$3,515.18. Suggestive only: size, target,
+  stop and fee are all free here, and +4 would need an 81-point stop, which the chart rules out.
+- 1H structure disagrees with that short: the filter we suspect in the new version would have skipped it (and the winning 11:02 short).
+- Real ticks, Dec 2025 - Dec 2026, 575 trades, filled at the touching trade: +3 / stop 60: 8 losers, +2.16 points a trade before cost;
+  with 1H structure 336 trades, 2 losers, +2.66. +4 / stop 60: 14 and 5 losers, +2.47 and +3.07. Stop 95: +4 has 9 and 3.
+  Caution: one year, and a real stop order fills later than the touching trade, so the entry is optimistic.
+- Break-even with offset on ticks (+4 / stop 60, moved after +1): offset 0: 96 of 575 below zero; +1 tick: 51; +2 ticks: 36. After $1.34 a round trip
+  340-377 of 575 are not positive. Every break-even version earns less than none.
+- NQ + MNQ mixes: with Topstep's fees 21-24 of 548 mixes fit each day, so the cents still do not give the size. A constant mix would also leave a
+  constant remainder, so size or mix changed between days either way.
