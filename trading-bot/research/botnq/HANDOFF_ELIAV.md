@@ -4,12 +4,18 @@
 1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
    BOT 1: range 00:00-06:00 New York, until 10:00. BOT 2: range 09:00-10:05, until 13:00. All three trades of 16 Dec fit.
    (Not explained: 18 Nov 12:30 long. Extra signal: 16 Nov 10:05 short.)
-2. **The 100 % of the new version should not be trusted live.** On 1-minute bars, 1H structure + stop to entry after +1 point gives exactly his
-   numbers (762 winners, 0 losers). On real ticks the same rule wins 40 %, not 75 %: bars hide the return to entry inside the minute. IF his
-   new version was built on a bar backtest (likely, not known), its 0 losers are this artefact. An offset does not repair it (stop_ticks.md).
-3. **The live stop is 19-62 points** (16 Dec), not 200-400. With such a stop the rebuilt bot has 55-78 losers in 38 months, not his 22, and about
-   24-35 since 25 July 2025, where he says there were none. So either his bot has a condition we do not know, or his history is flattering.
-4. Every earlier section that uses a stop of 200-400 points, or calls 16 Dec unexplained, is superseded by 16 Dec / touch_fit.md.
+2. **His published history looks cleaner than what these rules can produce.** With the live stop (+3 / -60 points) the rebuilt bot has 55 losers in
+   38 months, not 22, and 25 from 25 July 2025 to 15 Dec 2026, not 0. News days, range width and 1H structure do not close the gap, alone or
+   together (gap_fit.md). His own figures disagree too: $146,000 from 1,777 trades, with a loser the size of 16 Dec, needs ~46 losers, not 22
+   (if the size was the same in both versions). Not proof: an unknown condition, or a stop that differs between trades, is still possible.
+3. **The new version's 100 % is not explained, and should not be trusted live.** CORRECTION: the exact "762 winners, 0 losers" (1H structure + stop to
+   entry after +1) was a coincidence. With the touch entry the same rule gives 720-827 winners and 2-10 losers, and the 1H filter removes no more
+   losers than chance at the live stop. What stands: any break-even rule tested on bars looks far better than on ticks (75 % against 40 % wins).
+4. **The live stop is 19-62 points** (16 Dec), not 200-400.
+5. **Size: 31 MNQ with a 60-point stop risks ~$3,700 a trade.** That fits a 150K account with a $4,500 loss limit (one stop, not two), not a 25K.
+   With a $1,000 limit (assumed for a 25K, check the plan) 8 MNQ survive one stop and 4 survive two; a +3 winner then pays ~$37 or ~$19 after fees.
+   One loser costs ~26 winners; break-even needs 96.3 % wins.
+6. Every earlier section that uses a stop of 200-400 points, or calls 16 Dec unexplained, is superseded by 16 Dec / touch_fit.md / gap_fit.md.
 
 Scope: ONLY what the author himself published (public Instagram stories + his lessons), read 3 Dec 2026 onward.
 Nothing here is verified. A story highlight is a curated sample. Our own reverse-engineering results are kept apart
@@ -136,7 +142,7 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
   k x 5-day average range R2 +0.27 (leave-one-out +0.16, p 0.022; without 9 Nov +0.44, p 0.003). Best of 7 models, weak evidence.
   With the cents this points to contracts (or target) that follow recent daily volatility, not the range being broken.
 - Management on 1-minute bars: 1H structure + stop to entry after +1 point (+4 / stop 300) = 1,041 trades, 0 losers, 279 at entry, so
-  **762 winners**, net 92 % of v1. The number equals his 762, but it is one cell of ~300 tried and assumes he does not count trades closed at entry.
+  **762 winners**, net 92 % of v1 (superseded: a coincidence, see conclusion 3). The number equals his 762, but it is one cell of ~300 tried and assumes he does not count trades closed at entry.
 - On real ticks (Dec 2025 - Dec 2026, 336 trades with 1H structure) that rule does not behave so: wins 40 % instead of 75 %, 202 instead of 84
   closed at entry or slightly below, half the points. 1-minute bars hide the return to entry inside the minute. If his new version was built
   on a bar backtest, its 0 losers may be this same artefact. No management: 99 % wins on ticks as well, 2 losers of ~330 points each.
@@ -169,3 +175,18 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
   340-377 of 575 are not positive. Every break-even version earns less than none.
 - NQ + MNQ mixes: with Topstep's fees 21-24 of 548 mixes fit each day, so the cents still do not give the size. A constant mix would also leave a
   constant remainder, so size or mix changed between days either way.
+
+## THE LOSER GAP (23 Dec 2026: gap_fit.py, gap_fit.md) - 38 months, 1-minute bars, touch entry, +3 / -60 fixed before looking, stop first in a bar
+- News (official BLS / Census / Fed dates; ISM by rule): days of CPI hold 9 of 55 losers in 5 % of the trades (p 0.001, the only release that stands out).
+  No entry within 15 min of a release and nothing open through it: 11 losers go with 126 trades (p 0.001), 44 stay, 23 of them since July 2025.
+  Skipping all release days: 592 trades and 20 losers go, 35 stay - what random removal does (p 0.26).
+  His live bot did not skip release days: it traded NFP 6 Nov, CPI 10 Nov, PPI 13 Nov, retail sales 17 Nov and 16 Dec. None of the 25 trades in
+  trades_exact.csv is within 15 minutes of a release, so that narrower filter is possible. The new version does announce a news calendar.
+- Range width in fifths, narrow to wide: 16/15/9/6/9 losers (p 0.15). Narrow ranges lean worse, but the fifths that were worst in the first half
+  leave 15 of 28 losers in the second half, random 17. No filter there.
+- 1H structure: 1,043 trades, 29 losers, 11 since July 2025 (p 0.38, no better than chance). The p 0.0004-0.037 found earlier was at 200-300 point
+  stops. It would also have skipped the 16 Dec loser, so it cannot leave "only 16 Dec".
+- 1H + no release days: 729 trades, 21 losers, exactly what random removal leaves.
+- Old version, room for a hidden filter: 1,876 rebuilt trades against his 1,777. Dropping ~99 trades would have to catch 33 of the 55 losers.
+- Bar order does not explain it: target always first, in bars of 1-15 minutes, still leaves 41-43 losers. The worst case for the entry bar gives 115.
+- 0 losers in 814 trades at the rebuilt bot's own loss rate: about 3 in 100 billion. Not luck.
