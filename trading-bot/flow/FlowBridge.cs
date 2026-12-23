@@ -185,7 +185,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         }
 
         // ------------------------------------------------------------------ orders (only with Trading enabled)
-        private class Br { public string Id, Sym, St = "pending", Why = "", Err = ""; public Account Acct; public Instrument Inst; public int Side, Qty; public Order E, Sl, Tp, X; public double SlOff, TpOff, SlPx, TpPx, Fill, ExitPx, Trail, R1, Rz; public bool Abe, BeDone; public int TrailT; public readonly List<Order> Parts = new List<Order>(); }
+        private class Br { public string Id, Sym, St = "pending", Why = "", Err = ""; public Account Acct; public Instrument Inst; public int Side, Qty; public Order E, Sl, Tp, X; public double SlOff, TpOff, SlPx, TpPx, Fill, ExitPx, Trail, R1, Rz; public bool Abe, BeDone; public int TrailT; public readonly List<Order> Parts = new List<Order>(), Adds = new List<Order>(); }
         private volatile bool managing; private int manageT, pnlT, pnlErrT;
         private readonly Dictionary<string, string> lockDay = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, double> flowLim = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
@@ -308,6 +308,20 @@ namespace NinjaTrader.NinjaScript.Indicators
             if (lmt && !(refPx > 0)) { FailMsg(id, "bad limit price"); return; }
             if (lmt && Math.Abs(refPx - lastPx) > 0.02 * lastPx) { FailMsg(id, "limit price too far from the market"); return; }
             lock (brLock) if (brs.ContainsKey(id)) { FailMsg(id, "duplicate order id"); return; }
+            // one position per account + symbol, like TradingView: the same side ADDS to the open trade (average price, one
+            // stop + target for all of it); the opposite side is refused - it would net the position but leave the open
+            // trade's stop / target working, and that order could later open a position nobody asked for.
+            Br same, opp; lock (brLock) { opp = brs.Values.FirstOrDefault(x => (x.St == "open" || x.St == "pending") && x.Acct == acct && x.Sym == sym && x.Side != side); same = brs.Values.FirstOrDefault(x => x.St == "open" && x.Acct == acct && x.Sym == sym && x.Side == side); }
+            if (opp != null) { FailMsg(id, "You have a " + (opp.Side > 0 ? "LONG" : "SHORT") + " " + sym + " " + (opp.St == "open" ? "open" : "working") + " - close it first (x / Close), then trade the other way"); return; }
+            if (same != null)
+            {
+                if (lmt) { FailMsg(id, "adding with a limit is not supported - use market BUY / SELL to add"); return; }
+                if (same.Qty + qty > MaxContracts) { FailMsg(id, "adding " + qty + " would make " + (same.Qty + qty) + " - over Max contracts (" + MaxContracts + ")"); return; }
+                var add = acct.CreateOrder(inst, side > 0 ? OrderAction.Buy : OrderAction.SellShort, OrderType.Market, OrderEntry.Manual, TimeInForce.Day, qty, 0, 0, "", "FlowA", Core.Globals.MaxDate, null);
+                lock (brLock) same.Adds.Add(add);
+                acct.Submit(new[] { add });
+                return;
+            }
             var b = new Br { Id = id, Sym = sym, Acct = acct, Inst = inst, Side = side, Qty = qty, SlOff = slOff, TpOff = tpOff > 0 ? tpOff : 0, Abe = num("abe") == 1 };
             b.SlPx = Rt(inst, refPx - side * slOff); b.TpPx = b.TpOff > 0 ? Rt(inst, refPx + side * b.TpOff) : 0;
             var act = side > 0 ? OrderAction.Buy : OrderAction.SellShort;
@@ -328,7 +342,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         private void OnOrderUpdate(object sender, OrderEventArgs e)
         {
             Br hit = null;
-            lock (brLock) foreach (var b in brs.Values) if (e.Order == b.E || e.Order == b.Sl || e.Order == b.Tp || e.Order == b.X || b.Parts.Contains(e.Order)) { hit = b; break; }
+            lock (brLock) foreach (var b in brs.Values) if (e.Order == b.E || e.Order == b.Sl || e.Order == b.Tp || e.Order == b.X || b.Parts.Contains(e.Order) || b.Adds.Contains(e.Order)) { hit = b; break; }
             if (hit == null) return;
             var o = e.Order; var st = e.OrderState; bool bad = st == OrderState.Rejected || st == OrderState.Cancelled;
             if (o == hit.E)
@@ -341,6 +355,16 @@ namespace NinjaTrader.NinjaScript.Indicators
                     var h = hit; ThreadPool.QueueUserWorkItem(_ => { try { PlaceExits(h); } catch (Exception ex) { FailMsg(h.Id, "stop not placed: " + ex.Message + " - flattening"); EmergencyExit(h); } });
                 }
                 else if (bad && hit.St == "pending") { hit.St = st == OrderState.Rejected ? "rejected" : "cancelled"; hit.Err = e.Comment ?? ""; }
+            }
+            else if (hit.Adds.Contains(o))
+            {
+                if (st == OrderState.Filled && hit.St == "open")
+                {
+                    int q = e.Filled; hit.Fill = (hit.Fill * hit.Qty + e.AverageFillPrice * q) / (hit.Qty + q); hit.Qty += q;
+                    var chg = new List<Order>(); foreach (var x in new[] { hit.Sl, hit.Tp }) if (IsWorking(x)) { x.QuantityChanged = hit.Qty; chg.Add(x); }
+                    var h = hit; if (chg.Count > 0) ThreadPool.QueueUserWorkItem(_ => { try { h.Acct.Change(chg.ToArray()); } catch (Exception ex) { FailMsg(h.Id, "stop / target not resized: " + ex.Message + " - check NinjaTrader"); } });
+                }
+                else if (st == OrderState.Rejected) hit.Err = "add rejected: " + (e.Comment ?? "");
             }
             else if (hit.Parts.Contains(o))
             {
