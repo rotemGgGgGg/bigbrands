@@ -114,4 +114,5 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
   Only bot 1, only bot 2, first of the day, no 3-trade days: 9-15 losers left, rejected.
 - 16 Dec: none of the 560 exits makes any of the three signals lose; each ran 20+ points with at most 12 against. So the exit cannot explain
   that day: his live trade was another trade (entry rule or data differ), or the by-eye reading / date is wrong. A trade record is needed.
-- Every exit tested still has at least one loser between 12 Nov and 15 Dec, where he showed none.
+- 12 Nov - 15 Dec: the best exit (+4 scaled / stop 300 scaled) has one loser, on 26 Nov - a US holiday his bots did not trade. On the days
+  he traded it has none, as he showed. (The "losers 12.11-15.12" column of exit_fit.md counts that holiday.)
