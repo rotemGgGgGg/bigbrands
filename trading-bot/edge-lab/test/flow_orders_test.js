@@ -89,6 +89,10 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await p.evaluate(() => { const now = Date.now(), a = []; for (let i = 0; i < 20; i++) a.push([now - 50, window.__flow.D.last, 1, 1]); window.__ws.onmessage({ data: JSON.stringify(a) }); }); await p.waitForTimeout(150);
   await p.evaluate(() => { const now = Date.now(); window.__ws.onmessage({ data: JSON.stringify([[now - 3200, window.__flow.D.last, 1, 1]]) }); }); await p.waitForTimeout(700);
   ok('trade 3 s old on arrival -> footer says LATE (real delay)', /LATE/.test(await p.textContent('#clock')), await p.textContent('#clock'));
+  // the left-rail Long / Short tool only draws, even when armed
+  await p.evaluate(() => { window.__sent.length = 0; }); const nDr = await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => /draw/i.test(k)) || 'null') || '[]').length);
+  await p.click('.left .tool[data-tool="short"]').catch(async () => { await p.evaluate(() => document.querySelector('.tool[data-tool="short"]').click()); }); await p.mouse.click(650, 500); await p.waitForTimeout(150);
+  ok('armed + left-rail Short tool: nothing sent (only draws)', (await p.evaluate(() => window.__sent.filter((x) => x.cmd === 'br').length)) === 0);
   // disconnect disarms
   await p.evaluate(() => window.__ws.close()); await p.waitForTimeout(200); ok('disconnect disarms', !(await p.evaluate(() => window.__orders.armed())));
   ok('no JavaScript errors', errs.length === 0, errs.slice(0, 3).join(' | '));

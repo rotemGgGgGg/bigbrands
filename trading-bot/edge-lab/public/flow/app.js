@@ -691,7 +691,7 @@ function draw() {
   else for (let i = i0; i <= i1; i++) candleAt(G, i);
   if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
-  if (!S.hideDr) for (const d of DR) if (d.type !== "vp" && !(ARMED && d.type === "pos")) drawShape(G, d, d.id === V.sel);   // armed: only the real trade is drawn
+  if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
   if (V.magPt && (V.create || V.drag?.kind === "edit" || V.tool !== "cross")) { const X = G.x(G.iOf(V.magPt.t)), Y = G.y(V.magPt.p); ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, 6, 0, 7); ctx.stroke(); ctx.fillStyle = rgba(S.accent); ctx.beginPath(); ctx.arc(X, Y, 2, 0, 7); ctx.fill(); ctx.lineWidth = 1; }
@@ -1153,7 +1153,7 @@ function panel() {
     ${liveHtml(LB)}
     <div class="g2"><button class="bt o" data-act="longc">Buy @ click</button><button class="bt o" data-act="shortc">Sell @ click</button></div>
     <div class="g3"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button><button class="bt of" data-act="clear">Clear</button></div>
-    ${c && !ARMED ? `<div class="res"><div class="rr1"><b class="${d.side > 0 ? "lg" : "sh"}">${d.side > 0 ? "LONG" : "SHORT"}</b><span>${c.txt}</span></div>
+    ${c ? `<div class="res"><div class="rr1"><b class="${d.side > 0 ? "lg" : "sh"}">${d.side > 0 ? "LONG" : "SHORT"}</b><span>${c.txt}</span></div>
       <div class="rr2"><span>Entry</span><b>${fmtP(d.e)}</b></div><div class="rr2"><span>Stop</span><b>${fmtP(d.sl)}</b><em>${c.pts.toFixed(2)} pts · -$${Math.round(c.risk)}</em></div>
       <div class="rr2"><span>Target</span><b>${fmtP(d.tp)}</b><em>R:R ${c.rr.toFixed(2)} · +$${Math.round(c.reward)}</em></div>${simLine(d, c) ? `<div class="rr3">${simLine(d, c).replace(/^<br>/, "")}</div>` : ""}</div>`
       : ARMED ? "" : `<div class="res empty">BUY / SELL draws the position at the last price, @ click where you click. Size follows your risk and stop.</div>`}
@@ -1202,10 +1202,6 @@ const usdT = (v) => `${v >= 0 ? "+" : "-"}${Math.abs(v).toLocaleString("en-US", 
 function drawLive(G) {
   LIVEX = []; const L = liveLines(); if (!L.length) return; ctx.save(); ctx.textBaseline = "middle";
   const LONG = "#089981ff", SHORT = "#f23645ff", DARK = "#131722f2";
-  // shaded zones entry -> stop (red) and entry -> target (green), so the trade is visible at a glance
-  for (const l of L) { if (l.w === "e") continue; const e = L.find((q) => q.b === l.b && q.w === "e"); if (!e) continue; const y1 = G.y(e.p), y2 = G.y(l.p);
-    const zx = G.PX0 + (G.PX1 - G.PX0) * 0.5, ya = Math.max(G.PY0, Math.min(y1, y2)), yb = Math.min(G.PY1, Math.max(y1, y2));   // right half only, clipped to the chart
-    if (yb > ya) { ctx.fillStyle = rgba(withA(l.w === "sl" ? SHORT : LONG, 0.1)); ctx.fillRect(zx, ya, G.PX1 - zx, yb - ya); } }
   for (const l of L) {
     const y0 = Math.round(G.y(l.p)) + 0.5, off = y0 < G.PY0 + 12 ? -1 : y0 > G.PY1 - 12 ? 1 : 0, yy = off < 0 ? G.PY0 + 14.5 : off > 0 ? G.PY1 - 14.5 : y0; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt;
     const lc = l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.w === "sl" ? SHORT : LONG;
@@ -1356,7 +1352,7 @@ cv.addEventListener("mousedown", (e) => {
   const lh = liveHit(G, mx, my); if (lh) { V.drag = { kind: "order", id: lh.b.id, w: lh.w, p0: lh.p, px: null }; return; }
   const tool = V.tool;
   if (ONE_CLICK.includes(tool)) {
-    if ((tool === "long" || tool === "short") && ARMED) sendBracket(tool === "long" ? 1 : -1, P.p);       // armed: @ click = a real limit order
+    if ((tool === "long" || tool === "short") && ARMED && V.orderClick) { V.orderClick = false; sendBracket(tool === "long" ? 1 : -1, P.p); }   // only the panel's Buy / Sell @ click sends (a limit); the rail tool only draws
     else if (tool === "long" || tool === "short") newPos(tool === "long" ? 1 : -1, P.p, P.t);
     else { snap(); const d = { id: uid(), type: tool, t1: P.t, p1: P.p, p: P.p, s: {} }; DR.push(d); V.sel = d.id; commit(); if (tool === "text") textEditor(d); }
     setTool("cross"); return;
@@ -1597,7 +1593,7 @@ function setMode(m) {
 // ------------------------------------------------------------------ toolbar wiring
 const tfName = (m) => (m < 60 ? `${m} Min` : `${m / 60} Hour`), tfShort = (m) => (m < 60 ? `${m}m` : `${m / 60}h`);
 function setTf(m) { if (!(m > 0 && m <= 1440)) return; S.tf = m; sv(SKEY, S); V.off = 0; V.auto = true; const tb = $("#tfbtn"); if (tb) tb.textContent = tfShort(m); document.querySelectorAll(".tf").forEach((b) => b.classList.toggle("on", +b.dataset.tf === m)); dirty = true; }
-function setTool(t) { V.tool = t; if (t !== "cross" && t !== "cursor") V.sel = null; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
+function setTool(t) { V.tool = t; V.orderClick = false; if (t !== "cross" && t !== "cursor") V.sel = null; document.querySelectorAll(".tool[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); dirty = true; }
 document.querySelectorAll(".left .tool[data-tool]").forEach((b) => b.addEventListener("contextmenu", (e) => { e.preventDefault(); const k = b.dataset.tool; S.favs = S.favs || []; const i = S.favs.indexOf(k); if (i >= 0) S.favs.splice(i, 1); else S.favs.push(k); S.favOn = true; sv(SKEY, S); favBar(); }));
 $("#favbtn").onclick = () => { S.favOn = !S.favOn; sv(SKEY, S); favBar(); };
 $("#modeseg").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b && b.dataset.mode !== S.mode) setMode(b.dataset.mode); });
@@ -1628,7 +1624,7 @@ $("#tp").addEventListener("click", (e) => {
   if (a === "flat") { if (confirm(`Flatten everything on ${S.tacct}? (closes positions, cancels orders)`)) tsend({ cmd: "flat", acct: S.tacct }); return; }
   if ((a === "long" || a === "short") && ARMED) { sendBracket(a === "long" ? 1 : -1); panelKey = ""; dirty = true; return; }
   if ((a === "long" || a === "short") && D.last != null) newPos(a === "long" ? 1 : -1, D.last, lastT - 14 * G.tfms, lastT + Math.max(2, S.mRight - 2) * G.tfms);
-  if (a === "longc") setTool("long"); if (a === "shortc") setTool("short");
+  if (a === "longc") { setTool("long"); V.orderClick = ARMED; } if (a === "shortc") { setTool("short"); V.orderClick = ARMED; }
   if (a === "be" && d) { snap(); d.sl = d.e; commit(); } if (a === "flip" && d) { snap(); d.side = -d.side; [d.sl, d.tp] = [d.tp, d.sl]; commit(); }
   if (a === "clear") { snap(); DR = DR.filter((x) => x.type !== "pos"); commit(); }
   panelKey = ""; dirty = true;
