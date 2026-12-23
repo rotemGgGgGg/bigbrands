@@ -158,7 +158,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             if (e.MarketDataType != MarketDataType.Last) return;
             int a = e.Ask > 0 && e.Price >= e.Ask ? 1 : e.Bid > 0 && e.Price <= e.Bid ? -1 : 0;
             long ts = Ms(e.Time); lastPx = e.Price;
-            if (TradingEnabled && State == State.Realtime && Environment.TickCount - manageT > 200 && !managing) { manageT = Environment.TickCount; managing = true; ThreadPool.QueueUserWorkItem(_ => { try { Manage(); } catch (Exception ex) { Print("FlowBridge manage: " + ex.Message); } finally { managing = false; } }); }
+            if (TradingEnabled && State == State.Realtime && Environment.TickCount - manageT > 200 && !managing) { manageT = Environment.TickCount; managing = true; ThreadPool.QueueUserWorkItem(_ => { try { ManageBrs(); } catch (Exception ex) { Print("FlowBridge manage: " + ex.Message); } finally { managing = false; } }); }
             string msg = string.Format(IC, "[{0},{1},{2},{3}]", ts, e.Price, e.Volume, a);
             bool live = State == State.Realtime;
             lock (backlogLock)
@@ -190,8 +190,8 @@ namespace NinjaTrader.NinjaScript.Indicators
         private readonly Dictionary<string, string> lockDay = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, double> flowLim = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
         private static string TradeDay() { TimeZoneInfo ny; try { ny = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"); } catch { ny = TimeZoneInfo.Local; } return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, ny).AddHours(6).ToString("yyyy-MM-dd"); }   // new day at 18:00 NY
-        private double Limit(Account a) { double l = DailyLossLimit, f; if (flowLim.TryGetValue(a.Name, out f) && f > 0) l = l > 0 ? Math.Min(l, f) : f; return l; }
-        private bool Locked(Account a) { string d; lock (lockDay) return lockDay.TryGetValue(a.Name, out d) && d == TradeDay(); }
+        private double LossLimit(Account a) { double l = DailyLossLimit, f; if (flowLim.TryGetValue(a.Name, out f) && f > 0) l = l > 0 ? Math.Min(l, f) : f; return l; }
+        private bool IsLocked(Account a) { string d; lock (lockDay) return lockDay.TryGetValue(a.Name, out d) && d == TradeDay(); }
         private readonly Dictionary<string, Br> brs = new Dictionary<string, Br>();
         private readonly List<Account> hooked = new List<Account>();
         private readonly object brLock = new object();
@@ -200,42 +200,42 @@ namespace NinjaTrader.NinjaScript.Indicators
         private static readonly Regex KV = new Regex("\"(\\w+)\"\\s*:\\s*(?:\"([^\"]*)\"|(-?[0-9.eE+]+))");
         private static string Esc(string s) { return (s ?? "").Replace("\\", "\\\\").Replace("\"", "'"); }
 
-        private List<Account> Allowed()
+        private List<Account> AllowedAccts()
         {
             var names = new HashSet<string>((AllowedAccounts ?? "").Split(',').Select(x => x.Trim()).Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase);
             lock (Account.All) return Account.All.Where(a => names.Contains(a.Name)).ToList();
         }
         private void HookAccounts()
         {
-            lock (brLock) foreach (var a in Allowed()) if (!hooked.Contains(a)) { a.OrderUpdate += OnOrderUpdate; a.PositionUpdate += OnPositionUpdate; hooked.Add(a); }
+            lock (brLock) foreach (var a in AllowedAccts()) if (!hooked.Contains(a)) { a.OrderUpdate += OnOrderUpdate; a.PositionUpdate += OnPositionUpdate; hooked.Add(a); }
         }
-        private void Out(string json) { queue.Enqueue(new KeyValuePair<long, string>(0, "[" + json + "]")); wake.Set(); }
-        private void Fail(string id, string err) { Print("FlowBridge order: " + err); Out(string.Format(IC, "{{\"k\":\"err\",\"id\":\"{0}\",\"err\":\"{1}\"}}", Esc(id), Esc(err))); }
-        private void Push(Br b)
+        private void OutMsg(string json) { queue.Enqueue(new KeyValuePair<long, string>(0, "[" + json + "]")); wake.Set(); }
+        private void FailMsg(string id, string err) { Print("FlowBridge order: " + err); OutMsg(string.Format(IC, "{{\"k\":\"err\",\"id\":\"{0}\",\"err\":\"{1}\"}}", Esc(id), Esc(err))); }
+        private void PushBr(Br b)
         {
-            Out(string.Format(IC, "{{\"k\":\"br\",\"id\":\"{0}\",\"acct\":\"{1}\",\"sym\":\"{2}\",\"side\":{3},\"qty\":{4},\"st\":\"{5}\",\"e\":{6},\"sl\":{7},\"tp\":{8},\"x\":{9},\"why\":\"{10}\",\"err\":\"{11}\",\"lmt\":{12},\"tr\":{13},\"abe\":{14},\"be\":{15},\"rz\":{16}}}",
+            OutMsg(string.Format(IC, "{{\"k\":\"br\",\"id\":\"{0}\",\"acct\":\"{1}\",\"sym\":\"{2}\",\"side\":{3},\"qty\":{4},\"st\":\"{5}\",\"e\":{6},\"sl\":{7},\"tp\":{8},\"x\":{9},\"why\":\"{10}\",\"err\":\"{11}\",\"lmt\":{12},\"tr\":{13},\"abe\":{14},\"be\":{15},\"rz\":{16}}}",
                 Esc(b.Id), Esc(b.Acct.Name), b.Sym, b.Side, b.Qty, b.St, b.Fill, b.SlPx, b.TpPx, b.ExitPx, b.Why, Esc(b.Err), b.E != null && b.E.OrderType == OrderType.Limit ? b.E.LimitPrice : 0,
                 b.Trail, b.Abe ? 1 : 0, b.BeDone ? 1 : 0, b.Rz));
         }
         private void PushPos(Account a, Position p)
         {
             int q = p.MarketPosition == MarketPosition.Long ? p.Quantity : p.MarketPosition == MarketPosition.Short ? -p.Quantity : 0;
-            Out(string.Format(IC, "{{\"k\":\"pos\",\"acct\":\"{0}\",\"sym\":\"{1}\",\"q\":{2},\"avg\":{3}}}", Esc(a.Name), p.Instrument.MasterInstrument.Name, q, q == 0 ? 0 : p.AveragePrice));
+            OutMsg(string.Format(IC, "{{\"k\":\"pos\",\"acct\":\"{0}\",\"sym\":\"{1}\",\"q\":{2},\"avg\":{3}}}", Esc(a.Name), p.Instrument.MasterInstrument.Name, q, q == 0 ? 0 : p.AveragePrice));
         }
         private void PushAllState()
         {
-            foreach (var a in Allowed()) { Position[] ps; lock (a.Positions) ps = a.Positions.ToArray(); foreach (var p in ps) if (Family(p.Instrument)) PushPos(a, p); }
-            lock (brLock) foreach (var b in brs.Values) Push(b);
+            foreach (var a in AllowedAccts()) { Position[] ps; lock (a.Positions) ps = a.Positions.ToArray(); foreach (var p in ps) if (SameIndex(p.Instrument)) PushPos(a, p); }
+            lock (brLock) foreach (var b in brs.Values) PushBr(b);
         }
         private static string Root(string n) { return n == "MNQ" || n == "MES" ? n.Substring(1) : n; }    // MNQ -> NQ, MES -> ES
-        private bool Family(Instrument i) { return Root(i.MasterInstrument.Name) == Root(Instrument.MasterInstrument.Name); }
-        private Instrument Resolve(string sym)
+        private bool SameIndex(Instrument i) { return Root(i.MasterInstrument.Name) == Root(Instrument.MasterInstrument.Name); }
+        private Instrument ResolveSym(string sym)
         {
             string[] ok = { "NQ", "MNQ", "ES", "MES" }; if (!ok.Contains(sym)) return null;
             if (Root(sym) != Root(Instrument.MasterInstrument.Name)) return null;   // only the same index as this chart
             return Instrument.GetInstrument(sym + " " + Instrument.Expiry.ToString("MM-yy", IC));
         }
-        private double R(Instrument i, double px) { return i.MasterInstrument.RoundToTickSize(px); }
+        private double Rt(Instrument i, double px) { return i.MasterInstrument.RoundToTickSize(px); }
         private bool SideOk(int side, double stop, double target, double px) { return side > 0 ? (stop < px && (target <= 0 || target > px)) : (stop > px && (target <= 0 || target < px)); }
 
         private void ReadLoop(Client c)
@@ -253,7 +253,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                     byte[] mask = masked ? ReadN(ns, 4) : null, data = ReadN(ns, (int)len);
                     if (masked) for (int i = 0; i < data.Length; i++) data[i] ^= mask[i % 4];
                     if (op == 8) break;
-                    if (op == 1) { string t = Encoding.UTF8.GetString(data); ThreadPool.QueueUserWorkItem(_ => Command(t)); }
+                    if (op == 1) { string t = Encoding.UTF8.GetString(data); ThreadPool.QueueUserWorkItem(_ => OnCommand(t)); }
                 }
             }
             catch { }
@@ -265,7 +265,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             return b;
         }
 
-        private void Command(string json)
+        private void OnCommand(string json)
         {
             var v = new Dictionary<string, string>();
             foreach (Match m in KV.Matches(json)) v[m.Groups[1].Value] = m.Groups[2].Success && m.Groups[2].Length > 0 || !m.Groups[3].Success ? m.Groups[2].Value : m.Groups[3].Value;
@@ -273,43 +273,43 @@ namespace NinjaTrader.NinjaScript.Indicators
             Func<string, double> num = k => { string x; double d; return v.TryGetValue(k, out x) && double.TryParse(x, NumberStyles.Float, IC, out d) ? d : double.NaN; };
             try
             {
-                if (!TradingEnabled) { Fail(id, "Trading is OFF in FlowBridge (indicator settings > Orders > Trading enabled)"); return; }
+                if (!TradingEnabled) { FailMsg(id, "Trading is OFF in FlowBridge (indicator settings > Orders > Trading enabled)"); return; }
                 HookAccounts();
                 if (cmd == "br") NewBracket(id, v, num);
-                else if (cmd == "mv") Move(id, v.ContainsKey("w") ? v["w"] : "", num("px"));
-                else if (cmd == "close") Close(id);
-                else if (cmd == "flat") Flat(v.ContainsKey("acct") ? v["acct"] : "");
+                else if (cmd == "mv") MoveBr(id, v.ContainsKey("w") ? v["w"] : "", num("px"));
+                else if (cmd == "close") CloseBr(id);
+                else if (cmd == "flat") FlatAcct(v.ContainsKey("acct") ? v["acct"] : "");
                 else if (cmd == "state") PushAllState();
-                else if (cmd == "be") { Br b = GetBr(id); if (b == null || b.St != "open") Fail(id, "breakeven needs an open trade"); else Move(id, "sl", b.Fill); }
-                else if (cmd == "trail") { Br b = GetBr(id); double pts = num("pts"); if (b == null || b.St != "open") Fail(id, "trail needs an open trade"); else { b.Trail = pts > 0 ? pts : 0; Push(b); } }
-                else if (cmd == "part") Partial(id);
+                else if (cmd == "be") { Br b = GetBr(id); if (b == null || b.St != "open") FailMsg(id, "breakeven needs an open trade"); else MoveBr(id, "sl", b.Fill); }
+                else if (cmd == "trail") { Br b = GetBr(id); double pts = num("pts"); if (b == null || b.St != "open") FailMsg(id, "trail needs an open trade"); else { b.Trail = pts > 0 ? pts : 0; PushBr(b); } }
+                else if (cmd == "part") HalfOut(id);
                 else if (cmd == "lim") { string an; v.TryGetValue("acct", out an); double u = num("usd"); lock (lockDay) flowLim[an ?? ""] = u > 0 ? u : 0; PushPnl(true); }
             }
-            catch (Exception ex) { Fail(id, ex.Message); }
+            catch (Exception ex) { FailMsg(id, ex.Message); }
         }
 
         private void NewBracket(string id, Dictionary<string, string> v, Func<string, double> num)
         {
             string an, sym, typ; v.TryGetValue("acct", out an); v.TryGetValue("sym", out sym); v.TryGetValue("type", out typ);
-            var acct = Allowed().FirstOrDefault(a => a.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase));
-            if (acct == null) { Fail(id, "account '" + an + "' is not in Allowed accounts"); return; }
-            if (Locked(acct)) { Fail(id, "DAILY LOSS LIMIT hit - no new orders until 18:00 New York"); return; }
-            var inst = Resolve(sym ?? ""); if (inst == null) { Fail(id, "symbol " + sym + " not allowed on this chart"); return; }
+            var acct = AllowedAccts().FirstOrDefault(a => a.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase));
+            if (acct == null) { FailMsg(id, "account '" + an + "' is not in Allowed accounts"); return; }
+            if (IsLocked(acct)) { FailMsg(id, "DAILY LOSS LIMIT hit - no new orders until 18:00 New York"); return; }
+            var inst = ResolveSym(sym ?? ""); if (inst == null) { FailMsg(id, "symbol " + sym + " not allowed on this chart"); return; }
             int side = (int)num("side"), qty = (int)num("qty"); double slOff = num("sl"), tpOff = num("tp"), px = num("px");
-            if (side != 1 && side != -1) { Fail(id, "bad side"); return; }
-            if (qty < 1 || qty > MaxContracts) { Fail(id, "size " + qty + " is over Max contracts (" + MaxContracts + ")"); return; }
-            if (!(slOff > 0)) { Fail(id, "every order needs a stop"); return; }
-            if (!lastSet) { Fail(id, "no live price yet"); return; }
-            bool lmt = typ == "LMT"; double refPx = lmt ? R(inst, px) : lastPx;
-            if (lmt && !(refPx > 0)) { Fail(id, "bad limit price"); return; }
-            if (lmt && Math.Abs(refPx - lastPx) > 0.02 * lastPx) { Fail(id, "limit price too far from the market"); return; }
-            lock (brLock) if (brs.ContainsKey(id)) { Fail(id, "duplicate order id"); return; }
+            if (side != 1 && side != -1) { FailMsg(id, "bad side"); return; }
+            if (qty < 1 || qty > MaxContracts) { FailMsg(id, "size " + qty + " is over Max contracts (" + MaxContracts + ")"); return; }
+            if (!(slOff > 0)) { FailMsg(id, "every order needs a stop"); return; }
+            if (!lastSet) { FailMsg(id, "no live price yet"); return; }
+            bool lmt = typ == "LMT"; double refPx = lmt ? Rt(inst, px) : lastPx;
+            if (lmt && !(refPx > 0)) { FailMsg(id, "bad limit price"); return; }
+            if (lmt && Math.Abs(refPx - lastPx) > 0.02 * lastPx) { FailMsg(id, "limit price too far from the market"); return; }
+            lock (brLock) if (brs.ContainsKey(id)) { FailMsg(id, "duplicate order id"); return; }
             var b = new Br { Id = id, Sym = sym, Acct = acct, Inst = inst, Side = side, Qty = qty, SlOff = slOff, TpOff = tpOff > 0 ? tpOff : 0, Abe = num("abe") == 1 };
-            b.SlPx = R(inst, refPx - side * slOff); b.TpPx = b.TpOff > 0 ? R(inst, refPx + side * b.TpOff) : 0;
+            b.SlPx = Rt(inst, refPx - side * slOff); b.TpPx = b.TpOff > 0 ? Rt(inst, refPx + side * b.TpOff) : 0;
             var act = side > 0 ? OrderAction.Buy : OrderAction.SellShort;
             b.E = acct.CreateOrder(inst, act, lmt ? OrderType.Limit : OrderType.Market, OrderEntry.Manual, TimeInForce.Day, qty, lmt ? refPx : 0, 0, "", "FlowE", Core.Globals.MaxDate, null);
             lock (brLock) brs[id] = b;
-            Push(b);
+            PushBr(b);
             acct.Submit(new[] { b.E });
         }
 
@@ -332,9 +332,9 @@ namespace NinjaTrader.NinjaScript.Indicators
                 if (st == OrderState.Filled && hit.St == "pending")
                 {
                     hit.Fill = e.AverageFillPrice; hit.Qty = e.Filled > 0 ? e.Filled : hit.Qty; hit.St = "open";
-                    if (hit.SlOff > 0 && hit.E.OrderType == OrderType.Market) { hit.SlPx = R(hit.Inst, hit.Fill - hit.Side * hit.SlOff); if (hit.TpOff > 0) hit.TpPx = R(hit.Inst, hit.Fill + hit.Side * hit.TpOff); }
+                    if (hit.SlOff > 0 && hit.E.OrderType == OrderType.Market) { hit.SlPx = Rt(hit.Inst, hit.Fill - hit.Side * hit.SlOff); if (hit.TpOff > 0) hit.TpPx = Rt(hit.Inst, hit.Fill + hit.Side * hit.TpOff); }
                     hit.R1 = Math.Abs(hit.Fill - hit.SlPx);
-                    var h = hit; ThreadPool.QueueUserWorkItem(_ => { try { PlaceExits(h); } catch (Exception ex) { Fail(h.Id, "stop not placed: " + ex.Message + " - flattening"); EmergencyExit(h); } });
+                    var h = hit; ThreadPool.QueueUserWorkItem(_ => { try { PlaceExits(h); } catch (Exception ex) { FailMsg(h.Id, "stop not placed: " + ex.Message + " - flattening"); EmergencyExit(h); } });
                 }
                 else if (bad && hit.St == "pending") { hit.St = st == OrderState.Rejected ? "rejected" : "cancelled"; hit.Err = e.Comment ?? ""; }
             }
@@ -348,106 +348,106 @@ namespace NinjaTrader.NinjaScript.Indicators
                 if (st == OrderState.Filled) { hit.ExitPx = e.AverageFillPrice; hit.St = "closed"; hit.Why = o == hit.Sl ? "sl" : o == hit.Tp ? "tp" : "manual"; }
                 else if (o == hit.Sl && st == OrderState.Rejected && hit.St == "open") { hit.Err = "stop rejected: " + (e.Comment ?? "") + " - flattening"; var h = hit; ThreadPool.QueueUserWorkItem(_ => EmergencyExit(h)); }
             }
-            Push(hit);
+            PushBr(hit);
         }
-        private void OnPositionUpdate(object sender, PositionEventArgs e) { if (Family(e.Position.Instrument)) PushPos(e.Position.Account, e.Position); }
+        private void OnPositionUpdate(object sender, PositionEventArgs e) { if (SameIndex(e.Position.Instrument)) PushPos(e.Position.Account, e.Position); }
 
-        private bool Working(Order o) { return o != null && (o.OrderState == OrderState.Working || o.OrderState == OrderState.Accepted || o.OrderState == OrderState.Submitted || o.OrderState == OrderState.ChangeSubmitted || o.OrderState == OrderState.ChangePending || o.OrderState == OrderState.TriggerPending); }
+        private bool IsWorking(Order o) { return o != null && (o.OrderState == OrderState.Working || o.OrderState == OrderState.Accepted || o.OrderState == OrderState.Submitted || o.OrderState == OrderState.ChangeSubmitted || o.OrderState == OrderState.ChangePending || o.OrderState == OrderState.TriggerPending); }
         private void EmergencyExit(Br b)
         {
             try
             {
-                var w = new[] { b.Sl, b.Tp }.Where(Working).ToArray(); if (w.Length > 0) b.Acct.Cancel(w);
+                var w = new[] { b.Sl, b.Tp }.Where(IsWorking).ToArray(); if (w.Length > 0) b.Acct.Cancel(w);
                 b.X = b.Acct.CreateOrder(b.Inst, b.Side > 0 ? OrderAction.Sell : OrderAction.BuyToCover, OrderType.Market, OrderEntry.Manual, TimeInForce.Day, b.Qty, 0, 0, "", "FlowX", Core.Globals.MaxDate, null);
                 b.Acct.Submit(new[] { b.X });
             }
-            catch (Exception ex) { Fail(b.Id, "EXIT FAILED - close it in NinjaTrader now: " + ex.Message); }
+            catch (Exception ex) { FailMsg(b.Id, "EXIT FAILED - close it in NinjaTrader now: " + ex.Message); }
         }
 
-        private void Move(string id, string which, double px)
+        private void MoveBr(string id, string which, double px)
         {
             Br b; lock (brLock) brs.TryGetValue(id, out b);
-            if (b == null) { Fail(id, "unknown order"); return; }
-            if (!(px > 0)) { Fail(id, "bad price"); return; }
-            px = R(b.Inst, px);
+            if (b == null) { FailMsg(id, "unknown order"); return; }
+            if (!(px > 0)) { FailMsg(id, "bad price"); return; }
+            px = Rt(b.Inst, px);
             if (which == "e")
             {
-                if (b.St != "pending" || b.E.OrderType != OrderType.Limit || !Working(b.E)) { Fail(id, "entry can only move while the limit is working"); return; }
-                double d = px - b.E.LimitPrice; b.E.LimitPriceChanged = px; b.Acct.Change(new[] { b.E }); b.SlPx = R(b.Inst, b.SlPx + d); if (b.TpPx > 0) b.TpPx = R(b.Inst, b.TpPx + d); Push(b); return;
+                if (b.St != "pending" || b.E.OrderType != OrderType.Limit || !IsWorking(b.E)) { FailMsg(id, "entry can only move while the limit is working"); return; }
+                double d = px - b.E.LimitPrice; b.E.LimitPriceChanged = px; b.Acct.Change(new[] { b.E }); b.SlPx = Rt(b.Inst, b.SlPx + d); if (b.TpPx > 0) b.TpPx = Rt(b.Inst, b.TpPx + d); PushBr(b); return;
             }
             double refPx = b.St == "pending" && b.E.OrderType == OrderType.Limit ? b.E.LimitPrice : lastPx;
             if (which == "sl")
             {
-                if (!SideOk(b.Side, px, 0, refPx)) { Fail(id, "stop must stay " + (b.Side > 0 ? "below" : "above") + " the price"); Push(b); return; }
+                if (!SideOk(b.Side, px, 0, refPx)) { FailMsg(id, "stop must stay " + (b.Side > 0 ? "below" : "above") + " the price"); PushBr(b); return; }
                 b.SlPx = px; if (b.St == "pending") b.SlOff = 0;
-                if (Working(b.Sl)) { b.Sl.StopPriceChanged = px; b.Acct.Change(new[] { b.Sl }); }
+                if (IsWorking(b.Sl)) { b.Sl.StopPriceChanged = px; b.Acct.Change(new[] { b.Sl }); }
             }
             else if (which == "tp")
             {
-                if (!SideOk(b.Side, b.Side > 0 ? refPx - 1e9 : refPx + 1e9, px, refPx)) { Fail(id, "target must stay " + (b.Side > 0 ? "above" : "below") + " the price"); Push(b); return; }
+                if (!SideOk(b.Side, b.Side > 0 ? refPx - 1e9 : refPx + 1e9, px, refPx)) { FailMsg(id, "target must stay " + (b.Side > 0 ? "above" : "below") + " the price"); PushBr(b); return; }
                 b.TpPx = px; if (b.St == "pending") b.TpOff = 0;
-                if (Working(b.Tp)) { b.Tp.LimitPriceChanged = px; b.Acct.Change(new[] { b.Tp }); }
+                if (IsWorking(b.Tp)) { b.Tp.LimitPriceChanged = px; b.Acct.Change(new[] { b.Tp }); }
             }
-            Push(b);
+            PushBr(b);
         }
 
         private Br GetBr(string id) { Br b; lock (brLock) brs.TryGetValue(id, out b); return b; }
 
         // half out at market; the stop and target keep protecting the rest
-        private void Partial(string id)
+        private void HalfOut(string id)
         {
-            Br b = GetBr(id); if (b == null || b.St != "open") { Fail(id, "half-out needs an open trade"); return; }
-            if (b.Qty < 2) { Fail(id, "half-out needs 2+ contracts (this trade has " + b.Qty + ")"); return; }
+            Br b = GetBr(id); if (b == null || b.St != "open") { FailMsg(id, "half-out needs an open trade"); return; }
+            if (b.Qty < 2) { FailMsg(id, "half-out needs 2+ contracts (this trade has " + b.Qty + ")"); return; }
             int q = b.Qty / 2, rest = b.Qty - q;
-            var chg = new List<Order>(); foreach (var o in new[] { b.Sl, b.Tp }) if (Working(o)) { o.QuantityChanged = rest; chg.Add(o); }
+            var chg = new List<Order>(); foreach (var o in new[] { b.Sl, b.Tp }) if (IsWorking(o)) { o.QuantityChanged = rest; chg.Add(o); }
             if (chg.Count > 0) b.Acct.Change(chg.ToArray());
             var p = b.Acct.CreateOrder(b.Inst, b.Side > 0 ? OrderAction.Sell : OrderAction.BuyToCover, OrderType.Market, OrderEntry.Manual, TimeInForce.Day, q, 0, 0, "", "FlowP", Core.Globals.MaxDate, null);
-            lock (brLock) b.Parts.Add(p); b.Qty = rest; Push(b);
+            lock (brLock) b.Parts.Add(p); b.Qty = rest; PushBr(b);
             b.Acct.Submit(new[] { p });
         }
 
         // every ~200 ms on live prices: auto breakeven at +1R, trailing stop, daily loss lock
-        private void Manage()
+        private void ManageBrs()
         {
             double px = lastPx; Br[] open; lock (brLock) open = brs.Values.Where(x => x.St == "open").ToArray();
             foreach (var b in open)
             {
-                if (!Working(b.Sl)) continue; double tick = b.Inst.MasterInstrument.TickSize, want = double.NaN;
+                if (!IsWorking(b.Sl)) continue; double tick = b.Inst.MasterInstrument.TickSize, want = double.NaN;
                 if (b.Abe && !b.BeDone && b.R1 > 0 && (px - b.Fill) * b.Side >= b.R1) { b.BeDone = true; if ((b.Fill - b.SlPx) * b.Side > 0) want = b.Fill; }
-                if (b.Trail > 0) { double t = R(b.Inst, px - b.Side * b.Trail); if ((t - (double.IsNaN(want) ? b.SlPx : want)) * b.Side >= tick && Environment.TickCount - b.TrailT > 300) want = t; }
+                if (b.Trail > 0) { double t = Rt(b.Inst, px - b.Side * b.Trail); if ((t - (double.IsNaN(want) ? b.SlPx : want)) * b.Side >= tick && Environment.TickCount - b.TrailT > 300) want = t; }
                 if (!double.IsNaN(want) && (want - b.SlPx) * b.Side > 0 && (px - want) * b.Side > 0)
-                { b.TrailT = Environment.TickCount; b.SlPx = R(b.Inst, want); b.Sl.StopPriceChanged = b.SlPx; b.Acct.Change(new[] { b.Sl }); Push(b); }
+                { b.TrailT = Environment.TickCount; b.SlPx = Rt(b.Inst, want); b.Sl.StopPriceChanged = b.SlPx; b.Acct.Change(new[] { b.Sl }); PushBr(b); }
             }
             PushPnl(false);
         }
         private void PushPnl(bool force)
         {
             if (!force && Environment.TickCount - pnlT < 1000) return; pnlT = Environment.TickCount;
-            foreach (var a in Allowed())
+            foreach (var a in AllowedAccts())
             {
-                double r = a.Get(AccountItem.RealizedProfitLoss, Currency.UsDollar), u = a.Get(AccountItem.UnrealizedProfitLoss, Currency.UsDollar), lim = Limit(a);
-                if (lim > 0 && r + u <= -lim && !Locked(a))
+                double r = a.Get(AccountItem.RealizedProfitLoss, Currency.UsDollar), u = a.Get(AccountItem.UnrealizedProfitLoss, Currency.UsDollar), lim = LossLimit(a);
+                if (lim > 0 && r + u <= -lim && !IsLocked(a))
                 {
                     lock (lockDay) lockDay[a.Name] = TradeDay();
-                    Fail("", "DAILY LOSS LIMIT $" + lim + " hit on " + a.Name + " - flattened, no new orders until 18:00 New York");
-                    try { Flat(a.Name); } catch (Exception ex) { Fail("", "FLATTEN FAILED - close it in NinjaTrader now: " + ex.Message); }
+                    FailMsg("", "DAILY LOSS LIMIT $" + lim + " hit on " + a.Name + " - flattened, no new orders until 18:00 New York");
+                    try { FlatAcct(a.Name); } catch (Exception ex) { FailMsg("", "FLATTEN FAILED - close it in NinjaTrader now: " + ex.Message); }
                 }
-                Out(string.Format(IC, "{{\"k\":\"pnl\",\"acct\":\"{0}\",\"r\":{1},\"u\":{2},\"lim\":{3},\"lock\":{4}}}", Esc(a.Name), Math.Round(r, 2), Math.Round(u, 2), lim, Locked(a) ? "true" : "false"));
+                OutMsg(string.Format(IC, "{{\"k\":\"pnl\",\"acct\":\"{0}\",\"r\":{1},\"u\":{2},\"lim\":{3},\"lock\":{4}}}", Esc(a.Name), Math.Round(r, 2), Math.Round(u, 2), lim, IsLocked(a) ? "true" : "false"));
             }
         }
 
-        private void Close(string id)
+        private void CloseBr(string id)
         {
             Br b; lock (brLock) brs.TryGetValue(id, out b);
-            if (b == null) { Fail(id, "unknown order"); return; }
-            if (b.St == "pending") { if (Working(b.E)) b.Acct.Cancel(new[] { b.E }); return; }
+            if (b == null) { FailMsg(id, "unknown order"); return; }
+            if (b.St == "pending") { if (IsWorking(b.E)) b.Acct.Cancel(new[] { b.E }); return; }
             if (b.St == "open") EmergencyExit(b);
         }
 
-        private void Flat(string an)
+        private void FlatAcct(string an)
         {
-            var acct = Allowed().FirstOrDefault(a => a.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase)); if (acct == null) { Fail("", "account not allowed"); return; }
-            var insts = new List<Instrument>(); foreach (var s in new[] { "NQ", "MNQ", "ES", "MES" }) { var i = Resolve(s); if (i != null) insts.Add(i); }
+            var acct = AllowedAccts().FirstOrDefault(a => a.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase)); if (acct == null) { FailMsg("", "account not allowed"); return; }
+            var insts = new List<Instrument>(); foreach (var s in new[] { "NQ", "MNQ", "ES", "MES" }) { var i = ResolveSym(s); if (i != null) insts.Add(i); }
             acct.Flatten(insts);                                          // closes the positions and cancels the working orders of these instruments
         }
 
@@ -481,7 +481,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                     }
                     string info = string.Format(IC, "{{\"k\":\"i\",\"sym\":\"{0}\",\"tick\":{1},\"pv\":{2},\"nb\":{3},\"nt\":{4},\"trade\":{5},\"accts\":[{6}],\"max\":{7}}}",
                         Instrument.FullName, Instrument.MasterInstrument.TickSize, Instrument.MasterInstrument.PointValue, cs.Length, ts.Length,
-                        TradingEnabled ? "true" : "false", string.Join(",", Allowed().Select(a => "\"" + Esc(a.Name) + "\"")), MaxContracts);
+                        TradingEnabled ? "true" : "false", string.Join(",", AllowedAccts().Select(a => "\"" + Esc(a.Name) + "\"")), MaxContracts);
                     Send(ns, "[" + info + "]");
                     for (int i = 0; i < cs.Length; i += 20000) Send(ns, "[" + string.Join(",", cs, i, Math.Min(20000, cs.Length - i)) + "]");
                     for (int i = 0; i < ts.Length; i += 50000) Send(ns, "[" + string.Join(",", ts, i, Math.Min(50000, ts.Length - i)) + "]");
