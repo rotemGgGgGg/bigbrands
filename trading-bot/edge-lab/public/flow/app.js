@@ -226,7 +226,8 @@ function sendBracket(side, lmtPx) {
   tmsg(`${side > 0 ? "BUY" : "SELL"} ${parts.map(([s2, q]) => q + " " + s2).join(" + ")} ${lmtPx ? "limit " + fmtP(snapP(lmtPx)) : "market"} sent`);
 }
 function onMsg(m) {
-  if (Array.isArray(m)) { print(m[0], m[1], m[2], m[3]); if (D.hist) D.hist.n++; return; }   // compact trade [ts, price, size, side]
+  if (Array.isArray(m)) { if (m.length && typeof m[0] === "object") { m.forEach(onMsg); return; }       // a nested batch: handle what is inside
+    print(m[0], m[1], m[2], m[3]); if (D.hist) D.hist.n++; return; }   // compact trade [ts, price, size, side]
   if (m.k === "t") { print(m.ts, m.p, m.s, m.a); if (D.hist) D.hist.n++; }
   else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
   else if (m.k === "b") { candle(m); if (D.hist) D.hist.n++; }

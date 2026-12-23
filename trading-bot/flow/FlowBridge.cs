@@ -209,7 +209,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         {
             lock (brLock) foreach (var a in AllowedAccts()) if (!hooked.Contains(a)) { a.OrderUpdate += OnOrderUpdate; a.PositionUpdate += OnPositionUpdate; hooked.Add(a); }
         }
-        private void OutMsg(string json) { queue.Enqueue(new KeyValuePair<long, string>(0, "[" + json + "]")); wake.Set(); }
+        private void OutMsg(string json) { queue.Enqueue(new KeyValuePair<long, string>(0, json)); wake.Set(); }   // one message; FlushLoop wraps the batch in [ ]
         private void FailMsg(string id, string err) { Print("FlowBridge order: " + err); OutMsg(string.Format(IC, "{{\"k\":\"err\",\"id\":\"{0}\",\"err\":\"{1}\"}}", Esc(id), Esc(err))); }
         private void PushBr(Br b)
         {
