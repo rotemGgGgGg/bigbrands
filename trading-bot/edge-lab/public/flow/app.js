@@ -202,13 +202,40 @@ function print(ts, p, s, a) {
 }
 function flushAgg() { const g = D.agg; D.agg = null; if (g && g.s >= 5) { D.bigs.push({ ts: g.ts, p: g.pw / g.s, s: g.s, a: g.a, n: g.n, t1: g.t1, lo: g.lo, hi: g.hi }); if (D.bigs.length > 300000) D.bigs.splice(0, 60000); } }
 const MON = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+// ------------------------------------------------------------------ live orders (23 Dec 2026)
+// Orders go to FlowBridge (NinjaTrader), which checks them again and holds the real stop / target orders there. Flow only
+// sends: a bracket (entry + stop and target as POINTS from the fill), moves, close, flatten. Nothing is sent unless the
+// bridge has "Trading enabled" AND you pressed ARM here (arming is never saved: every page load starts disarmed).
+const T = { on: false, accts: [], max: 0, brs: new Map(), pos: new Map(), msg: "", msgT: 0, mv: {} };
+let ARMED = false;
+function tmsg(t, bad) { T.msg = t; T.bad = !!bad; T.msgT = performance.now(); panelKey = ""; dirty = true; }
+function tsend(o) { if (!ws || ws.readyState !== 1) { tmsg("Not connected to NinjaTrader - nothing sent", true); return false; } ws.send(JSON.stringify(o)); return true; }
+const liveBrs = () => [...T.brs.values()].filter((b) => b.st === "pending" || b.st === "open");
+function tradeSplit(n) {                                       // the size you would trade, as [symbol, contracts] orders
+  const F = family(); if (S.exec !== "AUTO") return n > 0 ? [[PV[S.exec] ? S.exec : F.micro, n]] : [];
+  const big = Math.floor(n / 10), sm = n % 10; return [big && [F.mini, big], sm && [F.micro, sm]].filter(Boolean);
+}
+function sendBracket(side, lmtPx) {
+  if (!ARMED) { tmsg("Press ARM first", true); return; }
+  const n = S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * execPv())) : 0, parts = tradeSplit(n);
+  if (!parts.length) { tmsg(`Stop too wide for $${S.risk} - nothing sent`, true); return; }
+  for (const [sym, q] of parts) if (q > T.max) { tmsg(`${q} ${sym} is over the bridge limit (${T.max}) - nothing sent`, true); return; }
+  for (const [sym, q] of parts) tsend({ cmd: "br", id: uid() + uid(), acct: S.tacct, sym, side, qty: q, type: lmtPx ? "LMT" : "MKT", px: lmtPx ? snapP(lmtPx) : 0, sl: S.stopPts, tp: +(S.stopPts * S.rr).toFixed(2) });
+  tmsg(`${side > 0 ? "BUY" : "SELL"} ${parts.map(([s2, q]) => q + " " + s2).join(" + ")} ${lmtPx ? "limit " + fmtP(snapP(lmtPx)) : "market"} sent`);
+}
 function onMsg(m) {
   if (Array.isArray(m)) { print(m[0], m[1], m[2], m[3]); if (D.hist) D.hist.n++; return; }   // compact trade [ts, price, size, side]
   if (m.k === "t") { print(m.ts, m.p, m.s, m.a); if (D.hist) D.hist.n++; }
   else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
   else if (m.k === "b") { candle(m); if (D.hist) D.hist.n++; }
   else if (m.k === "e") { D.hist = null; D.hv = D.ver; }
+  else if (m.k === "br") { T.brs.set(m.id, m); delete T.mv[m.id + "sl"]; delete T.mv[m.id + "tp"]; delete T.mv[m.id + "e"];
+    if (m.st === "rejected") tmsg(`Order rejected: ${m.err || "by the broker"}`, true); else if (m.err) tmsg(m.err, true);
+    else if (m.st === "closed") tmsg(`${m.sym} closed ${m.why === "tp" ? "at target" : m.why === "sl" ? "at stop" : "by you"} · ${fmtP(m.x)}`); panelKey = ""; dirty = true; }
+  else if (m.k === "pos") { T.pos.set(m.acct + "|" + m.sym, m); panelKey = ""; }
+  else if (m.k === "err") { tmsg(m.err, true); T.mv = {}; }
   else if (m.k === "i") {
+    T.on = !!m.trade; T.accts = m.accts || []; T.max = m.max || 0; if (!T.accts.includes(S.tacct)) S.tacct = T.accts[0] || ""; T.brs = new Map(); T.pos = new Map(); panelKey = "";
     D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = String(m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm, yy) => ` ${MON[+mm]}${yy}`);
     if (m.nt != null || m.nb != null) { if (D.keys.length) resetData(); D.hist = { n: 0, tot: (m.nt || 0) + (m.nb || 0), t0: performance.now() }; }
   }
@@ -595,6 +622,7 @@ function geo() {
   const i0 = Math.max(0, Math.floor(ix(PX0))), i1 = Math.min(N - 1, Math.ceil(ix(PX1)));
   let lo = Infinity, hi = -Infinity; for (let i = i0; i <= i1; i++) { lo = Math.min(lo, A[i].l); hi = Math.max(hi, A[i].h); }
   if (!isFinite(lo)) { lo = (D.last ?? 100) - 10; hi = (D.last ?? 100) + 10; }
+  if (V.auto && typeof T !== "undefined") for (const b of T.brs.values()) if ((b.st === "open" || b.st === "pending") && b.acct === S.tacct) for (const v of [b.sl, b.tp, b.e || b.lmt]) if (v > 0 && Math.abs(v - (D.last ?? v)) < 0.03 * v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }   // live stop / target always on screen
   if (hi - lo < D.tick * 8) { const c = (hi + lo) / 2; lo = c - D.tick * 4; hi = c + D.tick * 4; }
   const PH = PY1 - PY0; let top = PY0 + PH * S.mTop / 100, bot = PY0 + PH * (1 - S.mBot / 100);
   if (!V.auto) { lo = V.yLo; hi = V.yHi; top = PY0; bot = PY1; }
@@ -659,6 +687,7 @@ function draw() {
   if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
+  drawLive(G);
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
   if (V.magPt && (V.create || V.drag?.kind === "edit" || V.tool !== "cross")) { const X = G.x(G.iOf(V.magPt.t)), Y = G.y(V.magPt.p); ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, 6, 0, 7); ctx.stroke(); ctx.fillStyle = rgba(S.accent); ctx.beginPath(); ctx.arc(X, Y, 2, 0, 7); ctx.fill(); ctx.lineWidth = 1; }
@@ -1104,8 +1133,8 @@ function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") ||
 let panelKey = "";
 function panel() {
   const tp = $("#tp"); tp.hidden = !S.panel; $("#tpsw").classList.toggle("on", S.panel); if (!S.panel) return;
-  const d = selPos(), c = d ? posCalc(d) : null, F = family(), key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopPts, S.rr, S.sym, d && [d.e, d.sl, d.tp, d.side]]);
-  if (key === panelKey && tp.innerHTML) return; panelKey = key; const focus = document.activeElement?.dataset?.k;
+  const d = selPos(), c = d ? posCalc(d) : null, F = family(), LB = liveBrs(), key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopPts, S.rr, S.sym, d && [d.e, d.sl, d.tp, d.side], T.on, ARMED, S.tacct, T.accts, T.msg, status, LB.map((b) => [b.id, b.st, b.e, b.sl, b.tp, b.qty, b.lmt]), [...T.pos.values()].map((p) => [p.sym, p.q, p.avg])]);
+  if (key === panelKey && tp.innerHTML) { livePnl(); return; } panelKey = key; const focus = document.activeElement?.dataset?.k;
   // the size you would trade right now, from the stop you typed (before a position is drawn)
   const pvNow = execPv(), nNow = S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * pvNow)) : 0, real = nNow * S.stopPts * pvNow;
   const ex = [["AUTO", "Auto"], [F.micro, F.micro], [F.mini, F.mini]];
@@ -1114,16 +1143,57 @@ function panel() {
     <div class="tpseg" data-seg="exec">${ex.map(([v, t]) => `<button data-v="${v}" class="${S.exec === v ? "on" : ""}">${t}</button>`).join("")}</div>
     <div class="tpsize${nNow ? "" : " zero"}"><b>${sizeTxt(nNow)}</b><span>${nNow ? `risk $${Math.round(real)}${real < S.risk ? ` <em>(of $${S.risk})</em>` : ""} · ${Math.round(S.stopPts / D.tick)} ticks` : `stop too wide for $${S.risk}: one ${S.exec === "AUTO" ? family().micro : S.exec} risks $${Math.round(S.stopPts * pvNow)}`}</span></div>
     <div class="tpseg sm" data-seg="rr"><span>R:R</span>${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}">${v}</button>`).join("")}</div>
-    <div class="tpbig"><button class="bt g" data-act="long"><b>BUY</b><small>market</small></button><button class="bt p" data-act="short"><b>SELL</b><small>market</small></button></div>
+    ${ordersHtml()}
+    <div class="tpbig${ARMED ? " armed" : ""}"><button class="bt g" data-act="long"><b>BUY</b><small>${ARMED ? "LIVE · market" : "market"}</small></button><button class="bt p" data-act="short"><b>SELL</b><small>${ARMED ? "LIVE · market" : "market"}</small></button></div>
+    ${liveHtml(LB)}
     <div class="g2"><button class="bt o" data-act="longc">Buy @ click</button><button class="bt o" data-act="shortc">Sell @ click</button></div>
     <div class="g3"><button class="bt o" data-act="be">Breakeven</button><button class="bt o" data-act="flip">Reverse</button><button class="bt of" data-act="clear">Clear</button></div>
     ${c ? `<div class="res"><div class="rr1"><b class="${d.side > 0 ? "lg" : "sh"}">${d.side > 0 ? "LONG" : "SHORT"}</b><span>${c.txt}</span></div>
       <div class="rr2"><span>Entry</span><b>${fmtP(d.e)}</b></div><div class="rr2"><span>Stop</span><b>${fmtP(d.sl)}</b><em>${c.pts.toFixed(2)} pts · -$${Math.round(c.risk)}</em></div>
       <div class="rr2"><span>Target</span><b>${fmtP(d.tp)}</b><em>R:R ${c.rr.toFixed(2)} · +$${Math.round(c.reward)}</em></div>${simLine(d, c) ? `<div class="rr3">${simLine(d, c).replace(/^<br>/, "")}</div>` : ""}</div>`
       : `<div class="res empty">BUY / SELL draws the position at the last price, @ click where you click. Size follows your risk and stop.</div>`}
-    <div class="note">Display only - nothing is sent to a broker.</div>`;
+    <div class="note">${ARMED ? `LIVE: BUY / SELL send real orders to ${S.tacct}. Stop + target sit in NinjaTrader.` : "Display only - nothing is sent to a broker."}</div>`;
+  livePnl();
   if (focus) { const f = tp.querySelector(`[data-k="${focus}"]`); if (f) { f.focus(); const v = f.value; f.value = ""; f.value = v; } }
 }
+function ordersHtml() {
+  if (!T.on) return status === "on" ? `<div class="tord off">Orders off · NinjaTrader → FlowBridge settings → Orders → Trading enabled</div>` : "";
+  const msg = T.msg && performance.now() - T.msgT < 15000 ? `<div class="tmsg${T.bad ? " bad" : ""}">${T.msg}</div>` : "";
+  return `<div class="tord"><select data-tacct>${T.accts.map((a) => `<option${a === S.tacct ? " selected" : ""}>${a}</option>`).join("")}</select>
+    <button class="arm${ARMED ? " on" : ""}" data-act="arm">${ARMED ? "ARMED" : "ARM"}</button><button class="bt of flat" data-act="flat" title="Close everything on this account">Flatten</button></div>${msg}`;
+}
+function liveHtml(LB) {
+  const rows = LB.filter((b) => b.acct === S.tacct).map((b) => `<div class="tlive ${b.side > 0 ? "lg" : "sh"}"><b>${b.side > 0 ? "LONG" : "SHORT"} ${b.qty} ${b.sym}</b><span>${b.st === "pending" ? (b.lmt ? "limit " + fmtP(b.lmt) : "sending…") : "@ " + fmtP(b.e)}</span><i data-pnl="${b.id}"></i><button data-close="${b.id}">${b.st === "pending" ? "Cancel" : "Close"}</button></div>`);
+  const own = new Set(LB.filter((b) => b.st === "open" && b.acct === S.tacct).map((b) => b.sym));
+  for (const p of T.pos.values()) if (p.acct === S.tacct && p.q && !own.has(p.sym)) rows.push(`<div class="tlive ${p.q > 0 ? "lg" : "sh"}"><b>POSITION ${p.q > 0 ? "+" : ""}${p.q} ${p.sym}</b><span>@ ${fmtP(p.avg)}</span><i data-ppnl="${p.sym}"></i></div>`);
+  return rows.length ? `<div class="tlives">${rows.join("")}</div>` : "";
+}
+const brPnl = (b) => (b.st === "open" && D.last != null ? (D.last - b.e) * b.side * b.qty * (PV[b.sym] || 1) : null);
+function livePnl() {
+  for (const el of document.querySelectorAll("[data-pnl]")) { const b = T.brs.get(el.dataset.pnl), v = b && brPnl(b); el.textContent = v == null ? "" : `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; el.className = v == null ? "" : v >= 0 ? "up" : "dn"; }
+  for (const el of document.querySelectorAll("[data-ppnl]")) { const p = T.pos.get(S.tacct + "|" + el.dataset.ppnl), v = p && D.last != null ? (D.last - p.avg) * p.q * (PV[p.sym] || 1) : null; el.textContent = v == null ? "" : `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; el.className = v == null ? "" : v >= 0 ? "up" : "dn"; }
+}
+// live trades on the chart: entry, stop and target as lines; stop / target (and a working limit entry) are dragged to move them
+function liveLines() {
+  const out = [], fam = family(); for (const b of liveBrs()) { if (b.acct !== S.tacct || (b.sym !== fam.mini && b.sym !== fam.micro)) continue;
+    const pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt || null, mv = (w, p) => (V.drag?.kind === "order" && V.drag.id === b.id && V.drag.w === w && V.drag.px != null ? V.drag.px : T.mv[b.id + w] ?? p);
+    if (eP) out.push({ b, w: "e", p: mv("e", eP), drag: b.st === "pending" && !!b.lmt, col: "#d1d4dcff", txt: `${b.side > 0 ? "LONG" : "SHORT"} ${b.qty} ${b.sym}${b.st === "pending" ? " · LIMIT" : ""}` });
+    if (b.sl) { const p = mv("sl", b.sl); out.push({ b, w: "sl", p, drag: true, col: S.slColor, txt: `SL ${fmtP(p)}${eP ? ` · ${(p - eP) * b.side >= 0 ? "+" : "-"}$${Math.abs((p - eP) * b.side * b.qty * pv).toFixed(0)}` : ""}` }); }
+    if (b.tp) { const p = mv("tp", b.tp); out.push({ b, w: "tp", p, drag: true, col: S.tpColor, txt: `TP ${fmtP(p)}${eP ? ` · +$${Math.abs((p - eP) * b.qty * pv).toFixed(0)}` : ""}` }); } }
+  return out;
+}
+function drawLive(G) {
+  const L = liveLines(); if (!L.length) return; ctx.save(); ctx.font = `600 11px ${FONTF}`; ctx.textBaseline = "middle";
+  for (const l of L) { const yy = Math.round(G.y(l.p)) + 0.5; if (yy < G.PY0 - 2 || yy > G.PY1 + 2) continue; const moving = T.mv[l.b.id + l.w] != null;
+    ctx.strokeStyle = rgba(l.col); ctx.lineWidth = l.w === "e" ? 1.5 : 1.2; ctx.setLineDash(l.w === "e" && l.b.st === "open" ? [] : [6, 4]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); ctx.lineWidth = 1;
+    let txt = l.txt; if (l.w === "e" && l.b.st === "open") { const v = brPnl(l.b); if (v != null) txt += `  ${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; } if (moving) txt += " · moving…";
+    const w = ctx.measureText(txt).width + (l.drag ? 26 : 14), X = G.PX1 - w - 8; ctx.fillStyle = rgba(withA(l.col, 0.92)); rr(X, yy - 10, w, 20, 4); ctx.fill();
+    ctx.fillStyle = rgba(onColor(l.col)); ctx.textAlign = "left"; ctx.fillText(txt, X + (l.drag ? 18 : 7), yy);
+    if (l.drag) { ctx.fillStyle = rgba(withA(onColor(l.col), 0.6)); for (const k of [-3, 0, 3]) ctx.fillRect(X + 6, yy + k - 0.5, 7, 1.2); } }
+  ctx.restore(); ctx.textAlign = "left";
+}
+const liveHit = (G, mx, my) => (mx > G.PX0 && mx < G.PX1 ? liveLines().filter((l) => l.drag).find((l) => Math.abs(G.y(l.p) - my) <= 6) : null);
+window.__orders = { T, armed: () => ARMED, lines: () => liveLines().map((l) => [l.b.id, l.w, l.p]) };     // test hook
 let dtbKey = "";
 function dtb() {
   const el = $("#dtb"), d = DR.find((x) => x.id === V.sel);
@@ -1156,7 +1226,7 @@ function connect() {
   try { ws = new WebSocket(S.url); } catch { setStatus("off", "bad address"); return; }
   ws.onopen = () => { D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
   ws.onmessage = (e) => { const t = performance.now(); if (HL.lastMsg && t - HL.lastMsg > 3000 && !D.hist) { HL.feedGap = t - HL.lastMsg; HL.feedAt = t; } HL.lastMsg = t; INQ.push(e.data); };          // handled by pump() in the draw loop, a slice per frame
-  ws.onclose = () => { setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
+  ws.onclose = () => { ARMED = false; T.on = false; panelKey = ""; setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
 let demoT = null, faking = false;
 function fakeBubbles(on) {
@@ -1239,9 +1309,11 @@ cv.addEventListener("mousedown", (e) => {
   V.ruler = null;
   if (mx > G.PX1 && mx < G.PX1 + PS && my < G.PY1) { V.drag = { kind: "yscale", my, lo: G.py(G.PY1), hi: G.py(G.PY0) }; return; }
   if (my > G.PY1 && my < G.PY1 + TS) { V.drag = { kind: "xscale", mx, w: V.barW }; return; }
+  const lh = liveHit(G, mx, my); if (lh) { V.drag = { kind: "order", id: lh.b.id, w: lh.w, p0: lh.p, px: null }; return; }
   const tool = V.tool;
   if (ONE_CLICK.includes(tool)) {
-    if (tool === "long" || tool === "short") newPos(tool === "long" ? 1 : -1, P.p, P.t);
+    if ((tool === "long" || tool === "short") && ARMED) sendBracket(tool === "long" ? 1 : -1, P.p);       // armed: @ click = a real limit order
+    else if (tool === "long" || tool === "short") newPos(tool === "long" ? 1 : -1, P.p, P.t);
     else { snap(); const d = { id: uid(), type: tool, t1: P.t, p1: P.p, p: P.p, s: {} }; DR.push(d); V.sel = d.id; commit(); if (tool === "text") textEditor(d); }
     setTool("cross"); return;
   }
@@ -1256,7 +1328,9 @@ window.addEventListener("mousemove", (e) => {
   const G = geo(), P = pointAt(G, mx, my, e), c = V.create, d = V.drag;
   if (c) { if (c.down && Math.hypot(mx - c.mx, my - c.my) > 4) c.dragging = true; c.d.t2 = c.d.type === "vp" ? P.tc : P.t; c.d.p2 = P.p; straight(e, c.d); return; }
   if (!d && !c) { const hb = BIGS.slice().reverse().find(([x, y, r]) => Math.hypot(mx - x, my - y) <= r + 2); if (hb !== V.hb) { V.hb = hb || null; dirty = true; } }
+  if (!d && liveHit(G, mx, my)) { cv.style.cursor = "ns-resize"; return; }
   if (!d) { cv.style.cursor = mx > G.PX1 && mx < G.PX1 + PS ? "ns-resize" : my > G.PY1 && my < G.PY1 + TS ? "ew-resize" : V.tool !== "cross" && V.tool !== "cursor" ? "crosshair" : hit(G, mx, my) ? "pointer" : V.tool === "cross" ? "crosshair" : "default"; return; }
+  if (d.kind === "order") { d.px = snapP(G.py(my)); return; }
   if (d.kind === "pan") { V.off = d.off + (mx - d.mx) / V.barW; if (!V.auto || Math.abs(my - d.my) > 30) { V.auto = false; const dp = (my - d.my) / G.PH * (d.hi - d.lo); V.yLo = d.lo + dp; V.yHi = d.hi + dp; } }
   else if (d.kind === "yscale") { const f = Math.exp((my - d.my) / 150), cc = (d.lo + d.hi) / 2, h = (d.hi - d.lo) / 2 * f; V.auto = false; V.yLo = cc - h; V.yHi = cc + h; }
   else if (d.kind === "xscale") V.barW = Math.max(1.5, Math.min(60, d.w * Math.exp((mx - d.mx) / 150)));
@@ -1276,6 +1350,7 @@ window.addEventListener("mousemove", (e) => {
 });
 window.addEventListener("mouseup", () => {
   const c = V.create; if (c) { c.down = false; if (c.dragging) finishCreate(); return; }
+  if (V.drag?.kind === "order") { const o = V.drag; if (o.px != null && o.px !== o.p0) { T.mv[o.id + o.w] = o.px; if (!tsend({ cmd: "mv", id: o.id, w: o.w, px: o.px })) T.mv = {}; } }
   if (V.drag?.kind === "edit") { if (JSON.stringify(V.drag.orig) === JSON.stringify(V.drag.h.d)) hist.pop(); commit(); }
   V.drag = null; dirty = true;
 });
@@ -1493,11 +1568,16 @@ document.querySelectorAll(".chip[data-tg]").forEach((c) => (c.onclick = () => tg
 $("#tpsw").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
 $("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[data-eye]"), g = e.target.closest("[data-gear]"), ie = e.target.closest("[data-ieye]"), ied = e.target.closest("[data-ied]"); if (eye) tg(eye.dataset.eye); if (g) openSettings(g.dataset.gear);
   if (ie) { const d2 = S.inds[+ie.dataset.ieye]; d2.on = d2.on === false; sv(SKEY, S); dirty = true; } if (ied) scriptEditor(S.inds[+ied.dataset.ied]); });
+$("#tp").addEventListener("change", (e) => { if (e.target.matches("[data-tacct]")) { S.tacct = e.target.value; ARMED = false; sv(SKEY, S); panelKey = ""; dirty = true; } });
 $("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panel(); dirty = true; });   // size line updates at once, not on the next frame
 $("#tp").addEventListener("click", (e) => {
   const sg = e.target.closest("[data-seg] button"); if (sg) { const k = sg.closest("[data-seg]").dataset.seg; S[k] = k === "rr" ? +sg.dataset.v : sg.dataset.v; sv(SKEY, S);
     const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panelKey = ""; panel(); dirty = true; return; }
+  const cl = e.target.closest("[data-close]"); if (cl) { tsend({ cmd: "close", id: cl.dataset.close }); return; }
   const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return; const G = geo(), d = selPos(), lastT = G.N ? G.A[G.N - 1].t : Date.now();
+  if (a === "arm") { if (ARMED) ARMED = false; else if (T.on && S.tacct && confirm(`ARM live orders on account "${S.tacct}"?\n\nBUY / SELL will send REAL orders through NinjaTrader with a stop of ${S.stopPts} pts and a target of ${(S.stopPts * S.rr).toFixed(2)} pts.`)) ARMED = true; panelKey = ""; dirty = true; return; }
+  if (a === "flat") { if (confirm(`Flatten everything on ${S.tacct}? (closes positions, cancels orders)`)) tsend({ cmd: "flat", acct: S.tacct }); return; }
+  if ((a === "long" || a === "short") && ARMED) { sendBracket(a === "long" ? 1 : -1); panelKey = ""; dirty = true; return; }
   if ((a === "long" || a === "short") && D.last != null) newPos(a === "long" ? 1 : -1, D.last, lastT - 14 * G.tfms, lastT + Math.max(2, S.mRight - 2) * G.tfms);
   if (a === "longc") setTool("long"); if (a === "shortc") setTool("short");
   if (a === "be" && d) { snap(); d.sl = d.e; commit(); } if (a === "flip" && d) { snap(); d.side = -d.side; [d.sl, d.tp] = [d.tp, d.sl]; commit(); }

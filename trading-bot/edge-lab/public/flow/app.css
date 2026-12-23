@@ -344,3 +344,19 @@ body.is-glass .tfchip { background: rgba(255,255,255,.05); border: 1px solid rgb
 .scrb code { font: 11px var(--mono); color: var(--text); background: var(--hover); padding: 1px 4px; border-radius: 4px; }
 .scrdlg .foot { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--edge); }
 .legend .ind.off { opacity: .45; }
+/* 23 Dec 2026 · live orders */
+.tord { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; }
+.tord.off { display: block; font: 11px var(--mono); color: var(--text-3); padding: 6px 2px; line-height: 1.5; }
+.tord select { height: 30px; border-radius: 8px; background: var(--glass-2); color: var(--text); border: 1px solid var(--line, rgba(255,255,255,.1)); font: 600 12px var(--mono); padding: 0 8px; min-width: 0; }
+.tord .arm { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,159,67,.55); background: transparent; color: #ff9f43; font: 700 11px var(--mono); letter-spacing: .1em; cursor: pointer; }
+.tord .arm.on { background: #ff9f43; color: #111; box-shadow: 0 0 0 3px rgba(255,159,67,.18); }
+.tord .flat { height: 30px; padding: 0 10px; font-size: 11px; }
+.tpbig.armed .bt { box-shadow: 0 0 0 2px rgba(255,159,67,.75); }
+.tmsg { font: 11px var(--mono); color: var(--text-2); padding: 4px 2px; } .tmsg.bad { color: #ff6b6b; }
+.tlives { display: flex; flex-direction: column; gap: 4px; }
+.tlive { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--glass-2); font: 11px var(--mono); }
+.tlive b { font-weight: 700; } .tlive.lg b { color: var(--green, #22c55e); } .tlive.sh b { color: #ff6b6b; }
+.tlive span { color: var(--text-3); } .tlive i { font-style: normal; font-weight: 700; } .tlive i.up { color: #22c55e; } .tlive i.dn { color: #ff6b6b; }
+.tlive button { height: 22px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.15); background: transparent; color: var(--text); font: 600 10px var(--mono); cursor: pointer; }
+.tlive button:hover { border-color: #ff6b6b; color: #ff6b6b; }
+.tlive b, .tlive span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tlive { grid-template-columns: auto minmax(0,1fr) auto auto; }

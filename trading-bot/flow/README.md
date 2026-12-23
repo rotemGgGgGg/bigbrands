@@ -51,3 +51,11 @@ the chart redraws every frame. What sets the delay:
   NinjaTrader with no extra permission prompt.
 - **Orbs** cost a few ms per frame on weak graphics: Settings → Interface → Show orbs off = fastest chart.
 - **The feed itself** (Lucid → Rithmic/Tradovate → NinjaTrader) is the rest; Flow adds nothing on top of what NT shows.
+
+## Live orders (23 Dec 2026) - off until you turn them on
+FlowBridge settings → **Orders**: `Trading enabled` (off), `Allowed accounts` (default `Sim101` only), `Max contracts per order` (10).
+In Flow: pick the account → **ARM** (asks to confirm, never saved) → BUY / SELL send a bracket: entry market (or limit with
+`Buy @ click`), stop = your Stop pts and target = Stop × R:R **from the fill price**. Stop and target are real NinjaTrader
+orders (OCO) - they stay if Flow closes. Drag the SL / TP lines on the chart to move them; `Close` per trade, `Flatten` for
+the account. FlowBridge re-checks every command (account, symbol of this chart's index, size, stop / target side) and
+flattens a trade whose stop is rejected. Test: `edge-lab/test/flow_orders_test.js` (fake bridge). Use Sim101 first.
