@@ -12,7 +12,7 @@ import numpy as np
 
 DATA = os.path.join(os.path.expanduser(os.environ.get("EDGE_DATA", "~/edge-data")), "")
 HD, OUT = DATA + "histdata/", DATA + "duka/"
-ALIAS = {"SPXUSD": "USA500IDXUSD"}
+ALIAS = {"SPXUSD": "USA500IDXUSD", "GRXEUR": "DEUIDXEUR"}  # GRXEUR = DAX
 Y0 = 2012
 
 def have(sym, year, month=None):
