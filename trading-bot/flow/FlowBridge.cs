@@ -186,7 +186,7 @@ namespace NinjaTrader.NinjaScript.Indicators
 
         // ------------------------------------------------------------------ orders (only with Trading enabled)
         private class Br { public string Id, Sym, St = "pending", Why = "", Err = ""; public Account Acct; public Instrument Inst; public int Side, Qty; public Order E, Sl, Tp, X; public double SlOff, TpOff, SlPx, TpPx, Fill, ExitPx, Trail, R1, Rz; public bool Abe, BeDone; public int TrailT; public readonly List<Order> Parts = new List<Order>(); }
-        private volatile bool managing; private int manageT, pnlT;
+        private volatile bool managing; private int manageT, pnlT, pnlErrT;
         private readonly Dictionary<string, string> lockDay = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, double> flowLim = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
         private static string TradeDay() { TimeZoneInfo ny; try { ny = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"); } catch { ny = TimeZoneInfo.Local; } return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, ny).AddHours(6).ToString("yyyy-MM-dd"); }   // new day at 18:00 NY
@@ -425,7 +425,9 @@ namespace NinjaTrader.NinjaScript.Indicators
             if (!force && Environment.TickCount - pnlT < 1000) return; pnlT = Environment.TickCount;
             foreach (var a in AllowedAccts())
             {
-                double r = a.Get(AccountItem.RealizedProfitLoss, Currency.UsDollar), u = a.Get(AccountItem.UnrealizedProfitLoss, Currency.UsDollar), lim = LossLimit(a);
+                double r = 0, u = 0, lim = LossLimit(a);
+                try { r = a.Get(AccountItem.RealizedProfitLoss, Currency.UsDollar); u = a.Get(AccountItem.UnrealizedProfitLoss, Currency.UsDollar); }
+                catch (Exception ex) { if (Environment.TickCount - pnlErrT > 30000) { pnlErrT = Environment.TickCount; FailMsg("", "P&L read failed on " + a.Name + ": " + ex.Message); } }
                 if (lim > 0 && r + u <= -lim && !IsLocked(a))
                 {
                     lock (lockDay) lockDay[a.Name] = TradeDay();
@@ -487,7 +489,8 @@ namespace NinjaTrader.NinjaScript.Indicators
                     for (int i = 0; i < ts.Length; i += 50000) Send(ns, "[" + string.Join(",", ts, i, Math.Min(50000, ts.Length - i)) + "]");
                     Send(ns, "[{\"k\":\"e\"}]");
                     var rt = new Thread(() => ReadLoop(c)) { IsBackground = true, Name = "FlowBridgeRead" }; rt.Start();
-                    if (TradingEnabled) { HookAccounts(); PushAllState(); PushPnl(true); }
+                    // never let the order / P&L side drop the chart connection: an error here is printed and shown in Flow
+                    if (TradingEnabled) { try { HookAccounts(); PushAllState(); } catch (Exception ex) { FailMsg("", "orders state: " + ex.Message); } try { PushPnl(true); } catch (Exception ex) { FailMsg("", "P&L: " + ex.Message); } }
                     while (true)
                     {
                         string[] p;

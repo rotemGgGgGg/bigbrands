@@ -1220,12 +1220,13 @@ function dtb() {
 }
 // health check (23 Dec 2026): tells WHO froze. "feed" = no data arrived from NinjaTrader for a while (NinjaTrader / FlowBridge
 // side); "page" = this browser tab could not draw (browser side). Last pause of each is kept on screen for 60 s.
-const HL = { lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
+const HL = { conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
 function healthTxt() {
   const now = performance.now(), parts = [];
   if (status === "on" && HL.lastMsg) { const g = now - HL.lastMsg; if (g > 3000) parts.push(`⚠ no data ${(g / 1000).toFixed(0)}s (NinjaTrader)`); }
   if (HL.feedAt && now - HL.feedAt < 60000) parts.push(`last feed pause ${(HL.feedGap / 1000).toFixed(1)}s (NinjaTrader)`);
   if (HL.pageAt && now - HL.pageAt < 60000) parts.push(`last page freeze ${(HL.pageGap / 1000).toFixed(1)}s (browser)`);
+  if (HL.conn > 1) parts.push(`reconnected ${HL.conn - 1}x`);
   return parts.length ? " · " + parts.join(" · ") : status === "on" ? " · feed ok" : "";
 }
 let clockT = 0; function clock() { const now = Date.now(); if (now - clockT < 500) return; clockT = now; const el = $("#clock"), h = healthTxt(); el.textContent = `${NYS.format(D.lastTs || now)} New York${h}`; el.style.color = /⚠|pause|freeze/.test(h) ? "#ff9f43" : ""; }
@@ -1236,7 +1237,7 @@ function setStatus(s, txt) { status = s; $("#dot").className = "dot " + s; $("#c
 function connect() {
   clearTimeout(retry); if (S.demo) return demo(); setStatus("wait", "connecting…");
   try { ws = new WebSocket(S.url); } catch { setStatus("off", "bad address"); return; }
-  ws.onopen = () => { D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
+  ws.onopen = () => { HL.conn++; D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
   ws.onmessage = (e) => { const t = performance.now(); if (HL.lastMsg && t - HL.lastMsg > 3000 && !D.hist) { HL.feedGap = t - HL.lastMsg; HL.feedAt = t; } HL.lastMsg = t; INQ.push(e.data); };          // handled by pump() in the draw loop, a slice per frame
   ws.onclose = () => { ARMED = false; T.on = false; panelKey = ""; setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
