@@ -16,7 +16,7 @@ rem 2) NinjaTrader (reopens the last saved workspace; the connection connects by
 tasklist | find /i "NinjaTrader.exe" >nul || start "" "C:\Program Files\NinjaTrader 8\bin\NinjaTrader.exe"
 
 rem 3) Edge Lab server in its own minimized window, then Flow in the browser
-start "Edge Lab" /min cmd /c "cd /d trading-bot\edge-lab && npm start"
+netstat -ano | find ":3007" | find "LISTENING" >nul || start "Edge Lab" /min cmd /c "cd /d trading-bot\edge-lab && npm start"
 timeout /t 6 >nul
 start "" "http://localhost:3007/flow/index.html"
 echo.
