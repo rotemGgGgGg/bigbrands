@@ -116,7 +116,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             else if (State == State.Terminated)
             {
                 running = false; wake.Set();
-                lock (brLock) { foreach (var a in hooked) { try { a.OrderUpdate -= OnOrderUpdate; a.PositionUpdate -= OnPositionUpdate; } catch { } } hooked.Clear(); }
+                lock (brLock) { foreach (var a in hooked) { try { a.OrderUpdate -= OnOrderUpdate; a.PositionUpdate -= OnPositionUpdate; a.ExecutionUpdate -= OnExecUpdate; } catch { } } hooked.Clear(); }
                 try { if (listener != null) listener.Stop(); } catch { }
                 lock (clientLock) { foreach (var c in clients) { try { c.Ns.Close(); } catch { } } clients.Clear(); }
             }
@@ -211,7 +211,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         }
         private void HookAccounts()
         {
-            lock (brLock) foreach (var a in AllowedAccts()) if (!hooked.Contains(a)) { a.OrderUpdate += OnOrderUpdate; a.PositionUpdate += OnPositionUpdate; hooked.Add(a); }
+            lock (brLock) foreach (var a in AllowedAccts()) if (!hooked.Contains(a)) { a.OrderUpdate += OnOrderUpdate; a.PositionUpdate += OnPositionUpdate; a.ExecutionUpdate += OnExecUpdate; hooked.Add(a); }
         }
         private void OutMsg(string json) { queue.Enqueue(new KeyValuePair<long, string>(0, json)); wake.Set(); }   // one message; FlushLoop wraps the batch in [ ]
         private void FailMsg(string id, string err) { Print("FlowBridge order: " + err); OutMsg(string.Format(IC, "{{\"k\":\"err\",\"id\":\"{0}\",\"err\":\"{1}\"}}", Esc(id), Esc(err))); }
@@ -445,6 +445,32 @@ namespace NinjaTrader.NinjaScript.Indicators
                 OutMsg(string.Format(IC, "{{\"k\":\"ords\",\"acct\":\"{0}\",\"list\":[{1}]}}", Esc(a.Name), sb.ToString()));
             }
         }
+        // fills (any source) for the entry / exit arrows on the chart: today's at connect, then each new one
+        private string ExJson(Account a, IEnumerable<Execution> xs)
+        {
+            var sb = new StringBuilder(); bool first = true;
+            foreach (var x in xs)
+            {
+                if (x == null || x.Instrument == null || !SameIndex(x.Instrument)) continue;
+                if (!first) sb.Append(','); first = false;
+                sb.Append(string.Format(IC, "{{\"id\":\"{0}\",\"sym\":\"{1}\",\"side\":{2},\"q\":{3},\"px\":{4},\"ts\":{5}}}",
+                    Esc(x.ExecutionId), x.Instrument.MasterInstrument.Name, x.MarketPosition == MarketPosition.Long ? 1 : -1, x.Quantity, x.Price, Ms(x.Time)));
+            }
+            return first ? null : string.Format(IC, "{{\"k\":\"ex\",\"acct\":\"{0}\",\"list\":[{1}]}}", Esc(a.Name), sb.ToString());
+        }
+        private void PushExecs()
+        {
+            foreach (var a in AllowedAccts())
+            {
+                Execution[] xs; lock (a.Executions) xs = a.Executions.Where(x => x.Time > DateTime.Now.AddHours(-30)).ToArray();
+                string j = ExJson(a, xs); if (j != null) OutMsg(j);
+            }
+        }
+        private void OnExecUpdate(object sender, ExecutionEventArgs e)
+        {
+            try { var x = e.Execution; if (x == null) return; string j = ExJson(x.Account, new[] { x }); if (j != null) OutMsg(j); } catch (Exception ex) { Print("FlowBridge exec: " + ex.Message); }
+        }
+
         private Order FindOrder(Account a, string oid) { lock (a.Orders) return a.Orders.FirstOrDefault(o => o.OrderId == oid && IsWorking(o)); }
         private void MoveOrder(string an, string oid, double px)
         {
@@ -561,7 +587,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                     Send(ns, "[{\"k\":\"e\"}]");
                     var rt = new Thread(() => ReadLoop(c)) { IsBackground = true, Name = "FlowBridgeRead" }; rt.Start();
                     // never let the order / P&L side drop the chart connection: an error here is printed and shown in Flow
-                    if (TradingEnabled) { try { HookAccounts(); PushAllState(); PushOrders(true); } catch (Exception ex) { FailMsg("", "orders state: " + ex.Message); } try { PushPnl(true); } catch (Exception ex) { FailMsg("", "P&L: " + ex.Message); } }
+                    if (TradingEnabled) { try { HookAccounts(); PushAllState(); PushOrders(true); PushExecs(); } catch (Exception ex) { FailMsg("", "orders state: " + ex.Message); } try { PushPnl(true); } catch (Exception ex) { FailMsg("", "P&L: " + ex.Message); } }
                     while (true)
                     {
                         string[] p;

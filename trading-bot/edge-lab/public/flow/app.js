@@ -74,7 +74,7 @@ const DEF = {
   bt: true, aggMode: "ts", filterMin: 30, filterMax: 0, stdDev: 2.5, minSize: 5, maxSize: 10, minOp: 10, maxOp: 40, showText: true, btText: "#ffffffff", askColor: "#19e619ff", bidColor: "#ff1a1aff",
   dvp: false, dvpSess: "ETH", vwap: false, vwapSess: "ETH", va: 68, pocColor: "#ff00ffff", inColor: "#ff8a1aff", outColor: "#ffd84dff", vaLine: "#4f9aa6ff", vpExtend: "off", vwapColor: "#ffd400ff",
   valleys: true, sens: 40, maxValleys: 4, valleyColor: "#4fd1e8cc", deltaPos: "#22c55eff", deltaNeg: "#8b3fd6ff", vpWidth: 30, vpBox: "#a5a53acc", vpLabelMode: "full", vpv: 3,
-  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, stopPts: 10, rr: 2, dayLoss: 300, autoBE: false, sym: "NQ", btMinR: 5, btMaxR: 24, btCap: 300, btCenter: true, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
+  panel: true, risk: 300, exec: "MNQ", stopTicks: 40, stopPts: 10, rr: 2, dayLoss: 300, autoBE: false, execs: true, sym: "NQ", btMinR: 5, btMaxR: 24, btCap: 300, btCenter: true, tpColor: "#089981ff", slColor: "#f23645ff", posAlpha: 22, posSim: true, posFill: 30, posPath: true, posPathColor: "#dcdee4cc",
   vwapBands: false, volOp: 30, avp: false, avpDays: 3, avpTransp: 90, avpUp: "#e74747ff", avpDn: "#8fb89aff", avpBlue: "#5a8cffff", avpLbl: true, avpSig: true, avpEps: 0.0011, avpLam: 0.59, avpStop: 0.4, avpTgt: 1.5, fp: false, fpMode: "profile", fpImb: 3, fpRamp: "thermal", fpDelta: true, cvd: true, ladder: true, caption: true,
   tools: structuredClone(TOOLDEF), inds: [], favs: ["trend", "hline", "rect", "fib", "long", "short"], favOn: true, favPos: { x: 64, y: 58 }, mode: "flow",
 };
@@ -206,7 +206,7 @@ const MON = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", 
 // Orders go to FlowBridge (NinjaTrader), which checks them again and holds the real stop / target orders there. Flow only
 // sends: a bracket (entry + stop and target as POINTS from the fill), moves, close, flatten. Nothing is sent unless the
 // bridge has "Trading enabled" AND you pressed ARM here (arming is never saved: every page load starts disarmed).
-const T = { on: false, accts: [], max: 0, brs: new Map(), pos: new Map(), pnl: new Map(), ords: new Map(), msg: "", msgT: 0, mv: {} };
+const T = { on: false, accts: [], max: 0, brs: new Map(), pos: new Map(), pnl: new Map(), ords: new Map(), ex: new Map(), msg: "", msgT: 0, mv: {} };
 const tLocked = () => !!T.pnl.get(S.tacct)?.lock;
 let ARMED = false;
 function tmsg(t, bad) { T.msg = t; T.bad = !!bad; T.msgT = performance.now(); panelKey = ""; dirty = true; }
@@ -236,12 +236,13 @@ function onMsg(m) {
     if (m.st === "rejected") tmsg(`Order rejected: ${m.err || "by the broker"}`, true); else if (m.err) tmsg(m.err, true);
     else if (m.st === "closed") tmsg(`${m.sym} closed ${m.why === "tp" ? "at target" : m.why === "sl" ? "at stop" : "by you"} · ${fmtP(m.x)}`); panelKey = ""; dirty = true; }
   else if (m.k === "pos") { T.pos.set(m.acct + "|" + m.sym, m); panelKey = ""; dirty = true; }
+  else if (m.k === "ex") { let M = T.ex.get(m.acct); if (!M) T.ex.set(m.acct, (M = new Map())); for (const x of m.list || []) M.set(x.id, x); T.exV = (T.exV || 0) + 1; dirty = true; }
   else if (m.k === "ords") { T.ords.set(m.acct, m.list || []); for (const k of Object.keys(T.mv)) if (k.startsWith("o|")) delete T.mv[k]; dirty = true; }
   else if (m.k === "pnl") { const was = T.pnl.get(m.acct); T.pnl.set(m.acct, m); if (m.lock && m.acct === S.tacct && ARMED) { ARMED = false; tmsg("Daily loss limit hit - flattened, locked until 18:00 New York", true); }
     if (!was || was.lock !== m.lock || Math.round(was.r) !== Math.round(m.r) || was.lim !== m.lim) panelKey = ""; }
   else if (m.k === "err") { tmsg(m.err, true); T.mv = {}; }
   else if (m.k === "i") {
-    T.on = !!m.trade; T.accts = m.accts || []; T.max = m.max || 0; if (!T.accts.includes(S.tacct)) S.tacct = T.accts[0] || ""; T.brs = new Map(); T.pos = new Map(); T.pnl = new Map(); T.ords = new Map(); panelKey = "";
+    T.on = !!m.trade; T.accts = m.accts || []; T.max = m.max || 0; if (!T.accts.includes(S.tacct)) S.tacct = T.accts[0] || ""; T.brs = new Map(); T.pos = new Map(); T.pnl = new Map(); T.ords = new Map(); T.ex = new Map(); panelKey = "";
     D.tick = m.tick || 0.25; D.pv = m.pv || 20; D.sym = String(m.sym || "").replace(/ (\d\d)-(\d\d)$/, (x, mm, yy) => ` ${MON[+mm]}${yy}`);
     if (m.nt != null || m.nb != null) { if (D.keys.length) resetData(); D.hist = { n: 0, tot: (m.nt || 0) + (m.nb || 0), t0: performance.now() }; }
   }
@@ -593,7 +594,7 @@ document.getElementById("app").innerHTML = `
 <div class="bottom glass">
   <button class="sq" id="sqbtn" title="Theme"></button>
   <span class="chip tpl" id="tplbtn"><svg viewBox="0 0 24 24"><path d="M4 18L9 6M9 18l5-12M14 18l5-12"/></svg>Templates</span>
-  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span>
+  <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span><span class="chip" data-tg="execs"><span class="r"></span>Trades</span>
   <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
 const cv = $("#cv"), ctx = cv.getContext("2d");
@@ -692,6 +693,7 @@ function draw() {
   if (S.fp) drawFootprint(G);
   else for (let i = i0; i <= i1; i++) candleAt(G, i);
   if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
+  drawExecs(G);
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
@@ -1210,6 +1212,36 @@ function liveLines() {
 }
 // TradingView-style tags on the line: [signed size] [P&L in USD] [x] for the trade, [size] [SL / TP and its $] for the exits,
 // plus a coloured price tag on the axis. The x closes the trade at market (the stop and target are cancelled with it).
+// entry / exit arrows from the account's real fills: buy = arrow up under the price, sell = arrow down above it; each closed
+// round trip gets a thin dashed line entry -> exit (green win, red loss) and its $ result beside the exit. Hover = details.
+let exC = { v: -1, acct: "", trips: [], fills: [] };
+function execTrips() {
+  if (exC.v === T.exV && exC.acct === S.tacct) return exC; const fam = family(), M = T.ex.get(S.tacct), fills = M ? [...M.values()].filter((x) => x.sym === fam.mini || x.sym === fam.micro).sort((a, b) => a.ts - b.ts) : [];
+  const trips = [], open = {};
+  for (const f of fills) { const Q = open[f.sym] || (open[f.sym] = []); let q = f.q; const pv = PV[f.sym] || 1;
+    while (q > 0 && Q.length && Q[0].side !== f.side) { const lot = Q[0], m = Math.min(q, lot.q); trips.push({ e: lot.f, x: f, q: m, pnl: (f.px - lot.f.px) * lot.side * m * pv }); lot.q -= m; q -= m; if (!lot.q) Q.shift(); }
+    if (q > 0) Q.push({ f, side: f.side, q }); }
+  exC = { v: T.exV, acct: S.tacct, trips, fills }; return exC;
+}
+function drawExecs(G) {
+  if (!S.execs || !T.ex.size || !G.N) return; const { trips, fills } = execTrips(); if (!fills.length) return;
+  const t0 = G.tOf(G.i0) - G.tfms, t1 = G.tOf(G.i1) + 2 * G.tfms, X = (ts) => G.x(Math.floor(G.iOf(ts) + 1e-9)), BUY = "#3d8bffff", SELL = "#ff4d6dff";
+  ctx.save(); ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+  const byExit = new Map();
+  for (const t of trips) { if (t.x.ts < t0 && t.e.ts < t0) continue; if (t.e.ts > t1) continue; ctx.strokeStyle = rgba(withA(t.pnl >= 0 ? "#22c55eff" : "#ff5c5cff", 0.85)); line(X(t.e.ts), G.y(t.e.px), X(t.x.ts), G.y(t.x.px)); byExit.set(t.x.id, (byExit.get(t.x.id) || 0) + t.pnl); }
+  ctx.setLineDash([]); let hov = null;
+  for (const f of fills) { if (f.ts < t0 || f.ts > t1) continue; const x = X(f.ts), y = G.y(f.px), up = f.side > 0, col = up ? BUY : SELL, s = 8, d = up ? 1 : -1;
+    ctx.save(); ctx.shadowColor = rgba(withA(col, 0.7)); ctx.shadowBlur = 8; ctx.fillStyle = rgba(col); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.lineJoin = "round"; ctx.beginPath();
+    ctx.moveTo(x, y + d * 3); ctx.lineTo(x - s, y + d * (3 + s * 1.4)); ctx.lineTo(x - s * 0.35, y + d * (3 + s * 1.4)); ctx.lineTo(x - s * 0.35, y + d * (3 + s * 2.2)); ctx.lineTo(x + s * 0.35, y + d * (3 + s * 2.2)); ctx.lineTo(x + s * 0.35, y + d * (3 + s * 1.4)); ctx.lineTo(x + s, y + d * (3 + s * 1.4));
+    ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke(); ctx.restore();
+    const r = byExit.get(f.id); if (r != null) { const txt = `${r >= 0 ? "+" : "−"}$${Math.abs(r).toFixed(0)}`; ctx.font = `700 12px Inter, ${FONTF}`; const w = ctx.measureText(txt).width + 12, yy = y + d * (3 + s * 1.2);
+      ctx.fillStyle = rgba(r >= 0 ? "#0a7a5cf2" : "#a3202df2"); rr(x + s + 6, yy - 10, w, 20, 10); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(txt, x + s + 12, yy + 0.5); }
+    if (V.mouse && Math.hypot(V.mouse.mx - x, V.mouse.my - (y + d * 14)) < 12) hov = { f, x, y: y + d * 14 }; }
+  if (hov) { const f = hov.f, NYT = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const txt = `${f.side > 0 ? "Buy" : "Sell"} ${f.q} ${f.sym} @ ${fmtP(f.px)} · ${NYT.format(f.ts)}`; ctx.font = `600 11.5px Inter, ${FONTF}`; const w = ctx.measureText(txt).width + 16;
+    ctx.fillStyle = "rgba(14,14,18,.94)"; rr(hov.x + 12, hov.y - 12, w, 24, 5); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(txt, hov.x + 20, hov.y); }
+  ctx.restore(); ctx.textAlign = "left";
+}
 let LIVEX = [];
 const usdT = (v) => `${v >= 0 ? "+" : "-"}${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
 function drawLive(G) {
@@ -1235,7 +1267,7 @@ function drawLive(G) {
   ctx.restore(); ctx.textAlign = "left";
 }
 const liveHit = (G, mx, my) => (mx > G.PX0 && mx < G.PX1 ? liveLines().filter((l) => l.drag).find((l) => Math.abs(G.y(l.p) - my) <= 6) : null);
-window.__orders = { T, armed: () => ARMED, lines: () => liveLines().map((l) => [l.b.id, l.w, l.p]), x: () => LIVEX };     // test hook
+window.__orders = { trips: () => execTrips().trips.map((t) => [t.e.side, t.q, t.e.px, t.x.px, Math.round(t.pnl)]), T, armed: () => ARMED, lines: () => liveLines().map((l) => [l.b.id, l.w, l.p]), x: () => LIVEX };     // test hook
 let dtbKey = "";
 function dtb() {
   const el = $("#dtb"), d = DR.find((x) => x.id === V.sel);

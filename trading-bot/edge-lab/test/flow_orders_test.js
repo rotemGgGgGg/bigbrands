@@ -106,6 +106,13 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   const xs = await p.evaluate(() => window.__orders.x().find((r) => r.id === 'o|NT77')); const rc = await p.evaluate(() => document.querySelector('#cv').getBoundingClientRect().toJSON());
   if (xs) { await p.evaluate(() => { window.__sent.length = 0; }); await p.mouse.click(rc.left + xs.x + xs.w / 2, rc.top + xs.y + xs.h / 2); await p.waitForTimeout(120); }
   ok('x on a foreign order cancels it (cxo)', await p.evaluate(() => window.__sent.some((x) => x.cmd === 'cxo' && x.oid === 'NT77')));
+  // entry / exit arrows from fills: FIFO round trips with $ result
+  const l4 = await p.evaluate(() => window.__flow.D.last), T4 = await p.evaluate(() => { const K = window.__flow.D.keys; return K[K.length - 30]; });
+  await feed([{ k: 'ex', acct: 'Sim101', list: [{ id: 'x1', sym: 'MNQ', side: 1, q: 2, px: l4 - 20, ts: T4 + 1000 }, { id: 'x2', sym: 'MNQ', side: -1, q: 2, px: l4 - 10, ts: T4 + 600000 },
+    { id: 'x3', sym: 'MNQ', side: -1, q: 1, px: l4 - 5, ts: T4 + 900000 }, { id: 'x4', sym: 'MNQ', side: 1, q: 1, px: l4, ts: T4 + 1200000 }] }]); await p.waitForTimeout(400);
+  const tr = await p.evaluate(() => window.__orders.trips());
+  ok('fills -> round trips: long 2 +10 pts = +$40, short 1 -5 pts = -$10', tr.length === 2 && tr[0][4] === 40 && tr[1][4] === -10, JSON.stringify(tr));
+  await p.screenshot({ path: OUT + '/orders_execs.png' });
   // disconnect disarms
   await p.evaluate(() => window.__ws.close()); await p.waitForTimeout(200); ok('disconnect disarms', !(await p.evaluate(() => window.__orders.armed())));
   ok('no JavaScript errors', errs.length === 0, errs.slice(0, 3).join(' | '));
