@@ -17,6 +17,10 @@
 // stop below / target above the price for a long (mirror for a short). A rejected stop flattens that trade at once.
 //   Flow -> bridge: {"cmd":"br","id","acct","sym":"MNQ","side":1|-1,"qty","type":"MKT"|"LMT","px","sl":<pts>,"tp":<pts>}
 //                   {"cmd":"mv","id","w":"sl"|"tp"|"e","px"}  {"cmd":"close","id"}  {"cmd":"flat","acct"}
+//                   {"cmd":"be","id"} stop to entry  {"cmd":"trail","id","pts"} (0 = off)  {"cmd":"part","id"} half out at market
+//                   {"cmd":"lim","acct","usd"} Flow's daily loss limit (can only make the bridge's tighter)
+//   Daily loss lock: realized + open P&L of the account <= -limit -> everything on that index flattened, new orders refused
+//   until 18:00 New York. Trailing stop and auto breakeven (abe=1 on "br": stop to entry at +1R) run HERE, on every price.
 //   bridge -> Flow: {"k":"br","id","acct","sym","side","qty","st":"pending|open|closed|cancelled|rejected","e","sl","tp","x","why","err"}
 //                   {"k":"pos","acct","sym","q":<signed>,"avg"}   {"k":"err","id","err"}
 // 22 Dec 2026 speed rework: trades kept by time (TickHours) instead of a huge count, compact trade arrays (about half the
@@ -83,6 +87,9 @@ namespace NinjaTrader.NinjaScript.Indicators
         [NinjaScriptProperty, Range(1, 50), Display(Name = "Max contracts per order", Order = 12, GroupName = "Orders")]
         public int MaxContracts { get; set; }
 
+        [NinjaScriptProperty, Range(0, 100000), Display(Name = "Daily loss limit $ (0 = off)", Order = 13, GroupName = "Orders", Description = "Realized + open P&L of the account at or below minus this: flatten and refuse new orders until 18:00 New York.")]
+        public int DailyLossLimit { get; set; }
+
         [NinjaScriptProperty, Display(Name = "NinjaTrader time zone (Windows id)", Order = 4, GroupName = "FlowBridge", Description = "Same as Tools > Options > General > Time zone. Eastern Standard Time = New York, Israel Standard Time = Israel, UTC = UTC.")]
         public string TimeZoneId { get; set; }
 
@@ -96,7 +103,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                 IsOverlay = true;
                 IsSuspendedWhileInactive = false;
                 Port = 8765; FlushMs = 0; MaxBacklog = 3000000; TimeZoneId = "Eastern Standard Time"; TickHours = 24; CandleDays = 20;
-                TradingEnabled = false; AllowedAccounts = "Sim101"; MaxContracts = 10;
+                TradingEnabled = false; AllowedAccounts = "Sim101"; MaxContracts = 10; DailyLossLimit = 300;
             }
             else if (State == State.DataLoaded)
             {
@@ -151,6 +158,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             if (e.MarketDataType != MarketDataType.Last) return;
             int a = e.Ask > 0 && e.Price >= e.Ask ? 1 : e.Bid > 0 && e.Price <= e.Bid ? -1 : 0;
             long ts = Ms(e.Time); lastPx = e.Price;
+            if (TradingEnabled && State == State.Realtime && Environment.TickCount - manageT > 200 && !managing) { manageT = Environment.TickCount; managing = true; ThreadPool.QueueUserWorkItem(_ => { try { Manage(); } catch (Exception ex) { Print("FlowBridge manage: " + ex.Message); } finally { managing = false; } }); }
             string msg = string.Format(IC, "[{0},{1},{2},{3}]", ts, e.Price, e.Volume, a);
             bool live = State == State.Realtime;
             lock (backlogLock)
@@ -177,7 +185,13 @@ namespace NinjaTrader.NinjaScript.Indicators
         }
 
         // ------------------------------------------------------------------ orders (only with Trading enabled)
-        private class Br { public string Id, Sym, St = "pending", Why = "", Err = ""; public Account Acct; public Instrument Inst; public int Side, Qty; public Order E, Sl, Tp, X; public double SlOff, TpOff, SlPx, TpPx, Fill, ExitPx; }
+        private class Br { public string Id, Sym, St = "pending", Why = "", Err = ""; public Account Acct; public Instrument Inst; public int Side, Qty; public Order E, Sl, Tp, X; public double SlOff, TpOff, SlPx, TpPx, Fill, ExitPx, Trail, R1, Rz; public bool Abe, BeDone; public int TrailT; public readonly List<Order> Parts = new List<Order>(); }
+        private volatile bool managing; private int manageT, pnlT;
+        private readonly Dictionary<string, string> lockDay = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, double> flowLim = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+        private static string TradeDay() { TimeZoneInfo ny; try { ny = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"); } catch { ny = TimeZoneInfo.Local; } return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, ny).AddHours(6).ToString("yyyy-MM-dd"); }   // new day at 18:00 NY
+        private double Limit(Account a) { double l = DailyLossLimit, f; if (flowLim.TryGetValue(a.Name, out f) && f > 0) l = l > 0 ? Math.Min(l, f) : f; return l; }
+        private bool Locked(Account a) { string d; lock (lockDay) return lockDay.TryGetValue(a.Name, out d) && d == TradeDay(); }
         private readonly Dictionary<string, Br> brs = new Dictionary<string, Br>();
         private readonly List<Account> hooked = new List<Account>();
         private readonly object brLock = new object();
@@ -199,8 +213,9 @@ namespace NinjaTrader.NinjaScript.Indicators
         private void Fail(string id, string err) { Print("FlowBridge order: " + err); Out(string.Format(IC, "{{\"k\":\"err\",\"id\":\"{0}\",\"err\":\"{1}\"}}", Esc(id), Esc(err))); }
         private void Push(Br b)
         {
-            Out(string.Format(IC, "{{\"k\":\"br\",\"id\":\"{0}\",\"acct\":\"{1}\",\"sym\":\"{2}\",\"side\":{3},\"qty\":{4},\"st\":\"{5}\",\"e\":{6},\"sl\":{7},\"tp\":{8},\"x\":{9},\"why\":\"{10}\",\"err\":\"{11}\",\"lmt\":{12}}}",
-                Esc(b.Id), Esc(b.Acct.Name), b.Sym, b.Side, b.Qty, b.St, b.Fill, b.SlPx, b.TpPx, b.ExitPx, b.Why, Esc(b.Err), b.E != null && b.E.OrderType == OrderType.Limit ? b.E.LimitPrice : 0));
+            Out(string.Format(IC, "{{\"k\":\"br\",\"id\":\"{0}\",\"acct\":\"{1}\",\"sym\":\"{2}\",\"side\":{3},\"qty\":{4},\"st\":\"{5}\",\"e\":{6},\"sl\":{7},\"tp\":{8},\"x\":{9},\"why\":\"{10}\",\"err\":\"{11}\",\"lmt\":{12},\"tr\":{13},\"abe\":{14},\"be\":{15},\"rz\":{16}}}",
+                Esc(b.Id), Esc(b.Acct.Name), b.Sym, b.Side, b.Qty, b.St, b.Fill, b.SlPx, b.TpPx, b.ExitPx, b.Why, Esc(b.Err), b.E != null && b.E.OrderType == OrderType.Limit ? b.E.LimitPrice : 0,
+                b.Trail, b.Abe ? 1 : 0, b.BeDone ? 1 : 0, b.Rz));
         }
         private void PushPos(Account a, Position p)
         {
@@ -265,6 +280,10 @@ namespace NinjaTrader.NinjaScript.Indicators
                 else if (cmd == "close") Close(id);
                 else if (cmd == "flat") Flat(v.ContainsKey("acct") ? v["acct"] : "");
                 else if (cmd == "state") PushAllState();
+                else if (cmd == "be") { Br b = GetBr(id); if (b == null || b.St != "open") Fail(id, "breakeven needs an open trade"); else Move(id, "sl", b.Fill); }
+                else if (cmd == "trail") { Br b = GetBr(id); double pts = num("pts"); if (b == null || b.St != "open") Fail(id, "trail needs an open trade"); else { b.Trail = pts > 0 ? pts : 0; Push(b); } }
+                else if (cmd == "part") Partial(id);
+                else if (cmd == "lim") { string an; v.TryGetValue("acct", out an); double u = num("usd"); lock (lockDay) flowLim[an ?? ""] = u > 0 ? u : 0; PushPnl(true); }
             }
             catch (Exception ex) { Fail(id, ex.Message); }
         }
@@ -274,6 +293,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             string an, sym, typ; v.TryGetValue("acct", out an); v.TryGetValue("sym", out sym); v.TryGetValue("type", out typ);
             var acct = Allowed().FirstOrDefault(a => a.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase));
             if (acct == null) { Fail(id, "account '" + an + "' is not in Allowed accounts"); return; }
+            if (Locked(acct)) { Fail(id, "DAILY LOSS LIMIT hit - no new orders until 18:00 New York"); return; }
             var inst = Resolve(sym ?? ""); if (inst == null) { Fail(id, "symbol " + sym + " not allowed on this chart"); return; }
             int side = (int)num("side"), qty = (int)num("qty"); double slOff = num("sl"), tpOff = num("tp"), px = num("px");
             if (side != 1 && side != -1) { Fail(id, "bad side"); return; }
@@ -284,7 +304,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             if (lmt && !(refPx > 0)) { Fail(id, "bad limit price"); return; }
             if (lmt && Math.Abs(refPx - lastPx) > 0.02 * lastPx) { Fail(id, "limit price too far from the market"); return; }
             lock (brLock) if (brs.ContainsKey(id)) { Fail(id, "duplicate order id"); return; }
-            var b = new Br { Id = id, Sym = sym, Acct = acct, Inst = inst, Side = side, Qty = qty, SlOff = slOff, TpOff = tpOff > 0 ? tpOff : 0 };
+            var b = new Br { Id = id, Sym = sym, Acct = acct, Inst = inst, Side = side, Qty = qty, SlOff = slOff, TpOff = tpOff > 0 ? tpOff : 0, Abe = num("abe") == 1 };
             b.SlPx = R(inst, refPx - side * slOff); b.TpPx = b.TpOff > 0 ? R(inst, refPx + side * b.TpOff) : 0;
             var act = side > 0 ? OrderAction.Buy : OrderAction.SellShort;
             b.E = acct.CreateOrder(inst, act, lmt ? OrderType.Limit : OrderType.Market, OrderEntry.Manual, TimeInForce.Day, qty, lmt ? refPx : 0, 0, "", "FlowE", Core.Globals.MaxDate, null);
@@ -304,7 +324,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         private void OnOrderUpdate(object sender, OrderEventArgs e)
         {
             Br hit = null;
-            lock (brLock) foreach (var b in brs.Values) if (e.Order == b.E || e.Order == b.Sl || e.Order == b.Tp || e.Order == b.X) { hit = b; break; }
+            lock (brLock) foreach (var b in brs.Values) if (e.Order == b.E || e.Order == b.Sl || e.Order == b.Tp || e.Order == b.X || b.Parts.Contains(e.Order)) { hit = b; break; }
             if (hit == null) return;
             var o = e.Order; var st = e.OrderState; bool bad = st == OrderState.Rejected || st == OrderState.Cancelled;
             if (o == hit.E)
@@ -313,9 +333,15 @@ namespace NinjaTrader.NinjaScript.Indicators
                 {
                     hit.Fill = e.AverageFillPrice; hit.Qty = e.Filled > 0 ? e.Filled : hit.Qty; hit.St = "open";
                     if (hit.SlOff > 0 && hit.E.OrderType == OrderType.Market) { hit.SlPx = R(hit.Inst, hit.Fill - hit.Side * hit.SlOff); if (hit.TpOff > 0) hit.TpPx = R(hit.Inst, hit.Fill + hit.Side * hit.TpOff); }
+                    hit.R1 = Math.Abs(hit.Fill - hit.SlPx);
                     var h = hit; ThreadPool.QueueUserWorkItem(_ => { try { PlaceExits(h); } catch (Exception ex) { Fail(h.Id, "stop not placed: " + ex.Message + " - flattening"); EmergencyExit(h); } });
                 }
                 else if (bad && hit.St == "pending") { hit.St = st == OrderState.Rejected ? "rejected" : "cancelled"; hit.Err = e.Comment ?? ""; }
+            }
+            else if (hit.Parts.Contains(o))
+            {
+                if (st == OrderState.Filled) hit.Rz += (e.AverageFillPrice - hit.Fill) * hit.Side * e.Filled * hit.Inst.MasterInstrument.PointValue;
+                else if (st == OrderState.Rejected) hit.Err = "half-out rejected: " + (e.Comment ?? "");
             }
             else if (o == hit.Sl || o == hit.Tp || o == hit.X)
             {
@@ -363,6 +389,51 @@ namespace NinjaTrader.NinjaScript.Indicators
                 if (Working(b.Tp)) { b.Tp.LimitPriceChanged = px; b.Acct.Change(new[] { b.Tp }); }
             }
             Push(b);
+        }
+
+        private Br GetBr(string id) { Br b; lock (brLock) brs.TryGetValue(id, out b); return b; }
+
+        // half out at market; the stop and target keep protecting the rest
+        private void Partial(string id)
+        {
+            Br b = GetBr(id); if (b == null || b.St != "open") { Fail(id, "half-out needs an open trade"); return; }
+            if (b.Qty < 2) { Fail(id, "half-out needs 2+ contracts (this trade has " + b.Qty + ")"); return; }
+            int q = b.Qty / 2, rest = b.Qty - q;
+            var chg = new List<Order>(); foreach (var o in new[] { b.Sl, b.Tp }) if (Working(o)) { o.QuantityChanged = rest; chg.Add(o); }
+            if (chg.Count > 0) b.Acct.Change(chg.ToArray());
+            var p = b.Acct.CreateOrder(b.Inst, b.Side > 0 ? OrderAction.Sell : OrderAction.BuyToCover, OrderType.Market, OrderEntry.Manual, TimeInForce.Day, q, 0, 0, "", "FlowP", Core.Globals.MaxDate, null);
+            lock (brLock) b.Parts.Add(p); b.Qty = rest; Push(b);
+            b.Acct.Submit(new[] { p });
+        }
+
+        // every ~200 ms on live prices: auto breakeven at +1R, trailing stop, daily loss lock
+        private void Manage()
+        {
+            double px = lastPx; Br[] open; lock (brLock) open = brs.Values.Where(x => x.St == "open").ToArray();
+            foreach (var b in open)
+            {
+                if (!Working(b.Sl)) continue; double tick = b.Inst.MasterInstrument.TickSize, want = double.NaN;
+                if (b.Abe && !b.BeDone && b.R1 > 0 && (px - b.Fill) * b.Side >= b.R1) { b.BeDone = true; if ((b.Fill - b.SlPx) * b.Side > 0) want = b.Fill; }
+                if (b.Trail > 0) { double t = R(b.Inst, px - b.Side * b.Trail); if ((t - (double.IsNaN(want) ? b.SlPx : want)) * b.Side >= tick && Environment.TickCount - b.TrailT > 300) want = t; }
+                if (!double.IsNaN(want) && (want - b.SlPx) * b.Side > 0 && (px - want) * b.Side > 0)
+                { b.TrailT = Environment.TickCount; b.SlPx = R(b.Inst, want); b.Sl.StopPriceChanged = b.SlPx; b.Acct.Change(new[] { b.Sl }); Push(b); }
+            }
+            PushPnl(false);
+        }
+        private void PushPnl(bool force)
+        {
+            if (!force && Environment.TickCount - pnlT < 1000) return; pnlT = Environment.TickCount;
+            foreach (var a in Allowed())
+            {
+                double r = a.Get(AccountItem.RealizedProfitLoss, Currency.UsDollar), u = a.Get(AccountItem.UnrealizedProfitLoss, Currency.UsDollar), lim = Limit(a);
+                if (lim > 0 && r + u <= -lim && !Locked(a))
+                {
+                    lock (lockDay) lockDay[a.Name] = TradeDay();
+                    Fail("", "DAILY LOSS LIMIT $" + lim + " hit on " + a.Name + " - flattened, no new orders until 18:00 New York");
+                    try { Flat(a.Name); } catch (Exception ex) { Fail("", "FLATTEN FAILED - close it in NinjaTrader now: " + ex.Message); }
+                }
+                Out(string.Format(IC, "{{\"k\":\"pnl\",\"acct\":\"{0}\",\"r\":{1},\"u\":{2},\"lim\":{3},\"lock\":{4}}}", Esc(a.Name), Math.Round(r, 2), Math.Round(u, 2), lim, Locked(a) ? "true" : "false"));
+            }
         }
 
         private void Close(string id)
@@ -416,7 +487,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                     for (int i = 0; i < ts.Length; i += 50000) Send(ns, "[" + string.Join(",", ts, i, Math.Min(50000, ts.Length - i)) + "]");
                     Send(ns, "[{\"k\":\"e\"}]");
                     var rt = new Thread(() => ReadLoop(c)) { IsBackground = true, Name = "FlowBridgeRead" }; rt.Start();
-                    if (TradingEnabled) { HookAccounts(); PushAllState(); }
+                    if (TradingEnabled) { HookAccounts(); PushAllState(); PushPnl(true); }
                     while (true)
                     {
                         string[] p;

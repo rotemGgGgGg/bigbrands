@@ -59,3 +59,9 @@ In Flow: pick the account → **ARM** (asks to confirm, never saved) → BUY / S
 orders (OCO) - they stay if Flow closes. Drag the SL / TP lines on the chart to move them; `Close` per trade, `Flatten` for
 the account. FlowBridge re-checks every command (account, symbol of this chart's index, size, stop / target side) and
 flattens a trade whose stop is rejected. Test: `edge-lab/test/flow_orders_test.js` (fake bridge). Use Sim101 first.
+
+**Risk and management (23 Dec 2026):** `Daily loss limit $` in FlowBridge (default 300; Flow's "Max loss" can only make it
+tighter): realized + open P&L of the account at or below it → that index is flattened and new orders are refused until
+18:00 New York (Flow shows LOCKED). Per open trade: **BE** (stop to entry), **Trail** (stop follows at your Stop pts,
+runs inside NinjaTrader), **½ out** (half at market, stop / target resized), and **Auto BE 1R** (stop to entry once the
+trade is +1R). All of it runs in FlowBridge, so it keeps working with Flow closed.

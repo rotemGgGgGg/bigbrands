@@ -23,7 +23,7 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await p.click('#tp [data-act="long"]'); await p.waitForTimeout(150); ok('not armed: BUY sends nothing', (await p.evaluate(() => window.__sent.length)) === 0);
   await p.click('#tp [data-act="arm"]'); await p.waitForTimeout(200); ok('ARM (after confirm) arms', await p.evaluate(() => window.__orders.armed()));
   await p.click('#tp [data-act="long"]'); await p.waitForTimeout(150);
-  const s1 = await p.evaluate(() => window.__sent.slice());
+  const s1 = await p.evaluate(() => window.__sent.filter((x) => x.cmd === 'br'));
   ok('BUY armed: one bracket, 1 MNQ ($30 / (10 pts x $2)), stop 10 / target 20 pts, market, Sim101', s1.length === 1 && s1[0].cmd === 'br' && s1[0].sym === 'MNQ' && s1[0].qty === 1 && s1[0].side === 1 && s1[0].sl === 10 && s1[0].tp === 20 && s1[0].type === 'MKT' && s1[0].acct === 'Sim101', JSON.stringify(s1[0]));
   // bridge: fill at last, stop / target from the fill
   const last = await p.evaluate(() => window.__flow.D.last); const id = s1[0].id;
@@ -54,6 +54,30 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   // @ click armed = limit
   await p.evaluate(() => { window.__sent.length = 0; const S = window.__flow.S; S.risk = 30; S.stopPts = 10; }); await p.click('#tp [data-act="longc"]'); await p.mouse.click(700, 600); await p.waitForTimeout(150);
   const s3 = await p.evaluate(() => window.__sent.slice()); ok('Buy @ click while armed: one LIMIT bracket at the clicked price', s3.length === 1 && s3[0].type === 'LMT' && s3[0].px > 0 && s3[0].px % 0.25 === 0, JSON.stringify(s3[0]));
+  // trade management: BE, Trail on/off, half out (needs 2+), auto BE flag, daily loss lock
+  await p.evaluate(() => { window.__sent.length = 0; const S = window.__flow.S; S.exec = 'MNQ'; S.risk = 60; S.stopPts = 10; S.autoBE = true; }); await p.waitForTimeout(300);
+  await p.click('#tp [data-act="long"]'); await p.waitForTimeout(150); const s4 = await p.evaluate(() => window.__sent.slice());
+  ok('Auto BE on: the bracket asks the bridge for it (abe=1), 3 MNQ for $60 / 10 pts', s4.length === 1 && s4[0].abe === 1 && s4[0].qty === 3, JSON.stringify(s4[0]));
+  const id2 = s4[0].id, l2 = await p.evaluate(() => window.__flow.D.last);
+  await feed([{ k: 'br', id: id2, acct: 'Sim101', sym: 'MNQ', side: 1, qty: 3, st: 'open', e: l2, sl: l2 - 10, tp: l2 + 20, x: 0, why: '', err: '', lmt: 0, tr: 0, abe: 1, be: 0, rz: 0 }]); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__sent.length = 0; });
+  await p.click(`#tp [data-tact="be"][data-id="${id2}"]`); await p.click(`#tp [data-tact="trail"][data-id="${id2}"]`); await p.click(`#tp [data-tact="part"][data-id="${id2}"]`); await p.waitForTimeout(100);
+  const s5 = await p.evaluate(() => window.__sent.slice());
+  ok('BE / Trail / ½ out send be, trail (pts = stop 10), part for that trade', s5.length === 3 && s5[0].cmd === 'be' && s5[1].cmd === 'trail' && s5[1].pts === 10 && s5[2].cmd === 'part' && s5.every((x) => x.id === id2), JSON.stringify(s5));
+  await feed([{ k: 'br', id: id2, acct: 'Sim101', sym: 'MNQ', side: 1, qty: 1, st: 'open', e: l2, sl: l2, tp: l2 + 20, x: 0, why: '', err: '', lmt: 0, tr: 10, abe: 1, be: 1, rz: 24 }]); await p.waitForTimeout(300);
+  ok('after the bridge answers: Trail shows ON, ½ out disabled at 1 contract, banked $ shown', await p.evaluate((i) => { const t = document.querySelector(`#tp [data-tact="trail"][data-id="${i}"]`), h = document.querySelector(`#tp [data-tact="part"][data-id="${i}"]`); return t.classList.contains('on') && /Trail 10/.test(t.textContent) && h.disabled && /banked \+\$24/.test(document.querySelector('#tp').textContent); }, id2));
+  await p.evaluate(() => { window.__sent.length = 0; }); await p.click(`#tp [data-tact="trail"][data-id="${id2}"]`); await p.waitForTimeout(80);
+  ok('Trail again = off (pts 0)', await p.evaluate(() => window.__sent[0]?.cmd === 'trail' && window.__sent[0]?.pts === 0));
+  await feed([{ k: 'pnl', acct: 'Sim101', r: -180, u: -40, lim: 300, lock: false }]); await p.waitForTimeout(300);
+  ok('Today P&L shown (-$220 of $300)', /-\$220/.test(await p.textContent('#tp')));
+  await feed([{ k: 'pnl', acct: 'Sim101', r: -310, u: 0, lim: 300, lock: true }]); await p.waitForTimeout(300);
+  ok('loss limit hit: disarmed, ARM shows LOCKED and is disabled', !(await p.evaluate(() => window.__orders.armed())) && await p.evaluate(() => { const b = document.querySelector('#tp [data-act="arm"]'); return b.disabled && /LOCKED/.test(b.textContent); }));
+  await p.evaluate(() => { window.__sent.length = 0; }); await p.click('#tp [data-act="long"]'); await p.waitForTimeout(100);
+  ok('locked: BUY sends nothing', (await p.evaluate(() => window.__sent.filter((x) => x.cmd === 'br').length)) === 0);
+  await feed([{ k: 'pnl', acct: 'Sim101', r: 0, u: 0, lim: 300, lock: false }]); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__sent.length = 0; }); await p.click('#tp [data-act="arm"]'); await p.waitForTimeout(150);
+  ok('ARM sends the daily max loss to the bridge', await p.evaluate(() => window.__sent.some((x) => x.cmd === 'lim' && x.acct === 'Sim101' && x.usd === 300)));
+  await p.screenshot({ path: OUT + '/orders_manage.png' });
   // disconnect disarms
   await p.evaluate(() => window.__ws.close()); await p.waitForTimeout(200); ok('disconnect disarms', !(await p.evaluate(() => window.__orders.armed())));
   ok('no JavaScript errors', errs.length === 0, errs.slice(0, 3).join(' | '));
