@@ -1136,7 +1136,17 @@ function dtb() {
     + (has("dash") ? `<button data-dash title="Line style">${{ solid: "────", dash: "‒ ‒ ‒", dot: "· · · ·", dashdot: "‒ · ‒" }[s.dash]}</button>` : "")
     + `<div class="sep"></div><button data-act="settings" title="Settings">${ico("gear")}</button><button data-act="clone" title="Clone">${ico("clone")}</button><button data-act="lock" title="${d.lock ? "Unlock" : "Lock"}">${ico(d.lock ? "lock" : "unlock")}</button><button data-act="del" title="Remove (Delete)">${ico("trash")}</button>`;
 }
-let clockT = 0; function clock() { const now = Date.now(); if (now - clockT < 500) return; clockT = now; $("#clock").textContent = `${NYS.format(D.lastTs || now)} New York`; }
+// health check (23 Dec 2026): tells WHO froze. "feed" = no data arrived from NinjaTrader for a while (NinjaTrader / FlowBridge
+// side); "page" = this browser tab could not draw (browser side). Last pause of each is kept on screen for 60 s.
+const HL = { lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
+function healthTxt() {
+  const now = performance.now(), parts = [];
+  if (status === "on" && HL.lastMsg) { const g = now - HL.lastMsg; if (g > 3000) parts.push(`⚠ no data ${(g / 1000).toFixed(0)}s (NinjaTrader)`); }
+  if (HL.feedAt && now - HL.feedAt < 60000) parts.push(`last feed pause ${(HL.feedGap / 1000).toFixed(1)}s (NinjaTrader)`);
+  if (HL.pageAt && now - HL.pageAt < 60000) parts.push(`last page freeze ${(HL.pageGap / 1000).toFixed(1)}s (browser)`);
+  return parts.length ? " · " + parts.join(" · ") : status === "on" ? " · feed ok" : "";
+}
+let clockT = 0; function clock() { const now = Date.now(); if (now - clockT < 500) return; clockT = now; const el = $("#clock"), h = healthTxt(); el.textContent = `${NYS.format(D.lastTs || now)} New York${h}`; el.style.color = /⚠|pause|freeze/.test(h) ? "#ff9f43" : ""; }
 
 // ------------------------------------------------------------------ feed
 let ws = null, status = "wait", retry = null;
@@ -1145,7 +1155,7 @@ function connect() {
   clearTimeout(retry); if (S.demo) return demo(); setStatus("wait", "connecting…");
   try { ws = new WebSocket(S.url); } catch { setStatus("off", "bad address"); return; }
   ws.onopen = () => { D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
-  ws.onmessage = (e) => { INQ.push(e.data); };          // handled by pump() in the draw loop, a slice per frame
+  ws.onmessage = (e) => { const t = performance.now(); if (HL.lastMsg && t - HL.lastMsg > 3000 && !D.hist) { HL.feedGap = t - HL.lastMsg; HL.feedAt = t; } HL.lastMsg = t; INQ.push(e.data); };          // handled by pump() in the draw loop, a slice per frame
   ws.onclose = () => { setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
 let demoT = null, faking = false;
@@ -1575,8 +1585,11 @@ setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); 
 // Each frame: handle queued data for a few ms (more while a history loads), move the slow version at most 4x a second
 // (every 1.5 s while loading), and redraw only when something changed (at most 4x a second while loading).
 let hvT = 0, drawT = 0;
+setInterval(() => { if (busy()) pump(8); }, 100);
+document.addEventListener("visibilitychange", () => { HL.lastFrame = 0; });         // keeps handling data even when the window is covered (no frames)
 (function loop() {
   const now = performance.now();
+  if (HL.lastFrame && now - HL.lastFrame > 1000 && !document.hidden) { HL.pageGap = now - HL.lastFrame; HL.pageAt = now; } HL.lastFrame = now;
   if (busy()) pump(D.hist || INQ.length > 2 ? 40 : 14);
   const loading = !!D.hist || INQ.length > 2;
   if (D.hist && !busy() && now - D.hist.t0 > 600000) D.hist = null;     // a bridge that never sent the end marker
