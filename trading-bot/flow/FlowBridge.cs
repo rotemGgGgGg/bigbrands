@@ -81,7 +81,7 @@ namespace NinjaTrader.NinjaScript.Indicators
         [NinjaScriptProperty, Display(Name = "Trading enabled", Order = 10, GroupName = "Orders", Description = "Off = Flow can only look. On = Flow can send brackets to the allowed accounts.")]
         public bool TradingEnabled { get; set; }
 
-        [NinjaScriptProperty, Display(Name = "Allowed accounts (comma)", Order = 11, GroupName = "Orders", Description = "Exact account names Flow may trade, e.g. Sim101 or Sim101,APEX-12345. Nothing else is touched.")]
+        [NinjaScriptProperty, Display(Name = "Allowed accounts (comma)", Order = 11, GroupName = "Orders", Description = "Account names Flow may trade, comma separated. APEX* = every account starting with APEX. Nothing else is touched.")]
         public string AllowedAccounts { get; set; }
 
         [NinjaScriptProperty, Range(1, 50), Display(Name = "Max contracts per order", Order = 12, GroupName = "Orders")]
@@ -204,7 +204,10 @@ namespace NinjaTrader.NinjaScript.Indicators
         {
             var names = new HashSet<string>((AllowedAccounts ?? "").Split(',').Select(x => x.Trim()).Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase);
             // exact account name OR the name shown in Control Center > Accounts > Display name
-            lock (Account.All) return Account.All.Where(a => names.Contains(a.Name) || (!string.IsNullOrEmpty(a.DisplayName) && names.Contains(a.DisplayName))).ToList();
+            // "APEX*" = every account whose name (or display name) starts with APEX
+            var pre = names.Where(x => x.EndsWith("*") && x.Length > 1).Select(x => x.TrimEnd('*')).ToList();
+            Func<string, bool> ok = n => !string.IsNullOrEmpty(n) && (names.Contains(n) || pre.Any(p => n.StartsWith(p, StringComparison.OrdinalIgnoreCase)));
+            lock (Account.All) return Account.All.Where(a => ok(a.Name) || ok(a.DisplayName)).ToList();
         }
         private void HookAccounts()
         {
