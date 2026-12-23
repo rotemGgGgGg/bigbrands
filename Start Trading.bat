@@ -9,7 +9,10 @@ rem 1) R|Trader Pro (needed for "Rithmic plug-in mode") - found wherever it is i
 set "RTP=C:\Program Files (x86)\Rithmic\Rithmic Trader Pro\Rithmic Trader Pro.exe"
 if not exist "%RTP%" for /r "C:\Program Files (x86)\Rithmic" %%f in (*Trader*Pro*.exe) do set "RTP=%%~f"
 if not exist "%RTP%" set "RTP="
-if defined RTP ( tasklist | find /i "Rithmic Trader Pro" >nul || start "" "%RTP%" ) else echo R^|Trader Pro not found - start it by hand.
+set "WAITRT="
+if defined RTP ( tasklist | find /i "Rithmic Trader Pro" >nul || ( start "" "%RTP%" & set "WAITRT=1" ) ) else echo R^|Trader Pro not found - start it by hand.
+rem NinjaTrader connects through R|Trader (plug-in mode): give R|Trader time to log in first
+if defined WAITRT ( echo Waiting 25 s for R^|Trader Pro to log in... & timeout /t 25 >nul )
 
 rem 2) NinjaTrader (reopens the last saved workspace; the connection connects by itself if "Connect on startup" is on)
 tasklist | find /i "NinjaTrader.exe" >nul || start "" "C:\Program Files\NinjaTrader 8\bin\NinjaTrader.exe"
