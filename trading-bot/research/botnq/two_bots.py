@@ -6,11 +6,14 @@ Honesty: the same search on 200 fake lists (his days and sides, times moved 45-1
 and a hold-out: the pair is chosen on one half of his trades and scored on the other half, next to the fakes' hold-out.
     python botnq/two_bots.py        -> botnq/two_bots.md         (~20 s)
     python botnq/two_bots.py hard   -> botnq/two_bots_hard.md    harder fakes: moved to ANOTHER fresh 30-min break of the same
-                                       day, side and window (morning / after 09:30) - is it HIS break, or any break?"""
+                                       day, side and window (morning / after 09:30) - is it HIS break, or any break?
+    add  exact   -> trades_exact.csv (25 pixel-exact bars): a hit = the rule fires inside his bar or the minute before, price ignored"""
 import os, sys, time, itertools, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import mimic_factory as MF
+EXACT = "exact" in sys.argv
+if EXACT: os.environ["MF_TRADES"] = "trades_exact.csv"
 HARD = "hard" in sys.argv; NF = 200; CAPS = (2, 3, 4); TOP = 2500; OUT = []; t0 = time.time()
 def say(x=""): print(x, flush=True); OUT.append(x)
 base = MF.features
@@ -35,6 +38,13 @@ PF, PP = pack(Fm), pack(Fp)
 
 # trade lists: real + fakes -> a 21-bit code per event
 BRK = Fm[:, names.index("fresh2m30")]; rng = np.random.default_rng(23); pxat = {(d, m): p for d, m, p in zip(ev.day.values, ev.nym.values, ev.px.values)}
+if EXACT:
+    T["epx"] = 0.0
+    def hm(ev, T):
+        Z = np.zeros((len(ev), len(T)), np.float32); mn = lambda s: int(s[:2]) * 60 + int(s[3:]) - 420
+        for j, t in enumerate(T.itertuples()): Z[:, j] = (ev.day.values == t.date) & (ev.side.values == (1 if t.side == "long" else -1)) & (ev.nym.values >= mn(t.t0) - 1) & (ev.nym.values <= mn(t.t1))
+        return Z
+    MF.hit_matrix = hm
 def fake():
     Q = T.copy(); Q["epx"] = Q.epx.astype(float); mn = lambda s: int(s[:2]) * 60 + int(s[3:]); fm = lambda v: f"{v//60:02d}:{v%60:02d}"
     for i, t in T.iterrows():
@@ -81,7 +91,7 @@ def one(k):
         b, i, U, w = pair(sel, 3); res["ho", nm] = (b, float(pc(U[w[:, 0], w[:, 1]] & ~sel & ((1 << nt) - 1)).mean()))
     return res
 with ThreadPoolExecutor(8) as ex: Z = list(ex.map(one, range(NF + 1)))
-say("\n## his trades hit (of 21): real list vs fake lists")
+say(f"\n## his trades hit (of {nt}): real list vs fake lists")
 for kind in ("single", "pair"):
     for cap in CAPS:
         r = Z[0][kind, cap]; f = np.array([z[kind, cap] for z in Z[1:]])
@@ -96,4 +106,4 @@ for k, sel in SPL.items():
     r = Z[0]["ho", k]; f = np.array([z["ho", k][1] for z in Z[1:]]); tot += [z["ho", k][1] for z in Z]
     say(f"   {k:14s}: chosen {r[0]}/{sel.sum()} | unseen {r[1]:.2f}/{(~sel).sum()} | fakes unseen mean {f.mean():.2f}, 95th {np.percentile(f,95):.2f} | fakes >= real {np.mean(f>=r[1]):.0%}")
 say(f"   all four together: real {tot[0]:.2f} | fakes mean {tot[1:].mean():.2f}, 95th {np.percentile(tot[1:],95):.2f} | fakes >= real {np.mean(tot[1:]>=tot[0]):.1%}")
-say(f"\ndone in {time.time()-t0:.0f} s"); open(os.path.join(H, "two_bots_hard.md" if HARD else "two_bots.md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+say(f"\ndone in {time.time()-t0:.0f} s"); open(os.path.join(H, "two_bots" + "_exact" * EXACT + "_hard" * HARD + ".md"), "w", encoding="utf-8").write("\n".join(OUT) + "\n")

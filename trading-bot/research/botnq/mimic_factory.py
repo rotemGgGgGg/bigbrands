@@ -22,10 +22,10 @@ def say(x=""): print(x, flush=True); OUT.append(x)
 
 def load(prefix=""):
     out = []
-    for f in (f"nov_full_1m{prefix}.csv", f"recent_1m{prefix}.csv"):
+    for f in (f"nov_full_1m{prefix}.csv", f"recent_1m{prefix}.csv", f"recent_all_1m{prefix}.csv"):
         D = pd.read_csv(os.path.join(H, f)); h = D.ny.str[:2].astype(int)
         t = pd.to_datetime(D.date) + pd.to_timedelta(h, unit="h") + pd.to_timedelta(D.ny.str[3:].astype(int), unit="m")
-        if "full" in f: t = t.where(h < 18, t - pd.Timedelta(days=1))
+        if "full" in f or "_all_" in f: t = t.where(h < 18, t - pd.Timedelta(days=1))
         out.append(D.assign(t=t).set_index("t")[["o", "h", "l", "c", "v"]])
     X = pd.concat(out).sort_index(); return X[~X.index.duplicated()].astype(float)
 
@@ -104,7 +104,7 @@ def features(X, E):
 
 
 def build():
-    X, E = load(), load("_ES"); T = pd.read_csv(os.path.join(H, "trades_fixed.csv"))
+    X, E = load(), load("_ES"); T = pd.read_csv(os.path.join(H, os.environ.get("MF_TRADES", "trades_fixed.csv")))
     days = sorted(T.date.unique()); F = features(X, E); names = sorted(F)
     idx = X.index; nym = idx.hour * 60 + idx.minute; dd = idx.normalize().strftime("%Y-%m-%d")
     keep = np.flatnonzero(np.isin(dd, days) & (nym >= 240) & (nym < 780))
