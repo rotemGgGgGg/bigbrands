@@ -203,7 +203,8 @@ namespace NinjaTrader.NinjaScript.Indicators
         private List<Account> AllowedAccts()
         {
             var names = new HashSet<string>((AllowedAccounts ?? "").Split(',').Select(x => x.Trim()).Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase);
-            lock (Account.All) return Account.All.Where(a => names.Contains(a.Name)).ToList();
+            // exact account name OR the name shown in Control Center > Accounts > Display name
+            lock (Account.All) return Account.All.Where(a => names.Contains(a.Name) || (!string.IsNullOrEmpty(a.DisplayName) && names.Contains(a.DisplayName))).ToList();
         }
         private void HookAccounts()
         {
