@@ -1202,19 +1202,23 @@ const usdT = (v) => `${v >= 0 ? "+" : "-"}${Math.abs(v).toLocaleString("en-US", 
 function drawLive(G) {
   LIVEX = []; const L = liveLines(); if (!L.length) return; ctx.save(); ctx.textBaseline = "middle";
   const LONG = "#089981ff", SHORT = "#f23645ff", DARK = "#131722f2";
+  // shaded zones entry -> stop (red) and entry -> target (green), so the trade is visible at a glance
+  for (const l of L) { if (l.w === "e") continue; const e = L.find((q) => q.b === l.b && q.w === "e"); if (!e) continue; const y1 = G.y(e.p), y2 = G.y(l.p);
+    ctx.fillStyle = rgba(withA(l.w === "sl" ? SHORT : LONG, 0.13)); ctx.fillRect(G.PX0, Math.min(y1, y2), G.PX1 - G.PX0, Math.abs(y2 - y1)); }
   for (const l of L) {
     const yy = Math.round(G.y(l.p)) + 0.5; if (yy < G.PY0 - 2 || yy > G.PY1 + 2) continue; const b = l.b, moving = T.mv[b.id + l.w] != null, pv = PV[b.sym] || 1, eP = b.st === "open" ? b.e : b.lmt;
-    ctx.strokeStyle = rgba(l.col); ctx.lineWidth = 1; ctx.setLineDash(l.w === "e" && b.st === "open" ? [] : [4, 3]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]);
+    const lc = l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.w === "sl" ? SHORT : LONG;
+    ctx.strokeStyle = rgba(lc); ctx.lineWidth = 2; ctx.setLineDash(b.st === "open" ? [] : [6, 4]); line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); ctx.lineWidth = 1;
     // segments: [text, background]
     let segs;
-    if (l.w === "e") { const v = brPnl(b); segs = [[`${b.side > 0 ? "" : "−"}${b.qty}`, b.side > 0 ? LONG : SHORT], [b.st === "open" ? (v == null ? "—" : usdT(v)) : `${b.side > 0 ? "BUY" : "SELL"} LMT ${fmtP(l.p)}`, b.st === "open" ? (v >= 0 ? "#0b5e4ff2" : "#7a1d26f2") : DARK], ["×", DARK]]; }
-    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${l.w.toUpperCase()}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#7a1d26f2" : "#0b5e4ff2"]]; }
-    ctx.font = `600 11.5px ${FONTF}`; const pad = 8, h = 20, ws = segs.map(([t]) => ctx.measureText(t).width + pad * 2), W = ws.reduce((a, c) => a + c, 0);
+    if (l.w === "e") { const v = brPnl(b); segs = [[`${b.side > 0 ? "" : "−"}${b.qty}`, b.side > 0 ? LONG : SHORT], [b.st === "open" ? (v == null ? "—" : usdT(v)) : `${b.side > 0 ? "BUY" : "SELL"} LMT ${fmtP(l.p)}`, b.st === "open" ? (v >= 0 ? "#0a7a5cff" : "#a3202dff") : DARK], ["×", DARK]]; }
+    else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${l.w.toUpperCase()}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#a3202dff" : "#0a7a5cff"]]; }
+    ctx.font = `700 13px ${FONTF}`; const pad = 10, h = 24, ws = segs.map(([t]) => ctx.measureText(t).width + pad * 2), W = ws.reduce((a, c) => a + c, 0);
     let X = Math.round(G.PX0 + (G.PX1 - G.PX0) * 0.62 - W / 2); X = Math.max(G.PX0 + 4, Math.min(X, G.PX1 - W - 6));
-    ctx.fillStyle = "rgba(0,0,0,.35)"; rr(X + 1, yy - h / 2 + 2, W, h, 3); ctx.fill();
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 10; ctx.fillStyle = "#000"; rr(X, yy - h / 2, W, h, 4); ctx.fill(); ctx.restore();
     let x = X; segs.forEach(([t, bg], i) => { ctx.fillStyle = rgba(bg); ctx.fillRect(x, yy - h / 2, ws[i], h); ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.fillText(t, x + ws[i] / 2, yy + 0.5);
       if (t === "×") LIVEX.push({ x, y: yy - h / 2, w: ws[i], h, id: b.id }); x += ws[i]; });
-    ctx.strokeStyle = rgba(withA(l.col, 0.9)); ctx.strokeRect(X + 0.5, yy - h / 2 + 0.5, W - 1, h - 1);
+    ctx.strokeStyle = rgba(lc); ctx.lineWidth = 1.5; ctx.strokeRect(X + 0.75, yy - h / 2 + 0.75, W - 1.5, h - 1.5); ctx.lineWidth = 1;
     // price tag on the axis
     ctx.fillStyle = rgba(l.w === "e" ? (b.side > 0 ? LONG : SHORT) : l.col); rr(G.PX1 + 1, yy - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = `${S.scaleSize}px ${FONTF}`; ctx.fillText(fmtP(l.p), G.PX1 + 8, yy);
   }
