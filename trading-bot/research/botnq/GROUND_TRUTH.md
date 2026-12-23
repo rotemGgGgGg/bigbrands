@@ -77,6 +77,9 @@ gap existed, so there is no fresh MSS at the entry. The bot seems to enter the f
 trend, without waiting for a new structure break.
 
 ## Scale-in (found 2026-12-03 from the arrows)
+CHECKED 2026-12-23 (adds_seen.md): more likely one order filled in parts - the heads share one bar, exits show them as often, and ticks show
+no move against the entry before two of the five. The prices and minutes below were read by eye and are superseded.
+
 Several trades show TWO entry arrows of the same colour and ONE exit arrow of the other colour:
 - 24.11 13:15 short ~26,282: 26,255 at 13:16, then UP to 26,304 at 13:22 (a second sell = the add), back to 26,256 at 13:22,
   then 26,350 by 13:25. Two sells ~26,282 / ~26,300, one buy ~26,256 -> both in profit.

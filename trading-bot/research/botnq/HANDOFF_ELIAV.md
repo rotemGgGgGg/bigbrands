@@ -7,7 +7,9 @@
 2. **His published history looks cleaner than what these rules can produce.** With the live stop (+3 / -60 points) the rebuilt bot has 55 losers in
    38 months, not 22, and 25 from 25 July 2025 to 15 Dec 2026, not 0. News days, range width and 1H structure do not close the gap, alone or
    together (gap_fit.md). His own figures disagree too: $146,000 from 1,777 trades, with a loser the size of 16 Dec, needs ~46 losers, not 22
-   (if the size was the same in both versions). Not proof: an unknown condition, or a stop that differs between trades, is still possible.
+   (if the size was the same in both versions). ADDS were tested too (adds_model.md): equal-size adds do cut the losers to ~26, but each loser then costs
+   50-70 winners and the $146,000 shrinks to -$8,000..+$25,000. None of 385 cells gives 16 Dec, 15-30 losers and $100-200k together.
+   Not proof: an unknown condition, unequal adds, or a stop that differs between trades, is still possible.
 3. **The new version's 100 % is not explained, and should not be trusted live.** CORRECTION: the exact "762 winners, 0 losers" (1H structure + stop to
    entry after +1) was a coincidence. With the touch entry the same rule gives 720-827 winners and 2-10 losers, and the 1H filter removes no more
    losers than chance at the live stop. What stands: any break-even rule tested on bars looks far better than on ticks (75 % against 40 % wins).
@@ -15,6 +17,10 @@
 5. **Size: 31 MNQ with a 60-point stop risks ~$3,700 a trade.** That fits a 150K account with a $4,500 loss limit (one stop, not two), not a 25K.
    With a $1,000 limit (assumed for a 25K, check the plan) 8 MNQ survive one stop and 4 survive two; a +3 winner then pays ~$37 or ~$19 after fees.
    One loser costs ~26 winners; break-even needs 96.3 % wins.
+   | account | room | most MNQ at a 60-point stop | after one stop |
+   |---|---|---|---|
+   | 150K, $4,500 limit | $4,500 | 37 | 31 MNQ leave ~$740 |
+   | Rotem: Apex 25K, Intraday Trail | $1,000, and it trails open profit too | 8, only with the full $1,000 of room | ~$30 left: the account is all but gone |
 6. Every earlier section that uses a stop of 200-400 points, or calls 16 Dec unexplained, is superseded by 16 Dec / touch_fit.md / gap_fit.md.
 
 Scope: ONLY what the author himself published (public Instagram stories + his lessons), read 3 Dec 2026 onward.
@@ -190,3 +196,19 @@ calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist
 - Old version, room for a hidden filter: 1,876 rebuilt trades against his 1,777. Dropping ~99 trades would have to catch 33 of the 55 losers.
 - Bar order does not explain it: target always first, in bars of 1-15 minutes, still leaves 41-43 losers. The worst case for the entry bar gives 115.
 - 0 losers in 814 trades at the rebuilt bot's own loss rate: about 3 in 100 billion. Not luck.
+
+## ADDS / SCALE-IN TESTED (23 Dec 2026: adds_seen.py, adds_model.py and their .md files)
+- Pixels: entry arrows with more than one head on 5 charted trades - 20 Nov 16:56 (2), 23 Nov 15:55 (2), 24 Nov 13:14 (2), 25 Nov 13:24 (3),
+  1 Dec 13:00 (2; times Israel). All heads sit on the SAME bar, stacked, so there is no distance or delay to read; an arrow is not drawn at its fill price.
+- EXIT arrows are multi-headed just as often: 16 Nov, 17 Nov, 18 Nov, 20 Nov 14:04 (3), 23 Nov; 16 Dec 06:03 probably (blurred).
+- Ticks: before +4 was reached, price had gone against the five multi-head entries by 0, 0, 1.5, 7.5 and 14.5 points. Single-head entries went through
+  8, 8, 12.25 and (if the target was +4) 28 points against. No add distance X fits both. The likely reading is one order filled in parts, which
+  shows on exits as well. An add at 13-14 points on 1 Dec alone cannot be excluded.
+- Model: one unit at the touch, an equal unit at X (and 2X) against, all out at average + 2..5, stop 30-95 from the first entry; 360 cells + 25 without
+  adds. Same target and stop: fewer losers in all 280 cells with a stop up to 60 (median -12), but fewer points in 38 months in all of them.
+  Best with 16 Dec right: X 10, 2 adds, +2 / stop 60: 26 losers, 10 since July 2025, one loser = 68 winners, $900 in 38 months at the 16 Dec size.
+  Cells with 16 Dec and $100-200k have 69 or more losers. Fewest losers since July 2025 with 16 Dec right: 9, he says 0.
+- Ticks, one year: adds earn more in 74 % of the cells and have as few as 1 loser. The 38 months show what that year hides.
+- November day P&L: no cell correlates (best +0.28, chance level for one cell 0.51).
+- The 19-62 point stop on 16 Dec does not depend on the number of entries: it is how far price was from the FIRST entry in the exit bar.
+- The changing cents still say that size (or the NQ / MNQ mix) changes between days; adds are not needed for that.
