@@ -55,3 +55,9 @@ Other days:
   (entries on the breakout minute; small target / far stop or averaging-in).
 - ../pipe/out/eliav_match.md and ../pipe/README.md (12 and 17 Dec 2026): clones over 2018-2026 - a month like his is
   common for any small-target / far-stop bot; no clone with a lasting edge found.
+
+## Original story screenshots (added 23 Dec 2026)
+`stories/` = the 15 images the user sent on 2 Dec 2026 (the source of GROUND_TRUTH.md and trades_fixed.csv), at the
+resolution they were sent (phone screen captures of Instagram stories, ~550x970). story_118 = his profile page,
+story_119 = his text post, 120-132 = the chart / P&L stories (3/3 days, 150K evaluation, MFFU live, the November
+calendar in 131, three Lucid accounts in 132). No higher-resolution copies exist in this project.
