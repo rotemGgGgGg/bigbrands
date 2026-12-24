@@ -15,6 +15,14 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0m. **BEST VERSION SO FAR: 0l + only WITH THE DAY (long only if the level is above the 18:00 open, short only below), stop 200 (streak/ideas*.py, 24 Dec 2026).**
+   Bars, $1.90, realistic fills, one position: 33 trades a month. To 15 Dec 2025 +4.90 a trade, 94 % wins; next year +10.44, 93 %; largest drop 600-700 points against ~1,150 without the rule.
+   Ticks, 16 Dec 2025 - 11 Dec 2026: +12.56 / +10.81 a trade at 0.25 / 1 s delay (t 3.6 / 3.1), 92 / 89 % wins, winners average 25, ~2 big losers a month, both halves positive. Stops 100-300 all positive.
+   Luck: 0.9 % of random filters of the same size give as many points, 5 % as few big losers; about 16 day rules were tried, and the rule was already known from version B, found on these same years.
+   Accounts, 38 months, MFFU Rapid 150K: 2 MNQ 1 account, 0 burned, 22 payouts, $16,760 net; 3 MNQ 2 accounts, 1 burned, 26 payouts, $23,164; 6 MNQ 10 accounts, $48,296; 10 MNQ 21 accounts, $49,979.
+   AGAINST IT: 2018 - Oct 2023 still loses (-1.69 a trade; 2018, 2019, 2020, 2023 negative). None of 900 stop / time / escape versions is positive both before and after Oct 2023.
+   IDEAS THAT DID NOT HELP: leaving after 3-24 candles, a stop on a candle close, stops of 60-100, stops by range or daily range, stopping after a loss, weekdays, CPI / jobs days, pairs of filters (no better than shuffled measures).
+   Mixed: escape at the entry price after 4 candles gives fewer big losers (1.4 against 1.8 a month) but fewer points in the choosing period.
 0l. **BEST LEAD: leave at the first 5-minute candle that CLOSES in profit, stop 200, his two entries, no filter (streak/bar_exit*.py, his_candle.py, 24 Dec 2026).** Rotem's idea: exit by the candle, 10-20 points a trade.
    Bars with realistic fills and $1.90: +3.33 points a trade to 15 Dec 2025 (picked there from 720 exits), +6.65 in the next year, 93 % / 92 % wins, winners average 14 / 23 points. Better than all 120 random-minute versions that trade with the move (-2.88).
    Ticks, 16 Dec 2025 - 11 Dec 2026: +7.95 / +7.59 / +6.12 points a trade at 0.05 / 0.25 / 1 s delay (t 2.0-2.7), both halves positive. Unlike the 3-point target it does not depend on the fill. Stops 60-300 all positive on ticks.
