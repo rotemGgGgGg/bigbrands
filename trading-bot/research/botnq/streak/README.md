@@ -67,3 +67,6 @@ The best size in hindsight (31 in the evaluation, 6 funded) made $33,210; sizes 
 - Candidate for the risky track: target 20-30, stop 50-80, NO adds, at the largest size at which one stop fits (27-43 MNQ on MFFU Rapid 150K). All 12 neighbours pay in both periods, $871 to $2,181 a month over start days. Target 30 / stop 70 / 31 MNQ: 75 accounts, 73 payouts, $113,590 paid, $78,865 net, up to 20 accounts in a row without a payout. Target 35 breaks it.
 - Weak points: the points per trade are about zero in the last year (-1.6 to +2.2), so the recent money comes from the account structure; every neighbour loses on 2011 - Oct 2023; it was picked after seeing both periods; no ticks; MFFU price, no payout cap and unlimited repurchases are assumptions.
 - factory.py now follows the floor inside a trade (open profit first lifts it); used only when a trade carries its minute path, so factory.json is unchanged.
+
+**MFFU's published fee (fee_check.py, 24 Dec 2026).** The runs above use $1.34 a micro; MFFU's page lists $1.90. Version B, stop 200, 3 MNQ on bars to 27 Nov 2026 (502 trades): $12,736 net becomes $11,815, 28 payouts become 24,
+$224 a month averaged over start days becomes $196. Still one account, never burned. The verdict at the top (B loses on the years it never saw) does not change.
