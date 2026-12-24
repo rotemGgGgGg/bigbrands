@@ -10,6 +10,9 @@
    (if shown before fees), and the +$3,647.78 of 23 Nov cannot be +4 at all. So the exit is not simply +3 / +4; what it is remains open.
 0c. **Wide search with realistic fills (wide/README.md, wide/REPORT.md): 77M combinations of the range-edge touch, nothing passes all the rules.** Main track 4 of 20 frozen picks
    positive on the tick year, none beats 95 % of random entries. One order-flow pick beat the random entries, but its rule without the flow filter loses on the 26 earlier months.
+0d. **Why his profit per trade changes (pnl_size.md): a fixed target with a fixed size is out, the real rule is not found.** $32 to $548 a trade on one account. 2 Nov shows at
+   least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
+   Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
 1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
    BOT 1: range 00:00-06:00 New York, until 10:00. BOT 2: range 09:00-10:05, until 13:00. All three trades of 16 Dec fit.
    (Not explained: 18 Nov 12:30 long. Extra signal: 16 Nov 10:05 short.)
