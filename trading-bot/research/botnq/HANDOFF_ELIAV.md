@@ -15,6 +15,12 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0g. **Size and target read from the cents (his_size.md, 24 Dec 2026).** MFFU's own page (24 Aug 2026) lists MNQ $1.90 and NQ $4.68 a round trip. MNQ alone cannot give his cents, minis + micros can.
+   Assuming the same size on each trade of a day: 45 MNQ (4 NQ + 5 MNQ) on 23, 24 and 25 Nov (random cents share one size there in 0.2 %), 53 or 58 on 30 Nov, 25 on 1 and 2 Dec. 94 / 99 and 74 / 79 also solve the cents and mean fewer points.
+   Points then come out without a free size: 3.6-6.5 a day for two trades. On ticks a +3 target closed at market fits (miss 0.4 points a day), +4 misses by 1.4, +6 by 5.0, +10 by 14. Weak side: random cents fit one rule as well in 13 %.
+   **23 Nov is not a bigger target:** the MFFU evaluation made $3,647.78 while his calendar account made $649.50 the same day. They are two accounts (balances $64.70 apart before that day); price jumped 25.5 points within 10 ms of the touch.
+   Profile search (streak/his_profile.py): both entries, 22+ trades a month, 2,443 versions with realistic fills, the best 100 on accounts. 13 needed at most 2 accounts in the choosing period; none of them made money in the next year.
+   One loser in two live months is what the touch-fill rebuild gives (8 of 575 on ticks) and unlikely with a late fill on bars (26 of 554). So the open question is the FILL, not the entry. A forward test that logs fills would settle it.
 1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
    BOT 1: range 00:00-06:00 New York, until 10:00. BOT 2: range 09:00-10:05, until 13:00. All three trades of 16 Dec fit.
    (Not explained: 18 Nov 12:30 long. Extra signal: 16 Nov 10:05 short.)
