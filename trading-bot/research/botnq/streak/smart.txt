@@ -1,0 +1,107 @@
+336 plans, 58s. Chosen on weeks to Dec 2025 with losers twice as often.
+
+B 09:00-10:05 to 13:00, 1 add | fixed 8 then 5 | 
+   train  funded mo  4.5 | 1st payout mo  8.6, by 3/6/9/12:  0%  0% 56% 78% | burned 1+ 49% both 21% | net yr1 $3,205, 24 mo mean $13,987 median $16,789, first 5 payouts only $1,660, losing 18% | year 2 a month mean $899 median $1,090, reaches $3,800: 0%
+   same   funded mo  4.6 | 1st payout mo  8.6, by 3/6/9/12:  0%  0% 54% 70% | burned 1+ 59% both 35% | net yr1 $2,983, 24 mo mean $12,225 median $16,358, first 5 payouts only $1,378, losing 28% | year 2 a month mean $770 median $1,033, reaches $3,800: 0%
+   last   funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0% 18% 32% | burned 1+ 89% both 79% | net yr1 $550, 24 mo mean $3,444 median $-600, first 5 payouts only $298, losing 66% | year 2 a month mean $241 median $0, reaches $3,800: 0%
+   x2     funded mo  6.1 | 1st payout mo 12.4, by 3/6/9/12:  0%  0% 27% 48% | burned 1+ 76% both 54% | net yr1 $1,193, 24 mo mean $6,747 median $5,067, first 5 payouts only $923, losing 43% | year 2 a month mean $463 median $272, reaches $3,800: 0%
+   starts funded mo  4.2 | 1st payout mo  7.7, by 3/6/9/12:  0%  0% 88% 100% | burned 1+ 25% both  0% | net yr1 $5,467, 24 mo mean $19,529 median $20,089, first 5 payouts only $2,216, losing 0% | year 2 a month mean $1,172 median $1,160, reaches $3,800: 0%
+
+B 09:00-10:05 to 13:00, 1 add | fixed 10 then 5 | 
+   train  funded mo  3.8 | 1st payout mo  8.2, by 3/6/9/12:  0%  6% 59% 69% | burned 1+ 57% both 34% | net yr1 $3,387, 24 mo mean $12,558 median $16,834, first 5 payouts only $1,322, losing 30% | year 2 a month mean $764 median $1,026, reaches $3,800: 0%
+   same   funded mo  4.1 | 1st payout mo  8.4, by 3/6/9/12:  0%  8% 55% 61% | burned 1+ 66% both 45% | net yr1 $3,117, 24 mo mean $10,982 median $15,530, first 5 payouts only $1,092, losing 38% | year 2 a month mean $655 median $901, reaches $3,800: 0%
+   last   funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  3% 22% 28% | burned 1+ 92% both 84% | net yr1 $621, 24 mo mean $2,895 median $-600, first 5 payouts only $145, losing 71% | year 2 a month mean $189 median $0, reaches $3,800: 0%
+   x2     funded mo  6.3 | 1st payout mo  nan, by 3/6/9/12:  0%  4% 32% 44% | burned 1+ 81% both 64% | net yr1 $1,331, 24 mo mean $5,877 median $-600, first 5 payouts only $641, losing 54% | year 2 a month mean $379 median $0, reaches $3,800: 0%
+   starts funded mo  3.3 | 1st payout mo  7.4, by 3/6/9/12:  0% 10% 73% 78% | burned 1+ 29% both 22% | net yr1 $4,899, 24 mo mean $16,049 median $20,558, first 5 payouts only $1,625, losing 22% | year 2 a month mean $929 median $1,160, reaches $3,800: 0%
+
+B 08:45-10:05 to 12:00, 1 add | fixed 8 then 5 | 
+   train  funded mo  4.6 | 1st payout mo  8.9, by 3/6/9/12:  0%  0% 52% 77% | burned 1+ 51% both 23% | net yr1 $3,047, 24 mo mean $13,743 median $17,087, first 5 payouts only $1,582, losing 21% | year 2 a month mean $891 median $1,107, reaches $3,800: 0%
+   same   funded mo  4.3 | 1st payout mo  8.3, by 3/6/9/12:  0%  0% 63% 78% | burned 1+ 49% both 25% | net yr1 $3,624, 24 mo mean $14,721 median $18,559, first 5 payouts only $1,603, losing 20% | year 2 a month mean $925 median $1,171, reaches $3,800: 0%
+   last   funded mo  4.6 | 1st payout mo  9.2, by 3/6/9/12:  0%  0% 47% 67% | burned 1+ 66% both 40% | net yr1 $2,508, 24 mo mean $10,793 median $14,077, first 5 payouts only $1,290, losing 30% | year 2 a month mean $690 median $928, reaches $3,800: 0%
+   x2     funded mo  4.8 | 1st payout mo  9.5, by 3/6/9/12:  0%  0% 43% 67% | burned 1+ 61% both 37% | net yr1 $2,292, 24 mo mean $10,774 median $14,122, first 5 payouts only $1,320, losing 30% | year 2 a month mean $707 median $941, reaches $3,800: 0%
+   starts funded mo  4.5 | 1st payout mo  8.3, by 3/6/9/12:  0%  0% 71% 80% | burned 1+ 32% both 20% | net yr1 $3,963, 24 mo mean $15,861 median $19,862, first 5 payouts only $1,673, losing 20% | year 2 a month mean $991 median $1,231, reaches $3,800: 0%
+
+B 08:45-10:05 to 12:00, 1 add | fixed 10 then 5 | 
+   train  funded mo  3.8 | 1st payout mo  8.1, by 3/6/9/12:  0%  3% 62% 71% | burned 1+ 55% both 30% | net yr1 $3,437, 24 mo mean $13,156 median $17,478, first 5 payouts only $1,381, losing 29% | year 2 a month mean $810 median $1,073, reaches $3,800: 0%
+   same   funded mo  3.6 | 1st payout mo  7.6, by 3/6/9/12:  0%  6% 66% 72% | burned 1+ 55% both 31% | net yr1 $4,015, 24 mo mean $14,144 median $19,254, first 5 payouts only $1,402, losing 28% | year 2 a month mean $844 median $1,146, reaches $3,800: 0%
+   last   funded mo  3.8 | 1st payout mo  8.5, by 3/6/9/12:  0%  6% 53% 61% | burned 1+ 71% both 49% | net yr1 $2,799, 24 mo mean $9,980 median $11,747, first 5 payouts only $1,062, losing 38% | year 2 a month mean $598 median $688, reaches $3,800: 0%
+   x2     funded mo  4.1 | 1st payout mo  8.9, by 3/6/9/12:  0%  2% 51% 63% | burned 1+ 64% both 43% | net yr1 $2,682, 24 mo mean $10,419 median $14,346, first 5 payouts only $1,159, losing 36% | year 2 a month mean $645 median $882, reaches $3,800: 0%
+   starts funded mo  3.5 | 1st payout mo  7.6, by 3/6/9/12:  0%  2% 71% 76% | burned 1+ 32% both 24% | net yr1 $4,529, 24 mo mean $15,932 median $20,749, first 5 payouts only $1,571, losing 24% | year 2 a month mean $950 median $1,228, reaches $3,800: 0%
+
+B 08:45-10:05 to 12:00, 1 add | wait cost 0.10, keep up to $4750, burn penalty $15000 | fastest, both burned <= 3%; fastest, both burned <= 10%; fastest, both burned <= 20%
+   train  funded mo  4.7 | 1st payout mo  9.1, by 3/6/9/12:  0%  0% 49% 85% | burned 1+ 88% both  0% | net yr1 $3,153, 24 mo mean $17,646 median $17,245, first 5 payouts only $2,048, losing 0% | year 2 a month mean $1,208 median $1,203, reaches $3,800: 0%
+   same   funded mo  4.4 | 1st payout mo  8.5, by 3/6/9/12:  0%  0% 56% 88% | burned 1+ 89% both  0% | net yr1 $3,750, 24 mo mean $18,167 median $17,833, first 5 payouts only $2,043, losing 0% | year 2 a month mean $1,201 median $1,220, reaches $3,800: 0%
+   last   funded mo  5.5 | 1st payout mo 10.2, by 3/6/9/12:  0%  0% 34% 67% | burned 1+ 94% both  1% | net yr1 $2,020, 24 mo mean $13,569 median $12,930, first 5 payouts only $1,978, losing 1% | year 2 a month mean $962 median $980, reaches $3,800: 0%
+   x2     funded mo  5.2 | 1st payout mo  9.8, by 3/6/9/12:  0%  0% 36% 72% | burned 1+ 90% both  0% | net yr1 $2,304, 24 mo mean $14,375 median $14,074, first 5 payouts only $2,006, losing 1% | year 2 a month mean $1,006 median $1,027, reaches $3,800: 0%
+   starts funded mo  4.4 | 1st payout mo  8.3, by 3/6/9/12:  0%  0% 83% 100% | burned 1+ 98% both  0% | net yr1 $4,777, 24 mo mean $20,764 median $21,531, first 5 payouts only $1,960, losing 0% | year 2 a month mean $1,332 median $1,333, reaches $3,800: 0%
+
+B 08:45-10:05 to 12:00, 1 add | wait cost 0.10, keep up to $4750, burn penalty $40000 | fastest, both burned <= 3%
+   train  funded mo  4.7 | 1st payout mo  9.1, by 3/6/9/12:  0%  0% 49% 85% | burned 1+ 88% both  0% | net yr1 $3,153, 24 mo mean $17,627 median $17,238, first 5 payouts only $2,048, losing 0% | year 2 a month mean $1,206 median $1,200, reaches $3,800: 0%
+   same   funded mo  4.4 | 1st payout mo  8.5, by 3/6/9/12:  0%  0% 56% 88% | burned 1+ 89% both  0% | net yr1 $3,753, 24 mo mean $18,155 median $17,802, first 5 payouts only $2,043, losing 0% | year 2 a month mean $1,200 median $1,220, reaches $3,800: 0%
+   last   funded mo  5.5 | 1st payout mo 10.2, by 3/6/9/12:  0%  0% 34% 67% | burned 1+ 93% both  0% | net yr1 $2,024, 24 mo mean $13,567 median $12,930, first 5 payouts only $1,979, losing 1% | year 2 a month mean $962 median $980, reaches $3,800: 0%
+   x2     funded mo  5.2 | 1st payout mo  9.8, by 3/6/9/12:  0%  0% 36% 72% | burned 1+ 90% both  0% | net yr1 $2,303, 24 mo mean $14,359 median $14,064, first 5 payouts only $2,006, losing 1% | year 2 a month mean $1,005 median $1,025, reaches $3,800: 0%
+   starts funded mo  4.4 | 1st payout mo  8.3, by 3/6/9/12:  0%  0% 83% 100% | burned 1+ 98% both  0% | net yr1 $4,777, 24 mo mean $20,757 median $21,531, first 5 payouts only $1,960, losing 0% | year 2 a month mean $1,332 median $1,333, reaches $3,800: 0%
+
+B 08:45-10:05 to 12:00, 1 add | wait cost 0.03, keep up to $15000, burn penalty $15000 | most money, both burned <= 3%; most money, both burned <= 10%; most money, both burned <= 20%; most money of this strategy at 10%
+   train  funded mo  5.0 | 1st payout mo 13.1, by 3/6/9/12:  0%  0%  0% 34% | burned 1+ 78% both  1% | net yr1 $1,300, 24 mo mean $45,770 median $45,994, first 5 payouts only $2,033, losing 1% | year 2 a month mean $3,706 median $3,772, reaches $3,800: 49%
+   same   funded mo  4.4 | 1st payout mo 12.5, by 3/6/9/12:  0%  0%  1% 43% | burned 1+ 77% both  1% | net yr1 $2,179, 24 mo mean $48,601 median $48,428, first 5 payouts only $2,062, losing 0% | year 2 a month mean $3,868 median $3,946, reaches $3,800: 56%
+   last   funded mo  5.4 | 1st payout mo 14.6, by 3/6/9/12:  0%  0%  1% 23% | burned 1+ 86% both  5% | net yr1 $831, 24 mo mean $35,172 median $35,966, first 5 payouts only $1,917, losing 5% | year 2 a month mean $2,862 median $2,938, reaches $3,800: 25%
+   x2     funded mo  5.3 | 1st payout mo 14.5, by 3/6/9/12:  0%  0%  0% 24% | burned 1+ 82% both  2% | net yr1 $650, 24 mo mean $36,424 median $37,020, first 5 payouts only $2,038, losing 3% | year 2 a month mean $2,981 median $3,060, reaches $3,800: 27%
+   starts funded mo  3.9 | 1st payout mo 11.2, by 3/6/9/12:  0%  0%  0% 59% | burned 1+ 90% both  0% | net yr1 $2,666, 24 mo mean $49,385 median $47,492, first 5 payouts only $2,003, losing 0% | year 2 a month mean $3,893 median $3,872, reaches $3,800: 53%
+
+B 08:45-10:05 to 12:00, 1 add | wait cost 0.03, keep up to $15000, burn penalty $40000 | most money, both burned <= 3%; most money, both burned <= 10%; most money, both burned <= 20%
+   train  funded mo  5.0 | 1st payout mo 13.1, by 3/6/9/12:  0%  0%  0% 34% | burned 1+ 77% both  0% | net yr1 $1,304, 24 mo mean $45,755 median $45,796, first 5 payouts only $2,057, losing 0% | year 2 a month mean $3,704 median $3,761, reaches $3,800: 48%
+   same   funded mo  4.4 | 1st payout mo 12.5, by 3/6/9/12:  0%  0%  1% 43% | burned 1+ 77% both  0% | net yr1 $2,172, 24 mo mean $48,425 median $48,267, first 5 payouts only $2,062, losing 0% | year 2 a month mean $3,854 median $3,936, reaches $3,800: 55%
+   last   funded mo  5.4 | 1st payout mo 14.6, by 3/6/9/12:  0%  0%  1% 23% | burned 1+ 86% both  0% | net yr1 $831, 24 mo mean $35,402 median $35,574, first 5 payouts only $2,128, losing 2% | year 2 a month mean $2,881 median $2,922, reaches $3,800: 24%
+   x2     funded mo  5.3 | 1st payout mo 14.6, by 3/6/9/12:  0%  0%  0% 24% | burned 1+ 82% both  0% | net yr1 $651, 24 mo mean $36,129 median $36,622, first 5 payouts only $2,159, losing 1% | year 2 a month mean $2,957 median $3,027, reaches $3,800: 27%
+   starts funded mo  3.9 | 1st payout mo 11.2, by 3/6/9/12:  0%  0%  0% 59% | burned 1+ 90% both  0% | net yr1 $2,650, 24 mo mean $49,202 median $47,153, first 5 payouts only $2,003, losing 0% | year 2 a month mean $3,879 median $3,827, reaches $3,800: 53%
+
+B 08:45-10:05 to 12:00, 1 add | wait cost 0.10, keep up to $4750, burn penalty $5000 | fastest, both burned <= 10%; fastest, both burned <= 20%
+   train  funded mo  4.8 | 1st payout mo  9.0, by 3/6/9/12:  0%  0% 50% 85% | burned 1+ 89% both 10% | net yr1 $3,211, 24 mo mean $18,265 median $18,525, first 5 payouts only $2,030, losing 0% | year 2 a month mean $1,254 median $1,311, reaches $3,800: 0%
+   same   funded mo  4.3 | 1st payout mo  8.5, by 3/6/9/12:  0%  0% 57% 88% | burned 1+ 89% both 13% | net yr1 $3,883, 24 mo mean $18,803 median $18,876, first 5 payouts only $2,042, losing 0% | year 2 a month mean $1,243 median $1,286, reaches $3,800: 0%
+   last   funded mo  5.4 | 1st payout mo 10.1, by 3/6/9/12:  0%  0% 35% 69% | burned 1+ 93% both 19% | net yr1 $2,171, 24 mo mean $14,080 median $14,012, first 5 payouts only $1,917, losing 4% | year 2 a month mean $992 median $1,050, reaches $3,800: 0%
+   x2     funded mo  5.2 | 1st payout mo  9.8, by 3/6/9/12:  0%  0% 38% 72% | burned 1+ 91% both 12% | net yr1 $2,342, 24 mo mean $14,857 median $15,048, first 5 payouts only $1,988, losing 2% | year 2 a month mean $1,043 median $1,084, reaches $3,800: 0%
+   starts funded mo  4.2 | 1st payout mo  8.0, by 3/6/9/12:  0%  0% 83% 98% | burned 1+ 98% both  7% | net yr1 $5,073, 24 mo mean $21,868 median $21,997, first 5 payouts only $1,967, losing 0% | year 2 a month mean $1,400 median $1,418, reaches $3,800: 0%
+
+B 09:00-10:05 to 13:00, 1 add | wait cost 0.03, keep up to $15000, burn penalty $5000 | most money of this strategy at 10%
+   train  funded mo  4.9 | 1st payout mo 13.2, by 3/6/9/12:  0%  0%  2% 33% | burned 1+ 78% both  9% | net yr1 $1,282, 24 mo mean $44,948 median $46,614, first 5 payouts only $2,032, losing 2% | year 2 a month mean $3,639 median $3,792, reaches $3,800: 50%
+   same   funded mo  4.8 | 1st payout mo 13.0, by 3/6/9/12:  0%  0%  2% 36% | burned 1+ 78% both 13% | net yr1 $1,731, 24 mo mean $43,200 median $44,647, first 5 payouts only $1,969, losing 4% | year 2 a month mean $3,456 median $3,641, reaches $3,800: 45%
+   last   funded mo  6.8 | 1st payout mo 20.0, by 3/6/9/12:  0%  0%  1%  9% | burned 1+ 92% both 34% | net yr1 $-123, 24 mo mean $16,338 median $13,437, first 5 payouts only $1,369, losing 34% | year 2 a month mean $1,372 median $1,166, reaches $3,800: 6%
+   x2     funded mo  6.2 | 1st payout mo 17.3, by 3/6/9/12:  0%  0%  0% 12% | burned 1+ 86% both 19% | net yr1 $27, 24 mo mean $23,661 median $24,500, first 5 payouts only $1,899, losing 17% | year 2 a month mean $1,970 median $2,048, reaches $3,800: 11%
+   starts funded mo  3.9 | 1st payout mo 11.4, by 3/6/9/12:  0%  0%  0% 56% | burned 1+ 92% both 12% | net yr1 $2,773, 24 mo mean $45,389 median $45,592, first 5 payouts only $1,942, losing 3% | year 2 a month mean $3,551 median $3,636, reaches $3,800: 39%
+
+B 08:45-10:05 to 14:30, 1 add | wait cost 0.10, keep up to $15000, burn penalty $5000 | most money of this strategy at 10%
+   train  funded mo  4.7 | 1st payout mo 12.5, by 3/6/9/12:  0%  0%  4% 43% | burned 1+ 84% both 12% | net yr1 $2,278, 24 mo mean $44,156 median $45,625, first 5 payouts only $2,315, losing 4% | year 2 a month mean $3,490 median $3,685, reaches $3,800: 46%
+   same   funded mo  4.0 | 1st payout mo 11.4, by 3/6/9/12:  0%  0% 15% 58% | burned 1+ 83% both 14% | net yr1 $4,481, 24 mo mean $50,084 median $51,827, first 5 payouts only $2,265, losing 5% | year 2 a month mean $3,800 median $4,028, reaches $3,800: 56%
+   last   funded mo  4.9 | 1st payout mo 14.1, by 3/6/9/12:  0%  0%  8% 33% | burned 1+ 91% both 28% | net yr1 $2,021, 24 mo mean $31,933 median $33,698, first 5 payouts only $1,952, losing 16% | year 2 a month mean $2,493 median $2,657, reaches $3,800: 23%
+   x2     funded mo  5.1 | 1st payout mo 14.5, by 3/6/9/12:  0%  0%  4% 27% | burned 1+ 89% both 19% | net yr1 $1,161, 24 mo mean $31,543 median $32,169, first 5 payouts only $2,145, losing 11% | year 2 a month mean $2,532 median $2,640, reaches $3,800: 24%
+   starts funded mo  3.6 | 1st payout mo 10.2, by 3/6/9/12:  0%  0% 19% 80% | burned 1+ 100% both 17% | net yr1 $6,087, 24 mo mean $46,843 median $46,763, first 5 payouts only $2,315, losing 2% | year 2 a month mean $3,396 median $3,404, reaches $3,800: 39%
+
+B target 15, stop 200, 2 adds of 10 | wait cost 0.03, keep up to $15000, burn penalty $5000 | most money of this strategy at 10%
+   train  funded mo 19.0 | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  1% | burned 1+ 98% both  3% | net yr1 $-552, 24 mo mean $2,514 median $-600, first 5 payouts only $-29, losing 84% | year 2 a month mean $256 median $0, reaches $3,800: 1%
+   same   funded mo  9.5 | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  6% | burned 1+ 89% both  0% | net yr1 $-306, 24 mo mean $14,016 median $-450, first 5 payouts only $1,074, losing 51% | year 2 a month mean $1,194 median $0, reaches $3,800: 8%
+   last   funded mo 17.0 | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  1% | burned 1+ 97% both  5% | net yr1 $-570, 24 mo mean $2,733 median $-600, first 5 payouts only $3, losing 83% | year 2 a month mean $275 median $0, reaches $3,800: 1%
+   x2     funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 100% both 11% | net yr1 $-594, 24 mo mean $134 median $-600, first 5 payouts only $-414, losing 95% | year 2 a month mean $61 median $0, reaches $3,800: 0%
+   starts funded mo  8.3 | 1st payout mo 20.0, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 100% both  0% | net yr1 $-600, 24 mo mean $5,764 median $3,332, first 5 payouts only $1,356, losing 42% | year 2 a month mean $530 median $328, reaches $3,800: 0%
+
+B original, stop 300, 2 adds | wait cost 0.03, keep up to $15000, burn penalty $15000 | most money of this strategy at 10%
+   train  funded mo  5.8 | 1st payout mo 17.0, by 3/6/9/12:  0%  0%  0%  1% | burned 1+ 75% both  7% | net yr1 $-504, 24 mo mean $27,044 median $26,434, first 5 payouts only $2,513, losing 6% | year 2 a month mean $2,296 median $2,251, reaches $3,800: 17%
+   same   funded mo  6.7 | 1st payout mo 18.3, by 3/6/9/12:  0%  0%  0%  1% | burned 1+ 82% both 10% | net yr1 $-530, 24 mo mean $22,989 median $21,022, first 5 payouts only $2,328, losing 10% | year 2 a month mean $1,960 median $1,801, reaches $3,800: 12%
+   last   funded mo 10.2 | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 97% both 18% | net yr1 $-586, 24 mo mean $5,468 median $-600, first 5 payouts only $1,096, losing 54% | year 2 a month mean $504 median $0, reaches $3,800: 0%
+   x2     funded mo  8.5 | 1st payout mo 23.3, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 87% both  8% | net yr1 $-558, 24 mo mean $10,615 median $4,218, first 5 payouts only $1,647, losing 37% | year 2 a month mean $931 median $401, reaches $3,800: 3%
+   starts funded mo  4.7 | 1st payout mo 14.6, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 100% both 12% | net yr1 $-600, 24 mo mean $14,063 median $14,209, first 5 payouts only $2,022, losing 10% | year 2 a month mean $1,222 median $1,234, reaches $3,800: 0%
+
+B no adds, stop 300 | wait cost 0.25, keep up to $4750, burn penalty $5000 | most money of this strategy at 10%
+   train  funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  1% | burned 1+ 17% both  0% | net yr1 $-337, 24 mo mean $-258 median $-300, first 5 payouts only $-308, losing 98% | year 2 a month mean $7 median $0, reaches $3,800: 0%
+   same   funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0%  5%  8% | burned 1+ 65% both  0% | net yr1 $-115, 24 mo mean $315 median $-600, first 5 payouts only $-104, losing 86% | year 2 a month mean $36 median $0, reaches $3,800: 0%
+   last   funded mo 15.5 | 1st payout mo  nan, by 3/6/9/12:  0%  0%  3%  7% | burned 1+ 98% both  0% | net yr1 $-279, 24 mo mean $-4 median $-600, first 5 payouts only $-257, losing 88% | year 2 a month mean $23 median $0, reaches $3,800: 0%
+   x2     funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  1% | burned 1+ 18% both  0% | net yr1 $-328, 24 mo mean $-263 median $-300, first 5 payouts only $-300, losing 98% | year 2 a month mean $5 median $0, reaches $3,800: 0%
+   starts funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0% 14% 14% | burned 1+ 37% both  0% | net yr1 $546, 24 mo mean $546 median $-300, first 5 payouts only $18, losing 86% | year 2 a month mean $0 median $0, reaches $3,800: 0%
+
+1,242 trades, candle exit | wait cost 0.10, keep up to $4750, burn penalty $40000 | most money of this strategy at 10%
+   train  funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 72% both  0% | net yr1 $-516, 24 mo mean $-71 median $-600, first 5 payouts only $-195, losing 94% | year 2 a month mean $37 median $0, reaches $3,800: 0%
+   same   funded mo 14.3 | 1st payout mo 19.0, by 3/6/9/12:  0%  0%  0%  5% | burned 1+ 98% both  0% | net yr1 $-432, 24 mo mean $7,942 median $3,221, first 5 payouts only $2,964, losing 39% | year 2 a month mean $698 median $310, reaches $3,800: 1%
+   last   funded mo  9.7 | 1st payout mo 13.3, by 3/6/9/12:  0%  0% 10% 37% | burned 1+ 100% both  0% | net yr1 $1,933, 24 mo mean $20,445 median $18,381, first 5 payouts only $5,319, losing 11% | year 2 a month mean $1,543 median $1,292, reaches $3,800: 6%
+   x2     funded mo  nan | 1st payout mo  nan, by 3/6/9/12:  0%  0%  0%  0% | burned 1+ 85% both  0% | net yr1 $-549, 24 mo mean $643 median $-600, first 5 payouts only $353, losing 86% | year 2 a month mean $99 median $0, reaches $3,800: 0%
+   starts funded mo 14.6 | 1st payout mo 19.6, by 3/6/9/12:  0%  0%  0%  5% | burned 1+ 98% both  0% | net yr1 $-503, 24 mo mean $3,572 median $3,460, first 5 payouts only $3,482, losing 36% | year 2 a month mean $340 median $333, reaches $3,800: 0%
+66s
