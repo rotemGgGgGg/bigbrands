@@ -60,3 +60,10 @@ Run: `BT_TMP=<scratch>`; `wide/tickcache.py` first, then `streak_search.py`, `ju
 A full stop costs about $1,088 per MNQ of the first entry (two adds), so 4 MNQ is the largest size at which one stop does not kill a fresh $4,500 account.
 MFFU Rapid 150K, first-day start: 4 MNQ = 3 accounts, 23 payouts, $11,270 paid, $9,881 net, but $68 a month averaged over start days, and no payout after June 2025. 3 MNQ = 1 account, 26 payouts, $12,206 net, $202 a month. 10 MNQ = 19 accounts, 33 payouts, $10,129 net, -$83 a month.
 The best size in hindsight (31 in the evaluation, 6 funded) made $33,210; sizes chosen on Oct 2023 - Dec 2025 lost $30 to $583 a month in the next year at all three firms. On 2011 - Oct 2023 every size loses at Rapid. The two simulations agree on accounts, payouts and dollars at eight Rapid sizes.
+
+**Bigger targets on B's entry (target_search.py, target_accounts.py, target_area.py; 1-minute bars, 23 Oct 2023 - Nov 2026).** 333 combinations of target 8-80, stop 30-300, adds.
+- Target 20 with B's own stop and adds (200, 2 x 20): 37 losers of 494 instead of 9, streak 11-13 instead of 50, worse on accounts. Adds and a big target do not go together.
+- The entry beats random entries up to a target of about 30 (95-100 % of random versions); at 40 it is 63-94 %, at 60 nothing is left (20-49 %).
+- Candidate for the risky track: target 20-30, stop 50-80, NO adds, at the largest size at which one stop fits (27-43 MNQ on MFFU Rapid 150K). All 12 neighbours pay in both periods, $871 to $2,181 a month over start days. Target 30 / stop 70 / 31 MNQ: 75 accounts, 73 payouts, $113,590 paid, $78,865 net, up to 20 accounts in a row without a payout. Target 35 breaks it.
+- Weak points: the points per trade are about zero in the last year (-1.6 to +2.2), so the recent money comes from the account structure; every neighbour loses on 2011 - Oct 2023; it was picked after seeing both periods; no ticks; MFFU price, no payout cap and unlimited repurchases are assumptions.
+- factory.py now follows the floor inside a trade (open profit first lifts it); B's results are unchanged on bars-free data.

@@ -24,10 +24,17 @@ def pack(day, p, dd, k):                                                        
     return out
 def day(R, tr, n, bal, fl, hi, ml, lock, intra, nmax=None):                                 # one day -> balance, floor, high, dead, best open day profit
     s0 = bal; stop = False
-    for a, dd, up in tr:
+    for a, dd, up, *path in tr:                                                             # path: (best open profit so far, open loss) pairs in time order, for a floor that follows open profit
         if stop: break
         u = 2 * n; room = bal - fl
-        if intra and a <= 0: hi = max(hi, bal + u * up); fl = max(fl, min(lock, hi - ml)); room = bal - fl
+        if intra and path:
+            for pk, dn in path[0]:
+                f2 = max(fl, min(lock, max(hi, bal + u * pk) - ml))
+                if bal - u * dn <= f2: return f2, f2, hi, True
+            hi = max(hi, bal + u * up); fl = max(fl, min(lock, hi - ml)); bal += u * a; hi = max(hi, bal); fl = max(fl, min(lock, hi - ml))
+            if bal <= fl: return bal, fl, hi, True
+            continue
+        if intra and up > a: hi = max(hi, bal + u * up); fl = max(fl, min(lock, hi - ml)); room = bal - fl
         lim = R["dll"] - (s0 - bal) if R["dll"] else 1e18
         if u * dd >= min(room, lim):
             if room <= lim: return bal - room, fl, hi, True
