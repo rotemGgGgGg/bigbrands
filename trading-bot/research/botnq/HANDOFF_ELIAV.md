@@ -15,6 +15,14 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0n. **What changed around October 2023 (streak/regime.py, regime_risk.py, 24 Dec 2026; 0m on 2011 - Nov 2026, scaled by price).**
+   Fees explain part: at today's level and fee, 2018 - Oct 2023 is -0.57 a trade instead of -1.69, and 2011-17 is -1.29. So before the change there was NO edge, rather than a strong opposite one.
+   The best break point is April 2024, not October 2023: -1.08 before, +7.71 after; shuffled months give as strong a break in 0.4 %. BIASED: the exit and the day rule were picked on data after Oct 2023, which itself makes a break. Best 37 months before Oct 2023: +1.16.
+   No early sign found: 20 measures (range, trend, night share, returns, follow-through, the bot's own last 20-250 days) x 6 cuts, each cut from the measure's own past. 6 of 120 are positive in all four eras; measures shifted in time give 9.
+   Best single one: trade only when the last 60 days' return is in the low third of its past (+2.6 / +1.8 / +10.6 / +16.2 by era), but shifted measures do as well in 38 %.
+   If the old market returns: 3 MNQ on 2018 - Oct 2023 = 17 accounts bought, 2 payouts, -$6,426; 2 MNQ = 9 accounts, 0 payouts, -$4,167. No start day makes money.
+   KILL SWITCH that would have worked: stop for good after a drop of 900 points per contract from the peak. Old markets: every start stopped, median after 5-7 months, median result -351 / +111, worst about -1,050. Since Oct 2023: never triggered (largest drop 694).
+   The 900 was set after seeing 694, so the "never triggered" part is by construction.
 0m. **BEST VERSION SO FAR: 0l + only WITH THE DAY (long only if the level is above the 18:00 open, short only below), stop 200 (streak/ideas*.py, 24 Dec 2026).**
    Bars, $1.90, realistic fills, one position: 33 trades a month. To 15 Dec 2025 +4.90 a trade, 94 % wins; next year +10.44, 93 %; largest drop 600-700 points against ~1,150 without the rule.
    Ticks, 16 Dec 2025 - 11 Dec 2026: +12.56 / +10.81 a trade at 0.25 / 1 s delay (t 3.6 / 3.1), 92 / 89 % wins, winners average 25, ~2 big losers a month, both halves positive. Stops 100-300 all positive.
