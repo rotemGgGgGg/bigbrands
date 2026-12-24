@@ -1,0 +1,14 @@
+
+09:00-10:05 to 13:00: 499 trades, 10 losers, win 98.0%, longest 167, average run 44, mean +9.79, largest drop 218
+  (3, 3, 3, 3, 3): whole period never lost, passed month 10.6, first payout month 16.2, 28 payouts, net $14,271 | 110 start weeks, 24 months: lost before a payout 0%, lost at any time 0%, first payout median 17.1 (from 15.6 to 18.0), net median $4,307, worst $-200, late half $-200, first year $-200
+  (8, 8, 8, 5, 5): whole period never lost, passed month 3.3, first payout month 7.7, 70 payouts, net $35,466 | 110 start weeks, 24 months: lost before a payout 37%, lost at any time 37%, first payout median 7.9 (from 6.6 to 9.8), net median $11,369, worst $-200, late half $-200, first year $4,617
+  (5, 7, 10, 5, 5): whole period never lost, passed month 5.3, first payout month 9.5, 66 payouts, net $33,674 | 110 start weeks, 24 months: lost before a payout 5%, lost at any time 5%, first payout median 9.5 (from 7.9 to 11.3), net median $16,538, worst $-200, late half $7,292, first year $3,555
+  (5, 7, 10, 4, 4): whole period never lost, passed month 5.3, first payout month 10.2, 53 payouts, net $25,876 | 110 start weeks, 24 months: lost before a payout 5%, lost at any time 5%, first payout median 10.2 (from 8.6 to 12.3), net median $12,265, worst $-200, late half $4,770, first year $1,915
+
+08:45-10:05 to 12:00: 471 trades, 7 losers, win 98.5%, longest 165, average run 58, mean +10.78, largest drop 218
+  (3, 3, 3, 3, 3): whole period never lost, passed month 10.9, first payout month 16.6, 30 payouts, net $14,878 | 110 start weeks, 24 months: lost before a payout 0%, lost at any time 0%, first payout median 16.7 (from 15.7 to 18.0), net median $4,807, worst $-200, late half $254, first year $-200
+  (8, 8, 8, 5, 5): whole period never lost, passed month 3.3, first payout month 7.8, 70 payouts, net $35,998 | 110 start weeks, 24 months: lost before a payout 41%, lost at any time 41%, first payout median 7.8 (from 6.8 to 8.8), net median $9,495, worst $-200, late half $-200, first year $4,936
+  (5, 7, 10, 5, 5): whole period never lost, passed month 5.4, first payout month 9.8, 67 payouts, net $34,125 | 110 start weeks, 24 months: lost before a payout 5%, lost at any time 5%, first payout median 9.2 (from 8.1 to 10.4), net median $17,234, worst $-200, late half $8,021, first year $3,708
+  (5, 7, 10, 4, 4): whole period never lost, passed month 5.4, first payout month 10.5, 56 payouts, net $26,367 | 110 start weeks, 24 months: lost before a payout 5%, lost at any time 5%, first payout median 10.1 (from 8.8 to 11.3), net median $12,829, worst $-200, late half $5,483, first year $2,111
+
+ticks: 474 trades, 7 losers, mean +10.21, longest 165 | last year on ticks 2/148 +7.99

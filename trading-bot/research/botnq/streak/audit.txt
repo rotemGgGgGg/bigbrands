@@ -1,0 +1,11 @@
+independent: 499 trades, 10 losers, mean +9.79, longest 167 | file: 499, 10, +9.79 | common 499, same points 100.0%, only here 0, only there 0
+Empty DataFrame
+Columns: [day, side, minute, minute_c, pts, pts_c, adds, adds_c]
+Index: []
+Empty DataFrame
+Columns: [day, side, minute, minute_c, pts, pts_c, _merge]
+Index: []
+account 8 then 4: bought 1, burned 0, payouts 56, net $27,309, first payout month 8.3 [('2024-02-01', 'passed, best day 6% of the profit')]
+account 8 then 5: bought 1, burned 0, payouts 70, net $35,466, first payout month 7.7 [('2024-02-01', 'passed, best day 6% of the profit')]
+account 10 then 5: bought 1, burned 0, payouts 72, net $36,606, first payout month 6.5 [('2024-01-12', 'passed, best day 4% of the profit')]
+account 10 then 6: bought 4, burned 3, payouts 47, net $23,261, first payout month 5.8 [('2024-01-12', 'passed, best day 4% of the profit'), ('2025-06-13', 'burned in fund'), ('2025-10-17', 'passed, best day 8% of the profit'), ('2026-01-06', 'burned in fund')]

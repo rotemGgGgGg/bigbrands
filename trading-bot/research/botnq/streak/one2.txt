@@ -1,0 +1,97 @@
+entry 0 points worse than the level: 499 trades, losers 11, longest 167, mean +9.08, last year 5/152 +6.2
+entry 1.25 points worse than the level: 499 trades, losers 10, longest 167, mean +9.79, last year 4/152 +7.7
+entry 2.5 points worse than the level: 498 trades, losers 13, longest 167, mean +8.91, last year 3/152 +8.3
+entry 4 points worse than the level: 496 trades, losers 16, longest 166, mean +7.87, last year 5/152 +4.2
+entry 6 points worse than the level: 495 trades, losers 23, longest 100, mean +4.35, last year 6/152 +3.9
+42 strategies x 532 size plans
+
+09:00-10:05 to 12:00 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 5/5
+   first  lost before a payout   4%, first payout median month  9.1, within 6   0%, 9  48%, 12  95%
+   last   lost before a payout  33%, first payout median month 11.5, within 6   0%, 9  16%, 12  55%
+   starts lost before a payout   4%, first payout median month  9.2, within 6   0%, 9  36%, 12  96%
+
+09:00-10:05 to 12:00 | target 10 stop 250 adds 1x20 | evaluation 5/7/10, funded 5/5
+   first  lost before a payout   5%, first payout median month  9.1, within 6   0%, 9  48%, 12  94%
+   last   lost before a payout  31%, first payout median month 11.5, within 6   0%, 9  17%, 12  55%
+   starts lost before a payout   4%, first payout median month  9.2, within 6   0%, 9  36%, 12  96%
+
+08:45-10:05 to 12:00 | target 10 stop 250 adds 1x20 | evaluation 5/7/10, funded 5/5
+   first  lost before a payout   5%, first payout median month  9.1, within 6   0%, 9  48%, 12  94%
+   last   lost before a payout  16%, first payout median month 10.0, within 6   0%, 9  29%, 12  75%
+   starts lost before a payout   5%, first payout median month  9.2, within 6   0%, 9  35%, 12  95%
+
+08:45-10:05 to 12:00 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 5/5
+   first  lost before a payout   5%, first payout median month  9.1, within 6   0%, 9  48%, 12  94%
+   last   lost before a payout  18%, first payout median month 10.1, within 6   0%, 9  29%, 12  74%
+   starts lost before a payout   5%, first payout median month  9.2, within 6   0%, 9  34%, 12  95%
+
+09:00-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 5/8/10, funded 4/4
+   first  lost before a payout   6%, first payout median month  9.4, within 6   0%, 9  38%, 12  91%
+   last   lost before a payout  33%, first payout median month 12.7, within 6   0%, 9  12%, 12  46%
+   starts lost before a payout   5%, first payout median month  9.8, within 6   0%, 9  15%, 12  95%
+
+09:00-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/3
+   first  lost before a payout   4%, first payout median month  9.5, within 6   0%, 9  35%, 12  92%
+   last   lost before a payout  29%, first payout median month 12.9, within 6   0%, 9  10%, 12  43%
+   starts lost before a payout   4%, first payout median month  9.9, within 6   0%, 9  11%, 12  96%
+
+09:00-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/4
+   first  lost before a payout   4%, first payout median month  9.5, within 6   0%, 9  35%, 12  92%
+   last   lost before a payout  33%, first payout median month 12.7, within 6   0%, 9  10%, 12  45%
+   starts lost before a payout   4%, first payout median month  9.9, within 6   0%, 9  11%, 12  96%
+
+08:45-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/4
+   first  lost before a payout   4%, first payout median month  9.5, within 6   0%, 9  37%, 12  93%
+   last   lost before a payout  19%, first payout median month 10.9, within 6   0%, 9  19%, 12  66%
+   starts lost before a payout   3%, first payout median month  9.9, within 6   0%, 9  14%, 12  97%
+
+08:45-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/3
+   first  lost before a payout   4%, first payout median month  9.5, within 6   0%, 9  37%, 12  93%
+   last   lost before a payout  16%, first payout median month 11.0, within 6   0%, 9  19%, 12  65%
+   starts lost before a payout   3%, first payout median month  9.9, within 6   0%, 9  14%, 12  97%
+
+08:45-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 4/7/10, funded 5/5
+   first  lost before a payout   4%, first payout median month  9.5, within 6   0%, 9  33%, 12  92%
+   last   lost before a payout  15%, first payout median month 11.0, within 6   0%, 9  18%, 12  65%
+   starts lost before a payout   5%, first payout median month 10.0, within 6   0%, 9  13%, 12  95%
+
+08:45-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 4/7/10, funded 5/4
+   first  lost before a payout   4%, first payout median month  9.6, within 6   0%, 9  33%, 12  92%
+   last   lost before a payout  12%, first payout median month 11.1, within 6   0%, 9  18%, 12  65%
+   starts lost before a payout   5%, first payout median month 10.0, within 6   0%, 9  13%, 12  95%
+
+09:00-10:05 to 14:30 | target 10 stop 250 adds 1x20 | evaluation 4/7/10, funded 5/4
+   first  lost before a payout   4%, first payout median month  9.6, within 6   0%, 9  31%, 12  91%
+   last   lost before a payout  22%, first payout median month 12.6, within 6   0%, 9   9%, 12  44%
+   starts lost before a payout   4%, first payout median month 10.1, within 6   0%, 9  11%, 12  96%
+
+09:00-10:05 to 13:00 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/3
+   first  lost before a payout   4%, first payout median month  9.8, within 6   0%, 9  25%, 12  90%
+   last   lost before a payout  32%, first payout median month 14.7, within 6   0%, 9   4%, 12  30%
+   starts lost before a payout   4%, first payout median month 10.3, within 6   0%, 9   8%, 12  95%
+
+09:00-10:05 to 13:00 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/4
+   first  lost before a payout   4%, first payout median month  9.8, within 6   0%, 9  25%, 12  90%
+   last   lost before a payout  35%, first payout median month 14.4, within 6   0%, 9   4%, 12  31%
+   starts lost before a payout   4%, first payout median month 10.2, within 6   0%, 9   8%, 12  95%
+
+09:00-10:05 to 13:00 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/3
+   first  lost before a payout   4%, first payout median month  9.8, within 6   0%, 9  25%, 12  90%
+   last   lost before a payout  32%, first payout median month 14.7, within 6   0%, 9   4%, 12  30%
+   starts lost before a payout   4%, first payout median month 10.3, within 6   0%, 9   8%, 12  95%
+
+09:00-10:05 to 13:00 | target 10 stop 250 adds 1x20 | evaluation 5/8/8, funded 4/4
+   first  lost before a payout   4%, first payout median month  9.8, within 6   0%, 9  25%, 12  90%
+   last   lost before a payout  35%, first payout median month 14.4, within 6   0%, 9   4%, 12  31%
+   starts lost before a payout   4%, first payout median month 10.2, within 6   0%, 9   8%, 12  95%
+
+09:00-10:05 to 13:00 | target 10 stop 250 adds 1x20 | evaluation 5/7/8, funded 4/4
+   first  lost before a payout   3%, first payout median month  9.9, within 6   0%, 9  20%, 12  91%
+   last   lost before a payout  31%, first payout median month 14.1, within 6   0%, 9   3%, 12  31%
+   starts lost before a payout   2%, first payout median month 10.4, within 6   0%, 9   5%, 12  96%
+
+09:00-10:05 to 13:00 | target 10 stop 250 adds 1x20 | evaluation 5/7/8, funded 4/3
+   first  lost before a payout   3%, first payout median month  9.9, within 6   0%, 9  20%, 12  91%
+   last   lost before a payout  28%, first payout median month 14.3, within 6   0%, 9   3%, 12  30%
+   starts lost before a payout   2%, first payout median month 10.4, within 6   0%, 9   5%, 12  95%
+30s
