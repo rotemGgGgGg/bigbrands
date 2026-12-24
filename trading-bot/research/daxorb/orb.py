@@ -108,7 +108,7 @@ def section(m, df, label, **kw):
 
 def main():
     rep = ["# Frankfurt opening-range breakout - results", "", __doc__.split("\n", 1)[1], ""]
-    for m in ["DAX", "NQ", "ES"]:
+    for m in [a for a in sys.argv[1:] if a in COST] or ["DAX", "NQ", "ES"]:
         df = load(m)
         if df is None: rep += [f"### {m}: no data", ""]; continue
         rep += section(m, df, "Frankfurt times (box 03:00-04:00, signal 05:00, exit 11:00)")
