@@ -15,6 +15,11 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0p. **At most TWO $200 accounts, money fast (streak/fast.py, fast.txt).** Rotem's goal, 24 Dec 2026. 396 plans: stop 100/150/200/300 x size in the evaluation x size when funded (fixed, or a share of the room left).
+   No plan gets there: the best has a payout within 3 months in 31 % of the starts and within 6 months in 54 % (10 % and 30 % with half the edge).
+   Chosen: 6 MNQ in the evaluation, 4 when funded, stop 200. Payout within 6 months 45 %, within a year 57 % (half the edge 54 %); median year +$4,297, bad year -$400, both accounts burned 48 %. Old market: a payout in 3 % of the starts.
+   Second half of the starts averages only $1,397 a year against $10,304 in the first. Stop 300 with 6 then 4 looks better on the last 3 years (70 %, +$10,569) but worse with half the edge (41 %), and was picked out of 396: not adopted.
+   SUMMARY_BEST.html is now built by streak/summary_data.py + summary_page.py (edit summary_page.html, not the output). Runs without a loss: longest 65 (9 Apr - 3 Jun 2024), average 15, median 10.
 0o. **One-year scenarios for 0m on MFFU Rapid 150K (streak/scenarios.py, scenarios.txt).** Every start day, 12 months, net after account prices, today's fee.
    Like the last 3 years: 2 MNQ median -$463 (83 % of starts see no payout in a year), 3 MNQ -$463 (55 %), 4 MNQ +$2,923, 5 MNQ +$4,866, 6 MNQ +$7,821, 10 MNQ +$10,227. Half the edge: 4 -$926, 5 -$850, 6 +$1,537. Old market: all sizes lose.
    So 2-3 MNQ is too small to pass a $9,000 evaluation inside a year; the 38-month totals in 0m hide that. Starts overlap and come from one three-year path, so sizes next to each other differ by noise.
