@@ -1,0 +1,32 @@
+tick level minus bar level, points: {0.5: 0.25, 0.8: 1.0, 0.9: 1.98, 0.95: 4.25, 1.0: 307.25} | over 5 points on days ['2025-12-16', '2025-12-26', '2026-02-19', '2026-03-16', '2026-03-17', '2026-03-27', '2026-04-17', '2026-06-15', '2026-06-16', '2026-09-14', '2026-09-15', '2026-11-20']
+fill past the level, points, by delay: {0.0: [0.5, 3.25, 8.62], 0.02: [0.5, 3.5, 13.36], 0.05: [0.5, 3.48, 10.75], 0.1: [0.5, 4.0, 9.73], 0.25: [0.75, 4.75, 12.0], 1.0: [1.0, 7.25, 18.73]}
+target level+ 3 delay 0.00 | kept 223 big losers 0, small 42, pts +1.09 | all 552 big losers 2, small 110, pts +0.56 | kept at 14 MNQ $595/mo
+target level+ 3 delay 0.02 | kept 223 big losers 0, small 50, pts +1.12 | all 552 big losers 3, small 98, pts +0.50 | kept at 14 MNQ $615/mo
+target level+ 3 delay 0.05 | kept 223 big losers 1, small 62, pts +0.41 | all 552 big losers 4, small 128, pts +0.18 | kept at 14 MNQ $226/mo
+target level+ 3 delay 0.10 | kept 223 big losers 1, small 70, pts +0.40 | all 552 big losers 4, small 142, pts +0.21 | kept at 14 MNQ $220/mo
+target level+ 3 delay 0.25 | kept 223 big losers 1, small 78, pts +0.44 | all 552 big losers 4, small 156, pts +0.26 | kept at 14 MNQ $240/mo
+target level+ 3 delay 1.00 | kept 223 big losers 1, small 93, pts +0.54 | all 552 big losers 5, small 195, pts +0.03 | kept at 14 MNQ $296/mo
+target level+ 4 delay 0.00 | kept 223 big losers 1, small 25, pts +1.32 | all 552 big losers 5, small 63, pts +0.65 | kept at 14 MNQ $725/mo
+target level+ 4 delay 0.02 | kept 223 big losers 1, small 35, pts +1.32 | all 552 big losers 6, small 67, pts +0.57 | kept at 14 MNQ $724/mo
+target level+ 4 delay 0.05 | kept 223 big losers 2, small 35, pts +0.64 | all 552 big losers 7, small 67, pts +0.27 | kept at 14 MNQ $353/mo
+target level+ 4 delay 0.10 | kept 223 big losers 2, small 47, pts +0.57 | all 552 big losers 7, small 93, pts +0.26 | kept at 14 MNQ $314/mo
+target level+ 4 delay 0.25 | kept 223 big losers 3, small 62, pts -0.16 | all 552 big losers 8, small 116, pts -0.03 | kept at 14 MNQ $-90/mo
+target level+ 4 delay 1.00 | kept 223 big losers 3, small 69, pts -0.11 | all 552 big losers 9, small 143, pts -0.30 | kept at 14 MNQ $-59/mo
+target level+ 6 delay 0.00 | kept 223 big losers 4, small 5, pts +1.73 | all 552 big losers 14, small 17, pts +0.50 | kept at 14 MNQ $947/mo
+target level+ 6 delay 0.02 | kept 223 big losers 4, small 17, pts +1.63 | all 552 big losers 13, small 34, pts +0.65 | kept at 14 MNQ $894/mo
+target level+ 6 delay 0.05 | kept 223 big losers 5, small 10, pts +1.00 | all 552 big losers 14, small 22, pts +0.38 | kept at 14 MNQ $547/mo
+target level+ 6 delay 0.10 | kept 223 big losers 7, small 12, pts -0.49 | all 552 big losers 16, small 30, pts -0.23 | kept at 14 MNQ $-270/mo
+target level+ 6 delay 0.25 | kept 223 big losers 7, small 23, pts -0.63 | all 552 big losers 16, small 47, pts -0.29 | kept at 14 MNQ $-347/mo
+target level+ 6 delay 1.00 | kept 223 big losers 7, small 40, pts -0.71 | all 552 big losers 16, small 83, pts -0.41 | kept at 14 MNQ $-389/mo
+target level+ 8 delay 0.00 | kept 223 big losers 7, small 2, pts +1.55 | all 552 big losers 20, small 7, pts +0.82 | kept at 14 MNQ $849/mo
+target level+ 8 delay 0.02 | kept 223 big losers 8, small 8, pts +0.69 | all 552 big losers 20, small 20, pts +0.64 | kept at 14 MNQ $376/mo
+target level+ 8 delay 0.05 | kept 223 big losers 8, small 5, pts +0.79 | all 552 big losers 20, small 14, pts +0.68 | kept at 14 MNQ $433/mo
+target level+ 8 delay 0.10 | kept 223 big losers 9, small 4, pts +0.00 | all 552 big losers 21, small 12, pts +0.36 | kept at 14 MNQ $1/mo
+target level+ 8 delay 0.25 | kept 223 big losers 9, small 10, pts -0.20 | all 552 big losers 21, small 23, pts +0.26 | kept at 14 MNQ $-110/mo
+target level+ 8 delay 1.00 | kept 223 big losers 9, small 28, pts -0.43 | all 552 big losers 21, small 58, pts +0.01 | kept at 14 MNQ $-237/mo
+target level+10 delay 0.00 | kept 223 big losers 9, small 0, pts +2.04 | all 552 big losers 26, small 5, pts +1.27 | kept at 14 MNQ $1,119/mo
+target level+10 delay 0.02 | kept 223 big losers 9, small 7, pts +1.83 | all 552 big losers 25, small 16, pts +1.34 | kept at 14 MNQ $1,004/mo
+target level+10 delay 0.05 | kept 223 big losers 9, small 3, pts +1.97 | all 552 big losers 25, small 10, pts +1.41 | kept at 14 MNQ $1,082/mo
+target level+10 delay 0.10 | kept 223 big losers 10, small 1, pts +1.19 | all 552 big losers 26, small 8, pts +1.09 | kept at 14 MNQ $654/mo
+target level+10 delay 0.25 | kept 223 big losers 10, small 3, pts +0.98 | all 552 big losers 26, small 13, pts +0.97 | kept at 14 MNQ $536/mo
+target level+10 delay 1.00 | kept 223 big losers 10, small 18, pts +0.63 | all 552 big losers 26, small 38, pts +0.64 | kept at 14 MNQ $343/mo
