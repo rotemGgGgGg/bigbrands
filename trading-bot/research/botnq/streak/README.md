@@ -55,3 +55,8 @@ another rule. NOT run in OpenMarket's own editor (it needs the user's sign-in).
 Run: `BT_TMP=<scratch>`; `wide/tickcache.py` first, then `streak_search.py`, `judge.py`, `final.py`, `check_indicator.py`.
 
 **Any interval:** `range_streak_history.wrun.ts` (made by `make_history.py` from `final_trades.csv` and `history_template.txt`) places the 507 recorded trades of B on any chart up to 1 day. It does not calculate: nothing after 11 Dec 2026. OpenMarket serves about 10 days of 1-minute bars, 52 days of 5-minute, 2 years 10 months of 1h and more on 4h. `range_streak.wrun.ts` on 5-minute bars gives 12 losers of 499 instead of 7 of 505.
+
+**150K account factory (factory.py, factory_book.py; version B with a 200-point stop, one account at a time, 24 Oct 2023 - 11 Dec 2026).** 507 trades, 9 losers, 2 full stops, +8.89 points a trade.
+A full stop costs about $1,088 per MNQ of the first entry (two adds), so 4 MNQ is the largest size at which one stop does not kill a fresh $4,500 account.
+MFFU Rapid 150K, first-day start: 4 MNQ = 3 accounts, 23 payouts, $11,270 paid, $9,881 net, but $68 a month averaged over start days, and no payout after June 2025. 3 MNQ = 1 account, 26 payouts, $12,206 net, $202 a month. 10 MNQ = 19 accounts, 33 payouts, $10,129 net, -$83 a month.
+The best size in hindsight (31 in the evaluation, 6 funded) made $33,210; sizes chosen on Oct 2023 - Dec 2025 lost $30 to $583 a month in the next year at all three firms. On 2011 - Oct 2023 every size loses at Rapid. The two simulations agree on accounts, payouts and dollars at eight Rapid sizes.
