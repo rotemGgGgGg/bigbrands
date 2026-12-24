@@ -1,6 +1,6 @@
 """Longest winning streaks of the range-edge breakout. Version A: target 3-5 points, version B: 6-10. Stops up to 400, adds of equal size against the move.
 Chosen on 23 Oct 2023 - 15 Dec 2025 (26 months, 1-minute bars, realistic fill) by expected streak = 1 / loss rate, the loss rate of a filtered rule shrunk toward the unfiltered one; the tick year is not used here.
-A trade is a win only if it is above zero after costs.      python search.py -> picks.json"""
+A trade is a win only if it is above zero after costs.      python streak_search.py -> picks.json"""
 import os, sys, json, itertools, time, numpy as np, pandas as pd
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "wide")); import base as B
 O, END, N = B.O, B.END, B.N

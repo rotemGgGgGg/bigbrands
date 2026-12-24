@@ -11,6 +11,7 @@
 0c. **Wide search with realistic fills (wide/README.md, wide/REPORT.md): 77M combinations of the range-edge touch, nothing passes all the rules.** Main track 4 of 20 frozen picks
    positive on the tick year, none beats 95 % of random entries. One order-flow pick beat the random entries, but its rule without the flow filter loses on the 26 earlier months.
 0d. **Why his profit per trade changes (pnl_size.md): a fixed target with a fixed size is out, the real rule is not found.** $32 to $548 a trade on one account. 2 Nov shows at
+0e. **Longest winning streak + OpenMarket indicator (streak/README.md).** Target 4, stop 200, 1 add, 09:00-10:05 range, no Thursday, with the 1H structure: 397 trades, 0 losers over 38 months. Target 10, stop 300, 2 adds, no Wednesday, with the day direction: 507 trades, 7 losers, longest 167. Both chosen after the tick year was seen; without the filters A loses money in the last year; one full stop = about 98 average wins. This is not Eliav's rule.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
 1. **The entry is solved: 27 of his 28 charted trades.** Stop orders AT the high and low (a touch is enough), each side once.
