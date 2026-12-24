@@ -1,0 +1,382 @@
+[
+ {
+  "name": "breakout of 12:00-13:00, touch 2, 150 min, target 8, stop 60 pts, 30 min | 30 s after the touch, low big-lot net, 120 s before",
+  "sel": {
+   "n": 42,
+   "mean": 7.020476341247559,
+   "t": 30.579471588134766
+  },
+  "n": 20,
+  "win": 0.9,
+  "mean": 4.342499999999999,
+  "usd": 8.684999999999999,
+  "t": 2.1011856283228885,
+  "avg_win": 7.33,
+  "avg_loss": 22.545,
+  "random_mean": 1.0516749999999992,
+  "beats": 0.812,
+  "random2": -0.7750750000000005,
+  "beats2": 0.91
+ },
+ {
+  "name": "fade of 09:30-10:30, touch 1, 300 min, target 12, stop far side of the range, 30 min | 30 s after the touch, high volume, 120 s before",
+  "sel": {
+   "n": 45,
+   "mean": 8.841111183166504,
+   "t": 5.5845160484313965
+  },
+  "n": 39,
+  "win": 0.8974358974358975,
+  "mean": 0.983846153846155,
+  "usd": 1.96769230769231,
+  "t": 0.1662145326032084,
+  "avg_win": 11.329999999999998,
+  "avg_loss": 89.54499999999999,
+  "random_mean": -1.2121666666666657,
+  "beats": 0.66,
+  "random2": -0.7993974358974348,
+  "beats2": 0.63
+ },
+ {
+  "name": "fade of 09:30-10:00, touch 1, 60 min, target 12, stop far side of the range, 30 min | at the touch, high trade size, 10 s before",
+  "sel": {
+   "n": 45,
+   "mean": 9.30222225189209,
+   "t": 4.6392340660095215
+  },
+  "n": 43,
+  "win": 0.9302325581395349,
+  "mean": 6.376511627906977,
+  "usd": 12.753023255813954,
+  "t": 1.7147462863989114,
+  "avg_win": 11.33,
+  "avg_loss": 59.669999999999995,
+  "random_mean": -5.413116279069765,
+  "beats": 0.992,
+  "random2": -1.5541279069767424,
+  "beats2": 0.946
+ },
+ {
+  "name": "breakout of 11:00-12:00, touch 1, 210 min, target 8, stop far side of the range, 30 min | 5 s after the touch, high big-lot net, 10 s before",
+  "sel": {
+   "n": 53,
+   "mean": 5.674339771270752,
+   "t": 4.191003322601318
+  },
+  "n": 50,
+  "win": 0.84,
+  "mean": -0.06500000000000057,
+  "usd": -0.13000000000000114,
+  "t": -0.024482180108178587,
+  "avg_win": 7.329999999999999,
+  "avg_loss": 38.88875,
+  "random_mean": 0.855440000000001,
+  "beats": 0.346,
+  "random2": -1.0413399999999993,
+  "beats2": 0.566
+ },
+ {
+  "name": "fade of 03:00-09:30, touch 1, 360 min, target 60, stop far side of the range, until 16:00 | at the touch, high big-lot net, 120 s before",
+  "sel": {
+   "n": 57,
+   "mean": 32.680877685546875,
+   "t": 4.295501708984375
+  },
+  "n": 46,
+  "win": 0.717391304347826,
+  "mean": 2.161521739130435,
+  "usd": 4.32304347826087,
+  "t": 0.15706791528653097,
+  "avg_win": 59.33,
+  "avg_loss": 142.95846153846156,
+  "random_mean": -0.8519673913043458,
+  "beats": 0.594,
+  "random2": 0.27470652173913146,
+  "beats2": 0.562
+ },
+ {
+  "name": "fade of 00:00-09:30, touch 1, 360 min, target 60, stop half range, until 16:00 | at the touch, high big-lot net, 120 s before",
+  "sel": {
+   "n": 54,
+   "mean": 27.642501831054688,
+   "t": 3.8175830841064453
+  },
+  "n": 45,
+  "win": 0.7111111111111111,
+  "mean": 9.774444444444445,
+  "usd": 19.54888888888889,
+  "t": 0.8117123164844415,
+  "avg_win": 59.33,
+  "avg_loss": 112.20846153846153,
+  "random_mean": -4.162544444444444,
+  "beats": 0.904,
+  "random2": -0.09023333333333351,
+  "beats2": 0.806
+ },
+ {
+  "name": "breakout of 10:00-11:00, touch 1, 180 min, target 8, stop half range, 120 min | 5 s after the touch, low trade size since the touch",
+  "sel": {
+   "n": 45,
+   "mean": 5.804999828338623,
+   "t": 3.8495707511901855
+  },
+  "n": 46,
+  "win": 0.9130434782608695,
+  "mean": 0.003913043478260053,
+  "usd": 0.007826086956520106,
+  "t": 0.001055893542097397,
+  "avg_win": 7.329999999999999,
+  "avg_loss": 76.92,
+  "random_mean": 1.11583695652174,
+  "beats": 0.332,
+  "random2": -0.8599021739130428,
+  "beats2": 0.554
+ },
+ {
+  "name": "breakout of 09:30-09:45, touch 1, 60 min, target 16, stop far side of the range, 30 min | at the touch, middle big-lot net, 30 s before",
+  "sel": {
+   "n": 47,
+   "mean": 13.899148941040039,
+   "t": 13.955050468444824
+  },
+  "n": 54,
+  "win": 0.8518518518518519,
+  "mean": -8.804259259259256,
+  "usd": -17.608518518518512,
+  "t": -1.1065866773042878,
+  "avg_win": 15.330000000000007,
+  "avg_loss": 147.57625,
+  "random_mean": -1.4066481481481465,
+  "beats": 0.102,
+  "random2": -1.1569629629629612,
+  "beats2": 0.104
+ },
+ {
+  "name": "fade of 10:00-11:00, touch 1, 270 min, target 8, stop half range, 30 min | 30 s after the touch, middle delta, 30 s before",
+  "sel": {
+   "n": 47,
+   "mean": 5.202340602874756,
+   "t": 4.208980083465576
+  },
+  "n": 55,
+  "win": 0.8909090909090909,
+  "mean": -0.4245454545454557,
+  "usd": -0.8490909090909114,
+  "t": -0.13632294511719278,
+  "avg_win": 7.329999999999999,
+  "avg_loss": 63.75333333333334,
+  "random_mean": -1.6400181818181812,
+  "beats": 0.626,
+  "random2": -0.459445454545454,
+  "beats2": 0.446
+ },
+ {
+  "name": "fade of 18:00-09:30, touch 1, 60 min, target 60, stop last 5 bars, 30 min, half runs to 3x | 30 s after the touch, low big-lot net, 10 s before",
+  "sel": {
+   "n": 53,
+   "mean": 33.55405807495117,
+   "t": 3.8644630908966064
+  },
+  "n": 28,
+  "win": 0.6071428571428571,
+  "mean": 10.67375,
+  "usd": 21.3475,
+  "t": 0.5713609055212617,
+  "avg_win": 81.7785294117647,
+  "avg_loss": 99.21545454545453,
+  "random_mean": -5.885803571428574,
+  "beats": 0.902,
+  "random2": -0.5149285714285743,
+  "beats2": 0.814
+ },
+ {
+  "name": "breakout of 18:00-00:00, touch 1, 360 min, target 16, stop 40 pts, 120 min | 30 s after the touch, middle delta, 120 s before",
+  "sel": {
+   "n": 41,
+   "mean": 8.677560806274414,
+   "t": 3.101268768310547
+  },
+  "n": 39,
+  "win": 0.7692307692307693,
+  "mean": 2.40051282051282,
+  "usd": 4.80102564102564,
+  "t": 0.6268604260889606,
+  "avg_win": 15.329999999999997,
+  "avg_loss": 40.69777777777778,
+  "random_mean": 1.3068333333333335,
+  "beats": 0.63,
+  "random2": -1.073692307692308,
+  "beats2": 0.818
+ },
+ {
+  "name": "breakout of 09:00-10:05, touch 1, 325 min, target 16, stop 1.5 ATR(5m), 60 min, half runs to 3x | 30 s after the touch, high big-lot net since the touch",
+  "sel": {
+   "n": 49,
+   "mean": 16.666643142700195,
+   "t": 4.563534259796143
+  },
+  "n": 54,
+  "win": 0.5555555555555556,
+  "mean": -7.010277777777781,
+  "usd": -14.020555555555562,
+  "t": -1.0860505573356165,
+  "avg_win": 28.62583333333334,
+  "avg_loss": 51.555416666666666,
+  "random_mean": 1.9805509259259222,
+  "beats": 0.05,
+  "random2": -0.9672453703703743,
+  "beats2": 0.13
+ },
+ {
+  "name": "breakout of 18:00-03:00, touch 1, 360 min, target 8, stop 60 pts, until 16:00 | 30 s after the touch, middle volume, 10 s before",
+  "sel": {
+   "n": 40,
+   "mean": 3.8924999237060547,
+   "t": 1.6430058479309082
+  },
+  "n": 34,
+  "win": 0.9117647058823529,
+  "mean": 1.3152941176470583,
+  "usd": 2.6305882352941166,
+  "t": 0.3907640706521542,
+  "avg_win": 7.330000000000004,
+  "avg_loss": 60.836666666666666,
+  "random_mean": 0.7425147058823531,
+  "beats": 0.526,
+  "random2": -0.8686323529411764,
+  "beats2": 0.688
+ },
+ {
+  "name": "fade of 06:00-09:30, touch 1, 360 min, target 8, stop far side of the range, until 16:00, half runs to 3x | 30 s after the touch, high delta, 120 s before",
+  "sel": {
+   "n": 62,
+   "mean": 13.156612396240234,
+   "t": 10.527992248535156
+  },
+  "n": 18,
+  "win": 0.9444444444444444,
+  "mean": 10.920277777777777,
+  "usd": 21.840555555555554,
+  "t": 2.476409448818897,
+  "avg_win": 15.33,
+  "avg_loss": 64.045,
+  "random_mean": 0.8364166666666677,
+  "beats": 0.936,
+  "random2": -0.36558333333333215,
+  "beats2": 0.93
+ },
+ {
+  "name": "breakout of 09:30-09:45, touch 2, 345 min, target 8, stop far side of the range, until 16:00 | 5 s after the touch, high delta since the touch",
+  "sel": {
+   "n": 43,
+   "mean": 7.329999923706055,
+   "t": 1519981.125
+  },
+  "n": 37,
+  "win": 0.8918918918918919,
+  "mean": -4.784864864864862,
+  "usd": -9.569729729729724,
+  "t": -0.7962448901822642,
+  "avg_win": 7.33,
+  "avg_loss": 104.7325,
+  "random_mean": 0.324067567567569,
+  "beats": 0.122,
+  "random2": -0.7179864864864854,
+  "beats2": 0.184
+ },
+ {
+  "name": "breakout of 03:00-06:00, touch 2, 360 min, target 12, stop 60 pts, 60 min, half runs to 3x | 5 s after the touch, low big-lot net, 120 s before",
+  "sel": {
+   "n": 63,
+   "mean": 8.210952758789062,
+   "t": 2.562613010406494
+  },
+  "n": 53,
+  "win": 0.7358490566037735,
+  "mean": 7.598867924528299,
+  "usd": 15.197735849056597,
+  "t": 2.070632821931286,
+  "avg_win": 22.237051282051286,
+  "avg_loss": 33.17892857142858,
+  "random_mean": 1.6749150943396178,
+  "beats": 0.914,
+  "random2": -1.3061839622641556,
+  "beats2": 0.982
+ },
+ {
+  "name": "fade of 11:00-12:00, touch 1, 60 min, target 12, stop 30 pts, 60 min | at the touch, low big-lot net, 30 s before",
+  "sel": {
+   "n": 53,
+   "mean": 6.30641508102417,
+   "t": 3.389692783355713
+  },
+  "n": 46,
+  "win": 0.6739130434782609,
+  "mean": -2.468913043478262,
+  "usd": -4.937826086956524,
+  "t": -0.8343696902646099,
+  "avg_win": 11.329999999999997,
+  "avg_loss": 30.986666666666675,
+  "random_mean": -3.107989130434783,
+  "beats": 0.586,
+  "random2": -0.7525869565217392,
+  "beats2": 0.262
+ },
+ {
+  "name": "breakout of 12:00-13:00, touch 1, 150 min, target 16, stop far side of the range, 120 min | 30 s after the touch, middle volume, 120 s before",
+  "sel": {
+   "n": 50,
+   "mean": 11.305000305175781,
+   "t": 4.299594402313232
+  },
+  "n": 60,
+  "win": 0.8666666666666667,
+  "mean": 1.2966666666666669,
+  "usd": 2.5933333333333337,
+  "t": 0.25842488272717434,
+  "avg_win": 15.330000000000004,
+  "avg_loss": 89.91999999999999,
+  "random_mean": 2.4628166666666664,
+  "beats": 0.374,
+  "random2": 0.42377500000000057,
+  "beats2": 0.536
+ },
+ {
+  "name": "fade of 09:30-09:45, touch 1, 60 min, target 60, stop far side of the range, until 16:00 | at the touch, high trade size, 120 s before",
+  "sel": {
+   "n": 55,
+   "mean": 30.62091064453125,
+   "t": 3.5919041633605957
+  },
+  "n": 63,
+  "win": 0.6984126984126984,
+  "mean": 3.183174603174602,
+  "usd": 6.366349206349204,
+  "t": 0.29321571682666486,
+  "avg_win": 58.31295454545454,
+  "avg_loss": 124.4857894736842,
+  "random_mean": -6.802746031746031,
+  "beats": 0.862,
+  "random2": -0.13374603174603084,
+  "beats2": 0.614
+ },
+ {
+  "name": "fade of 06:00-09:30, touch 2, 360 min, target 60, stop 60 pts, until 16:00 | 30 s after the touch, low volume since the touch",
+  "sel": {
+   "n": 44,
+   "mean": 26.398183822631836,
+   "t": 3.2561192512512207
+  },
+  "n": 54,
+  "win": 0.6481481481481481,
+  "mean": 15.867037037037038,
+  "usd": 31.734074074074076,
+  "t": 2.0327026100459538,
+  "avg_win": 57.46571428571428,
+  "avg_loss": 60.762105263157906,
+  "random_mean": -5.882851851851854,
+  "beats": 0.998,
+  "random2": -1.1023425925925963,
+  "beats2": 0.982
+ }
+]

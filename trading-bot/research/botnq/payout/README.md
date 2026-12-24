@@ -15,6 +15,16 @@ Measure: money withdrawn after the split minus every evaluation bought, per mont
 4. **It is also the behaviour MFFU bans**: HFT, and using tight brackets to profit from missing slippage on simulated fills. No minimum trade time was found.
 5. This also corrects the tick tables in HANDOFF_ELIAV.md: they fill at the touching tick, so their profit has the same weakness.
 
+## Limit order at the edge instead of a stop order (limit_fill.py, limit_fill.txt; Rapid 50K / 150K, Pro 50K, +4 / 60)
+A buy limit cannot rest at the range high while price is below it, so two orders were tested: **follow** (his direction; the touch arms a limit
+that fills when price returns to the edge) and **fade** (a limit that truly rests at the edge, opposite to his trades).
+- **Tick year: all 18 account results lose** (2 orders x 3 fill rules x 3 accounts). Follow, points a trade after commission: +0.64 filled on the touch,
+  +0.18 one tick beyond, -0.16 two ticks beyond (none distinguishable from zero). Fade: -1.5 to -1.6.
+- **38 months: an estimate, not a measurement.** One-minute bars cannot order the events around the entry, and the answer runs from -4.7 to +0.8 points
+  (follow, touch) depending on that order. The share between the ends was set so the bars equal the ticks on the tick year. Follow then gives $316 / $669 / $79 a month
+  on the touch, $194 / $413 / $24 one tick beyond, $57 / $55 / -$56 two ticks beyond. It sits at the kind end of the range, and includes the tick year.
+- The verdict stays: the more realistic the fill, the closer to zero or below. Only seconds or ticks for 2023-2025 (a paid download) would settle the earlier years.
+
 ## Lone peak or plateau
 Combinations within 10 % of the best on the selection years: 16 (Rapid 50K), 54, 37, 44, 26, 23, of 3,674,160 each. A handful, so mostly luck, and the tick year agrees.
 

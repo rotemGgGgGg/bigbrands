@@ -1,0 +1,108 @@
+worst  fade   0 ticks | trades  1857 | win 88.0% | after commission -4.29 pts = $-8.57 | t -8.9
+worst  fade   1 ticks | trades  1855 | win 87.9% | after commission -4.40 pts = $-8.79 | t -9.1
+worst  fade   2 ticks | trades  1853 | win 87.6% | after commission -4.54 pts = $-9.09 | t -9.3
+worst  follow 0 ticks | trades  1790 | win 87.2% | after commission -4.71 pts = $-9.43 | t -9.4
+worst  follow 1 ticks | trades  1789 | win 86.9% | after commission -4.90 pts = $-9.80 | t -9.7
+worst  follow 2 ticks | trades  1787 | win 86.6% | after commission -5.09 pts = $-10.17 | t -10.0
+worstY fade   0 ticks | trades   578 | win 86.9% | after commission -5.09 pts = $-10.17 | t -5.6
+worstY fade   1 ticks | trades   578 | win 86.9% | after commission -5.09 pts = $-10.17 | t -5.6
+worstY fade   2 ticks | trades   578 | win 86.9% | after commission -5.09 pts = $-10.17 | t -5.6
+worstY follow 0 ticks | trades   551 | win 82.9% | after commission -7.45 pts = $-14.89 | t -7.3
+worstY follow 1 ticks | trades   551 | win 82.8% | after commission -7.56 pts = $-15.13 | t -7.4
+worstY follow 2 ticks | trades   551 | win 82.4% | after commission -7.68 pts = $-15.36 | t -7.5
+best   fade   0 ticks | trades  1857 | win 98.3% | after commission +2.26 pts = $+4.52 | t +12.0
+best   fade   1 ticks | trades  1855 | win 98.2% | after commission +2.23 pts = $+4.45 | t +11.6
+best   fade   2 ticks | trades  1853 | win 98.2% | after commission +2.19 pts = $+4.38 | t +11.2
+best   follow 0 ticks | trades  1857 | win 95.8% | after commission +0.76 pts = $+1.52 | t +2.6
+best   follow 1 ticks | trades  1857 | win 95.8% | after commission +0.76 pts = $+1.52 | t +2.6
+best   follow 2 ticks | trades  1857 | win 95.8% | after commission +0.76 pts = $+1.52 | t +2.6
+bestY  fade   0 ticks | trades   578 | win 99.0% | after commission +2.67 pts = $+5.33 | t +9.9
+bestY  fade   1 ticks | trades   578 | win 99.0% | after commission +2.67 pts = $+5.33 | t +9.9
+bestY  fade   2 ticks | trades   578 | win 99.0% | after commission +2.67 pts = $+5.33 | t +9.9
+bestY  follow 0 ticks | trades   578 | win 95.5% | after commission +0.53 pts = $+1.06 | t +1.0
+bestY  follow 1 ticks | trades   578 | win 95.5% | after commission +0.53 pts = $+1.06 | t +1.0
+bestY  follow 2 ticks | trades   578 | win 95.5% | after commission +0.53 pts = $+1.06 | t +1.0
+ticks  fade   0 ticks | trades   575 | win 92.5% | after commission -1.51 pts = $-3.01 | t -2.1
+ticks  fade   1 ticks | trades   575 | win 92.5% | after commission -1.51 pts = $-3.01 | t -2.1
+ticks  fade   2 ticks | trades   575 | win 92.3% | after commission -1.62 pts = $-3.23 | t -2.2
+ticks  follow 0 ticks | trades   571 | win 95.8% | after commission +0.64 pts = $+1.28 | t +1.2
+ticks  follow 1 ticks | trades   569 | win 95.1% | after commission +0.18 pts = $+0.36 | t +0.3
+ticks  follow 2 ticks | trades   569 | win 94.6% | after commission -0.16 pts = $-0.31 | t -0.3
+mix    follow 0 ticks | tick year: worst -7.45, ticks +0.64, best +0.53 -> share of best 100% | 38-month estimate +0.76 pts = $+1.52
+mix    follow 1 ticks | tick year: worst -7.56, ticks +0.18, best +0.53 -> share of best 96% | 38-month estimate +0.57 pts = $+1.15
+mix    follow 2 ticks | tick year: worst -7.68, ticks -0.16, best +0.53 -> share of best 92% | 38-month estimate +0.33 pts = $+0.65
+mix    fade   0 ticks | tick year: worst -5.09, ticks -1.51, best +2.67 -> share of best 46% | 38-month estimate -1.34 pts = $-2.67
+mix    fade   1 ticks | tick year: worst -5.09, ticks -1.51, best +2.67 -> share of best 46% | 38-month estimate -1.28 pts = $-2.55
+mix    fade   2 ticks | tick year: worst -5.09, ticks -1.62, best +2.67 -> share of best 45% | 38-month estimate -1.44 pts = $-2.88
+mix   follow 0 ticks rapid50  pass 40% | first payout 24% | paid per account $1577 | net a month $316 (draws $316 to $316) | worst run 19
+mix   follow 0 ticks rapid150 pass 35% | first payout 22% | paid per account $3063 | net a month $669 (draws $669 to $669) | worst run 16
+mix   follow 0 ticks pro50    pass 40% | first payout 27% | paid per account $762 | net a month $79 (draws $79 to $79) | worst run 16
+mix   follow 1 ticks rapid50  pass 38% | first payout 21% | paid per account $1279 | net a month $194 (draws $54 to $276) | worst run 29
+mix   follow 1 ticks rapid150 pass 33% | first payout 20% | paid per account $2453 | net a month $413 (draws $255 to $642) | worst run 25
+mix   follow 1 ticks pro50    pass 38% | first payout 24% | paid per account $633 | net a month $24 (draws $-36 to $87) | worst run 22
+mix   follow 2 ticks rapid50  pass 36% | first payout 18% | paid per account $938 | net a month $57 (draws $-51 to $172) | worst run 33
+mix   follow 2 ticks rapid150 pass 31% | first payout 16% | paid per account $1783 | net a month $55 (draws $-183 to $413) | worst run 32
+mix   follow 2 ticks pro50    pass 36% | first payout 21% | paid per account $498 | net a month $-56 (draws $-161 to $66) | worst run 30
+mix   fade   0 ticks rapid50  pass 11% | first payout 1% | paid per account $11 | net a month $-460 (draws $-536 to $-397) | worst run 94
+mix   fade   0 ticks rapid150 pass 6% | first payout 0% | paid per account $7 | net a month $-1021 (draws $-1208 to $-898) | worst run 84
+mix   fade   0 ticks pro50    pass 11% | first payout 1% | paid per account $12 | net a month $-519 (draws $-598 to $-437) | worst run 76
+mix   fade   1 ticks rapid50  pass 11% | first payout 0% | paid per account $1 | net a month $-428 (draws $-555 to $-232) | worst run 102
+mix   fade   1 ticks rapid150 pass 5% | first payout 0% | paid per account $2 | net a month $-996 (draws $-1239 to $-704) | worst run 103
+mix   fade   1 ticks pro50    pass 11% | first payout 0% | paid per account $5 | net a month $-502 (draws $-616 to $-422) | worst run 90
+mix   fade   2 ticks rapid50  pass 9% | first payout 0% | paid per account $1 | net a month $-501 (draws $-566 to $-323) | worst run 103
+mix   fade   2 ticks rapid150 pass 4% | first payout 0% | paid per account $0 | net a month $-1114 (draws $-1278 to $-749) | worst run 108
+mix   fade   2 ticks pro50    pass 9% | first payout 0% | paid per account $2 | net a month $-589 (draws $-655 to $-503) | worst run 92
+best  follow 0 ticks rapid50  pass 38% | first payout 22% | paid per account $1358 | net a month $303 | worst run 19
+best  follow 0 ticks rapid150 pass 33% | first payout 20% | paid per account $2490 | net a month $586 | worst run 16
+best  follow 0 ticks pro50    pass 38% | first payout 29% | paid per account $755 | net a month $84 | worst run 16
+best  follow 1 ticks rapid50  pass 38% | first payout 22% | paid per account $1358 | net a month $303 | worst run 19
+best  follow 1 ticks rapid150 pass 33% | first payout 20% | paid per account $2490 | net a month $586 | worst run 16
+best  follow 1 ticks pro50    pass 38% | first payout 29% | paid per account $755 | net a month $84 | worst run 16
+best  follow 2 ticks rapid50  pass 38% | first payout 22% | paid per account $1358 | net a month $303 | worst run 19
+best  follow 2 ticks rapid150 pass 33% | first payout 20% | paid per account $2490 | net a month $586 | worst run 16
+best  follow 2 ticks pro50    pass 38% | first payout 29% | paid per account $755 | net a month $84 | worst run 16
+best  fade   0 ticks rapid50  pass 62% | first payout 47% | paid per account $35918 | net a month $2520 | worst run 2
+best  fade   0 ticks rapid150 pass 58% | first payout 45% | paid per account $76217 | net a month $5600 | worst run 2
+best  fade   0 ticks pro50    pass 62% | first payout 61% | paid per account $2052 | net a month $879 | worst run 2
+best  fade   1 ticks rapid50  pass 58% | first payout 43% | paid per account $32547 | net a month $2506 | worst run 4
+best  fade   1 ticks rapid150 pass 54% | first payout 40% | paid per account $66753 | net a month $5569 | worst run 2
+best  fade   1 ticks pro50    pass 58% | first payout 58% | paid per account $1898 | net a month $868 | worst run 2
+best  fade   2 ticks rapid50  pass 54% | first payout 39% | paid per account $29018 | net a month $2491 | worst run 4
+best  fade   2 ticks rapid150 pass 50% | first payout 35% | paid per account $58484 | net a month $5536 | worst run 2
+best  fade   2 ticks pro50    pass 54% | first payout 54% | paid per account $1753 | net a month $862 | worst run 2
+worst follow 0 ticks rapid50  pass 5% | first payout 0% | paid per account $0 | net a month $-1010 | worst run 175
+worst follow 0 ticks rapid150 pass 1% | first payout 0% | paid per account $0 | net a month $-2242 | worst run 174
+worst follow 0 ticks pro50    pass 5% | first payout 0% | paid per account $0 | net a month $-1245 | worst run 167
+worst follow 1 ticks rapid50  pass 5% | first payout 0% | paid per account $0 | net a month $-1027 | worst run 178
+worst follow 1 ticks rapid150 pass 1% | first payout 0% | paid per account $0 | net a month $-2266 | worst run 176
+worst follow 1 ticks pro50    pass 5% | first payout 0% | paid per account $0 | net a month $-1267 | worst run 170
+worst follow 2 ticks rapid50  pass 5% | first payout 0% | paid per account $0 | net a month $-1044 | worst run 181
+worst follow 2 ticks rapid150 pass 1% | first payout 0% | paid per account $0 | net a month $-2302 | worst run 179
+worst follow 2 ticks pro50    pass 5% | first payout 0% | paid per account $0 | net a month $-1288 | worst run 174
+worst fade   0 ticks rapid50  pass 1% | first payout 0% | paid per account $0 | net a month $-925 | worst run 167
+worst fade   0 ticks rapid150 pass 0% | first payout 0% | paid per account $0 | net a month $-2034 | worst run 166
+worst fade   0 ticks pro50    pass 1% | first payout 0% | paid per account $0 | net a month $-1140 | worst run 163
+worst fade   1 ticks rapid50  pass 1% | first payout 0% | paid per account $0 | net a month $-938 | worst run 171
+worst fade   1 ticks rapid150 pass 0% | first payout 0% | paid per account $0 | net a month $-2061 | worst run 170
+worst fade   1 ticks pro50    pass 1% | first payout 0% | paid per account $0 | net a month $-1155 | worst run 167
+worst fade   2 ticks rapid50  pass 1% | first payout 0% | paid per account $0 | net a month $-941 | worst run 174
+worst fade   2 ticks rapid150 pass 0% | first payout 0% | paid per account $0 | net a month $-2068 | worst run 173
+worst fade   2 ticks pro50    pass 1% | first payout 0% | paid per account $0 | net a month $-1159 | worst run 170
+ticks follow 0 ticks rapid50  pass 25% | first payout 6% | paid per account $187 | net a month $-15 | reshuffled $-355 to $785, above zero 48% | worst run 9
+ticks follow 0 ticks rapid150 pass 20% | first payout 2% | paid per account $157 | net a month $-146 | reshuffled $-821 to $1747, above zero 40% | worst run 9
+ticks follow 0 ticks pro50    pass 25% | first payout 5% | paid per account $39 | net a month $-125 | reshuffled $-394 to $259, above zero 35% | worst run 8
+ticks follow 1 ticks rapid50  pass 11% | first payout 0% | paid per account $0 | net a month $-203 | reshuffled $-454 to $437, above zero 25% | worst run 16
+ticks follow 1 ticks rapid150 pass 9% | first payout 0% | paid per account $0 | net a month $-520 | reshuffled $-1006 to $733, above zero 19% | worst run 16
+ticks follow 1 ticks pro50    pass 11% | first payout 0% | paid per account $0 | net a month $-287 | reshuffled $-514 to $146, above zero 12% | worst run 15
+ticks follow 2 ticks rapid50  pass 11% | first payout 0% | paid per account $0 | net a month $-239 | reshuffled $-550 to $261, above zero 14% | worst run 17
+ticks follow 2 ticks rapid150 pass 8% | first payout 0% | paid per account $0 | net a month $-656 | reshuffled $-1207 to $338, above zero 9% | worst run 17
+ticks follow 2 ticks pro50    pass 11% | first payout 0% | paid per account $0 | net a month $-324 | reshuffled $-641 to $75, above zero 7% | worst run 15
+ticks fade   0 ticks rapid50  pass 18% | first payout 1% | paid per account $4 | net a month $-533 | reshuffled $-721 to $-117, above zero 1% | worst run 31
+ticks fade   0 ticks rapid150 pass 12% | first payout 0% | paid per account $0 | net a month $-1130 | reshuffled $-1597 to $-372, above zero 1% | worst run 30
+ticks fade   0 ticks pro50    pass 18% | first payout 2% | paid per account $20 | net a month $-462 | reshuffled $-845 to $-212, above zero 0% | worst run 15
+ticks fade   1 ticks rapid50  pass 18% | first payout 1% | paid per account $4 | net a month $-533 | reshuffled $-721 to $-117, above zero 1% | worst run 31
+ticks fade   1 ticks rapid150 pass 12% | first payout 0% | paid per account $0 | net a month $-1130 | reshuffled $-1597 to $-372, above zero 1% | worst run 30
+ticks fade   1 ticks pro50    pass 18% | first payout 2% | paid per account $20 | net a month $-462 | reshuffled $-845 to $-212, above zero 0% | worst run 15
+ticks fade   2 ticks rapid50  pass 18% | first payout 1% | paid per account $4 | net a month $-541 | reshuffled $-737 to $-117, above zero 1% | worst run 32
+ticks fade   2 ticks rapid150 pass 12% | first payout 0% | paid per account $0 | net a month $-1147 | reshuffled $-1628 to $-372, above zero 1% | worst run 31
+ticks fade   2 ticks pro50    pass 18% | first payout 2% | paid per account $20 | net a month $-472 | reshuffled $-871 to $-212, above zero 0% | worst run 16
