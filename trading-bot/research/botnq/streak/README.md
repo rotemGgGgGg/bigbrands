@@ -1,5 +1,27 @@
 # Longest winning streak on the range-edge touch, and the OpenMarket indicator
 
+> **Verdict after further checks (24 Dec 2026): version B does NOT hold up. Do not trade it as an edge.**
+> B was found on Oct 2023 - Dec 2026. On the years it never saw it loses money. The numbers further down are the fitted period.
+
+| B, distances scaled to the price of NQ, all costs scaled | Trades | Losers | Win rate | Per trade (today's points) |
+|---|---|---|---|---|
+| Oct 2023 - Nov 2026 (found here) | 502 | 11 | 97.8% | +8.6 |
+| 2021 - Oct 2023 | 493 | 17 | 96.6% | -0.5 |
+| 2018 - Oct 2023 | 991 | 38 | 96.2% | -1.2 |
+| 2011 - Oct 2023 | 2,206 | 110 | 95.0% | -4.2 (22 near-full stops) |
+| ES 2011 - Oct 2023, same share of the average day | 2,156 | 124 | 94.2% | -11.9 |
+| ES since Oct 2023 | 514 | 25 | 95.1% | -9.8 |
+
+- Scaled by the average daily range instead of price it is worse in the old years (-9.2). Old years before all costs: -1.8 (price), -5.6 (range).
+- Break-even loss rate at the old years' loss size: 3.8%; actual 5.0%. Best stretch of 502 trades in the old years: 96.8% and +3.3; 78% of the stretches lose.
+- The filters add nothing in the old years: B -7.9 a trade with the real commission, no filters -8.6, other weekdays skipped -7.2 to -9.1.
+- Random entries in the same hours and on the same side win 93.5% in the old years (B 94.9%) and also lose. The wide stop and the adds make the win rate.
+- `walk.py`: the same kind of search repeated for each year 2013-2025 (26 months to choose, next 12 months to judge). In sample the top 10 lose 0.4-1.5% of trades and always profit;
+  in the next 12 months they lose 1.6-3.6% and the average trade is negative in 12 of 13 years. A near-perfect streak is what this search finds in any period.
+- Old years are 1-minute bars; on the fitted period bars and ticks agree (+11.3 against +11.2 a trade).
+
+Scripts: `oldyears.py`, `fair.py`, `walk.py`. In `oldyears.py` the commission is not scaled, which is too harsh for ES and the early years: use `fair.py` for those.
+
 Question: which version of "touch of the range high = long, touch of the low = short" gives the longest winning streak over about 3 years
 (23 Oct 2023 - 11 Dec 2026), once with a small target and once with a target of 6-10 points. Large stops and adding contracts allowed.
 
