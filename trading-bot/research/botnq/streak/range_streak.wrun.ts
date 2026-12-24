@@ -43,7 +43,7 @@ output("net_points", none, overlay, { description: "Points after costs, all cont
 output("net_usd", none, overlay, { description: "Dollars after costs, all contracts" });
 output("open_usd", none, overlay, { description: "Open result of the running trade, dollars" });
 string("status", { max_bytes: 48 });
-render.hud("streak_card", { position: "bottom_center", title: "Range Streak", columns: 3, tiles: [
+render.hud("streak_card", { position: "bottom_center", title: "Range Streak", columns: 2, tiles: [
   tile.pill("Now", "status", { headline: true }),
   tile.value("Win streak", "streak", { format: "int" }),
   tile.value("Best streak", "best_streak", { format: "int" }),
