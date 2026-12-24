@@ -1,0 +1,7 @@
+  target 10 stop 400 adds 2x20: 507 trades, 7 losers, win 98.6%, longest 167, average run 62, mean +10.74, worst -280 | ticks of the last year: 3/156, +8.04
+  target 10 stop 200 adds 2x20: 507 trades, 9 losers, win 98.2%, longest 157, average run 50, mean +8.48, worst -546 | ticks of the last year: 4/156, +4.37
+  target 10 stop 200 adds 1x20: 504 trades, 11 losers, win 97.8%, longest 157, average run 41, mean +8.31, worst -384 | ticks of the last year: 4/156, +5.55
+  target 10 stop 250 adds 1x20: 504 trades, 9 losers, win 98.2%, longest 167, average run 50, mean +9.91, worst -207 | ticks of the last year: 3/156, +8.13
+  target 10 stop 250 adds 1x15: 504 trades, 11 losers, win 97.8%, longest 167, average run 41, mean +9.78, worst -330 | ticks of the last year: 3/156, +8.73
+  target 10 stop 250 adds 1x25: 504 trades, 10 losers, win 98.0%, longest 167, average run 45, mean +9.00, worst -202 | ticks of the last year: 4/156, +7.10
+8s

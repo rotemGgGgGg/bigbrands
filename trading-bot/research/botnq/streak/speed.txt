@@ -1,0 +1,196 @@
+B stop 300, 2 adds     502 trades, losers 7, mean +10.86, full stop $1,690 per MNQ, worst open loss $1,266, open loss over $300 per MNQ: 6.0%
+B stop 200, 2 adds     502 trades, losers 9, mean +8.58, full stop $1,090 per MNQ, worst open loss $1,092, open loss over $300 per MNQ: 6.0%
+B stop 150, 2 adds     502 trades, losers 14, mean +4.39, full stop $790 per MNQ, worst open loss $792, open loss over $300 per MNQ: 6.0%
+B stop 200, 1 add      499 trades, losers 12, mean +8.18, full stop $767 per MNQ, worst open loss $768, open loss over $300 per MNQ: 5.4%
+B stop 300, no adds    497 trades, losers 23, mean +4.28, full stop $603 per MNQ, worst open loss $604, open loss over $300 per MNQ: 4.0%
+B stop 150, no adds    497 trades, losers 35, mean +0.77, full stop $303 per MNQ, worst open loss $304, open loss over $300 per MNQ: 4.0%
+B + Wednesday          622 trades, losers 13, mean +6.49, full stop $1,090 per MNQ, worst open loss $1,092, open loss over $300 per MNQ: 6.3%
+B until 15:30          561 trades, losers 12, mean +8.02, full stop $1,090 per MNQ, worst open loss $1,092, open loss over $300 per MNQ: 6.1%
+B + 09:30-10:00        724 trades, losers 14, mean +6.62, full stop $1,090 per MNQ, worst open loss $1,092, open loss over $300 per MNQ: 6.5%
+B + 03:00-06:00        967 trades, losers 18, mean +6.96, full stop $1,090 per MNQ, worst open loss $1,092, open loss over $300 per MNQ: 7.3%
+B + 00:00-06:00        1051 trades, losers 25, mean +4.54, full stop $1,090 per MNQ, worst open loss $1,092, open loss over $300 per MNQ: 8.0%
+5148 plans x 3 worlds x 200 random years, 30s
+
+######## 150K: best plans
+
+== payout within 3 months (same)
+  B + 09:30-10:00 | 150K | evaluation fix 20, funded fix 10
+     same payout 3mo  21% 4mo  24% 6mo  24% year  24% | both burned 100% | year net median    -400 mean   1,243 (10% -400, 90% 7,524)
+     x2   payout 3mo  12% 4mo  13% 6mo  13% year  13% | both burned 100% | year net median    -400 mean     248 (10% -400, 90% 1,846)
+     old  payout 3mo   2% 4mo   2% 6mo   2% year   2% | both burned 100% | year net median    -400 mean    -326 (10% -400, 90% -400)
+
+  B + 09:30-10:00 | 150K | evaluation fix 16, funded fix 10
+     same payout 3mo  21% 4mo  24% 6mo  25% year  25% | both burned 100% | year net median    -400 mean   1,152 (10% -400, 90% 6,734)
+     x2   payout 3mo  10% 4mo  12% 6mo  13% year  13% | both burned 100% | year net median    -400 mean     166 (10% -400, 90% 1,243)
+     old  payout 3mo   4% 4mo   4% 6mo   4% year   4% | both burned 100% | year net median    -400 mean    -325 (10% -400, 90% -400)
+
+== payout within 6 months (same + x2)
+  B stop 200, 1 add | 150K | evaluation fix 20, funded fix 6
+     same payout 3mo   0% 4mo  10% 6mo  38% year  48% | both burned  71% | year net median    -400 mean   3,317 (10% -400, 90% 10,634)
+     x2   payout 3mo   0% 4mo   5% 6mo  15% year  21% | both burned  90% | year net median    -400 mean     912 (10% -400, 90% 5,923)
+     old  payout 3mo   0% 4mo   0% 6mo   5% year   6% | both burned  99% | year net median    -400 mean    -197 (10% -400, 90% -400)
+
+  B + 09:30-10:00 | 150K | evaluation fix 16, funded fix 4
+     same payout 3mo   0% 4mo  16% 6mo  32% year  34% | both burned  82% | year net median    -400 mean   2,228 (10% -400, 90% 10,325)
+     x2   payout 3mo   0% 4mo   6% 6mo  14% year  16% | both burned  96% | year net median    -400 mean     357 (10% -400, 90% 1,787)
+     old  payout 3mo   0% 4mo   2% 6mo   6% year   6% | both burned 100% | year net median    -400 mean    -156 (10% -400, 90% -400)
+
+== mean year (same + x2)
+  B stop 200, 1 add | 150K | evaluation fix 20, funded fix 6
+     same payout 3mo   0% 4mo  10% 6mo  38% year  48% | both burned  71% | year net median    -400 mean   3,317 (10% -400, 90% 10,634)
+     x2   payout 3mo   0% 4mo   5% 6mo  15% year  21% | both burned  90% | year net median    -400 mean     912 (10% -400, 90% 5,923)
+     old  payout 3mo   0% 4mo   0% 6mo   5% year   6% | both burned  99% | year net median    -400 mean    -197 (10% -400, 90% -400)
+
+  B stop 200, 1 add | 150K | evaluation fix 10, funded fix 6
+     same payout 3mo   0% 4mo   0% 6mo  20% year  51% | both burned  58% | year net median     111 mean   2,884 (10% -400, 90% 8,767)
+     x2   payout 3mo   0% 4mo   0% 6mo   6% year  25% | both burned  83% | year net median    -400 mean     837 (10% -400, 90% 4,728)
+     old  payout 3mo   0% 4mo   0% 6mo   2% year  10% | both burned  98% | year net median    -400 mean    -100 (10% -400, 90% -400)
+
+== both burned 25 % or less, payout within 6 months
+  B + 09:30-10:00 | 150K | evaluation room 0.95, funded fix 10
+     same payout 3mo   0% 4mo   0% 6mo   8% year  30% | both burned  14% | year net median    -200 mean     995 (10% -400, 90% 4,012)
+     x2   payout 3mo   0% 4mo   0% 6mo   2% year   8% | both burned  28% | year net median    -400 mean     -57 (10% -400, 90% -200)
+     old  payout 3mo   0% 4mo   0% 6mo   1% year   4% | both burned  62% | year net median    -400 mean    -345 (10% -400, 90% -200)
+
+  B + 03:00-06:00 | 150K | evaluation room 0.95, funded fix 3
+     same payout 3mo   0% 4mo   0% 6mo   8% year  42% | both burned  19% | year net median    -200 mean   1,553 (10% -400, 90% 6,552)
+     x2   payout 3mo   0% 4mo   0% 6mo   0% year   9% | both burned  42% | year net median    -400 mean     -18 (10% -400, 90% -200)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   0% | both burned  96% | year net median    -400 mean    -389 (10% -400, 90% -400)
+
+######## 50K: best plans
+
+== payout within 3 months (same)
+  B + 09:30-10:00 | 50K | evaluation fix 8, funded fix 6
+     same payout 3mo  24% 4mo  26% 6mo  26% year  26% | both burned 100% | year net median    -250 mean     522 (10% -250, 90% 2,571)
+     x2   payout 3mo  16% 4mo  16% 6mo  16% year  16% | both burned 100% | year net median    -250 mean     141 (10% -250, 90% 909)
+     old  payout 3mo   4% 4mo   4% 6mo   4% year   4% | both burned 100% | year net median    -250 mean    -165 (10% -250, 90% -250)
+
+  B + Wednesday | 50K | evaluation fix 13, funded fix 4
+     same payout 3mo  24% 4mo  26% 6mo  26% year  26% | both burned 100% | year net median    -250 mean     428 (10% -250, 90% 2,825)
+     x2   payout 3mo   8% 4mo  10% 6mo  10% year  10% | both burned 100% | year net median    -250 mean    -107 (10% -250, 90% -250)
+     old  payout 3mo   4% 4mo   4% 6mo   4% year   4% | both burned 100% | year net median    -250 mean    -190 (10% -250, 90% -250)
+
+== payout within 6 months (same + x2)
+  B stop 200, 1 add | 50K | evaluation fix 10, funded fix 3
+     same payout 3mo   0% 4mo  18% 6mo  38% year  41% | both burned  78% | year net median    -250 mean   1,561 (10% -250, 90% 5,455)
+     x2   payout 3mo   1% 4mo   6% 6mo  14% year  20% | both burned  93% | year net median    -250 mean     275 (10% -250, 90% 2,179)
+     old  payout 3mo   0% 4mo   0% 6mo   4% year   6% | both burned 100% | year net median    -250 mean    -162 (10% -250, 90% -250)
+
+  B stop 200, 1 add | 50K | evaluation fix 20, funded fix 3
+     same payout 3mo   4% 4mo  22% 6mo  34% year  36% | both burned  82% | year net median    -250 mean   1,419 (10% -250, 90% 5,781)
+     x2   payout 3mo   1% 4mo   9% 6mo  18% year  20% | both burned  95% | year net median    -250 mean     324 (10% -250, 90% 2,264)
+     old  payout 3mo   0% 4mo   6% 6mo   8% year   8% | both burned 100% | year net median    -250 mean    -126 (10% -250, 90% -250)
+
+== mean year (same + x2)
+  B stop 200, 1 add | 50K | evaluation fix 3, funded fix 3
+     same payout 3mo   0% 4mo   0% 6mo  14% year  62% | both burned  38% | year net median     830 mean   1,561 (10% -250, 90% 4,338)
+     x2   payout 3mo   0% 4mo   0% 6mo   4% year  30% | both burned  65% | year net median    -250 mean     398 (10% -250, 90% 2,186)
+     old  payout 3mo   0% 4mo   0% 6mo   1% year  10% | both burned  98% | year net median    -250 mean    -103 (10% -250, 90% 211)
+
+  B stop 200, 1 add | 50K | evaluation fix 8, funded fix 3
+     same payout 3mo   0% 4mo  13% 6mo  36% year  44% | both burned  74% | year net median    -250 mean   1,530 (10% -250, 90% 5,282)
+     x2   payout 3mo   0% 4mo   6% 6mo  14% year  22% | both burned  90% | year net median    -250 mean     397 (10% -250, 90% 2,771)
+     old  payout 3mo   0% 4mo   0% 6mo   4% year   5% | both burned 100% | year net median    -250 mean    -194 (10% -250, 90% -250)
+
+== both burned 25 % or less, payout within 6 months
+  B stop 200, 1 add | 50K | evaluation room 0.95, funded fix 6
+     same payout 3mo   0% 4mo   0% 6mo  12% year  40% | both burned  22% | year net median    -125 mean     652 (10% -250, 90% 2,847)
+     x2   payout 3mo   0% 4mo   0% 6mo   4% year  16% | both burned  14% | year net median    -250 mean     124 (10% -250, 90% 821)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   2% | both burned  72% | year net median    -250 mean    -230 (10% -250, 90% -250)
+
+  B stop 300, no adds | 50K | evaluation room 0.95, funded fix 10
+     same payout 3mo   0% 4mo   0% 6mo   6% year  22% | both burned  22% | year net median    -250 mean     289 (10% -250, 90% 1,955)
+     x2   payout 3mo   0% 4mo   0% 6mo   1% year   3% | both burned  26% | year net median    -250 mean    -183 (10% -250, 90% -125)
+     old  payout 3mo   0% 4mo   0% 6mo   1% year   3% | both burned  54% | year net median    -250 mean    -189 (10% -250, 90% -125)
+
+######## Flex 150K: best plans
+
+== payout within 3 months (same)
+  B + 09:30-10:00 | Flex 150K | evaluation fix 20, funded fix 10
+     same payout 3mo  18% 4mo  22% 6mo  24% year  24% | both burned 100% | year net median    -400 mean      16 (10% -400, 90% 1,066)
+     x2   payout 3mo   9% 4mo  12% 6mo  14% year  14% | both burned 100% | year net median    -400 mean    -122 (10% -400, 90% 662)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   0% | both burned 100% | year net median    -400 mean    -397 (10% -400, 90% -400)
+
+  B + 09:30-10:00 | Flex 150K | evaluation fix 20, funded fix 8
+     same payout 3mo  18% 4mo  23% 6mo  24% year  26% | both burned 100% | year net median    -400 mean      10 (10% -400, 90% 773)
+     x2   payout 3mo   8% 4mo  12% 6mo  14% year  14% | both burned 100% | year net median    -400 mean    -195 (10% -400, 90% 454)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   0% | both burned 100% | year net median    -400 mean    -400 (10% -400, 90% -400)
+
+== payout within 6 months (same + x2)
+  B + 09:30-10:00 | Flex 150K | evaluation fix 10, funded fix 8
+     same payout 3mo   6% 4mo  15% 6mo  25% year  30% | both burned  98% | year net median    -400 mean     177 (10% -400, 90% 1,138)
+     x2   payout 3mo   4% 4mo   9% 6mo  16% year  20% | both burned 100% | year net median    -400 mean    -106 (10% -400, 90% 512)
+     old  payout 3mo   0% 4mo   1% 6mo   2% year   2% | both burned 100% | year net median    -400 mean    -377 (10% -400, 90% -400)
+
+  B + 09:30-10:00 | Flex 150K | evaluation fix 10, funded fix 10
+     same payout 3mo   7% 4mo  15% 6mo  25% year  30% | both burned  99% | year net median    -400 mean     205 (10% -400, 90% 1,392)
+     x2   payout 3mo   4% 4mo   7% 6mo  16% year  19% | both burned 100% | year net median    -400 mean     -99 (10% -400, 90% 659)
+     old  payout 3mo   0% 4mo   2% 6mo   3% year   3% | both burned 100% | year net median    -400 mean    -375 (10% -400, 90% -400)
+
+== mean year (same + x2)
+  B stop 200, 2 adds | Flex 150K | evaluation fix 8, funded fix 8
+     same payout 3mo   0% 4mo   2% 6mo  12% year  37% | both burned  85% | year net median    -400 mean     412 (10% -400, 90% 2,020)
+     x2   payout 3mo   0% 4mo   0% 6mo  10% year  22% | both burned  92% | year net median    -400 mean      20 (10% -400, 90% 779)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   2% | both burned 100% | year net median    -400 mean    -384 (10% -400, 90% -400)
+
+  B stop 200, 2 adds | Flex 150K | evaluation fix 8, funded fix 10
+     same payout 3mo   0% 4mo   1% 6mo  10% year  34% | both burned  85% | year net median    -400 mean     455 (10% -400, 90% 1,976)
+     x2   payout 3mo   0% 4mo   0% 6mo   7% year  18% | both burned  92% | year net median    -400 mean     -31 (10% -400, 90% 822)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   2% | both burned 100% | year net median    -400 mean    -386 (10% -400, 90% -400)
+
+== both burned 25 % or less, payout within 6 months
+  B + 03:00-06:00 | Flex 150K | evaluation room 0.95, funded fix 8
+     same payout 3mo   0% 4mo   0% 6mo   4% year  24% | both burned  14% | year net median    -200 mean      20 (10% -400, 90% 708)
+     x2   payout 3mo   0% 4mo   0% 6mo   2% year   8% | both burned  36% | year net median    -400 mean    -245 (10% -400, 90% -200)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   0% | both burned  92% | year net median    -400 mean    -379 (10% -400, 90% -400)
+
+  B + 03:00-06:00 | Flex 150K | evaluation room 0.95, funded fix 10
+     same payout 3mo   0% 4mo   0% 6mo   3% year  21% | both burned  14% | year net median    -200 mean      63 (10% -400, 90% 822)
+     x2   payout 3mo   0% 4mo   0% 6mo   2% year   8% | both burned  37% | year net median    -400 mean    -269 (10% -400, 90% -200)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   0% | both burned  92% | year net median    -400 mean    -380 (10% -400, 90% -400)
+
+######## Flex 50K: best plans
+
+== payout within 3 months (same)
+  B stop 300, no adds | Flex 50K | evaluation fix 16, funded fix 10
+     same payout 3mo  28% 4mo  30% 6mo  31% year  31% | both burned  99% | year net median    -180 mean     104 (10% -180, 90% 960)
+     x2   payout 3mo  10% 4mo  12% 6mo  12% year  12% | both burned 100% | year net median    -180 mean     -75 (10% -180, 90% 309)
+     old  payout 3mo   6% 4mo   6% 6mo   6% year   6% | both burned 100% | year net median    -180 mean    -128 (10% -180, 90% -180)
+
+  B stop 150, no adds | Flex 50K | evaluation fix 16, funded fix 10
+     same payout 3mo  28% 4mo  30% 6mo  31% year  31% | both burned  99% | year net median    -180 mean     104 (10% -180, 90% 960)
+     x2   payout 3mo   9% 4mo  10% 6mo  11% year  11% | both burned 100% | year net median    -180 mean     -87 (10% -180, 90% 290)
+     old  payout 3mo   6% 4mo   6% 6mo   6% year   6% | both burned 100% | year net median    -180 mean    -128 (10% -180, 90% -180)
+
+== payout within 6 months (same + x2)
+  B + 09:30-10:00 | Flex 50K | evaluation fix 10, funded fix 3
+     same payout 3mo  24% 4mo  32% 6mo  35% year  36% | both burned  96% | year net median    -180 mean     354 (10% -180, 90% 1,281)
+     x2   payout 3mo  14% 4mo  18% 6mo  22% year  22% | both burned 100% | year net median    -180 mean      66 (10% -180, 90% 511)
+     old  payout 3mo   0% 4mo   1% 6mo   2% year   2% | both burned 100% | year net median    -180 mean    -165 (10% -180, 90% -180)
+
+  B + 09:30-10:00 | Flex 50K | evaluation fix 3, funded fix 6
+     same payout 3mo  10% 4mo  19% 6mo  33% year  42% | both burned  98% | year net median    -180 mean     318 (10% -180, 90% 1,381)
+     x2   payout 3mo   7% 4mo  11% 6mo  20% year  22% | both burned 100% | year net median    -180 mean      57 (10% -180, 90% 362)
+     old  payout 3mo   0% 4mo   1% 6mo   4% year   4% | both burned 100% | year net median    -180 mean    -156 (10% -180, 90% -180)
+
+== mean year (same + x2)
+  B + 09:30-10:00 | Flex 50K | evaluation fix 3, funded fix 3
+     same payout 3mo   5% 4mo  16% 6mo  33% year  50% | both burned  89% | year net median      50 mean     635 (10% -180, 90% 2,555)
+     x2   payout 3mo   2% 4mo   6% 6mo  13% year  20% | both burned  98% | year net median    -180 mean      49 (10% -180, 90% 460)
+     old  payout 3mo   0% 4mo   0% 6mo   0% year   0% | both burned 100% | year net median    -180 mean    -177 (10% -180, 90% -180)
+
+  B + 09:30-10:00 | Flex 50K | evaluation fix 3, funded fix 4
+     same payout 3mo   4% 4mo  14% 6mo  27% year  42% | both burned  94% | year net median    -180 mean     483 (10% -180, 90% 1,514)
+     x2   payout 3mo   2% 4mo   5% 6mo  12% year  17% | both burned  98% | year net median    -180 mean      49 (10% -180, 90% 551)
+     old  payout 3mo   0% 4mo   0% 6mo   2% year   2% | both burned 100% | year net median    -180 mean    -170 (10% -180, 90% -180)
+
+== both burned 25 % or less, payout within 6 months
+  B stop 200, 1 add | Flex 50K | evaluation room 0.95, funded fix 10
+     same payout 3mo   0% 4mo   0% 6mo  11% year  40% | both burned   4% | year net median     -90 mean     223 (10% -180, 90% 1,083)
+     x2   payout 3mo   0% 4mo   0% 6mo   4% year  14% | both burned   6% | year net median     -90 mean       1 (10% -180, 90% 339)
+     old  payout 3mo   0% 4mo   0% 6mo   2% year   4% | both burned  48% | year net median    -180 mean    -147 (10% -180, 90% -90)
+
+  B stop 300, no adds | Flex 50K | evaluation room 0.95, funded fix 10
+     same payout 3mo   0% 4mo   0% 6mo  10% year  32% | both burned   6% | year net median     -90 mean     135 (10% -180, 90% 960)
+     x2   payout 3mo   0% 4mo   0% 6mo   0% year   6% | both burned  12% | year net median     -90 mean     -95 (10% -180, 90% -90)
+     old  payout 3mo   0% 4mo   0% 6mo   2% year   4% | both burned  25% | year net median    -180 mean    -133 (10% -180, 90% -90)
