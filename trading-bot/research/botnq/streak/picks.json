@@ -1,0 +1,514 @@
+{
+ "A": [
+  {
+   "set": 9,
+   "f": 225,
+   "ex": 50,
+   "name": "00:00-06:00 until 10:00 + 09:00-10:05 until 13:00 | target 3 stop 400 adds 2 x 20 | wild weeks, not Thursday",
+   "score": 220.6617165319939,
+   "sel": {
+    "n": 490,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 490,
+    "avg": 490.0,
+    "median": 490.0,
+    "mean": 2.715163230895996,
+    "avg_loss": 0.0,
+    "total": 1330.429931640625
+   }
+  },
+  {
+   "set": 1,
+   "f": 170,
+   "ex": 84,
+   "name": "09:00-10:05 until 13:00 | target 4 stop 200 adds 2 x 10 | ES did not break, not Wednesday",
+   "score": 207.9339207048458,
+   "sel": {
+    "n": 313,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 313,
+    "avg": 313.0,
+    "median": 313.0,
+    "mean": 4.8088178634643555,
+    "avg_loss": 0.0,
+    "total": 1505.1600341796875
+   }
+  },
+  {
+   "set": 7,
+   "f": 170,
+   "ex": 99,
+   "name": "09:30-10:00 until 13:00 | target 4 stop 400 adds 1 x 20 | ES did not break, not Wednesday",
+   "score": 205.44827586206895,
+   "sel": {
+    "n": 362,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 362,
+    "avg": 362.0,
+    "median": 362.0,
+    "mean": 3.780745506286621,
+    "avg_loss": 0.0,
+    "total": 1368.6298828125
+   }
+  },
+  {
+   "set": 7,
+   "f": 21,
+   "ex": 77,
+   "name": "09:30-10:00 until 13:00 | target 4 stop 150 adds 2 x 30 | 20-day trend with",
+   "score": 199.86206896551724,
+   "sel": {
+    "n": 344,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 344,
+    "avg": 344.0,
+    "median": 344.0,
+    "mean": 3.552645206451416,
+    "avg_loss": 0.0,
+    "total": 1222.1099853515625
+   }
+  },
+  {
+   "set": 11,
+   "f": 176,
+   "ex": 34,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 3 stop 200 adds 2 x 60 | ES did not break, yesterday with the trade",
+   "score": 199.42648845686512,
+   "sel": {
+    "n": 436,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 436,
+    "avg": 436.0,
+    "median": 436.0,
+    "mean": 2.3941283226013184,
+    "avg_loss": 0.0,
+    "total": 1043.8399658203125
+   }
+  },
+  {
+   "set": 7,
+   "f": 19,
+   "ex": 86,
+   "name": "09:30-10:00 until 13:00 | target 4 stop 200 adds 2 x 30 | yesterday with the trade",
+   "score": 197.06896551724137,
+   "sel": {
+    "n": 335,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 335,
+    "avg": 335.0,
+    "median": 335.0,
+    "mean": 3.608328104019165,
+    "avg_loss": 0.0,
+    "total": 1208.7899169921875
+   }
+  },
+  {
+   "set": 1,
+   "f": 290,
+   "ex": 81,
+   "name": "09:00-10:05 until 13:00 | target 4 stop 200 adds 1 x 20 | not Thursday, 1H structure with",
+   "score": 191.31277533039648,
+   "sel": {
+    "n": 264,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 264,
+    "avg": 264.0,
+    "median": 264.0,
+    "mean": 3.897614002227783,
+    "avg_loss": 0.0,
+    "total": 1028.9700927734375
+   }
+  },
+  {
+   "set": 9,
+   "f": 290,
+   "ex": 41,
+   "name": "00:00-06:00 until 10:00 + 09:00-10:05 until 13:00 | target 3 stop 300 adds 2 x 20 | not Thursday, 1H structure with",
+   "score": 186.89382041652442,
+   "sel": {
+    "n": 556,
+    "losers": 1,
+    "win": 0.9982014388489209,
+    "longest": 499,
+    "avg": 277.5,
+    "median": 277.5,
+    "mean": 1.7320324182510376,
+    "avg_loss": -537.510009765625,
+    "total": 963.010009765625
+   }
+  },
+  {
+   "set": 9,
+   "f": 176,
+   "ex": 52,
+   "name": "00:00-06:00 until 10:00 + 09:00-10:05 until 13:00 | target 3 stop 400 adds 2 x 60 | ES did not break, yesterday with the trade",
+   "score": 185.59786841565895,
+   "sel": {
+    "n": 408,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 408,
+    "avg": 408.0,
+    "median": 408.0,
+    "mean": 2.398529291152954,
+    "avg_loss": 0.0,
+    "total": 978.5999755859375
+   }
+  },
+  {
+   "set": 10,
+   "f": 225,
+   "ex": 41,
+   "name": "00:00-06:00 until 10:00 + 09:30-09:45 until 13:00 | target 3 stop 300 adds 2 x 20 | wild weeks, not Thursday",
+   "score": 174.77105709440363,
+   "sel": {
+    "n": 560,
+    "losers": 1,
+    "win": 0.9982142857142857,
+    "longest": 281,
+    "avg": 279.5,
+    "median": 279.5,
+    "mean": 1.8678390979766846,
+    "avg_loss": -468.510009765625,
+    "total": 1045.9898681640625
+   }
+  }
+ ],
+ "B": [
+  {
+   "set": 7,
+   "f": 170,
+   "ex": 208,
+   "name": "09:30-10:00 until 13:00 | target 6 stop 400 adds 2 x 10 | ES did not break, not Wednesday",
+   "score": 121.59183673469387,
+   "sel": {
+    "n": 362,
+    "losers": 0,
+    "win": 1.0,
+    "longest": 362,
+    "avg": 362.0,
+    "median": 362.0,
+    "mean": 7.657017707824707,
+    "avg_loss": 0.0,
+    "total": 2771.84033203125
+   }
+  },
+  {
+   "set": 7,
+   "f": 172,
+   "ex": 209,
+   "name": "09:30-10:00 until 13:00 | target 6 stop 400 adds 2 x 20 | ES did not break, not Friday",
+   "score": 119.34,
+   "sel": {
+    "n": 363,
+    "losers": 1,
+    "win": 0.9972451790633609,
+    "longest": 256,
+    "avg": 181.0,
+    "median": 181.0,
+    "mean": 3.5584304332733154,
+    "avg_loss": -1144.260009765625,
+    "total": 1291.710205078125
+   }
+  },
+  {
+   "set": 7,
+   "f": 7,
+   "ex": 191,
+   "name": "09:30-10:00 until 13:00 | target 6 stop 200 adds 2 x 20 | ES did not break",
+   "score": 115.6271186440678,
+   "sel": {
+    "n": 458,
+    "losers": 2,
+    "win": 0.9956331877729258,
+    "longest": 257,
+    "avg": 152.0,
+    "median": 134.0,
+    "mean": 4.886943817138672,
+    "avg_loss": -416.010009765625,
+    "total": 2238.22021484375
+   }
+  },
+  {
+   "set": 11,
+   "f": 99,
+   "ex": 209,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 6 stop 400 adds 2 x 20 | range under 0.25 of a day, ES did not break",
+   "score": 106.19836552748886,
+   "sel": {
+    "n": 341,
+    "losers": 1,
+    "win": 0.9970674486803519,
+    "longest": 310,
+    "avg": 170.0,
+    "median": 170.0,
+    "mean": 5.348504543304443,
+    "avg_loss": -537.510009765625,
+    "total": 1823.840087890625
+   }
+  },
+  {
+   "set": 9,
+   "f": 225,
+   "ex": 201,
+   "name": "00:00-06:00 until 10:00 + 09:00-10:05 until 13:00 | target 6 stop 300 adds 2 x 30 | wild weeks, not Thursday",
+   "score": 105.94631435461885,
+   "sel": {
+    "n": 490,
+    "losers": 2,
+    "win": 0.9959183673469387,
+    "longest": 181,
+    "avg": 162.66666666666666,
+    "median": 179.0,
+    "mean": 4.681756019592285,
+    "avg_loss": -454.635009765625,
+    "total": 2294.060546875
+   }
+  },
+  {
+   "set": 11,
+   "f": 174,
+   "ex": 200,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 6 stop 300 adds 2 x 20 | ES did not break, gap against the trade",
+   "score": 104.03824091778202,
+   "sel": {
+    "n": 432,
+    "losers": 2,
+    "win": 0.9953703703703703,
+    "longest": 248,
+    "avg": 143.33333333333334,
+    "median": 150.0,
+    "mean": 4.863564968109131,
+    "avg_loss": -412.635009765625,
+    "total": 2101.06005859375
+   }
+  },
+  {
+   "set": 11,
+   "f": 182,
+   "ex": 209,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 6 stop 400 adds 2 x 20 | ES did not break, near VWAP",
+   "score": 102.19056724028043,
+   "sel": {
+    "n": 419,
+    "losers": 2,
+    "win": 0.9952267303102625,
+    "longest": 240,
+    "avg": 139.0,
+    "median": 162.0,
+    "mean": 5.607590198516846,
+    "avg_loss": -272.385009765625,
+    "total": 2349.580322265625
+   }
+  },
+  {
+   "set": 9,
+   "f": 234,
+   "ex": 201,
+   "name": "00:00-06:00 until 10:00 + 09:00-10:05 until 13:00 | target 6 stop 300 adds 2 x 30 | wild weeks, day direction with",
+   "score": 101.2524903009332,
+   "sel": {
+    "n": 455,
+    "losers": 2,
+    "win": 0.9956043956043956,
+    "longest": 316,
+    "avg": 151.0,
+    "median": 137.0,
+    "mean": 4.709803104400635,
+    "avg_loss": -415.5899963378906,
+    "total": 2142.96044921875
+   }
+  },
+  {
+   "set": 10,
+   "f": 225,
+   "ex": 210,
+   "name": "00:00-06:00 until 10:00 + 09:30-09:45 until 13:00 | target 6 stop 400 adds 2 x 30 | wild weeks, not Thursday",
+   "score": 100.11981865284974,
+   "sel": {
+    "n": 560,
+    "losers": 3,
+    "win": 0.9946428571428572,
+    "longest": 278,
+    "avg": 139.25,
+    "median": 130.0,
+    "mean": 3.6526424884796143,
+    "avg_loss": -556.510009765625,
+    "total": 2045.4798583984375
+   }
+  },
+  {
+   "set": 10,
+   "f": 244,
+   "ex": 209,
+   "name": "00:00-06:00 until 10:00 + 09:30-09:45 until 13:00 | target 6 stop 400 adds 2 x 20 | not Monday, yesterday against",
+   "score": 99.79165349351881,
+   "sel": {
+    "n": 578,
+    "losers": 3,
+    "win": 0.9948096885813149,
+    "longest": 209,
+    "avg": 143.75,
+    "median": 177.0,
+    "mean": 2.947024345397949,
+    "avg_loss": -768.47998046875,
+    "total": 1703.380126953125
+   }
+  }
+ ],
+ "B8": [
+  {
+   "set": 7,
+   "f": 170,
+   "ex": 306,
+   "name": "09:30-10:00 until 13:00 | target 8 stop 300 adds 2 x 20 | ES did not break, not Wednesday",
+   "score": 79.44000000000001,
+   "sel": {
+    "n": 362,
+    "losers": 2,
+    "win": 0.994475138121547,
+    "longest": 203,
+    "avg": 120.0,
+    "median": 104.0,
+    "mean": 8.046575546264648,
+    "avg_loss": -310.260009765625,
+    "total": 2912.8603515625
+   }
+  },
+  {
+   "set": 11,
+   "f": 239,
+   "ex": 317,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 8 stop 400 adds 2 x 60 | wild weeks, 1H structure against",
+   "score": 69.15822784810126,
+   "sel": {
+    "n": 288,
+    "losers": 1,
+    "win": 0.9965277777777778,
+    "longest": 181,
+    "avg": 143.5,
+    "median": 143.5,
+    "mean": 7.409237384796143,
+    "avg_loss": -167.75999450683594,
+    "total": 2133.8603515625
+   }
+  },
+  {
+   "set": 11,
+   "f": 232,
+   "ex": 315,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 8 stop 400 adds 2 x 20 | wild weeks, 20-day trend with",
+   "score": 67.14789753504108,
+   "sel": {
+    "n": 323,
+    "losers": 2,
+    "win": 0.9938080495356038,
+    "longest": 124,
+    "avg": 107.0,
+    "median": 107.0,
+    "mean": 8.970125198364258,
+    "avg_loss": -160.260009765625,
+    "total": 2897.350341796875
+   }
+  },
+  {
+   "set": 7,
+   "f": 7,
+   "ex": 315,
+   "name": "09:30-10:00 until 13:00 | target 8 stop 400 adds 2 x 20 | ES did not break",
+   "score": 66.88235294117648,
+   "sel": {
+    "n": 458,
+    "losers": 5,
+    "win": 0.9890829694323144,
+    "longest": 202,
+    "avg": 75.5,
+    "median": 59.5,
+    "mean": 4.859040260314941,
+    "avg_loss": -433.1100158691406,
+    "total": 2225.4404296875
+   }
+  }
+ ],
+ "B10": [
+  {
+   "set": 1,
+   "f": 180,
+   "ex": 368,
+   "name": "09:00-10:05 until 13:00 | target 10 stop 400 adds 2 x 20 | ES did not break, day direction with",
+   "score": 62.05010438413361,
+   "sel": {
+    "n": 279,
+    "losers": 2,
+    "win": 0.992831541218638,
+    "longest": 191,
+    "avg": 92.33333333333333,
+    "median": 53.0,
+    "mean": 11.47301197052002,
+    "avg_loss": -279.510009765625,
+    "total": 3200.97021484375
+   }
+  },
+  {
+   "set": 11,
+   "f": 239,
+   "ex": 370,
+   "name": "00:00-06:00 until 10:00 + 09:30-10:00 until 13:00 | target 10 stop 400 adds 2 x 60 | wild weeks, 1H structure against",
+   "score": 58.381121994657164,
+   "sel": {
+    "n": 288,
+    "losers": 1,
+    "win": 0.9965277777777778,
+    "longest": 181,
+    "avg": 143.5,
+    "median": 143.5,
+    "mean": 9.881355285644531,
+    "avg_loss": -167.75999450683594,
+    "total": 2845.830322265625
+   }
+  },
+  {
+   "set": 1,
+   "f": 10,
+   "ex": 359,
+   "name": "09:00-10:05 until 13:00 | target 10 stop 300 adds 2 x 20 | wild weeks",
+   "score": 57.68950345694532,
+   "sel": {
+    "n": 296,
+    "losers": 3,
+    "win": 0.9898648648648649,
+    "longest": 115,
+    "avg": 73.25,
+    "median": 88.5,
+    "mean": 9.812230110168457,
+    "avg_loss": -328.7300109863281,
+    "total": 2904.420166015625
+   }
+  },
+  {
+   "set": 1,
+   "f": 273,
+   "ex": 368,
+   "name": "09:00-10:05 until 13:00 | target 10 stop 400 adds 2 x 20 | not Wednesday, day direction with",
+   "score": 57.540401146131806,
+   "sel": {
+    "n": 352,
+    "losers": 4,
+    "win": 0.9886363636363636,
+    "longest": 168,
+    "avg": 69.6,
+    "median": 64.0,
+    "mean": 12.334630966186523,
+    "avg_loss": -92.46500396728516,
+    "total": 4341.7900390625
+   }
+  }
+ ]
+}
