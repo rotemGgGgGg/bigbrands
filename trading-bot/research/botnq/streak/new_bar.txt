@@ -1,0 +1,25 @@
+208 exits x 9792 filters, 55s
+his claim: 20 trades a month, 0 losers in 38 months, $3,760 a month
+
+== few losers: top 20, median | choosing: 18/mo, losers 8, $1,645/mo | unseen year: losers 9, $-356/mo, positive 35%
+   shuffled measures: losers [11, 14, 9, 12, 13, 10, 12, 6] choosing $ [1591, 1558, 1618, 1671, 1751, 1606, 1660, 1644] | unseen losers [10, 13, 9, 10, 12, 9, 11, 8] $ [-371, -175, -304, -248, -35, -40, -281, 77]
+  t4 s100 adds 0x0 19 MNQ | [('run_15', 1, 0.11), ('trend5', -1, 1.673)] | choosing 19/mo L3 $1,747 | unseen 21/mo L9 $-717 | 2018-23 L66 of 1423 $-1,915
+  t4 s100 adds 0x0 19 MNQ | [('run_15', 1, 0.11), ('beyond', -1, 0.165)] | choosing 18/mo L3 $1,680 | unseen 19/mo L9 $-898 | 2018-23 L66 of 1347 $-2,027
+  t4 s100 adds 0x0 19 MNQ | [('run_15', 1, 0.11), ('age', 1, 9.0)] | choosing 18/mo L3 $1,581 | unseen 20/mo L10 $-1,103 | 2018-23 L59 of 1343 $-1,602
+  t10 s200 adds 1x20 5 MNQ | [('age', -1, 219.0), ('over_mean', 1, 0.161)] | choosing 18/mo L5 $1,643 | unseen 20/mo L6 $587 | 2018-23 L60 of 1353 $-718
+  t3 s100 adds 0x0 19 MNQ | [('run_60', 1, 0.087), ('age', -1, 340.3)] | choosing 29/mo L5 $1,561 | unseen 31/mo L8 $-345 | 2018-23 L85 of 2105 $-3,068
+  t4 s150 adds 0x0 12 MNQ | [('age', 1, 9.0), ('bars', 1, 0.018)] | choosing 28/mo L5 $1,522 | unseen 34/mo L9 $-443 | 2018-23 L68 of 2094 $-1,651
+  t10 s200 adds 1x20 5 MNQ | [('after', -1, 104.6), ('over_mean', 1, 0.161)] | choosing 17/mo L5 $1,540 | unseen 20/mo L5 $649 | 2018-23 L52 of 1260 $-553
+  t4 s150 adds 0x0 12 MNQ | [('beyond', -1, 0.165), ('bars', 1, 0.018)] | choosing 28/mo L5 $1,485 | unseen 30/mo L10 $-1,046 | 2018-23 L69 of 2016 $-1,694
+
+== most money: top 20, median | choosing: 23/mo, losers 3, $1,313/mo | unseen year: losers 6, $-235/mo, positive 30%
+   shuffled measures: losers [3, 3, 3, 3, 3, 3, 2, 3] choosing $ [1100, 983, 1070, 903, 882, 866, 981, 1293] | unseen losers [6, 7, 5, 5, 3, 5, 6, 5] $ [-212, -874, -430, -226, -16, -357, -521, 119]
+  t4 s100 adds 0x0 19 MNQ | [('run_15', 1, 0.11), ('trend5', -1, 1.673)] | choosing 19/mo L3 $1,747 | unseen 21/mo L9 $-717 | 2018-23 L66 of 1423 $-1,915
+  t4 s100 adds 0x0 19 MNQ | [('run_15', 1, 0.11), ('beyond', -1, 0.165)] | choosing 18/mo L3 $1,680 | unseen 19/mo L9 $-898 | 2018-23 L66 of 1347 $-2,027
+  t4 s100 adds 0x0 19 MNQ | [('run_15', 1, 0.11), ('age', 1, 9.0)] | choosing 18/mo L3 $1,581 | unseen 20/mo L10 $-1,103 | 2018-23 L59 of 1343 $-1,602
+  t3 s100 adds 0x0 19 MNQ | [('run_60', 1, 0.087), ('prev_range', -1, 1.164)] | choosing 23/mo L3 $1,456 | unseen 25/mo L4 $539 | 2018-23 L65 of 1711 $-2,275
+  t4 s200 adds 0x0 9 MNQ | [('run_60', 1, 0.087), ('age', -1, 340.3)] | choosing 28/mo L3 $1,403 | unseen 31/mo L9 $-946 | 2018-23 L53 of 2084 $-702
+  t3 s100 adds 0x0 19 MNQ | [('run_60', 1, 0.123), ('age', -1, 340.3)] | choosing 23/mo L3 $1,402 | unseen 24/mo L5 $189 | 2018-23 L71 of 1691 $-2,685
+  t4 s150 adds 0x0 12 MNQ | [('age', 1, 9.0), ('bars', 1, 0.027)] | choosing 21/mo L3 $1,324 | unseen 25/mo L5 $244 | 2018-23 L57 of 1671 $-1,437
+  t4 s150 adds 0x0 12 MNQ | [('run_15', -1, 0.206), ('bars', 1, 0.027)] | choosing 20/mo L3 $1,316 | unseen 20/mo L6 $-467 | 2018-23 L46 of 1454 $-1,012
+60s

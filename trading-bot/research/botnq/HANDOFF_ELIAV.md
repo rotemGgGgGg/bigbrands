@@ -15,6 +15,14 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0j. **Closest version to the NEW bot so far (streak/new_bar*.py, 24 Dec 2026).** Aim: ~762 trades, 0 losers, ~$143,000 in 38 months.
+   Closest: his two entries, +3 / stop 150, no adds, only when price already moved >= 0.159 of the 20-day average range toward the level in the hour before entry, and yesterday did not close hard against the trade
+   (signed open-to-close >= -0.694 of that range). 693 trades (19 a month), 2 losers with realistic fills (1 Apr 2024, 28 Jul 2025), 0 when filled at the level. 14 MNQ on MFFU Rapid 150K: 2 accounts, 1 burned, 36 payouts, $16,196 net.
+   THIS IS A HINDSIGHT FIT on all 38 months: on 2018 - Oct 2023 it has 40 losers in 1,341 trades and loses 2.79 points a trade.
+   Chosen honestly (to 15 Dec 2025, 208 exits x 9,792 filters) the top 20 have a median of 9 losers and -$356 a month in the next year; shuffled measures do the same.
+   0 losers on paper proves little: with fills at the level and a fit on all months, meaningless (shuffled) filters also reach 0 losers in 2 of 5 runs and 1 in the other 3.
+   This corrects the older line "no combination of up to 3 of 85 conditions leaves ~762 trades with 0 losers": with other stops and measures it is possible.
+   Money: $143,000 from 762 trades at +3 needs ~46 MNQ (his cents gave 45); a 150-point stop at that size would cost ~$13,800, three times the 150K account's room.
 0i. **The 16 Dec loser looks like his winners, and the new version is not visible in his stories (his_loser.py, his_loser.txt, 24 Dec 2026).**
    19 measures taken before entry (age of the level, width, approach speed, trend, distance from open / previous day, volume, volatility): the loser is inside the range of his 24 winners on all 19.
    38 months of bars to 11 Nov 2026, +3 / -60: 1,788 trades (he says 1,777) but 39 losers (he says 22; gap_fit.py counts 55 over its own period and fill rules).
