@@ -15,6 +15,12 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0i. **The 16 Dec loser looks like his winners, and the new version is not visible in his stories (his_loser.py, his_loser.txt, 24 Dec 2026).**
+   19 measures taken before entry (age of the level, width, approach speed, trend, distance from open / previous day, volume, volatility): the loser is inside the range of his 24 winners on all 19.
+   38 months of bars to 11 Nov 2026, +3 / -60: 1,788 trades (he says 1,777) but 39 losers (he says 22; gap_fit.py counts 55 over its own period and fill rules).
+   A single cut that leaves 43 % of the trades keeps 11 losers, shuffled losers do as well in 71 %; pairs of cuts keep 8, shuffled 47 %. Chosen on the first half, the cut fails on the second (11, luck gives 9.3).
+   If the live bot kept 43 % of the signals (762 of 1,777), taking 24 of 25 has a chance of 2 in 100 million. So the charts to 2 Dec show the OLD version.
+   NEXT EVIDENCE NEEDED: charts of days on which the new version ran. The signals it skips are what identifies the filter; about 10 days hold ~20 signals.
 0h. **Risk read from the account, and no visible filter (24 Dec 2026).**
    Risk (his_risk.py, his_stop_year.py): his five normal MFFU days average $328; the $3,515 loss is 10.7 of them, matching his "10 days back". At two trades a day that is about $164 a trade, so break-even needs 95.5 % wins.
    At 45 MNQ the loss is about 39 points (inside the 19-62 the 16 Dec bars allow). The size on 16 Dec is assumed, not known.
