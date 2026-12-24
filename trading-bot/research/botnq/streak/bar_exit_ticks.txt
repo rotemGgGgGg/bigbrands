@@ -1,0 +1,82 @@
+ 5m x 0 stop 60 delay 0.05 | 574 win 74% avg +2.00 (t +0.9) winner 24 loser -59 | halves -0.0 +4.1 | minutes in trade median 5
+ 5m x 0 stop 60 delay 0.25 | 574 win 73% avg +1.80 (t +0.8) winner 24 loser -58 | halves +0.2 +3.4 | minutes in trade median 5
+ 5m x 0 stop 60 delay 1.00 | 574 win 72% avg +1.71 (t +0.8) winner 24 loser -57 | halves -0.2 +3.6 | minutes in trade median 5
+ 5m x 0 stop 100 delay 0.05 | 567 win 84% avg +4.69 (t +1.8) winner 24 loser -94 | halves +1.9 +7.5 | minutes in trade median 5
+ 5m x 0 stop 100 delay 0.25 | 567 win 83% avg +4.34 (t +1.7) winner 24 loser -91 | halves +1.8 +6.9 | minutes in trade median 5
+ 5m x 0 stop 100 delay 1.00 | 567 win 81% avg +2.98 (t +1.2) winner 24 loser -85 | halves +0.3 +5.6 | minutes in trade median 5
+ 5m x 0 stop 150 delay 0.05 | 560 win 89% avg +5.96 (t +2.1) winner 23 loser -131 | halves +4.3 +7.6 | minutes in trade median 6
+ 5m x 0 stop 150 delay 0.25 | 560 win 88% avg +5.69 (t +2.0) winner 23 loser -129 | halves +3.4 +8.0 | minutes in trade median 6
+ 5m x 0 stop 150 delay 1.00 | 558 win 85% avg +3.80 (t +1.3) winner 24 loser -113 | halves +1.8 +5.8 | minutes in trade median 6
+ 5m x 0 stop 200 delay 0.05 | 550 win 91% avg +7.95 (t +2.7) winner 24 loser -152 | halves +6.7 +9.2 | minutes in trade median 6
+ 5m x 0 stop 200 delay 0.25 | 550 win 91% avg +7.59 (t +2.5) winner 24 loser -150 | halves +6.2 +8.9 | minutes in trade median 6
+ 5m x 0 stop 200 delay 1.00 | 549 win 88% avg +6.12 (t +2.0) winner 24 loser -130 | halves +4.3 +7.9 | minutes in trade median 6
+ 5m x 0 stop 300 delay 0.05 | 533 win 92% avg +6.62 (t +2.0) winner 23 loser -179 | halves +7.9 +5.3 | minutes in trade median 6
+ 5m x 0 stop 300 delay 0.25 | 532 win 91% avg +5.99 (t +1.7) winner 23 loser -178 | halves +7.0 +5.0 | minutes in trade median 6
+ 5m x 0 stop 300 delay 1.00 | 529 win 89% avg +4.89 (t +1.4) winner 24 loser -156 | halves +5.5 +4.3 | minutes in trade median 6
+ 5m x10 stop 60 delay 0.05 | 574 win 66% avg +2.66 (t +1.1) winner 35 loser -60 | halves +1.1 +4.2 | minutes in trade median 8
+ 5m x10 stop 60 delay 0.25 | 573 win 67% avg +3.28 (t +1.3) winner 35 loser -60 | halves +1.7 +4.9 | minutes in trade median 8
+ 5m x10 stop 60 delay 1.00 | 573 win 67% avg +3.29 (t +1.3) winner 35 loser -60 | halves +1.5 +5.1 | minutes in trade median 8
+ 5m x10 stop 100 delay 0.05 | 562 win 77% avg +4.00 (t +1.4) winner 34 loser -98 | halves +0.6 +7.3 | minutes in trade median 10
+ 5m x10 stop 100 delay 0.25 | 560 win 78% avg +4.33 (t +1.5) winner 34 loser -98 | halves +1.5 +7.1 | minutes in trade median 10
+ 5m x10 stop 100 delay 1.00 | 560 win 77% avg +3.77 (t +1.3) winner 34 loser -97 | halves +0.3 +7.1 | minutes in trade median 10
+ 5m x10 stop 150 delay 0.05 | 541 win 84% avg +6.50 (t +2.0) winner 34 loser -140 | halves +4.1 +8.8 | minutes in trade median 13
+ 5m x10 stop 150 delay 0.25 | 542 win 84% avg +6.73 (t +2.0) winner 34 loser -140 | halves +3.6 +9.8 | minutes in trade median 13
+ 5m x10 stop 150 delay 1.00 | 541 win 84% avg +5.77 (t +1.7) winner 34 loser -139 | halves +2.6 +8.8 | minutes in trade median 13
+ 5m x10 stop 200 delay 0.05 | 523 win 86% avg +6.44 (t +1.7) winner 35 loser -169 | halves +3.6 +9.1 | minutes in trade median 13
+ 5m x10 stop 200 delay 0.25 | 524 win 86% avg +6.68 (t +1.8) winner 35 loser -169 | halves +3.0 +10.1 | minutes in trade median 13
+ 5m x10 stop 200 delay 1.00 | 523 win 86% avg +5.70 (t +1.5) winner 35 loser -169 | halves +2.0 +9.2 | minutes in trade median 13
+ 5m x10 stop 300 delay 0.05 | 500 win 87% avg +2.59 (t +0.6) winner 34 loser -213 | halves +1.9 +3.3 | minutes in trade median 14
+ 5m x10 stop 300 delay 0.25 | 502 win 87% avg +3.43 (t +0.8) winner 34 loser -209 | halves +2.0 +4.8 | minutes in trade median 14
+ 5m x10 stop 300 delay 1.00 | 499 win 87% avg +1.74 (t +0.4) winner 34 loser -213 | halves +0.6 +2.8 | minutes in trade median 14
+15m x 0 stop 60 delay 0.05 | 574 win 64% avg +1.79 (t +0.6) winner 36 loser -60 | halves -1.7 +5.3 | minutes in trade median 11
+15m x 0 stop 60 delay 0.25 | 574 win 64% avg +2.56 (t +0.9) winner 37 loser -59 | halves -0.4 +5.6 | minutes in trade median 11
+15m x 0 stop 60 delay 1.00 | 574 win 64% avg +2.79 (t +1.0) winner 38 loser -58 | halves -1.0 +6.6 | minutes in trade median 11
+15m x 0 stop 100 delay 0.05 | 563 win 75% avg +2.98 (t +0.9) winner 36 loser -96 | halves -2.7 +8.6 | minutes in trade median 14
+15m x 0 stop 100 delay 0.25 | 562 win 75% avg +3.66 (t +1.1) winner 36 loser -96 | halves -1.3 +8.6 | minutes in trade median 14
+15m x 0 stop 100 delay 1.00 | 563 win 73% avg +3.10 (t +1.0) winner 37 loser -91 | halves -2.2 +8.4 | minutes in trade median 14
+15m x 0 stop 150 delay 0.05 | 544 win 82% avg +5.12 (t +1.4) winner 36 loser -137 | halves +0.9 +9.2 | minutes in trade median 15
+15m x 0 stop 150 delay 0.25 | 542 win 83% avg +6.17 (t +1.7) winner 36 loser -138 | halves +1.6 +10.6 | minutes in trade median 15
+15m x 0 stop 150 delay 1.00 | 542 win 80% avg +4.89 (t +1.3) winner 37 loser -124 | halves +0.3 +9.3 | minutes in trade median 16
+15m x 0 stop 200 delay 0.05 | 527 win 85% avg +5.26 (t +1.3) winner 35 loser -166 | halves +2.1 +8.3 | minutes in trade median 16
+15m x 0 stop 200 delay 0.25 | 526 win 86% avg +6.48 (t +1.6) winner 36 loser -168 | halves +3.2 +9.7 | minutes in trade median 17
+15m x 0 stop 200 delay 1.00 | 527 win 83% avg +5.90 (t +1.5) winner 37 loser -147 | halves +2.6 +9.1 | minutes in trade median 17
+15m x 0 stop 300 delay 0.05 | 500 win 87% avg +3.72 (t +0.8) winner 34 loser -203 | halves +4.4 +3.0 | minutes in trade median 17
+15m x 0 stop 300 delay 0.25 | 499 win 88% avg +4.84 (t +1.1) winner 35 loser -209 | halves +5.6 +4.1 | minutes in trade median 17
+15m x 0 stop 300 delay 1.00 | 500 win 85% avg +3.87 (t +0.8) winner 36 loser -178 | halves +4.1 +3.7 | minutes in trade median 17
+15m x10 stop 60 delay 0.05 | 574 win 58% avg +1.58 (t +0.5) winner 46 loser -60 | halves -1.2 +4.4 | minutes in trade median 13
+15m x10 stop 60 delay 0.25 | 573 win 59% avg +2.80 (t +1.0) winner 47 loser -60 | halves +0.3 +5.4 | minutes in trade median 14
+15m x10 stop 60 delay 1.00 | 573 win 59% avg +3.19 (t +1.1) winner 47 loser -60 | halves +0.8 +5.6 | minutes in trade median 14
+15m x10 stop 100 delay 0.05 | 555 win 71% avg +3.43 (t +1.0) winner 46 loser -98 | halves -2.2 +9.0 | minutes in trade median 18
+15m x10 stop 100 delay 0.25 | 554 win 70% avg +2.88 (t +0.8) winner 46 loser -98 | halves -1.5 +7.2 | minutes in trade median 18
+15m x10 stop 100 delay 1.00 | 554 win 70% avg +3.57 (t +1.0) winner 47 loser -97 | halves -0.8 +7.9 | minutes in trade median 19
+15m x10 stop 150 delay 0.05 | 526 win 78% avg +5.02 (t +1.2) winner 46 loser -139 | halves +0.4 +9.4 | minutes in trade median 25
+15m x10 stop 150 delay 0.25 | 526 win 78% avg +4.57 (t +1.1) winner 46 loser -139 | halves +0.2 +8.8 | minutes in trade median 25
+15m x10 stop 150 delay 1.00 | 524 win 78% avg +5.39 (t +1.3) winner 47 loser -138 | halves +1.5 +9.1 | minutes in trade median 25
+15m x10 stop 200 delay 0.05 | 505 win 81% avg +3.85 (t +0.8) winner 45 loser -170 | halves -0.3 +7.8 | minutes in trade median 29
+15m x10 stop 200 delay 0.25 | 505 win 80% avg +3.53 (t +0.8) winner 46 loser -170 | halves -0.4 +7.3 | minutes in trade median 29
+15m x10 stop 200 delay 1.00 | 502 win 81% avg +4.92 (t +1.1) winner 47 loser -169 | halves +2.4 +7.3 | minutes in trade median 28
+15m x10 stop 300 delay 0.05 | 474 win 82% avg -1.93 (t -0.4) winner 44 loser -215 | halves -3.2 -0.8 | minutes in trade median 32
+15m x10 stop 300 delay 0.25 | 474 win 82% avg -2.01 (t -0.4) winner 44 loser -211 | halves -2.6 -1.5 | minutes in trade median 32
+15m x10 stop 300 delay 1.00 | 471 win 82% avg -0.80 (t -0.1) winner 45 loser -213 | halves -0.5 -1.1 | minutes in trade median 31
+
+accounts, MFFU Rapid 150K, delay 0.25
+  5m x0 stop 100  2 MNQ: $821/mo, bought 1 burned 0 payouts 0 net -463
+  5m x0 stop 100  4 MNQ: $1,641/mo, bought 3 burned 2 payouts 6 net 8,197
+  5m x0 stop 100  6 MNQ: $2,462/mo, bought 8 burned 7 payouts 10 net 14,585
+  5m x0 stop 100  8 MNQ: $3,283/mo, bought 5 burned 4 payouts 0 net -2,315
+  5m x0 stop 100 10 MNQ: $4,103/mo, bought 5 burned 4 payouts 8 net 20,720
+  5m x0 stop 200  2 MNQ: $1,391/mo, bought 1 burned 0 payouts 4 net 3,469
+  5m x0 stop 200  4 MNQ: $2,782/mo, bought 3 burned 3 payouts 10 net 11,494
+  5m x0 stop 200  6 MNQ: $4,173/mo, bought 7 burned 7 payouts 8 net 10,273
+  5m x0 stop 200  8 MNQ: $5,564/mo, bought 13 burned 12 payouts 13 net 15,638
+  5m x0 stop 200 10 MNQ: $6,955/mo, bought 19 burned 19 payouts 22 net 30,011
+  5m x10 stop 200  2 MNQ: $1,166/mo, bought 1 burned 0 payouts 1 net -5
+  5m x10 stop 200  4 MNQ: $2,332/mo, bought 6 burned 5 payouts 10 net 9,277
+  5m x10 stop 200  6 MNQ: $3,498/mo, bought 13 burned 12 payouts 6 net 1,996
+  5m x10 stop 200  8 MNQ: $4,665/mo, bought 19 burned 18 payouts 4 net -2,865
+  5m x10 stop 200 10 MNQ: $5,831/mo, bought 23 burned 22 payouts 10 net 3,380
+  15m x0 stop 200  2 MNQ: $1,136/mo, bought 3 burned 2 payouts 2 net -270
+  15m x0 stop 200  4 MNQ: $2,272/mo, bought 7 burned 6 payouts 11 net 13,132
+  15m x0 stop 200  6 MNQ: $3,408/mo, bought 12 burned 11 payouts 6 net 6,721
+  15m x0 stop 200  8 MNQ: $4,544/mo, bought 21 burned 20 payouts 5 net 1,605
+  15m x0 stop 200 10 MNQ: $5,680/mo, bought 25 burned 24 payouts 11 net 12,187

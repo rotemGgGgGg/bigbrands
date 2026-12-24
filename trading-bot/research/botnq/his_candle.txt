@@ -1,0 +1,19 @@
+signals 46 on charted days 24 | his fact: all charted winners, exit inside the entry candle
+   (0.05, 2, 'close', 0, 0, 60) | charted wins 15/24, out in the entry candle 100%, avg +4.7 | 23 Nov +61 | days in profit 13/21
+   (0.05, 2, 'close', 1, 0, 60) | charted wins 18/24, out in the entry candle 0%, avg +30.9 | 23 Nov +361 | days in profit 14/21
+   (0.05, 1, 'close', 1, 0, 60) | charted wins 14/24, out in the entry candle 0%, avg +14.0 | 23 Nov +256 | days in profit 12/21
+   (0.05, 2, 'profit', 0, 0, 60) | charted wins 22/24, out in the entry candle 62%, avg +16.0 | 23 Nov +61 | days in profit 18/21
+   (0.05, 1, 'profit', 10, 0, 60) | charted wins 22/24, out in the entry candle 21%, avg +21.0 | 23 Nov +61 | days in profit 17/21
+   (0.05, 2, 'close', 1, 10, 60) | charted wins 22/24, out in the entry candle 62%, avg +5.7 | 23 Nov +9 | days in profit 17/21
+   (0.05, 2, 'close', 1, 20, 60) | charted wins 21/24, out in the entry candle 29%, avg +11.8 | 23 Nov +19 | days in profit 16/21
+   (0.05, 1, 'profit', 0, 20, 60) | charted wins 23/24, out in the entry candle 62%, avg +8.4 | 23 Nov +19 | days in profit 19/21
+
+calendar: 315 exits, every day in profit in 0; dollars alone vary x2.08
+   best rank correlation +0.54 (0.05, 1, 'profit', 3, 30, 60); shuffled dollars reach it 15%
+
+MFFU live: 315 exits, every day in profit in 221; dollars alone vary x1.39
+   best rank correlation +nan (0, 1, 'profit', 10, 15, 60); shuffled dollars reach it 0%
+   (0, 1, 'profit', 10, 0, 60) miss x1.23, shuffled as good 40%, size 3 MNQ, points a day [74. 58. 42. 32. 51.]
+   (0, 1, 'profit', 10, 30, 60) miss x1.23, shuffled as good 47%, size 4 MNQ, points a day [50. 44. 41. 32. 42.]
+   (0.25, 1, 'profit', 10, 0, 60) miss x1.26, shuffled as good 75%, size 3 MNQ, points a day [81. 59. 57. 62. 49.]
+   (0, 1, 'profit', 10, 40, 60) miss x1.27, shuffled as good 76%, size 3 MNQ, points a day [60. 54. 42. 32. 52.]
