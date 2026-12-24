@@ -81,8 +81,8 @@ let markWin: f64 = NaN; let markLoss: f64 = NaN; let markAdd: f64 = NaN; let clo
 
 function onStart(): void {
   const v = i32(p_version());
-  if (v == 1) { target = 10.0; stopDist = 300.0; maxAdds = 2; gap = 20.0; filterKind = 2; skipDay = 3; }
-  else if (v == 2) {
+  if (v == pc_version_target_10_points) { target = 10.0; stopDist = 300.0; maxAdds = 2; gap = 20.0; filterKind = 2; skipDay = 3; }
+  else if (v == pc_version_custom) {
     target = p_c_target(); stopDist = p_c_stop(); maxAdds = i32(p_c_adds()); gap = p_c_gap();
     filterKind = i32(p_c_filter()); skipDay = i32(p_c_skip());
   } else { target = 4.0; stopDist = 200.0; maxAdds = 1; gap = 20.0; filterKind = 1; skipDay = 4; }
