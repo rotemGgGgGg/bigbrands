@@ -10,7 +10,7 @@ param.choice("version", ["Streak 4 points", "Target 10 points", "Custom"], "Targ
 param.number("c_target", 6, { min: 1, max: 200, step: 0.25, label: "Custom: target, points", when: "version=2" });
 param.number("c_stop", 200, { min: 5, max: 1000, step: 1, label: "Custom: stop, points", when: "version=2" });
 param.int("c_adds", 1, { min: 0, max: 3, label: "Custom: number of adds", when: "version=2" });
-param.number("c_gap", 20, { min: 1, max: 500, step: 1, label: "Custom: points between ad  ds", when: "version=2" });
+param.number("c_gap", 20, { min: 1, max: 500, step: 1, label: "Custom: points between adds", when: "version=2" });
 param.choice("c_filter", ["None", "1H structure", "Day direction"], "1H structure", { label: "Custom: direction filter", when: "version=2" });
 param.choice("c_skip", ["None", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "Thursday", { label: "Custom: day to skip", when: "version=2" });
 page("Costs");
