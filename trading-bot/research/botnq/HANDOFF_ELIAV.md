@@ -15,6 +15,9 @@
 0f. **Version B failed on unseen years (streak/README.md, top).** 2011 - Oct 2023, price-scaled, costs scaled: 2,206 trades, 95.0% wins, -4.2 points a trade; ES loses too; repeating the search in 13 eras gives near-perfect picks that lose in the next 12 months in 12 of 13. Any funded simulation of B must also be run with the old years' trades.
    least 5 counted trades for 4 signals and a small losing one, which fits split orders or adds. 46,305 models of exit, adds and size: none beats shuffled dollars clearly.
    Weak lead: target or size grows with the 5-day range. One day of his order list (time, side, quantity, price) would settle it.
+0o. **One-year scenarios for 0m on MFFU Rapid 150K (streak/scenarios.py, scenarios.txt).** Every start day, 12 months, net after account prices, today's fee.
+   Like the last 3 years: 2 MNQ median -$463 (83 % of starts see no payout in a year), 3 MNQ -$463 (55 %), 4 MNQ +$2,923, 5 MNQ +$4,866, 6 MNQ +$7,821, 10 MNQ +$10,227. Half the edge: 4 -$926, 5 -$850, 6 +$1,537. Old market: all sizes lose.
+   So 2-3 MNQ is too small to pass a $9,000 evaluation inside a year; the 38-month totals in 0m hide that. Starts overlap and come from one three-year path, so sizes next to each other differ by noise.
 0n. **What changed around October 2023 (streak/regime.py, regime_risk.py, 24 Dec 2026; 0m on 2011 - Nov 2026, scaled by price).**
    Fees explain part: at today's level and fee, 2018 - Oct 2023 is -0.57 a trade instead of -1.69, and 2011-17 is -1.29. So before the change there was NO edge, rather than a strong opposite one.
    The best break point is April 2024, not October 2023: -1.08 before, +7.71 after; shuffled months give as strong a break in 0.4 %. BIASED: the exit and the day rule were picked on data after Oct 2023, which itself makes a break. Best 37 months before Oct 2023: +1.16.
