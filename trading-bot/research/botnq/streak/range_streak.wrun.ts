@@ -6,7 +6,7 @@
 // Built for a 1-minute NQ1! or MNQ1! chart. It draws and counts; it does not send orders.
 
 page("Rule");
-param.choice("version", ["Streak 4 points", "Target 10 points", "Custom"], "Streak 4 points", { label: "Version" });
+param.choice("version", ["Streak 4 points", "Target 10 points", "Custom"], "Target 10 points", { label: "Version" });
 param.number("c_target", 6, { min: 1, max: 200, step: 0.25, label: "Custom: target, points", when: "version=2" });
 param.number("c_stop", 200, { min: 5, max: 1000, step: 1, label: "Custom: stop, points", when: "version=2" });
 param.int("c_adds", 1, { min: 0, max: 3, label: "Custom: number of adds", when: "version=2" });
@@ -64,7 +64,7 @@ const STOP_SLIP = 0.75;
 const CLOSE_SLIP = 0.25;
 
 let clock = new Clock("America/New_York");
-let target = 4.0; let stopDist = 200.0; let maxAdds = 1; let gap = 20.0; let filterKind = 1; let skipDay = 4;
+let target = 10.0; let stopDist = 300.0; let maxAdds = 2; let gap = 20.0; let filterKind = 2; let skipDay = 3;
 let slip = 1.25; let fee = 0.67; let usdPoint = 2.0;
 
 let session = -1; let dayOpen: f64 = NaN; let hi: f64 = NaN; let lo: f64 = NaN; let usedLong = false; let usedShort = false;
