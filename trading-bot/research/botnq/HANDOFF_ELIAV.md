@@ -18,6 +18,7 @@
 0o. **One-year scenarios for 0m on MFFU Rapid 150K (streak/scenarios.py, scenarios.txt).** Every start day, 12 months, net after account prices, today's fee.
    Like the last 3 years: 2 MNQ median -$463 (83 % of starts see no payout in a year), 3 MNQ -$463 (55 %), 4 MNQ +$2,923, 5 MNQ +$4,866, 6 MNQ +$7,821, 10 MNQ +$10,227. Half the edge: 4 -$926, 5 -$850, 6 +$1,537. Old market: all sizes lose.
    So 2-3 MNQ is too small to pass a $9,000 evaluation inside a year; the 38-month totals in 0m hide that. Starts overlap and come from one three-year path, so sizes next to each other differ by noise.
+   **Rotem pays $200 for an account, not $463 (scenarios_200.txt):** last-3-years median 3 / 4 / 5 / 6 MNQ = -$200 / +$3,449 / +$5,655 / +$8,873; half the edge -$400 / -$400 / +$728 / +$2,928; old market -$600 / -$1,000 / -$1,200 / -$1,800. Any fee after passing is not included.
 0n. **What changed around October 2023 (streak/regime.py, regime_risk.py, 24 Dec 2026; 0m on 2011 - Nov 2026, scaled by price).**
    Fees explain part: at today's level and fee, 2018 - Oct 2023 is -0.57 a trade instead of -1.69, and 2011-17 is -1.29. So before the change there was NO edge, rather than a strong opposite one.
    The best break point is April 2024, not October 2023: -1.08 before, +7.71 after; shuffled months give as strong a break in 0.4 %. BIASED: the exit and the day rule were picked on data after Oct 2023, which itself makes a break. Best 37 months before Oct 2023: +1.16.

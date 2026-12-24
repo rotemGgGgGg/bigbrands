@@ -1,0 +1,29 @@
+{'like the last 3 years': (1242, np.float64(6.62)), 'half the edge': (1242, np.float64(3.31)), 'old market 2018 - Oct 23': (2389, np.float64(-0.57))}
+like the last 3 years      2 MNQ (64 starts) | net year: bad -200 median -200 good 355 mean -54 worst -200 | losing years 83% | bought median 1 mean 1.0 max 1 burned 0.0 | payouts median 0, none 83% | first payout days median 330
+like the last 3 years      3 MNQ (64 starts) | net year: bad -400 median -200 good 6,729 mean 1,842 worst -400 | losing years 55% | bought median 1 mean 1.2 max 2 burned 0.2 | payouts median 0, none 55% | first payout days median 261
+like the last 3 years      4 MNQ (64 starts) | net year: bad -800 median 3,449 good 13,085 mean 4,667 worst -800 | losing years 36% | bought median 2 mean 2.2 max 4 burned 1.3 | payouts median 4, none 36% | first payout days median 212
+like the last 3 years      5 MNQ (64 starts) | net year: bad -1,200 median 5,655 good 19,874 mean 7,157 worst -1,200 | losing years 31% | bought median 3 mean 3.0 max 6 burned 2.0 | payouts median 4, none 31% | first payout days median 181
+like the last 3 years      6 MNQ (64 starts) | net year: bad -1,400 median 8,873 good 17,249 mean 8,169 worst -1,600 | losing years 23% | bought median 3 mean 4.0 max 8 burned 3.0 | payouts median 6, none 23% | first payout days median 167
+like the last 3 years      8 MNQ (64 starts) | net year: bad -706 median 4,127 good 18,086 mean 6,850 worst -1,800 | losing years 41% | bought median 6 mean 6.0 max 9 burned 5.0 | payouts median 4, none 9% | first payout days median 124
+like the last 3 years     10 MNQ (64 starts) | net year: bad 2,694 median 12,582 good 21,965 mean 11,232 worst 758 | losing years 0% | bought median 7 mean 7.7 max 11 burned 6.8 | payouts median 6, none 0% | first payout days median 110
+half the edge              2 MNQ (64 starts) | net year: bad -200 median -200 good -200 mean -212 worst -400 | losing years 100% | bought median 1 mean 1.1 max 2 burned 0.1 | payouts median 0, none 100% | first payout days median nan
+half the edge              3 MNQ (64 starts) | net year: bad -600 median -400 good 254 mean -256 worst -600 | losing years 89% | bought median 2 mean 1.9 max 3 burned 0.9 | payouts median 0, none 89% | first payout days median 300
+half the edge              4 MNQ (64 starts) | net year: bad -800 median -400 good 4,130 mean 552 worst -800 | losing years 66% | bought median 2 mean 2.4 max 4 burned 1.4 | payouts median 0, none 66% | first payout days median 272
+half the edge              5 MNQ (64 starts) | net year: bad -800 median 728 good 4,655 mean 1,266 worst -1,000 | losing years 48% | bought median 3 mean 3.1 max 6 burned 2.1 | payouts median 1, none 48% | first payout days median 265
+half the edge              6 MNQ (64 starts) | net year: bad -1,000 median 2,928 good 6,338 mean 2,258 worst -1,400 | losing years 47% | bought median 4 mean 4.5 max 8 burned 3.5 | payouts median 2, none 45% | first payout days median 213
+half the edge              8 MNQ (64 starts) | net year: bad -2,000 median -631 good 6,405 mean 1,923 worst -2,200 | losing years 56% | bought median 9 mean 8.7 max 12 burned 7.7 | payouts median 1, none 44% | first payout days median 201
+half the edge             10 MNQ (64 starts) | net year: bad -2,400 median 2,101 good 14,194 mean 4,143 worst -2,600 | losing years 47% | bought median 10 mean 10.2 max 13 burned 9.3 | payouts median 2, none 47% | first payout days median 214
+old market 2018 - Oct 23   2 MNQ (147 starts) | net year: bad -800 median -400 good -200 mean -407 worst -800 | losing years 100% | bought median 2 mean 2.0 max 4 burned 1.0 | payouts median 0, none 100% | first payout days median nan
+old market 2018 - Oct 23   3 MNQ (147 starts) | net year: bad -1,000 median -600 good -200 mean -652 worst -1,200 | losing years 100% | bought median 3 mean 3.3 max 6 burned 2.3 | payouts median 0, none 100% | first payout days median nan
+old market 2018 - Oct 23   4 MNQ (147 starts) | net year: bad -1,800 median -1,000 good -400 mean -989 worst -1,800 | losing years 99% | bought median 5 mean 5.2 max 9 burned 4.2 | payouts median 0, none 99% | first payout days median 286
+old market 2018 - Oct 23   5 MNQ (147 starts) | net year: bad -2,000 median -1,200 good 906 mean -929 worst -2,200 | losing years 85% | bought median 7 mean 6.8 max 11 burned 5.8 | payouts median 0, none 84% | first payout days median 231
+old market 2018 - Oct 23   6 MNQ (147 starts) | net year: bad -2,600 median -1,800 good 3,138 mean -944 worst -3,000 | losing years 83% | bought median 9 mean 9.3 max 15 burned 8.3 | payouts median 0, none 81% | first payout days median 202
+old market 2018 - Oct 23   8 MNQ (147 starts) | net year: bad -3,400 median -1,154 good 5,164 mean -358 worst -4,200 | losing years 76% | bought median 12 mean 13.0 max 21 burned 12.0 | payouts median 2, none 42% | first payout days median 198
+old market 2018 - Oct 23  10 MNQ (147 starts) | net year: bad -4,400 median -2,514 good 3,432 mean -1,393 worst -5,600 | losing years 71% | bought median 20 mean 19.4 max 28 burned 18.5 | payouts median 2, none 35% | first payout days median 167
+37 months 2 MNQ: bought 1 payouts 22 net 17,023
+37 months 3 MNQ: bought 2 payouts 26 net 23,690
+37 months 4 MNQ: bought 6 payouts 34 net 31,260
+37 months 5 MNQ: bought 8 payouts 45 net 44,516
+37 months 6 MNQ: bought 10 payouts 44 net 50,926
+37 months 10 MNQ: bought 21 payouts 39 net 55,502
+one full stop $ {2: 807, 3: 1210, 4: 1614, 5: 2017, 6: 2420} | largest drop $ {2: 2776, 3: 4164, 4: 5552, 5: 6940, 6: 8328}
