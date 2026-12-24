@@ -53,3 +53,5 @@ A 397 of 397 trades, 389 with the same points; B 506 of 507 (the indicator has 3
 another rule. NOT run in OpenMarket's own editor (it needs the user's sign-in).
 
 Run: `BT_TMP=<scratch>`; `wide/tickcache.py` first, then `streak_search.py`, `judge.py`, `final.py`, `check_indicator.py`.
+
+**Any interval:** `range_streak_history.wrun.ts` (made by `make_history.py` from `final_trades.csv` and `history_template.txt`) places the 507 recorded trades of B on any chart up to 1 day. It does not calculate: nothing after 11 Dec 2026. OpenMarket serves about 10 days of 1-minute bars, 52 days of 5-minute, 2 years 10 months of 1h and more on 4h. `range_streak.wrun.ts` on 5-minute bars gives 12 losers of 499 instead of 7 of 505.

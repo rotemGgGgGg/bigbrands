@@ -1,0 +1,67 @@
+//@lang=wrun-ts
+// Range Streak History: /*N*/ RECORDED trades of the 10-point version, /*FROM*/ to /*TO*/, on any chart interval up to 1 day.
+// The trades were computed outside OpenMarket on 1-minute bars and ticks (NQ/MNQ) and are stored below; the chart only places them.
+// So every interval shows the same trades and results, and no trade after the last date. New trades: use Range Streak on a 1-minute chart.
+// The rule was fitted on this same period, and it loses money on 2011 - Oct 2023.
+
+param.number("usd_point", 2, { min: 0.1, max: 1000, step: 0.1, label: "Dollars per point, first entry", description: "2 for one MNQ, 20 for one NQ; every add is the same size again" });
+output("is_long", none, overlay, { description: "1 on a bar where a recorded long opened" });
+output("is_short", none, overlay, { description: "1 on a bar where a recorded short opened" });
+output("is_win", none, overlay, { description: "1 on a bar where a recorded trade closed with a profit" });
+output("is_loss", none, overlay, { description: "1 on a bar where a recorded trade closed with a loss" });
+output("long_mark", shape, overlay, { shape: "arrow_up", shape_where: "is_long", location: "below_bar", color: "#2563eb", label: "Long", description: "Recorded long entry" });
+output("short_mark", shape, overlay, { shape: "arrow_down", shape_where: "is_short", location: "above_bar", color: "#f59e0b", label: "Short", description: "Recorded short entry" });
+output("win_mark", shape, overlay, { shape: "circle", shape_where: "is_win", location: "above_bar", offset: [0, 16], color: "#16a34a", label: "Win", description: "Recorded trade closed with a profit" });
+output("loss_mark", shape, overlay, { shape: "cross", shape_where: "is_loss", location: "above_bar", offset: [0, 16], color: "#dc2626", width: 3, label: "Loss", description: "Recorded trade closed with a loss" });
+output("streak", none, overlay, { description: "Wins in a row up to this bar" });
+output("trades", none, overlay, { description: "Recorded trades up to this bar" });
+output("losses", none, overlay, { description: "Recorded losing trades up to this bar" });
+output("best_streak", none, overlay, { description: "Longest winning streak up to this bar" });
+output("win_rate", none, overlay, { description: "Winning trades up to this bar, percent" });
+output("net_points", none, overlay, { description: "Points after costs up to this bar, all contracts" });
+output("net_usd", none, overlay, { description: "Dollars after costs up to this bar, all contracts" });
+string("period", { max_bytes: 48 });
+render.hud("history_card", { position: "bottom_center", title: "Range Streak, recorded trades", columns: 2, tiles: [
+  tile.pill("Record", "period", { headline: true }),
+  tile.value("Trades", "trades", { format: "int" }),
+  tile.value("Losses", "losses", { format: "int" }),
+  tile.value("Win rate, %", "win_rate", { format: "0.0" }),
+  tile.value("Best streak", "best_streak", { format: "int" }),
+  tile.value("Net points", "net_points", { format: "0.0" }),
+  tile.value("Net $", "net_usd", { format: "int" }),
+] });
+
+// Entry time in minutes since 1970 (UTC), minutes held, side times contracts (-3..3), result in hundredths of a point after costs.
+/*DATA*/
+
+let usdPoint = 2.0; let lastT: f64 = NaN; let width: f64 = NaN;
+let opened = 0; let closed = 0; let losses = 0; let run = 0; let best = 0; let net = 0.0;
+
+function onStart(): void { usdPoint = p_usd_point(); }
+
+function onBar(): void {
+  const t = bar.time(); const high = bar.high(); const low = bar.low();
+  if (!isNaN(lastT) && t > lastT && (isNaN(width) || t - lastT < width)) width = t - lastT;
+  const before = isNaN(lastT) ? t : lastT; // an exit on a holiday afternoon has no bar of its own: it is marked on the next one
+  lastT = t;
+  if (isNaN(width)) return; // the first bar: its length is not known yet
+  const until = t + width; // trades before the first loaded bar are counted too, and marked on no bar
+  let sawLong = false; let sawShort = false; let won = false; let lost = false;
+  while (opened < ENTRY.length && f64(ENTRY[opened]) * 60.0 < until) {
+    if (f64(ENTRY[opened]) * 60.0 >= t) { if (KIND[opened] > 0) sawLong = true; else sawShort = true; }
+    opened += 1;
+  }
+  while (closed < ENTRY.length && f64(ENTRY[closed] + HELD[closed]) * 60.0 < until) {
+    const points = f64(POINTS[closed]) / 100.0; const here = f64(ENTRY[closed] + HELD[closed]) * 60.0 >= before;
+    net += points;
+    if (points > 0.0) { run += 1; if (run > best) best = run; if (here) won = true; }
+    else { run = 0; losses += 1; if (here) lost = true; }
+    closed += 1;
+  }
+  out_is_long(sawLong ? 1.0 : 0.0); out_is_short(sawShort ? 1.0 : 0.0); out_is_win(won ? 1.0 : 0.0); out_is_loss(lost ? 1.0 : 0.0);
+  out_long_mark(low); out_short_mark(high); out_win_mark(high); out_loss_mark(high);
+  out_streak(f64(run)); out_trades(f64(closed)); out_losses(f64(losses)); out_best_streak(f64(best));
+  out_win_rate(closed > 0 ? 100.0 * f64(closed - losses) / f64(closed) : NaN);
+  out_net_points(net); out_net_usd(net * usdPoint);
+  str_period("/*FROM*/ to /*TO*/");
+}
