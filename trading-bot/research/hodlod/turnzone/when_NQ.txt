@@ -1,0 +1,44 @@
+=== NQ: gross / net in % of the day's sigma, buying to 16:45, first time per hour block; held = that low stayed the low until 16:45
+
+low of the whole day: 2012-19 | 2020-23 | 2023-26
+  19-00       n 2640 held 4% gross  +0.9 (t +1.4) net  -3.3 | n 1297 held 3% gross  +0.1 (t +0.1) net  -0.9 | n 1221 held 3% gross  +0.1 (t +0.1) net  -0.6
+  00-03       n 1216 held 3% gross  +0.1 (t +0.1) net  -4.1 | n  596 held 3% gross  +1.1 (t +0.7) net  +0.2 | n  645 held 3% gross  +0.1 (t +0.1) net  -0.6
+  03-06:30    n 1708 held 4% gross  +0.0 (t +0.1) net  -4.3 | n  750 held 5% gross  +0.5 (t +0.4) net  -0.5 | n  739 held 4% gross  +2.4 (t +1.7) net  +1.6
+  06:30-08:30 n  986 held 5% gross  +0.7 (t +0.6) net  -3.6 | n  478 held 7% gross  +1.3 (t +0.8) net  +0.3 | n  464 held 4% gross  -1.2 (t -0.7) net  -1.9
+  08:30-09:30 n  887 held 7% gross  -0.2 (t -0.1) net  -4.5 | n  415 held 8% gross  -0.3 (t -0.2) net  -1.3 | n  475 held 6% gross  -1.8 (t -1.1) net  -2.5
+  09:30-10    n 1440 held 10% gross  -0.4 (t -0.4) net  -4.8 | n  615 held 9% gross  -0.3 (t -0.2) net  -1.3 | n  614 held 9% gross  +1.0 (t +0.7) net  +0.3
+  10-10:30    n 1382 held 15% gross  -0.9 (t -0.8) net  -5.2 | n  586 held 12% gross  -0.9 (t -0.6) net  -1.9 | n  582 held 12% gross  +0.2 (t +0.1) net  -0.5
+  10:30-11:30 n 1267 held 14% gross  +0.6 (t +0.5) net  -3.7 | n  612 held 13% gross  +1.0 (t +0.6) net  +0.1 | n  559 held 11% gross  -2.3 (t -1.6) net  -3.0
+  11:30-13    n 1033 held 13% gross  -0.5 (t -0.5) net  -4.7 | n  505 held 11% gross  +0.1 (t +0.1) net  -0.8 | n  469 held 12% gross  -2.2 (t -1.9) net  -2.9
+  13-14:30    n  875 held 14% gross  -0.8 (t -1.0) net  -5.0 | n  404 held 9% gross  -3.4 (t -3.0) net  -4.4 | n  408 held 13% gross  -1.3 (t -1.0) net  -2.0
+  14:30-15:30 n  704 held 17% gross  -0.6 (t -0.6) net  -4.7 | n  385 held 14% gross  -1.0 (t -0.8) net  -2.0 | n  331 held 14% gross  -1.5 (t -1.4) net  -2.2
+
+low of the New York session above the low of the day: 2012-19 | 2020-23 | 2023-26
+  09:30-10    n 2316 held 15% gross  +0.1 (t +0.1) net  -4.1 | n 1120 held 15% gross  +0.8 (t +0.6) net  -0.1 | n 1137 held 15% gross  -0.6 (t -0.5) net  -1.2
+  10-10:30    n 1328 held 17% gross  -0.8 (t -0.6) net  -4.8 | n  679 held 17% gross  -0.2 (t -0.1) net  -1.2 | n  726 held 18% gross  +0.3 (t +0.2) net  -0.4
+  10:30-11:30 n  754 held 16% gross  +0.1 (t +0.0) net  -3.9 | n  385 held 15% gross  +3.1 (t +1.4) net  +2.1 | n  392 held 14% gross  -2.2 (t -1.4) net  -2.9
+  11:30-13    n  424 held 14% gross  -1.1 (t -0.8) net  -5.1 | n  205 held 15% gross  +2.4 (t +0.9) net  +1.5 | n  217 held 12% gross  +1.1 (t +0.5) net  +0.4
+  13-14:30    n  276 held 17% gross  -1.0 (t -0.7) net  -5.0 | n  149 held 12% gross  +0.0 (t +0.0) net  -0.9 | n  149 held 12% gross  -1.8 (t -1.1) net  -2.5
+  14:30-15:30 n  172 held 16% gross  -3.4 (t -2.4) net  -7.3 | n  100 held 11% gross  -2.2 (t -1.0) net  -3.1 | n   77 held 19% gross  -0.7 (t -0.3) net  -1.4
+
+705 states: make money choose 26%, 2012-19 4%, judge 30%; rank agreement choose-judge +0.02, 2012-19 - judge +0.00
+best while choosing (first = PICK)
+  NY | 09:30-10 | price 0.15-0.3 off | low 0-0.4 from open | lows | 4R
+      choose n 397 held 29% win 31% +6.7 pts $+13.4 t +2.0 | 2012-19 n 852 held 25% win 25% -2.5 pts $-4.9 t -3.7 | JUDGE n 413 held 28% win 28% -1.5 pts $-3.1 t +0.0
+  NY | 10:30-11:30 | price 0.15-0.3 off | low 0-0.4 from open | lows | 4R
+      choose n 68 held 37% win 41% +17.7 pts $+35.4 t +1.9 | 2012-19 n 180 held 34% win 36% +2.4 pts $+4.8 t +0.7 | JUDGE n 89 held 34% win 34% +15.4 pts $+30.8 t +0.7
+  day | 06:30-08:30 | price 0.15-0.3 off | low 0.4-0.9 from open | both | 2R
+      choose n 108 held 19% win 44% +8.8 pts $+17.6 t +1.8 | 2012-19 n 176 held 16% win 36% -1.1 pts $-2.3 t -1.1 | JUDGE n 100 held 23% win 36% -0.4 pts $-0.8 t +0.1
+  NY | 10:30-11:30 | price 0.15-0.3 off | low 0-0.4 from open | both | close
+      choose n 141 held 32% win 35% +14.6 pts $+29.3 t +1.8 | 2012-19 n 330 held 32% win 32% +2.9 pts $+5.8 t +0.2 | JUDGE n 157 held 29% win 28% +8.5 pts $+17.0 t +0.4
+  NY | 09:30-10 | price 0.15-0.3 off | low 0-0.4 from open | lows | close
+      choose n 397 held 29% win 29% +5.8 pts $+11.7 t +1.8 | 2012-19 n 852 held 25% win 25% -2.2 pts $-4.4 t -3.0 | JUDGE n 413 held 28% win 28% +1.0 pts $+2.0 t +0.5
+best in BOTH 2020-23 and 2012-19, then the judge (% of sigma net)
+  +4.4 +2.5 -> -1.2  day | 19-00 | price 0.15-0.3 off | low 0.4-0.9 from open | both | close (n 503)
+  +2.2 +3.2 -> +3.2  day | 19-00 | price 0.15-0.3 off | low 0-0.4 from open | lows | close (n 701)
+  +9.3 +2.2 -> +3.5  NY | 10:30-11:30 | price 0.15-0.3 off | low 0-0.4 from open | lows | close (n 337)
+  +10.7 +2.1 -> +3.2  NY | 10:30-11:30 | price 0.15-0.3 off | low 0-0.4 from open | lows | 4R (n 337)
+  +2.5 +2.1 -> -1.8  day | 00-03 | price 0.15-0.3 off | low 0.4-0.9 from open | lows | 2R (n 166)
+  +1.2 +4.4 -> +5.5  day | 09:30-10 | price 0.15-0.3 off | low 0.9-9 from open | both | close (n 481)
+  +3.0 +1.0 -> -4.5  day | 03-06:30 | price 0.15-0.3 off | low 0.9-9 from open | both | 4R (n 258)
+  +2.7 +0.8 -> +2.5  day | 03-06:30 | price 0.05-0.15 off | low 0.9-9 from open | both | close (n 352)
