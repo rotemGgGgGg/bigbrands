@@ -1,0 +1,11 @@
+=== GOLD: 288 versions; 71 of them make money on 2020-2026
+  line | signal | direction | stop | target || 2011-19 t || 2020-26: trades, win %, points a trade, $ per micro, t, beats random lines
+  our 80      | coloured              | with    | 0.25 | 4R || +0.9 ||  598 trades, 42 %,   -0.3 pts, $-3.1, t +0.4, beats 33 %
+  our 64      | closed back           | against | 0.05 | 4R || +0.8 ||  999 trades, 28 %,   -0.8 pts, $-7.6, t -2.5, beats 17 %
+  our 80      | touch                 | with    | 0.25 | 4R || +0.8 ||  679 trades, 43 %,   +0.3 pts, $+2.7, t +0.6, beats 30 %
+  seller far  | closed back           | against | 0.25 | 2R || +0.6 ||  512 trades, 38 %,   -1.6 pts, $-16.0, t -1.8, beats 23 %
+  our 80      | coloured              | with    | 0.25 | 2R || +0.5 ||  598 trades, 44 %,   -0.7 pts, $-6.7, t +0.1, beats 22 %
+  our 64      | touch                 | against | 0.05 | 4R || -1.6 || 1176 trades, 24 %,   -0.3 pts, $-3.4, t -2.7, beats 12 %
+  our 64      | coloured              | against | 0.05 | 4R || -1.1 || 1042 trades, 25 %,   -0.1 pts, $-0.8, t -0.6, beats 22 %
+  our 64      | closed back           | against | 0.05 | 4R || +0.8 ||  999 trades, 28 %,   -0.8 pts, $-7.6, t -2.5, beats 17 %
+  seller far  | coloured, closed back | against | 0.25 | 2R || +0.3 ||  447 trades, 37 %,   -1.9 pts, $-18.7, t -2.1, beats 5 %

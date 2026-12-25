@@ -1,0 +1,25 @@
+=== ES: 2228 days to learn, 1746 days to judge. speed 1.049, shift 0.011, wildness power 0.52
+share of the day's variance still to come: 19:00 0.976, 20:00 0.961, 21:00 0.938, 22:00 0.917, 23:00 0.901, 00:00 0.888, 01:00 0.877, 02:00 0.864, 03:00 0.843, 04:00 0.800, 05:00 0.767, 06:00 0.740, 07:00 0.714, 08:00 0.685, 09:00 0.637, 10:00 0.531, 11:00 0.410, 12:00 0.327, 13:00 0.267, 14:00 0.207, 15:00 0.130, 16:00 0.029
+high: error score (0 perfect, lower better) by clock only 0.1779, plain random walk 0.1325, ours 0.1306
+   says -> really: 5->5, 15->13, 25->23, 35->33, 45->43, 55->54, 65->64, 75->74, 85->83, 98->97
+low: error score (0 perfect, lower better) by clock only 0.1898, plain random walk 0.1500, ours 0.1500
+   says -> really: 6->6, 15->15, 25->25, 35->35, 45->43, 55->53, 65->61, 75->71, 85->80, 98->96
+already in, all days 2011-2026, by hour (high / low): 20:00 11/14, 00:00 17/24, 03:00 21/28, 06:00 29/37, 08:30 34/41, 09:30 38/45, 10:00 45/50, 10:30 49/56, 11:00 53/60, 12:00 58/66, 14:00 67/75, 15:00 73/82, 16:00 88/92
+
+Does it add anything? real minus our chance, in points of percent (t = strength; |t| over 3 in both periods = real)
+  coloured (z over 2)                            | 2011-19  +0.4 (t +1.3, 30419) | 2020-26  -0.8 (t -2.3, 24441)
+  strong colour (z over 2.7)                     | 2011-19  -0.3 (t -0.6, 9855) | 2020-26  -1.0 (t -2.2, 7931)
+  coloured, 0.1-0.5 back                         | 2011-19  +0.7 (t +1.4, 15209) | 2020-26  -0.6 (t -1.0, 10517)
+  colour just ended                              | 2011-19  +1.7 (t +3.4, 8552) | 2020-26  -0.9 (t -1.7, 6595)
+  big volume for the hour (x2), candle toward it | 2011-19  +0.1 (t +0.3, 12887) | 2020-26  -0.8 (t -1.8, 8262)
+  big volume (x2 of last 10)                     | 2011-19  -0.4 (t -1.3, 30235) | 2020-26  -1.0 (t -3.0, 17582)
+  big volume, closed away from it                | 2011-19  -0.9 (t -1.4, 5202) | 2020-26  -2.5 (t -3.2, 3710)
+  swept yesterday's, back inside                 | 2011-19  +1.6 (t +1.2, 2937) | 2020-26  -4.1 (t -3.3, 2611)
+  swept Asia's, back inside                      | 2011-19  +1.0 (t +0.9, 4078) | 2020-26  -1.7 (t -1.6, 3562)
+  broke yesterday's, stayed out                  | 2011-19  +1.9 (t +2.5, 4429) | 2020-26  +1.6 (t +2.0, 3196)
+  extreme sits in seller near zone               | 2011-19  +0.6 (t +0.3, 11489) | 2020-26  -1.6 (t -0.8, 10460)
+  extreme sits in seller far zone                | 2011-19  +1.2 (t +0.6, 5239) | 2020-26  -1.1 (t -0.4, 4382)
+  extreme sits in our 80 line +-0.06             | 2011-19  -0.4 (t -0.2, 4357) | 2020-26  +0.3 (t +0.1, 3331)
+  coloured at a seller/our level                 | 2011-19  -2.0 (t -1.7, 3175) | 2020-26  -0.6 (t -0.4, 2373)
+  coloured at any other level over 0.5           | 2011-19  +0.1 (t +0.1, 10297) | 2020-26  -1.1 (t -1.3, 7082)
+coloured by hours, 2011-19 / 2020-26: 18-24: +2.5/+1.3, 24-27: +5.6/+2.3, 27-32: +0.6/-1.1, 32-33.5: +0.1/+0.2, 33.5-35: -1.1/-1.4, 35-38: +0.1/-1.9, 38-41: +0.6/-0.4

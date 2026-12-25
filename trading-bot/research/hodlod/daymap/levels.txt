@@ -1,0 +1,45 @@
+
+=== NQ: 3987 days 2011-01-03 to 2026-12-16, judged on 1745 days from 2020
+  seller bell curve                 up: 58/64/80/88 line held 56/61/76/84 % | 80 line in calm/mid/wild days 73/77/78 | on Fed+jobs days 63 | loss 29.557
+  seller bell curve                 dn: 58/64/80/88 line held 57/63/75/81 % | 80 line in calm/mid/wild days 74/74/77 | on Fed+jobs days 71 | loss 33.874
+  ewma   learned                    up: 58/64/80/88 line held 57/62/78/86 % | 80 line in calm/mid/wild days 79/77/77 | on Fed+jobs days 63 | loss 26.716
+  ewma   learned, rolling 750 days  up: 58/64/80/88 line held 59/64/80/88 % | 80 line in calm/mid/wild days 81/78/81 | on Fed+jobs days 63 | loss 26.679
+  ewma   learned                    dn: 58/64/80/88 line held 55/61/79/87 % | 80 line in calm/mid/wild days 77/80/79 | on Fed+jobs days 77 | loss 31.364
+  ewma   learned, rolling 750 days  dn: 58/64/80/88 line held 58/63/79/88 % | 80 line in calm/mid/wild days 77/81/81 | on Fed+jobs days 79 | loss 31.388
+  smart  learned                    up: 58/64/80/88 line held 56/61/78/86 % | 80 line in calm/mid/wild days 79/77/77 | on Fed+jobs days 68 | loss 26.234
+  smart  learned, rolling 750 days  up: 58/64/80/88 line held 58/64/80/87 % | 80 line in calm/mid/wild days 81/79/79 | on Fed+jobs days 69 | loss 26.190
+  smart  learned                    dn: 58/64/80/88 line held 55/62/79/86 % | 80 line in calm/mid/wild days 78/79/80 | on Fed+jobs days 78 | loss 31.360
+  smart  learned, rolling 750 days  dn: 58/64/80/88 line held 57/63/79/88 % | 80 line in calm/mid/wild days 78/79/81 | on Fed+jobs days 79 | loss 31.391
+  weights {'one': -0.4775, 'slow': 0.1775, 'mid': -0.0493, 'fast': 0.7904, 'fell': 0.1393, 'rng': 0.0353, 'Mon': -0.0635, 'Tue': -0.0283, 'Thu': 0.015, 'Fri': -0.0715, 'NFP': 0.0885, 'FOMC': 0.1141} 
+  distances {'up': {58: 0.804, 64: 0.897, 80: 1.259, 88: 1.521}, 'dn': {58: 0.742, 64: 0.889, 80: 1.347, 88: 1.717}}
+  day type on 2020+ (real volatility / forecast): NFP 1.08, FOMC 1.18 | forecast correlation with real 0.83
+
+=== ES: 3994 days 2011-01-03 to 2026-12-16, judged on 1746 days from 2020
+  seller bell curve                 up: 58/64/80/88 line held 59/64/78/85 % | 80 line in calm/mid/wild days 77/77/80 | on Fed+jobs days 63 | loss 23.066
+  seller bell curve                 dn: 58/64/80/88 line held 59/64/76/82 % | 80 line in calm/mid/wild days 73/77/79 | on Fed+jobs days 73 | loss 26.325
+  ewma   learned                    up: 58/64/80/88 line held 57/62/78/86 % | 80 line in calm/mid/wild days 81/77/76 | on Fed+jobs days 58 | loss 20.187
+  ewma   learned, rolling 750 days  up: 58/64/80/88 line held 58/64/80/87 % | 80 line in calm/mid/wild days 83/80/77 | on Fed+jobs days 60 | loss 20.131
+  ewma   learned                    dn: 58/64/80/88 line held 56/62/78/86 % | 80 line in calm/mid/wild days 77/77/79 | on Fed+jobs days 76 | loss 23.890
+  ewma   learned, rolling 750 days  dn: 58/64/80/88 line held 57/62/79/87 % | 80 line in calm/mid/wild days 78/79/80 | on Fed+jobs days 77 | loss 23.915
+  smart  learned                    up: 58/64/80/88 line held 56/62/78/87 % | 80 line in calm/mid/wild days 81/79/75 | on Fed+jobs days 63 | loss 19.768
+  smart  learned, rolling 750 days  up: 58/64/80/88 line held 58/64/80/88 % | 80 line in calm/mid/wild days 83/81/77 | on Fed+jobs days 67 | loss 19.712
+  smart  learned                    dn: 58/64/80/88 line held 56/61/78/86 % | 80 line in calm/mid/wild days 77/78/80 | on Fed+jobs days 80 | loss 23.831
+  smart  learned, rolling 750 days  dn: 58/64/80/88 line held 57/63/79/87 % | 80 line in calm/mid/wild days 77/78/80 | on Fed+jobs days 80 | loss 23.852
+  weights {'one': -0.4832, 'slow': 0.1833, 'mid': -0.0373, 'fast': 0.7786, 'fell': 0.1401, 'rng': 0.0577, 'Mon': -0.0709, 'Tue': -0.0223, 'Thu': 0.0359, 'Fri': -0.0354, 'NFP': 0.1001, 'FOMC': 0.1723} 
+  distances {'up': {58: 0.779, 64: 0.881, 80: 1.224, 88: 1.468}, 'dn': {58: 0.74, 64: 0.855, 80: 1.293, 88: 1.669}}
+  day type on 2020+ (real volatility / forecast): NFP 1.03, FOMC 1.17 | forecast correlation with real 0.85
+
+=== GOLD: 3921 days 2011-01-03 to 2026-11-13, judged on 1635 days from 2020
+  seller bell curve                 up: 58/64/80/88 line held 51/58/73/82 % | 80 line in calm/mid/wild days 68/72/78 | on Fed+jobs days 61 | loss 22.783
+  seller bell curve                 dn: 58/64/80/88 line held 60/66/77/83 % | 80 line in calm/mid/wild days 78/77/76 | on Fed+jobs days 73 | loss 26.231
+  ewma   learned                    up: 58/64/80/88 line held 51/58/77/86 % | 80 line in calm/mid/wild days 72/81/78 | on Fed+jobs days 66 | loss 21.770
+  ewma   learned, rolling 750 days  up: 58/64/80/88 line held 57/63/79/87 % | 80 line in calm/mid/wild days 73/82/82 | on Fed+jobs days 68 | loss 21.638
+  ewma   learned                    dn: 58/64/80/88 line held 61/66/80/87 % | 80 line in calm/mid/wild days 82/81/78 | on Fed+jobs days 75 | loss 25.450
+  ewma   learned, rolling 750 days  dn: 58/64/80/88 line held 58/64/79/87 % | 80 line in calm/mid/wild days 81/80/77 | on Fed+jobs days 74 | loss 25.480
+  smart  learned                    up: 58/64/80/88 line held 51/59/76/87 % | 80 line in calm/mid/wild days 73/80/76 | on Fed+jobs days 76 | loss 21.654
+  smart  learned, rolling 750 days  up: 58/64/80/88 line held 57/63/79/87 % | 80 line in calm/mid/wild days 74/82/81 | on Fed+jobs days 78 | loss 21.542
+  smart  learned                    dn: 58/64/80/88 line held 61/66/81/88 % | 80 line in calm/mid/wild days 83/81/79 | on Fed+jobs days 84 | loss 25.435
+  smart  learned, rolling 750 days  dn: 58/64/80/88 line held 58/63/79/87 % | 80 line in calm/mid/wild days 81/79/77 | on Fed+jobs days 82 | loss 25.462
+  weights {'one': -0.5237, 'slow': 0.0953, 'mid': 0.4302, 'fast': 0.3836, 'fell': 0.0214, 'rng': 0.0551, 'Mon': -0.0938, 'Tue': -0.0306, 'Thu': 0.0423, 'Fri': -0.0076, 'NFP': 0.2385, 'FOMC': 0.2644} 
+  distances {'up': {58: 0.752, 64: 0.862, 80: 1.269, 88: 1.611}, 'dn': {58: 0.766, 64: 0.878, 80: 1.322, 88: 1.633}}
+  day type on 2020+ (real volatility / forecast): NFP 0.97, FOMC 0.95 | forecast correlation with real 0.78

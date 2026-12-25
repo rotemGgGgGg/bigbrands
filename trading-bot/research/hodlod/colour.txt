@@ -1,0 +1,32 @@
+86 coloured of 440 candles
+  AUC 0.988 rho +0.81 | |z sma50|, shift 0 | coloured from 1.94, plain up to 1.65
+  AUC 0.986 rho +0.75 | |z sma50|, shift -1 | coloured from 1.91, plain up to 1.69
+  AUC 0.958 rho +0.52 | |z sma50|, shift 1 | coloured from 1.79, plain up to 1.70
+  AUC 0.955 rho +0.41 | |di diff|10, shift 0 | coloured from 0.19, plain up to 0.21
+  AUC 0.947 rho +0.45 | |di diff|8, shift 0 | coloured from 0.21, plain up to 0.24
+  AUC 0.944 rho +0.51 | |z sma30|, shift -1 | coloured from 1.66, plain up to 1.88
+  AUC 0.944 rho +0.28 | |di diff|8, shift -1 | coloured from 0.21, plain up to 0.24
+  AUC 0.944 rho +0.37 | |c-ema20|/atr14, shift -1 | coloured from 1.58, plain up to 1.90
+  AUC 0.944 rho +0.25 | |di diff|10, shift -1 | coloured from 0.19, plain up to 0.22
+  AUC 0.941 rho +0.34 | |di diff|14, shift 0 | coloured from 0.16, plain up to 0.19
+  AUC 0.939 rho +0.31 | |rsi14-50|, shift -1 | coloured from 15.11, plain up to 17.67
+  AUC 0.938 rho +0.43 | |c-ema14|/atr14, shift -1 | coloured from 1.25, plain up to 1.60
+  AUC 0.937 rho +0.42 | |rsi14-50|, shift 0 | coloured from 15.05, plain up to 17.44
+  AUC 0.937 rho +0.44 | |c-ema20|/atr14, shift 0 | coloured from 1.51, plain up to 1.95
+  volume and one-candle size:
+  AUC 0.727 rho +0.27 | rel volume30, shift 0
+  AUC 0.695 rho +0.26 | rel volume20, shift 0
+  AUC 0.682 rho -0.05 | range/atr30, shift 0
+  AUC 0.681 rho -0.08 | range/atr50, shift 0
+  AUC 0.677 rho -0.11 | range/atr100, shift 0
+  AUC 0.675 rho -0.12 | range/atr200, shift 0
+  AUC 0.674 rho -0.03 | range/atr20, shift 0
+  AUC 0.665 rho +0.00 | rel volume100, shift 0
+  AUC 0.662 rho +0.01 | rel volume200, shift 0
+  AUC 0.658 rho -0.02 | range/atr14, shift 0
+  AUC 0.637 rho +0.21 | rel volume14, shift 0
+  AUC 0.633 rho -0.04 | range/atr10, shift 0
+  AUC 0.627 rho +0.03 | rel volume50, shift 0
+  AUC 0.613 rho -0.06 | range/atr8, shift 0
+  AUC 0.596 rho +0.17 | rel volume10, shift 0
+  AUC 0.571 rho +0.13 | rel volume8, shift 0
