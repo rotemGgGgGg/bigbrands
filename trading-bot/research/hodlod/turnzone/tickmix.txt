@@ -1,0 +1,6 @@
+bounce 0.06: AUC judge, map 0.599, with flow 0.563, difference 90% range -0.075 to +0.002
+   top 20%: n 162, said 16%, held 17%, 1R -5.8 pts (win 44%, t by day -1.9), 2R -4.1 pts (win 31%, t by day -1.1), 4R -3.3 pts (win 21%, t by day -0.6), 16:00 -8.0 pts (win 15%, t by day -1.4)
+   top 10%: n 89, said 18%, held 18%, 1R -6.5 pts (win 44%, t by day -2.2), 2R -5.7 pts (win 30%, t by day -1.2), 4R -5.3 pts (win 20%, t by day -0.8), 16:00 -7.5 pts (win 16%, t by day -0.9)
+bounce 0.12: AUC judge, map 0.623, with flow 0.568, difference 90% range -0.103 to -0.015
+   top 20%: n 62, said 26%, held 32%, 1R +2.8 pts (win 53%, t by day +0.4), 2R -0.1 pts (win 39%, t by day -0.0), 4R -5.6 pts (win 29%, t by day -0.5), 16:00 -5.0 pts (win 29%, t by day -0.4)
+   top 10%: n 31, said 29%, held 39%, 1R +5.0 pts (win 55%, t by day +0.6), 2R +7.0 pts (win 42%, t by day +0.5), 4R +2.3 pts (win 32%, t by day +0.1), 16:00 +3.0 pts (win 32%, t by day +0.2)
