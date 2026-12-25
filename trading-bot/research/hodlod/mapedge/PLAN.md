@@ -1,0 +1,14 @@
+# Map as a filter: rules fixed before any result (25 Dec 2026)
+- Python only. NQ and ES. Minute bars, whole day 18:00-16:45 NY. Map = daymap (sigma and odds formula learned on 2011-2019; lines = quantiles of the last 750 finished days).
+- Choose: 1 Jan 2020 - 30 Jun 2023. Judge ONCE: 1 Jul 2023 - Dec 2026 ("2020 to 2023 / 2023 to 2026" cut in the middle of 2023).
+- NOT a clean judge for idea 1: break of the 80 line was already seen on 2020-2026 in daymap/trade.py, that is why it is being asked about.
+- Costs a round trip: $1.90 fee + one tick each side = NQ 1.45 points, ES 0.88.
+- Same minute hits stop and target: stop. Stop, target in shares of the day's sigma (u = open x sigma).
+- Idea 1 (288 versions): first touch / first 5-minute close beyond our 80 line, with the move; filter none / the OPPOSITE extreme under 50 % set / over 50 % set (the extreme on the break side is near 0 % by construction); hours all, before 09:30, 09:30-10:30, 10:30-15:30; stop .1 .15 .25 .4 u; target 2R 4R close.
+- Idea 2 (216): from 12:00 / 14:00, map says 90 / 95 % the high is in, sell limit .05 .1 .15 u under it, stop .03 .07 .12 u above it; target 1R 2R close; order stays once said, or only while it still says so. Mirror for the low.
+- Idea 3 (96): 88 line passed before 08:30 / 09:30 / 10:30 / 12:00; enter on touch, on 5-minute close, or on a pullback to the line after .1 u beyond; stop .15 .25 .4 .8 u; target 4R or close.
+- Pick: highest t of net profit / u, at least 60 trades, per idea and market.
+- Walk-forward: every half year from Jul 2021, pick again from ALL versions on everything before, trade the next half year. Per idea and over all ideas.
+- Random: same hour (5 minutes), same side, same stop and target, another day from the same quarter; 1,000 draws. For the walk-forward the days are shuffled first and the whole choice is run again (500 times).
+- PASS = on the judge period: average > 0 after costs, t >= 2, beats 95 % of random; walk-forward of its idea > 0 and beats 95 % of random; the same version is not losing on the other market.
+- Idea 4 (bot, current version): skip when room from the entry to the next line < k x target (k 1 2 3 5 10 15), or map odds of reaching the target below .90 .93 .95 .97, or level already past line 50 / 64 / 80. Choose on 2020 - Jun 2023 with distances scaled by price (as in earlier work), judge on the raw bot; against skipping the same number of random trades. The bot itself was tuned on Oct 2023 - Dec 2026, so only the FILTER is judged there.
