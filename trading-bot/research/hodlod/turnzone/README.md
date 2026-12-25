@@ -35,3 +35,14 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - Limits back toward the low make it worse (the good days do not come back). Agreement of the other index adds nothing.
    - Weak points: 15 minutes late leaves +.7 in the judge; 2025 about zero; losing run 13; the signal itself was picked in section 11 on the same years.
    - FROZEN 25 Dec 2026: "old map" 90 % / 25 %, 09:30-12:00 New York, first signal of the day, stop .3 sigma, trail .5 sigma, out 16:45, NQ and ES. Days after this date are the clean test.
+13. **Rotem's frame, 26 Dec 2026: stop at most 40 NQ points, reward at least 4 times the risk; find the bottom / top ticks.**
+   - The tick map (`ticks_build.py`, `ticks_map.py`): 510,000 one-minute turning bars on NQ and ES 2012-2026, bought after a close above the bar, stop one tick under it. No hour and no level (24 kinds, swept or held) reaches 1:4 often enough: 13-22 % where 20 % plus costs is needed, about the same everywhere. The day's final low / high falls most often in 15:30-16:45, 18:00-20:00 and 10:00-11:00.
+   - A machine on all of it (`ticks_learn.py`, `ticks_bag.py`), 10R target: NQ +.11 / +.30 / +.09 R, t 1.9 in all, only 65 % better than random ticks in the judge.
+   - Ticks only in the map's direction (`ticks_dir.py`, `ticks_pick.py`): average win about 6 times the loss, but the pick falls from +.51R to +.15R in the judge and swapped days reach the same. Not a pass.
+   - **Map direction, stop 40, target 1:4 (`rr4.py`, `rr4check.py`, `rr4sec.py`): passes on NQ.** This end in 90 %+, other end at most 25 %, first signal 09:30-10:30; enter at once; after a stop, again when a 5-minute close is back through the first entry, up to 3 tries, none after 14:00; out 16:45. 360 rules, chosen on NQ 2020 - Jun 2023.
+     - NQ a trade: +1.8 (2016-19) / +11.2 (choosing) / +6.4 pts (judge, 498 trades on 296 days, 28 % wins, avg win 121, avg loss 38, t 2.1 by day). 98 % of the 360 rules are positive in the judge.
+     - Chosen again every year 2019-2026: 1,028 trades, +6.5 pts, t 3.2, 8 of 8 years positive, deepest fall 1,274.
+     - Whole choice on signals moved to other days, 50 runs: judge at most t 1.87 (real 2.1), every-year at most 2.42 (real 3.2).
+     - ES: judge about zero (-.2). NQ only.
+     - Weak points: losing run 17 trades, deepest fall 1,488 pts ($2,976 a MNQ); one minute late leaves +2.2 in the judge; stops of 15-25 points leave +.8 to +1.6. Last year on 1-second bars (94 days, out 16:00): positive but thin, see `rr4sec.txt`. The signal was picked in section 11 on the same years.
+     - FROZEN 26 Dec 2026 exactly as written here; later days are the clean test.

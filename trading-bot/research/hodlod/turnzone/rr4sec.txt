@@ -1,0 +1,12 @@
+out 16:45: +1.8 n 377 (t +1.5) | +11.2 n 462 (t +3.7) | +6.4 n 498 (t +2.0)
+out 16:00: +1.7 n 377 (t +1.4) | +10.4 n 462 (t +3.4) | +6.6 n 498 (t +2.1)
+out 15:30: +1.8 n 377 (t +1.5) | +9.3 n 462 (t +3.1) | +6.9 n 498 (t +2.1)
+entry 0 min late, 94 days, out 16:00: minutes +2.7 a trade total +497 | seconds +1.2 total +224 | days that differ by 5+ pts: 5, sum -268
+entry 1 min late, 94 days, out 16:00: minutes -5.2 a trade total -985 | seconds -5.2 total -996 | days that differ by 5+ pts: 1, sum -6
+different trades:
+       day    e  e_s  sn  k     v   v_s  how  how_s
+2026-07-09 1125 1125  -1  3  38.8  31.8    0      0
+2026-07-21 1030 1030  -1  3  35.0  28.6    0      0
+2026-09-17 1060 1060  -1  3  23.0  16.8    0      0
+2026-09-23 1060 1060   1  2  -5.7 -12.4    0      0
+2026-11-24 1000 1000   1  2 158.6 -41.4    1     -1

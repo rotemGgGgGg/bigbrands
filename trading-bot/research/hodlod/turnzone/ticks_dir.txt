@@ -1,0 +1,25 @@
+384 rules: positive 2020-23 42%, judge 21%, 2012-19 0%; rank agreement with judge +0.61
+
+ (0.5, 0.25, 930, 990, 0.1, 99)
+  NQ 12-19 n 427 win 16% -0.36R -1.4 pts (t -3.0) risk 6 | 20-23 n 194 win 24% +0.46R +13.1 pts (t +2.0) risk 26 | 23-26 n 136 win 21% +0.49R +15.9 pts (t +1.4) risk 28
+  ES 12-19 n 430 win 17% -0.43R -0.9 pts (t -3.7) risk 2 | 20-23 n 203 win 21% +0.41R +1.8 pts (t +1.5) risk 5 | 23-26 n 184 win 20% +0.15R +1.3 pts (t +0.6) risk 6
+
+ (0.5, 0.4, 930, 990, 0.1, 99)
+  NQ 12-19 n 842 win 16% -0.24R -1.0 pts (t -2.5) risk 6 | 20-23 n 363 win 20% +0.32R +9.4 pts (t +1.9) risk 25 | 23-26 n 283 win 17% +0.26R +7.7 pts (t +1.2) risk 28
+  ES 12-19 n 911 win 16% -0.46R -0.9 pts (t -5.5) risk 2 | 20-23 n 360 win 19% +0.30R +1.9 pts (t +1.5) risk 6 | 23-26 n 339 win 16% -0.21R -0.9 pts (t -1.4) risk 6
+
+ (0.5, 0.25, 930, 1080, 0.05, 99)
+  NQ 12-19 n 865 win 16% -0.21R -0.5 pts (t -1.9) risk 4 | 20-23 n 446 win 19% +0.33R +5.1 pts (t +1.9) risk 19 | 23-26 n 356 win 19% +0.21R +7.2 pts (t +1.2) risk 22
+  ES 12-19 n 816 win 17% -0.42R -0.7 pts (t -4.1) risk 2 | 20-23 n 420 win 18% +0.29R +1.0 pts (t +1.5) risk 4 | 23-26 n 408 win 16% -0.06R +0.1 pts (t -0.4) risk 5
+
+ (0.5, 0.25, 930, 990, 0.05, 99)
+  NQ 12-19 n 523 win 15% -0.25R -1.0 pts (t -1.8) risk 5 | 20-23 n 248 win 21% +0.49R +10.4 pts (t +2.1) risk 23 | 23-26 n 170 win 17% +0.24R +10.4 pts (t +0.8) risk 26
+  ES 12-19 n 493 win 15% -0.50R -1.0 pts (t -4.5) risk 2 | 20-23 n 254 win 18% +0.27R +0.9 pts (t +1.1) risk 5 | 23-26 n 229 win 16% -0.07R +0.5 pts (t -0.3) risk 5
+
+ (0.5, 0.25, 930, 990, 0.1, 10)
+  NQ 12-19 n 427 win 16% -0.39R -1.6 pts (t -3.6) risk 6 | 20-23 n 194 win 24% +0.41R +12.2 pts (t +1.9) risk 26 | 23-26 n 136 win 21% +0.32R +9.2 pts (t +1.2) risk 28
+  ES 12-19 n 430 win 17% -0.43R -0.9 pts (t -3.6) risk 2 | 20-23 n 203 win 21% +0.20R +0.9 pts (t +0.9) risk 5 | 23-26 n 184 win 20% +0.02R +0.5 pts (t +0.1) risk 6
+
+ (0.8, 0.4, 930, 990, 0.1, 99)
+  NQ 12-19 n 254 win 16% -0.25R -0.5 pts (t -1.5) risk 6 | 20-23 n 121 win 22% +0.38R +11.4 pts (t +1.3) risk 23 | 23-26 n 104 win 17% +0.39R +14.4 pts (t +0.9) risk 27
+  ES 12-19 n 309 win 17% -0.39R -0.7 pts (t -2.6) risk 2 | 20-23 n 129 win 22% +0.50R +3.4 pts (t +1.4) risk 6 | 23-26 n 129 win 20% -0.07R +0.0 pts (t -0.3) risk 6
