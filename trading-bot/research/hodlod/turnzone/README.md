@@ -62,3 +62,10 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - Weak points: losing run 45 trades, fall 1,362 pts; without the ten best trades the judge is -1.3 pts a trade; a fixed 1:4 target leaves only +3.8. The 17 a month is an average, single months go down to 6.
    - More trades with 75 % / 25 %: 27 a month, +5.1 pts, t 1.9 (`freqcheck.txt`).
    - FROZEN 26 Dec 2026; later days are the clean test. NQ only.
+16. **Is there a 1:4 trade that wins 35 %? 26 Dec 2026 (`all4.py`, `scan4.py`, `flow4.py`, `plant.py`, `ratio4.py`). Not in this data.** Every 5-minute mark 18:30-15:30, both sides, stops 10/15/20/30/40, target 4 x the stop, NQ 2016-2026. Any moment reaches 1:4 in 16-20 %.
+   - Machine on 54 features, learned on earlier years only: its surest 15-120 trades a month reach 1:4 in 19-26 %, never more, in any two years.
+   - 349 conditions, all pairs and the triples built on the best 250 pairs, with 30+ marks a month, about 470,000 tests over the five stops: no pair reaches 28 % in both early periods at stops 15-40 (one at stop 10); 6 triples reach 35 % in both, their judge rate is 13-16 %. Shuffled days look the same.
+   - The scan can see it: with a 35 % condition planted on purpose it came out first, 34 % in the judge.
+   - Order flow (255 days of 1-second bid / ask volume): adds nothing to price (AUC .52-.64 with and without); surest trades 14-21 %.
+   - Section 15's entry with a fixed target: 35-36 % wins comes at 1:2, where zero is 35 %. At 1:4 it wins 24 % (zero 22 %), and about zero in the last 12 months.
+   - Limits: mechanical rules on 5-minute marks, at least 30 marks a month, one year of flow. It does not cover chart reading by eye or data not held here.

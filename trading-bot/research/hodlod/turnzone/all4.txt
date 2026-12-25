@@ -1,0 +1,42 @@
+54 features (5, 2, 252, 2750)
+stop 10: any moment, 1:4 reached 2016-2019 16.9% -1.37 pts | 2020-2022 19.8% -1.47 pts | 2023-2026 19.7% -1.59 pts
+stop 15: any moment, 1:4 reached 2016-2019 16.1% -1.43 pts | 2020-2022 19.3% -1.44 pts | 2023-2026 19.6% -1.53 pts
+stop 20: any moment, 1:4 reached 2016-2019 15.8% -1.49 pts | 2020-2022 18.5% -1.59 pts | 2023-2026 19.3% -1.24 pts
+stop 30: any moment, 1:4 reached 2016-2019 15.6% -1.53 pts | 2020-2022 17.6% -1.03 pts | 2023-2026 18.3% -1.06 pts
+stop 40: any moment, 1:4 reached 2016-2019 15.6% -1.54 pts | 2020-2022 17.0% -0.79 pts | 2023-2026 17.5% -1.03 pts
+
+stop 10: AUC 2019 0.580 2020 0.518 2021 0.526 2022 0.517 2023 0.504 2024 0.506 2025 0.513 2026 0.502
+    15 a month | 2019-2020: 1:4 reached 23% (said 28%) -0.0 pts | 2021-2022: 1:4 reached 25% (said 25%) +0.9 pts | 2023-2024: 1:4 reached 20% (said 25%) -1.6 pts | 2025-2026: 1:4 reached 23% (said 23%) -0.2 pts
+    25 a month | 2019-2020: 1:4 reached 23% (said 27%) -0.0 pts | 2021-2022: 1:4 reached 23% (said 25%) -0.1 pts | 2023-2024: 1:4 reached 20% (said 24%) -1.3 pts | 2025-2026: 1:4 reached 22% (said 23%) -0.5 pts
+    40 a month | 2019-2020: 1:4 reached 22% (said 26%) -0.4 pts | 2021-2022: 1:4 reached 23% (said 24%) +0.3 pts | 2023-2024: 1:4 reached 20% (said 24%) -1.3 pts | 2025-2026: 1:4 reached 21% (said 23%) -0.8 pts
+    80 a month | 2019-2020: 1:4 reached 21% (said 25%) -1.1 pts | 2021-2022: 1:4 reached 23% (said 24%) +0.3 pts | 2023-2024: 1:4 reached 19% (said 23%) -2.0 pts | 2025-2026: 1:4 reached 21% (said 23%) -0.9 pts
+   120 a month | 2019-2020: 1:4 reached 21% (said 25%) -1.1 pts | 2021-2022: 1:4 reached 23% (said 23%) +0.0 pts | 2023-2024: 1:4 reached 19% (said 23%) -1.8 pts | 2025-2026: 1:4 reached 21% (said 22%) -0.9 pts
+
+stop 15: AUC 2019 0.594 2020 0.535 2021 0.544 2022 0.528 2023 0.515 2024 0.515 2025 0.516 2026 0.503
+    15 a month | 2019-2020: 1:4 reached 23% (said 28%) +0.6 pts | 2021-2022: 1:4 reached 25% (said 26%) +2.1 pts | 2023-2024: 1:4 reached 20% (said 25%) -1.3 pts | 2025-2026: 1:4 reached 20% (said 23%) -1.7 pts
+    25 a month | 2019-2020: 1:4 reached 21% (said 27%) -0.4 pts | 2021-2022: 1:4 reached 25% (said 25%) +2.4 pts | 2023-2024: 1:4 reached 20% (said 24%) -1.2 pts | 2025-2026: 1:4 reached 21% (said 23%) -0.4 pts
+    40 a month | 2019-2020: 1:4 reached 21% (said 26%) -1.0 pts | 2021-2022: 1:4 reached 26% (said 25%) +2.9 pts | 2023-2024: 1:4 reached 20% (said 24%) -1.1 pts | 2025-2026: 1:4 reached 21% (said 23%) -1.0 pts
+    80 a month | 2019-2020: 1:4 reached 22% (said 24%) -0.2 pts | 2021-2022: 1:4 reached 23% (said 24%) +0.7 pts | 2023-2024: 1:4 reached 20% (said 23%) -1.6 pts | 2025-2026: 1:4 reached 19% (said 22%) -1.9 pts
+   120 a month | 2019-2020: 1:4 reached 20% (said 23%) -0.9 pts | 2021-2022: 1:4 reached 22% (said 23%) +0.3 pts | 2023-2024: 1:4 reached 19% (said 22%) -2.0 pts | 2025-2026: 1:4 reached 19% (said 22%) -2.0 pts
+
+stop 20: AUC 2019 0.596 2020 0.542 2021 0.556 2022 0.529 2023 0.546 2024 0.534 2025 0.535 2026 0.516
+    15 a month | 2019-2020: 1:4 reached 23% (said 26%) +0.7 pts | 2021-2022: 1:4 reached 22% (said 25%) +0.6 pts | 2023-2024: 1:4 reached 22% (said 24%) +0.2 pts | 2025-2026: 1:4 reached 21% (said 25%) -0.6 pts
+    25 a month | 2019-2020: 1:4 reached 21% (said 25%) -0.7 pts | 2021-2022: 1:4 reached 23% (said 25%) +1.8 pts | 2023-2024: 1:4 reached 21% (said 24%) -0.4 pts | 2025-2026: 1:4 reached 21% (said 24%) -0.7 pts
+    40 a month | 2019-2020: 1:4 reached 21% (said 24%) -0.3 pts | 2021-2022: 1:4 reached 24% (said 24%) +2.7 pts | 2023-2024: 1:4 reached 21% (said 23%) -0.3 pts | 2025-2026: 1:4 reached 21% (said 24%) -0.1 pts
+    80 a month | 2019-2020: 1:4 reached 21% (said 22%) -0.2 pts | 2021-2022: 1:4 reached 21% (said 23%) -0.1 pts | 2023-2024: 1:4 reached 20% (said 22%) -1.2 pts | 2025-2026: 1:4 reached 21% (said 23%) -0.8 pts
+   120 a month | 2019-2020: 1:4 reached 21% (said 21%) +0.3 pts | 2021-2022: 1:4 reached 21% (said 22%) -0.2 pts | 2023-2024: 1:4 reached 21% (said 21%) -0.7 pts | 2025-2026: 1:4 reached 20% (said 23%) -1.3 pts
+
+stop 30: AUC 2019 0.588 2020 0.562 2021 0.587 2022 0.555 2023 0.572 2024 0.563 2025 0.566 2026 0.541
+    15 a month | 2019-2020: 1:4 reached 20% (said 27%) -0.7 pts | 2021-2022: 1:4 reached 25% (said 25%) +7.1 pts | 2023-2024: 1:4 reached 20% (said 25%) -1.3 pts | 2025-2026: 1:4 reached 20% (said 26%) -2.1 pts
+    25 a month | 2019-2020: 1:4 reached 20% (said 25%) -0.5 pts | 2021-2022: 1:4 reached 24% (said 24%) +5.1 pts | 2023-2024: 1:4 reached 21% (said 24%) +0.6 pts | 2025-2026: 1:4 reached 20% (said 25%) -1.6 pts
+    40 a month | 2019-2020: 1:4 reached 21% (said 24%) +0.9 pts | 2021-2022: 1:4 reached 24% (said 23%) +4.2 pts | 2023-2024: 1:4 reached 22% (said 24%) +2.6 pts | 2025-2026: 1:4 reached 22% (said 24%) +1.0 pts
+    80 a month | 2019-2020: 1:4 reached 20% (said 22%) -0.5 pts | 2021-2022: 1:4 reached 22% (said 21%) +1.7 pts | 2023-2024: 1:4 reached 20% (said 22%) -0.3 pts | 2025-2026: 1:4 reached 22% (said 23%) +0.9 pts
+   120 a month | 2019-2020: 1:4 reached 20% (said 19%) +0.0 pts | 2021-2022: 1:4 reached 21% (said 20%) +0.5 pts | 2023-2024: 1:4 reached 20% (said 21%) +0.3 pts | 2025-2026: 1:4 reached 21% (said 23%) +0.0 pts
+
+stop 40: AUC 2019 0.593 2020 0.573 2021 0.595 2022 0.578 2023 0.565 2024 0.566 2025 0.583 2026 0.557
+    15 a month | 2019-2020: 1:4 reached 24% (said 26%) +3.5 pts | 2021-2022: 1:4 reached 22% (said 23%) +3.1 pts | 2023-2024: 1:4 reached 21% (said 25%) +0.4 pts | 2025-2026: 1:4 reached 24% (said 26%) +7.8 pts
+    25 a month | 2019-2020: 1:4 reached 22% (said 24%) +2.3 pts | 2021-2022: 1:4 reached 23% (said 22%) +6.2 pts | 2023-2024: 1:4 reached 20% (said 24%) +0.1 pts | 2025-2026: 1:4 reached 23% (said 25%) +4.5 pts
+    40 a month | 2019-2020: 1:4 reached 22% (said 23%) +1.9 pts | 2021-2022: 1:4 reached 23% (said 22%) +6.1 pts | 2023-2024: 1:4 reached 20% (said 23%) +0.0 pts | 2025-2026: 1:4 reached 22% (said 24%) +2.6 pts
+    80 a month | 2019-2020: 1:4 reached 20% (said 21%) -0.2 pts | 2021-2022: 1:4 reached 21% (said 20%) +2.6 pts | 2023-2024: 1:4 reached 19% (said 21%) -0.9 pts | 2025-2026: 1:4 reached 20% (said 23%) -0.3 pts
+   120 a month | 2019-2020: 1:4 reached 20% (said 19%) +1.2 pts | 2021-2022: 1:4 reached 19% (said 19%) -0.2 pts | 2023-2024: 1:4 reached 20% (said 19%) +1.6 pts | 2025-2026: 1:4 reached 21% (said 22%) +0.3 pts
+
