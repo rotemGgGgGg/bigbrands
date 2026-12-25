@@ -14,3 +14,9 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - What it picks (medians): about 09:45, price already .24 sigma off the low, the low within .1 sigma of the 09:30 open and well above the low of the night, price rising over the last 4 hours and 5 days, after a day that fell. A shallow New York low with the trend; mirrored for highs.
    - Placebo (learning on payoffs swapped between days, 12 runs): NQ 09:30-10:30 t at most .95 against 1.9. For all hours one of 12 placebos (2.29) beat the real 1.8.
    - NOT a pass: the hour window was noticed after seeing results, t is under 2, NQ loses in 2017-19, a bar of 3 % shows nothing, NQ has a run of 18 losers. It needs new days.
+9. **Trying to improve the lead of section 8 (`open_rule.py`, `lead_stress.py`, `bag.py`, `bagfull.py`): it shrinks, it does not grow.**
+   - As a simple rule (432 variants, chosen on 2020 - Jun 2023, judged after): NQ +10.1 pts choosing -> -16.9 judge, ES +2.8 -> -1.1; the choosing years rank the rules backwards for the judge (-.21). Choosing again every year: NQ +0.6 to +5.6 pts with t at most .3, ES zero or worse. On DAX at 09:00 Frankfurt the pick loses (beats 0 % of random).
+   - The learned machine is not stable: 12 resamples of the learning days give NQ -1.3 to +6.2 pts (11 of 12 positive), ES +0.3 to +4.6 (12 of 12). The +7.4 of section 8 was above all 12.
+   - Average of the 12 (the fair number): NQ 697 trades +2.0 pts, t 1.2; ES 195 trades +4.5 pts, t 2.0; gold loses. Buying lows on NQ beats 68 % of random entries, selling highs 82 %; ES 98 % and 80 %.
+   - Portable version learned on NQ + ES only, bar 2 %: NQ, ES and DAX about zero (t by day .3 together); placebos reach 1.9.
+   - Data: `duka/DEUIDXEUR.npz` holds another index (3,200-4,400, Euro Stoxx 50 by its level) from mid June 2020 to 3 Dec 2023, and its clock is Frankfurt minus one hour all year, not UTC. Both are handled here (those dates are dropped).
