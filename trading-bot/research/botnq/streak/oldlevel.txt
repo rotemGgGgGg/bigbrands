@@ -1,0 +1,93 @@
+1) range from 08:45, all 31 ends 09:50-10:20, by the least age of the level
+  age  0+: n  324 losers 10.5 avg  +5.74 worst end  -2.08 | n  148 losers  3.9 avg  +3.31 worst end  -5.78
+  age  5+: n  205 losers  5.9 avg  +8.47 worst end  +4.01 | n   97 losers  1.0 avg  +9.06 worst end  +5.69
+  age 10+: n  160 losers  4.6 avg  +9.72 worst end  +5.86 | n   78 losers  0.3 avg +10.46 worst end  +4.89
+  age 15+: n  129 losers  4.0 avg +10.32 worst end  +7.55 | n   66 losers  0.0 avg +11.26 worst end  +7.97
+  age 20+: n  104 losers  3.5 avg +10.51 worst end  +9.05 | n   54 losers  0.0 avg +11.31 worst end +10.96
+  age 30+: n   68 losers  2.5 avg +11.14 worst end  +8.92 | n   36 losers  0.0 avg +11.30 worst end +10.77
+  age 45+: n   38 losers  1.3 avg +12.36 worst end +10.75 | n   21 losers  0.0 avg +11.42 worst end +10.48
+
+2) rolling, 1536 versions; marginals of the average trade (before | last year), target 10, no Wednesday
+  start 18:00: n  514 avg  +2.92 win 95.4% | n  215 avg  -0.15 win 95.2%
+  start 00:00: n  506 avg  +2.85 win 95.3% | n  212 avg  -0.48 win 95.6%
+  start 08:45: n  512 avg  +2.84 win 95.0% | n  225 avg  -0.54 win 95.9%
+  start 09:30: n  507 avg  +2.30 win 94.9% | n  225 avg  -0.07 win 96.2%
+  age 5: n 1047 avg  -0.32 win 94.7% | n  470 avg  -1.08 win 95.8%
+  age 10: n  764 avg  +1.55 win 95.2% | n  335 avg  +0.75 win 96.0%
+  age 15: n  636 avg  +2.00 win 95.1% | n  274 avg  +0.29 win 96.1%
+  age 20: n  543 avg  +4.11 win 95.4% | n  228 avg  +0.69 win 96.1%
+  age 30: n  415 avg  +5.45 win 95.2% | n  175 avg  -0.52 win 95.5%
+  age 45: n  291 avg  +5.92 win 95.2% | n  120 avg  -4.77 win 94.2%
+  age 60: n  220 avg  +6.78 win 95.6% | n   93 avg  +2.45 win 96.0%
+  age 90: n  163 avg  +7.88 win 96.4% | n   58 avg  -1.54 win 94.5%
+  first entry 09:50: n  577 avg  +2.35 win 95.2% | n  249 avg  -0.39 win 95.9%
+  first entry 10:05: n  517 avg  +3.16 win 95.3% | n  226 avg  +0.30 win 95.9%
+  first entry 10:30: n  435 avg  +2.71 win 94.8% | n  183 avg  -0.96 win 95.4%
+  until 12:00: n  325 avg  +2.91 win 96.2% | n  145 avg  -0.94 win 95.9%
+  until 13:00: n  448 avg  +2.83 win 96.1% | n  198 avg  +0.83 win 95.9%
+  until 14:00: n  577 avg  +3.01 win 95.3% | n  251 avg  -0.78 win 95.6%
+  until 15:00: n  690 avg  +2.33 win 93.9% | n  284 avg  -0.37 win 95.7%
+  rank correlation 0.07
+
+most points before Dec 2025 with losers <= 2 %
+  since 00:00, age 90+, entries 10:05-13:00, target 15 :: n  167 los   2 win 98.8% avg +15.26 long 109 dd  483 | n   57 los   5 win 91.2% avg  -5.18 long  30 dd  999
+  since 00:00, age 60+, entries 10:05-13:00, target 10, with Wed :: n  254 los   5 win 98.0% avg  +9.49 long 134 dd  194 | n  100 los   3 win 97.0% avg  +6.88 long  57 dd  227
+  since 18:00, age 90+, entries 10:05-13:00, target 10, with Wed :: n  230 los   2 win 99.1% avg  +9.99 long 198 dd  209 | n   92 los   7 win 92.4% avg  -7.10 long  31 dd 1154
+  since 00:00, age 90+, entries 10:05-13:00, target 10, with Wed :: n  201 los   1 win 99.5% avg +10.98 long 169 dd  138 | n   70 los   3 win 95.7% avg  +5.04 long  42 dd  263
+  since 00:00, age 60+, entries 10:05-13:00, target 10 :: n  207 los   3 win 98.6% avg  +9.99 long 110 dd  185 | n   85 los   3 win 96.5% avg  +5.85 long  49 dd  236
+  since 00:00, age 60+, entries 10:30-13:00, target 10, with Wed :: n  211 los   4 win 98.1% avg  +9.76 long 110 dd  185 | n   79 los   3 win 96.2% avg  +5.73 long  45 dd  245
+  since 00:00, age 90+, entries 10:05-13:00, target 10 :: n  167 los   0 win 100.0% avg +11.71 long 167 dd    0 | n   58 los   3 win 94.8% avg  +3.27 long  36 dd  272
+  since 00:00, age 90+, entries 10:30-13:00, target 10, with Wed :: n  161 los   0 win 100.0% avg +11.69 long 161 dd    0 | n   50 los   3 win 94.0% avg  +2.53 long  30 dd  281
+  since 18:00, age 90+, entries 10:05-13:00, target 10 :: n  188 los   2 win 98.9% avg  +9.62 long 159 dd  228 | n   74 los   6 win 91.9% avg  -7.32 long  27 dd  907
+  since 00:00, age 60+, entries 10:05-12:00, target 10, with Wed :: n  174 los   3 win 98.3% avg +10.01 long  90 dd  138 | n   78 los   2 win 97.4% avg  +7.53 long  43 dd  236
+most points, any
+  since 18:00, age 20+, entries 10:05-15:00, target 10, with Wed :: n  921 los  48 win 94.8% avg  +4.51 long  63 dd  936 | n  357 los  15 win 95.8% avg  +1.48 long  68 dd  984
+  since 00:00, age 20+, entries 10:05-15:00, target 10, with Wed :: n  912 los  49 win 94.6% avg  +4.26 long  91 dd  936 | n  359 los  13 win 96.4% avg  +2.37 long 140 dd 1434
+  since 18:00, age 20+, entries 10:05-14:00, target 10, with Wed :: n  764 los  30 win 96.1% avg  +5.02 long  76 dd  750 | n  314 los  14 win 95.5% avg  +0.52 long  60 dd  926
+  since 00:00, age 20+, entries 10:05-15:00, target 15, with Wed :: n  860 los  73 win 91.5% avg  +4.22 long  44 dd 1328 | n  344 los  26 win 92.4% avg  -0.84 long  42 dd 2036
+  since 18:00, age 30+, entries 10:05-15:00, target 10, with Wed :: n  742 los  41 win 94.5% avg  +4.87 long  74 dd 1119 | n  290 los  14 win 95.2% avg  -0.59 long  50 dd  998
+  since 18:00, age 30+, entries 10:05-14:00, target 10, with Wed :: n  609 los  24 win 96.1% avg  +5.91 long 126 dd  610 | n  253 los  14 win 94.5% avg  -2.25 long  43 dd 1228
+
+3+4) by age band, NQ and ES
+  NQ since 08:45, until 12:00, age 1-5: n 1453 los  69 win 95.3% avg  -1.18 long  88 dd 4227 | n  798 los  38 win 95.2% avg  -6.51 long  57 dd 6581
+  NQ since 08:45, until 12:00, age 5-10: n  310 los  17 win 94.5% avg  -0.90 long  64 dd 1010 | n  124 los   7 win 94.4% avg -11.82 long  59 dd 1951
+  NQ since 08:45, until 12:00, age 10-20: n  204 los   9 win 95.6% avg  -2.57 long  75 dd 1119 | n   93 los   5 win 94.6% avg  -1.12 long  29 dd  635
+  NQ since 08:45, until 12:00, age 20-40: n  194 los   7 win 96.4% avg  +3.66 long  58 dd  483 | n   79 los   2 win 97.5% avg  +3.43 long  66 dd  598
+  NQ since 08:45, until 12:00, age 40-80: n  116 los   4 win 96.6% avg  +6.50 long  49 dd  245 | n   61 los   2 win 96.7% avg  -4.43 long  47 dd  867
+  NQ since 08:45, until 12:00, age 80-10000: n   59 los   1 win 98.3% avg +11.46 long  31 dd   66 | n   29 los   1 win 96.6% avg  +6.48 long  17 dd  129
+  NQ since 08:45, until 12:00, age 20-10000: n  365 los  11 win 97.0% avg  +6.06 long  61 dd  483 | n  167 los   5 win 97.0% avg  +0.97 long  96 dd 1166
+  NQ since 08:45, until 14:00, age 1-5: n 2225 los 123 win 94.5% avg  -1.66 long 117 dd 6571 | n 1181 los  53 win 95.5% avg  -4.21 long  72 dd 6423
+  NQ since 08:45, until 14:00, age 5-10: n  484 los  26 win 94.6% avg  -0.59 long  46 dd  891 | n  200 los   9 win 95.5% avg  -3.97 long  80 dd 1887
+  NQ since 08:45, until 14:00, age 10-20: n  335 los  15 win 95.5% avg  -1.80 long  69 dd 1442 | n  157 los   6 win 96.2% avg  +2.65 long  46 dd  611
+  NQ since 08:45, until 14:00, age 20-40: n  297 los  17 win 94.3% avg  +0.40 long  32 dd  556 | n  119 los   2 win 98.3% avg  +6.54 long 105 dd  589
+  NQ since 08:45, until 14:00, age 40-80: n  184 los   7 win 96.2% avg  +6.70 long  65 dd  245 | n   93 los   6 win 93.5% avg  -8.20 long  61 dd 1568
+  NQ since 08:45, until 14:00, age 80-10000: n  178 los  10 win 94.4% avg  +7.68 long  41 dd  119 | n   71 los   3 win 95.8% avg  -0.08 long  39 dd  619
+  NQ since 08:45, until 14:00, age 20-10000: n  633 los  29 win 95.4% avg  +4.68 long  71 dd  498 | n  276 los  11 win 96.0% avg  -0.29 long 159 dd 2121
+  NQ since 18:00, until 14:00, age 1-5: n 1870 los 109 win 94.2% avg  -2.13 long  88 dd 6472 | n  980 los  46 win 95.3% avg  -5.07 long  68 dd 6158
+  NQ since 18:00, until 14:00, age 5-10: n  407 los  21 win 94.8% avg  +0.59 long  84 dd  905 | n  159 los   4 win 97.5% avg  +3.18 long  70 dd  529
+  NQ since 18:00, until 14:00, age 10-20: n  262 los  13 win 95.0% avg  -3.52 long  57 dd 1338 | n  125 los   4 win 96.8% avg  +5.03 long  35 dd  299
+  NQ since 18:00, until 14:00, age 20-40: n  240 los  16 win 93.3% avg  -1.41 long  24 dd  858 | n   92 los   1 win 98.9% avg  +9.87 long  89 dd  205
+  NQ since 18:00, until 14:00, age 40-80: n  136 los   5 win 96.3% avg  +5.46 long  54 dd  245 | n   64 los   5 win 92.2% avg  -9.46 long  41 dd 1163
+  NQ since 18:00, until 14:00, age 80-10000: n  272 los  10 win 96.3% avg  +7.70 long  87 dd  209 | n  107 los   6 win 94.4% avg  -1.68 long  32 dd  762
+  NQ since 18:00, until 14:00, age 20-10000: n  618 los  25 win 96.0% avg  +4.90 long  72 dd  483 | n  257 los  12 win 95.3% avg  +0.20 long  66 dd 1052
+  ES since 08:45, until 12:00, age 1-5: n 1571 los  83 win 94.7% avg  -6.19 long  80 dd 10871 | n  797 los  35 win 95.6% avg  -4.10 long 112 dd 4488
+  ES since 08:45, until 12:00, age 5-10: n  319 los  15 win 95.3% avg  -1.79 long  45 dd 1089 | n  135 los  13 win 90.4% avg -20.78 long  23 dd 3255
+  ES since 08:45, until 12:00, age 10-20: n  233 los  12 win 94.8% avg  -6.10 long  72 dd 1845 | n  103 los   6 win 94.2% avg  -1.86 long  37 dd  711
+  ES since 08:45, until 12:00, age 20-40: n  162 los   7 win 95.7% avg  +0.37 long  65 dd  485 | n   68 los   3 win 95.6% avg  -2.93 long  30 dd  697
+  ES since 08:45, until 12:00, age 40-80: n  126 los   6 win 95.2% avg  -1.08 long  44 dd  732 | n   62 los   0 win 100.0% avg +10.90 long  62 dd    0
+  ES since 08:45, until 12:00, age 80-10000: n   67 los   3 win 95.5% avg  -3.18 long  38 dd  549 | n   36 los   2 win 94.4% avg  -7.49 long  26 dd  485
+  ES since 08:45, until 12:00, age 20-10000: n  344 los  16 win 95.3% avg  -1.10 long  79 dd  842 | n  165 los   5 win 97.0% avg  +1.21 long  79 dd  609
+  ES since 08:45, until 14:00, age 1-5: n 2435 los 142 win 94.2% avg  -6.15 long  79 dd 15846 | n 1224 los  57 win 95.3% avg  -3.69 long 101 dd 5402
+  ES since 08:45, until 14:00, age 5-10: n  513 los  27 win 94.7% avg  -3.44 long  50 dd 2293 | n  213 los  14 win 93.4% avg -10.28 long  39 dd 2840
+  ES since 08:45, until 14:00, age 10-20: n  381 los  21 win 94.5% avg  -6.63 long  40 dd 2809 | n  173 los  14 win 91.9% avg  -6.32 long  33 dd 1536
+  ES since 08:45, until 14:00, age 20-40: n  289 los  14 win 95.2% avg  -2.36 long  59 dd 1213 | n  119 los   4 win 96.6% avg  +2.21 long  50 dd  625
+  ES since 08:45, until 14:00, age 40-80: n  218 los  13 win 94.0% avg  -2.74 long  61 dd  789 | n  100 los   3 win 97.0% avg  +3.64 long  63 dd  485
+  ES since 08:45, until 14:00, age 80-10000: n  195 los   8 win 95.9% avg  +1.88 long  62 dd  546 | n   84 los   2 win 97.6% avg  +2.63 long  62 dd  485
+  ES since 08:45, until 14:00, age 20-10000: n  662 los  33 win 95.0% avg  -1.74 long 110 dd 1787 | n  284 los   8 win 97.2% avg  +2.61 long 127 dd  941
+  ES since 18:00, until 14:00, age 1-5: n 2029 los 118 win 94.2% avg  -5.96 long  70 dd 13203 | n 1045 los  44 win 95.8% avg  -1.25 long 102 dd 2785
+  ES since 18:00, until 14:00, age 5-10: n  412 los  18 win 95.6% avg  +0.26 long  84 dd  860 | n  175 los  11 win 93.7% avg  -7.15 long  35 dd 1822
+  ES since 18:00, until 14:00, age 10-20: n  294 los  18 win 93.9% avg  -9.59 long  40 dd 3037 | n  141 los  14 win 90.1% avg -10.10 long  29 dd 1641
+  ES since 18:00, until 14:00, age 20-40: n  228 los  13 win 94.3% avg  -4.35 long  45 dd 1370 | n   97 los   3 win 96.9% avg  +4.31 long  57 dd  437
+  ES since 18:00, until 14:00, age 40-80: n  150 los  10 win 93.3% avg  -6.17 long  64 dd 1094 | n   79 los   3 win 96.2% avg  +1.65 long  47 dd  485
+  ES since 18:00, until 14:00, age 80-10000: n  283 los   7 win 97.5% avg  +5.07 long  93 dd  496 | n  112 los   7 win 93.8% avg  -5.64 long  46 dd 1137
+  ES since 18:00, until 14:00, age 20-10000: n  632 los  24 win 96.2% avg  +0.86 long 145 dd 1397 | n  266 los  12 win 95.5% avg  -0.87 long  72 dd  921
