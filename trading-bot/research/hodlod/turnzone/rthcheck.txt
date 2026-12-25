@@ -1,0 +1,23 @@
+NQ   2017-19: AUC map formula 0.604, machine 0.611 | 50%+: real levels 177 (12% of day-sides), median 14:41, held 59% | random prices 182, held 63%
+NQ   2020-23: AUC map formula 0.592, machine 0.606 | 50%+: real levels 265 (15% of day-sides), median 14:57, held 49% | random prices 274, held 54%
+NQ   2023-26: AUC map formula 0.616, machine 0.625 | 50%+: real levels 182 (10% of day-sides), median 14:52, held 69% | random prices 183, held 67%
+ES   2017-19: AUC map formula 0.597, machine 0.600 | 50%+: real levels 206 (14% of day-sides), median 14:41, held 55% | random prices 206, held 55%
+ES   2020-23: AUC map formula 0.588, machine 0.597 | 50%+: real levels 304 (17% of day-sides), median 14:54, held 49% | random prices 299, held 50%
+ES   2023-26: AUC map formula 0.603, machine 0.609 | 50%+: real levels 211 (12% of day-sides), median 14:46, held 60% | random prices 209, held 56%
+GOLD 2017-19: AUC map formula 0.564, machine 0.585 | 50%+: real levels 355 (23% of day-sides), median 13:10, held 53% | random prices 367, held 56%
+GOLD 2020-23: AUC map formula 0.617, machine 0.629 | 50%+: real levels 312 (20% of day-sides), median 13:29, held 62% | random prices 316, held 61%
+GOLD 2023-26: AUC map formula 0.600, machine 0.623 | 50%+: real levels 393 (23% of day-sides), median 13:09, held 62% | random prices 391, held 63%
+
+buying the touch of the consistent levels, stop .2 sigma, 2R / to 16:00, % of sigma after costs (t), NQ and ES
+  yesterday NY middle      NQ: 2012-19 n 846 -3.9 (t -4.1) / -3.2 (t -2.1) | 2020-23 n 399 +0.8 (t +0.6) / -0.8 (t -0.4) | 2023-26 n 346 -0.6 (t -0.4) / +0.6 (t +0.3)
+  yesterday NY middle      ES: 2012-19 n 816 -4.3 (t -4.3) / -4.0 (t -2.6) | 2020-23 n 385 -5.3 (t -3.9) / -4.8 (t -2.2) | 2023-26 n 376 -0.3 (t -0.2) / +1.0 (t +0.4)
+  VWAP band 2              NQ: 2012-19 n 1661 -5.0 (t -7.4) / -5.1 (t -4.8) | 2020-23 n 787 -1.4 (t -1.4) / +1.4 (t +0.8) | 2023-26 n 752 -2.1 (t -2.1) / -0.4 (t -0.2)
+  VWAP band 2              ES: 2012-19 n 1739 -6.6 (t -9.9) / -7.0 (t -7.3) | 2020-23 n 819 -2.6 (t -2.7) / -1.3 (t -0.8) | 2023-26 n 842 -2.2 (t -2.3) / -2.2 (t -1.5)
+  VWAP band 2.5            NQ: 2012-19 n 2114 -4.1 (t -6.7) / -3.9 (t -4.2) | 2020-23 n 978 -1.8 (t -2.1) / -0.1 (t -0.1) | 2023-26 n 974 -0.3 (t -0.4) / +1.8 (t +1.2)
+  VWAP band 2.5            ES: 2012-19 n 2332 -6.5 (t -11.3) / -6.3 (t -7.2) | 2020-23 n 1072 -3.9 (t -4.7) / -3.4 (t -2.6) | 2023-26 n 1059 -1.8 (t -2.0) / -1.2 (t -0.8)
+  first 15 min + half      NQ: 2012-19 n 2027 -3.8 (t -6.2) / -2.1 (t -2.2) | 2020-23 n 957 -1.3 (t -1.4) / -0.2 (t -0.1) | 2023-26 n 951 -1.9 (t -2.2) / -1.2 (t -0.9)
+  first 15 min + half      ES: 2012-19 n 2230 -5.3 (t -9.0) / -5.2 (t -5.9) | 2020-23 n 1041 -2.5 (t -2.9) / -4.4 (t -3.7) | 2023-26 n 1069 -1.6 (t -1.9) / -2.8 (t -2.3)
+  first 30 min + full      NQ: 2012-19 n 913 -4.5 (t -5.1) / -2.3 (t -1.6) | 2020-23 n 432 -0.1 (t -0.1) / -1.9 (t -1.0) | 2023-26 n 449 -0.7 (t -0.6) / +0.7 (t +0.4)
+  first 30 min + full      ES: 2012-19 n 1093 -5.7 (t -7.0) / -5.3 (t -4.4) | 2020-23 n 519 -4.6 (t -4.0) / -3.7 (t -2.0) | 2023-26 n 574 -3.4 (t -3.0) / -1.8 (t -1.0)
+  yesterday NY far end     NQ: 2012-19 n 978 -5.1 (t -5.8) / -5.6 (t -3.9) | 2020-23 n 450 -2.5 (t -1.9) / +1.0 (t +0.5) | 2023-26 n 416 -4.6 (t -3.6) / -5.6 (t -2.9)
+  yesterday NY far end     ES: 2012-19 n 897 -7.2 (t -7.9) / -10.1 (t -8.3) | 2020-23 n 435 -3.8 (t -2.9) / -3.0 (t -1.4) | 2023-26 n 463 -3.8 (t -3.1) / -5.7 (t -3.4)
