@@ -1,0 +1,24 @@
+=== NQ
+best filter of 11 on real results z 2.43; on shuffled results as good in 12%
+  odds >= 90%: n 485 losers 7 win 98.6% avg +9.81 pts $+19.6 avg win 12 avg loss -143 total $9,511 || skipped: n 22 losers 0 win 100.0% avg +10.70 pts $+21.4 avg win 11 avg loss nan total $471
+  odds >= 91%: n 465 losers 5 win 98.9% avg +10.20 pts $+20.4 avg win 12 avg loss -159 total $9,489 || skipped: n 42 losers 2 win 95.2% avg +5.86 pts $+11.7 avg win 11 avg loss -103 total $492
+  odds >= 92%: n 432 losers 4 win 99.1% avg +10.21 pts $+20.4 avg win 12 avg loss -189 total $8,824 || skipped: n 75 losers 3 win 96.0% avg +7.72 pts $+15.4 avg win 11 avg loss -82 total $1,158
+  odds >= 93%: n 364 losers 2 win 99.5% avg +11.31 pts $+22.6 avg win 12 avg loss -122 total $8,237 || skipped: n 143 losers 5 win 96.5% avg +6.10 pts $+12.2 avg win 12 avg loss -151 total $1,745
+  odds >= 94%: n 291 losers 1 win 99.7% avg +11.10 pts $+22.2 avg win 12 avg loss -218 total $6,459 || skipped: n 216 losers 6 win 97.2% avg +8.15 pts $+16.3 avg win 12 avg loss -130 total $3,522
+  odds >= 95%: n 230 losers 1 win 99.6% avg +10.97 pts $+21.9 avg win 12 avg loss -218 total $5,047 || skipped: n 277 losers 6 win 97.8% avg +8.91 pts $+17.8 avg win 12 avg loss -130 total $4,934
+  odds >= 96%: n 137 losers 1 win 99.3% avg +10.23 pts $+20.5 avg win 12 avg loss -218 total $2,803 || skipped: n 370 losers 6 win 98.4% avg +9.70 pts $+19.4 avg win 12 avg loss -130 total $7,178
+  Jul 2023 - Mar 2025: kept n 136 losers 0 win 100.0% avg +11.91 pts $+23.8 avg win 12 avg loss nan total $3,240 || skipped n 123 losers 3 win 97.6% avg +6.13 pts $+12.3 avg win 12 avg loss -222 total $1,508
+  Apr 2025 - Dec 2026: kept n 228 losers 2 win 99.1% avg +10.96 pts $+21.9 avg win 12 avg loss -122 total $4,997 || skipped n 20 losers 2 win 90.0% avg +5.92 pts $+11.8 avg win 12 avg loss -45 total $237
+  range ends 09:50-10:20, kept / skipped avg: 9:50 +0.4/+0.1, 9:53 +1.7/-2.9, 9:56 +5.7/+8.2, 9:59 +8.0/+6.4, 10:02 +6.7/+1.9, 10:05 +11.3/+6.1, 10:08 +8.7/+2.8, 10:11 +6.2/-0.3, 10:14 +2.7/-0.9, 10:17 -0.4/+0.2, 10:20 +6.7/+1.8 | mean +5.25/+2.13, losers 2.0%/4.7%
+=== ES
+best filter of 11 on real results z -0.13; on shuffled results as good in 98%
+  odds >= 90%: n 483 losers 18 win 96.3% avg -0.11 pts $-0.6 avg win 2 avg loss -58 total $-274 || skipped: n 28 losers 1 win 96.4% avg +1.89 pts $+9.5 avg win 2 avg loss -8 total $265
+  odds >= 91%: n 455 losers 15 win 96.7% avg -0.06 pts $-0.3 avg win 2 avg loss -64 total $-126 || skipped: n 56 losers 4 win 92.9% avg +0.42 pts $+2.1 avg win 2 avg loss -24 total $118
+  odds >= 92%: n 416 losers 13 win 96.9% avg -0.09 pts $-0.5 avg win 2 avg loss -68 total $-193 || skipped: n 95 losers 6 win 93.7% avg +0.39 pts $+1.9 avg win 2 avg loss -27 total $184
+  odds >= 93%: n 353 losers 10 win 97.2% avg -0.09 pts $-0.5 avg win 2 avg loss -76 total $-162 || skipped: n 158 losers 9 win 94.3% avg +0.19 pts $+1.0 avg win 2 avg loss -33 total $153
+  odds >= 94%: n 284 losers 8 win 97.2% avg -0.01 pts $-0.0 avg win 2 avg loss -74 total $-8 || skipped: n 227 losers 11 win 95.2% avg -0.00 pts $-0.0 avg win 2 avg loss -42 total $-1
+  odds >= 95%: n 196 losers 7 win 96.4% avg -0.43 pts $-2.1 avg win 2 avg loss -71 total $-420 || skipped: n 315 losers 12 win 96.2% avg +0.26 pts $+1.3 avg win 2 avg loss -46 total $411
+  odds >= 96%: n 102 losers 4 win 96.1% avg -1.69 pts $-8.5 avg win 2 avg loss -94 total $-863 || skipped: n 409 losers 15 win 96.3% avg +0.42 pts $+2.1 avg win 2 avg loss -45 total $855
+  Jul 2023 - Mar 2025: kept n 131 losers 4 win 96.9% avg +0.19 pts $+0.9 avg win 2 avg loss -65 total $122 || skipped n 131 losers 6 win 95.4% avg +0.80 pts $+4.0 avg win 2 avg loss -28 total $525
+  Apr 2025 - Dec 2026: kept n 222 losers 6 win 97.3% avg -0.26 pts $-1.3 avg win 2 avg loss -82 total $-284 || skipped n 27 losers 3 win 88.9% avg -2.76 pts $-13.8 avg win 2 avg loss -41 total $-372
+  range ends 09:50-10:20, kept / skipped avg: 9:50 -1.5/-0.9, 9:53 -1.8/-0.4, 9:56 -1.7/-0.0, 9:59 -2.0/-0.0, 10:02 -1.6/+0.3, 10:05 -0.1/+0.2, 10:08 -0.6/+0.5, 10:11 -1.1/-0.5, 10:14 -1.4/+0.0, 10:17 -2.5/+0.6, 10:20 -2.3/+0.7 | mean -1.50/+0.05, losers 4.4%/6.0%

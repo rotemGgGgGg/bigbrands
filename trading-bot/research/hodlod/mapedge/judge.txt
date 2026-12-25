@@ -1,0 +1,97 @@
+=== NQ
+check, table against trade engine: largest gap 0.0000 u
+PICKS
+ idea 1: 80 close | opposite >=50% | 09:30-10:30 | stop 0.15 target 2R
+   choose n 65 win 57% avg +15.3 pts $+30.6 avg win 47 avg loss -27 (1:1.8) t +3.5
+   JUDGE  n 92 win 34% avg -0.4 pts $-0.8 avg win 72 avg loss -37 (1:1.9) t -0.4 | random avg -1.3 pts, beats 56.6% (in u 46.6%) | by year 2023 +1 (14), 2024 -3 (26), 2025 +2 (25), 2026 -1 (27)
+ idea 2: fade 90% from 12:00 stays | 0.05 back | stop 0.17 target close
+   choose n 130 win 35% avg -3.1 pts $-6.2 avg win 48 avg loss -30 (1:1.6) t -0.2
+   JUDGE  n 117 win 35% avg -5.1 pts $-10.2 avg win 55 avg loss -37 (1:1.5) t -0.5 | random avg -1.7 pts, beats 23.3% (in u 43.5%) | by year 2023 +5 (22), 2024 +2 (38), 2025 -10 (32), 2026 -18 (25)
+ idea 3: 88 before 12:00 | touch | stop 0.25 target 4R
+   choose n 108 win 40% avg +13.9 pts $+27.8 avg win 99 avg loss -43 (1:2.3) t +2.2
+   JUDGE  n 115 win 28% avg +15.2 pts $+30.3 avg win 209 avg loss -59 (1:3.5) t +1.1 | random avg -2.7 pts, beats 94.1% (in u 94.8%) | by year 2023 +17 (17), 2024 +12 (36), 2025 -37 (27), 2026 +57 (35)
+WALK-FORWARD, the whole choice again every half year, Jul 2021 - Dec 2026
+ idea 1: n 315 win 34% avg +5.0 pts $+9.9 avg win 132 loss -60 t +1.0 | choice on random entries: avg -0.1, real beats 80.2% (points 78.4%) | last pick 80 touch | no filter | 09:30-10:30 | stop 0.4 target 4R, different picks 5
+ idea 2: n 172 win 36% avg -5.2 pts $-10.3 avg win 44 loss -33 t -1.0 | choice on random entries: avg -1.4, real beats 22.4% (points 9.2%) | last pick fade 90% from 14:00 stays | 0.05 back | stop 0.17 target close, different picks 6
+ idea 3: n 172 win 28% avg +4.1 pts $+8.2 avg win 136 loss -49 t +1.0 | choice on random entries: avg -1.0, real beats 80.0% (points 70.2%) | last pick 88 before 12:00 | touch | stop 0.15 target 4R, different picks 3
+ all ideas: n 298 win 34% avg +4.8 pts $+9.6 avg win 134 loss -62 t +1.0 | choice on random entries: avg -0.4, real beats 83.6% (points 80.6%) | last pick 80 touch | no filter | 09:30-10:30 | stop 0.4 target 4R, different picks 6
+ALL VERSIONS in the judge period: idea 1: 52% make money, rank agreement with choosing +0.54, idea 2: 5% make money, rank agreement with choosing +0.06, idea 3: 46% make money, rank agreement with choosing +0.36
+IDEA 1 BY HOUR AND FILTER, 80 line touch, stop .25 target 4R (choose | judge)
+   80 touch | no filter | all day                n 304   +6.2 pts t +2.1 | n 335   +5.6 pts t +1.0
+   80 touch | no filter | before 09:30           n  59  -16.1 pts t -0.8 | n  84  +10.4 pts t +0.8
+   80 touch | no filter | 09:30-10:30            n  78  +24.9 pts t +2.9 | n 110   +7.5 pts t +0.8
+   80 touch | no filter | 10:30-15:30            n 167   +5.4 pts t +1.3 | n 141   +1.2 pts t +0.1
+   80 touch | opposite <50% | all day            n   6  +32.4 pts t +0.7 | n  10  +50.0 pts t +1.2
+   80 touch | opposite <50% | before 09:30       n   6  +32.4 pts t +0.7 | n  10  +50.0 pts t +1.2
+   80 touch | opposite <50% | 09:30-10:30        n 0 | n 0
+   80 touch | opposite <50% | 10:30-15:30        n 0 | n 0
+   80 touch | opposite >=50% | all day           n 298   +5.7 pts t +2.1 | n 325   +4.2 pts t +0.8
+   80 touch | opposite >=50% | before 09:30      n  53  -21.6 pts t -1.2 | n  74   +5.0 pts t +0.4
+   80 touch | opposite >=50% | 09:30-10:30       n  78  +24.9 pts t +2.9 | n 110   +7.5 pts t +0.8
+   80 touch | opposite >=50% | 10:30-15:30       n 167   +5.4 pts t +1.3 | n 141   +1.2 pts t +0.1
+=== ES
+check, table against trade engine: largest gap 0.0000 u
+PICKS
+ idea 1: 80 touch | opposite >=50% | 10:30-15:30 | stop 0.4 target 4R
+   choose n 167 win 55% avg +2.2 pts $+10.8 avg win 16 avg loss -15 (1:1.1) t +2.1
+   JUDGE  n 169 win 38% avg -1.3 pts $-6.6 avg win 22 avg loss -16 (1:1.4) t -0.9 | random avg -1.0 pts, beats 42.9% (in u 39.2%) | by year 2023 +3 (28), 2024 -2 (52), 2025 -1 (48), 2026 -4 (41)
+ idea 2: fade 95% from 14:00 stays | 0.1 back | stop 0.13 target close
+   choose n 94 win 31% avg +1.3 pts $+6.7 avg win 18 avg loss -6 (1:3.0) t +0.2
+   JUDGE  n 96 win 21% avg -1.9 pts $-9.5 avg win 13 avg loss -6 (1:2.2) t -2.2 | random avg -0.9 pts, beats 9.2% (in u 3.3%) | by year 2023 -3 (17), 2024 -1 (33), 2025 +2 (22), 2026 -5 (24)
+ idea 3: 88 before 12:00 | touch | stop 0.25 target 4R
+   choose n 106 win 41% avg +4.6 pts $+22.8 avg win 27 avg loss -11 (1:2.5) t +2.7
+   JUDGE  n 114 win 22% avg -2.5 pts $-12.7 avg win 34 avg loss -13 (1:2.6) t -1.1 | random avg -0.4 pts, beats 17.1% (in u 19.9%) | by year 2023 -3 (16), 2024 -3 (35), 2025 -7 (28), 2026 +2 (35)
+WALK-FORWARD, the whole choice again every half year, Jul 2021 - Dec 2026
+ idea 1: n 192 win 38% avg +0.1 pts $+0.5 avg win 22 loss -13 t +0.3 | choice on random entries: avg -0.5, real beats 77.4% (points 66.6%) | last pick 80 close | no filter | 09:30-10:30 | stop 0.25 target 4R, different picks 6
+ idea 2: n 123 win 31% avg -1.7 pts $-8.7 avg win 10 loss -7 t -2.3 | choice on random entries: avg -0.8, real beats 6.8% (points 8.2%) | last pick fade 95% from 12:00 while true | 0.1 back | stop 0.22 target 1R, different picks 6
+ idea 3: n 134 win 26% avg -1.5 pts $-7.4 avg win 31 loss -13 t -0.5 | choice on random entries: avg -0.3, real beats 43.8% (points 37.6%) | last pick 88 before 09:30 | close | stop 0.4 target 4R, different picks 3
+ all ideas: n 138 win 28% avg +0.1 pts $+0.3 avg win 31 loss -12 t +0.0 | choice on random entries: avg -0.5, real beats 66.6% (points 62.8%) | last pick 80 close | no filter | 09:30-10:30 | stop 0.25 target 4R, different picks 3
+ALL VERSIONS in the judge period: idea 1: 20% make money, rank agreement with choosing +0.34, idea 2: 0% make money, rank agreement with choosing -0.25, idea 3: 20% make money, rank agreement with choosing -0.25
+IDEA 1 BY HOUR AND FILTER, 80 line touch, stop .25 target 4R (choose | judge)
+   80 touch | no filter | all day                n 313   +0.6 pts t +1.1 | n 330   -2.0 pts t -1.0
+   80 touch | no filter | before 09:30           n  81   -2.1 pts t -0.4 | n  85   -2.5 pts t -1.1
+   80 touch | no filter | 09:30-10:30            n  65   +5.2 pts t +1.8 | n  76   +0.9 pts t +0.9
+   80 touch | no filter | 10:30-15:30            n 167   +0.1 pts t +0.5 | n 169   -3.1 pts t -1.6
+   80 touch | opposite <50% | all day            n   9  +11.5 pts t +0.7 | n  13   +2.3 pts t +0.1
+   80 touch | opposite <50% | before 09:30       n   9  +11.5 pts t +0.7 | n  13   +2.3 pts t +0.1
+   80 touch | opposite <50% | 09:30-10:30        n 0 | n 0
+   80 touch | opposite <50% | 10:30-15:30        n 0 | n 0
+   80 touch | opposite >=50% | all day           n 304   +0.3 pts t +0.9 | n 317   -2.2 pts t -1.1
+   80 touch | opposite >=50% | before 09:30      n  72   -3.8 pts t -0.8 | n  72   -3.3 pts t -1.3
+   80 touch | opposite >=50% | 09:30-10:30       n  65   +5.2 pts t +1.8 | n  76   +0.9 pts t +0.9
+   80 touch | opposite >=50% | 10:30-15:30       n 167   +0.1 pts t +0.5 | n 169   -3.1 pts t -1.6
+SAME PICK ON THE OTHER MARKET, judge period
+   NQ pick 80 close | opposite >=50% | 09:30-10:30 | stop 0.15 target 2R: other market -1.0 pts
+   NQ pick fade 90% from 12:00 stays | 0.05 back | stop 0.17 target close: other market -2.3 pts
+   NQ pick 88 before 12:00 | touch | stop 0.25 target 4R: other market -2.5 pts
+   ES pick 80 touch | opposite >=50% | 10:30-15:30 | stop 0.4 target 4R: other market +14.7 pts
+   ES pick fade 95% from 14:00 stays | 0.1 back | stop 0.13 target close: other market -9.5 pts
+   ES pick 88 before 12:00 | touch | stop 0.25 target 4R: other market +15.2 pts
+=== NQ: 80 line touch, with the move. gross = before costs, in % of the day's sigma
+   before 2020  n  662 gross +7.2 t +4.0, cost 4.1, net +3.1 t +1.7, sigma 0.78% = 36 pts
+   2020 on      n  639 gross +4.8 t +2.7, cost 0.8, net +4.0 t +2.2, sigma 1.08% = 186 pts
+   2012-2014    n  190 gross +6.4 t +2.0, cost 6.0, net +0.4 t +0.1, sigma 0.75% = 24 pts
+   2015-2017    n  267 gross +11.0 t +3.7, cost 4.1, net +6.9 t +2.3, sigma 0.73% = 35 pts
+   2018-2020    n  294 gross +3.2 t +1.2, cost 1.9, net +1.3 t +0.5, sigma 1.03% = 81 pts
+   2021-2023    n  263 gross +7.2 t +2.6, cost 0.9, net +6.3 t +2.3, sigma 1.13% = 156 pts
+   2024-2026    n  287 gross +2.9 t +1.1, cost 0.6, net +2.3 t +0.8, sigma 1.03% = 241 pts
+   by sigma of the day, before 2020: low n 334 gross +6.5 (t +2.5), mid n 210 gross +9.0 (t +2.8), high n 118 gross +5.8 (t +1.4)
+   by sigma of the day, 2020 on: low n 100 gross +10.2 (t +2.0), mid n 223 gross +5.2 (t +1.6), high n 316 gross +2.9 (t +1.2)
+   by sigma against its last year, before 2020: low n 207 gross +6.6 (t +2.0), mid n 254 gross +3.4 (t +1.2), high n 201 gross +12.5 (t +3.8)
+   by sigma against its last year, 2020 on: low n 227 gross +11.2 (t +3.4), mid n 179 gross -0.8 (t -0.3), high n 233 gross +2.9 (t +1.0)
+   by wildness at the break, before 2020: low n 230 gross +12.5 (t +4.4), mid n 232 gross +4.5 (t +1.5), high n 200 gross +4.2 (t +1.2)
+   by wildness at the break, 2020 on: low n 204 gross +6.7 (t +2.3), mid n 201 gross +7.8 (t +2.3), high n 234 gross +0.6 (t +0.2)
+=== ES: 80 line touch, with the move. gross = before costs, in % of the day's sigma
+   before 2020  n  652 gross +1.5 t +0.9, cost 6.5, net -5.0 t -3.0, sigma 0.65% = 14 pts
+   2020 on      n  643 gross +2.3 t +1.3, cost 2.2, net +0.0 t +0.0, sigma 0.83% = 42 pts
+   2012-2014    n  195 gross -1.2 t -0.4, cost 8.0, net -9.2 t -3.2, sigma 0.65% = 11 pts
+   2015-2017    n  263 gross +3.9 t +1.4, cost 6.8, net -2.9 t -1.1, sigma 0.61% = 13 pts
+   2018-2020    n  286 gross +0.9 t +0.3, cost 3.8, net -2.9 t -1.1, sigma 0.83% = 25 pts
+   2021-2023    n  266 gross +6.0 t +2.2, cost 2.5, net +3.6 t +1.3, sigma 0.89% = 37 pts
+   2024-2026    n  285 gross -0.7 t -0.3, cost 2.0, net -2.7 t -1.1, sigma 0.72% = 47 pts
+   by sigma of the day, before 2020: low n 289 gross +1.0 (t +0.4), mid n 219 gross +5.6 (t +1.9), high n 144 gross -3.9 (t -1.3)
+   by sigma of the day, 2020 on: low n 143 gross +0.9 (t +0.2), mid n 212 gross +6.0 (t +1.8), high n 288 gross +0.2 (t +0.1)
+   by sigma against its last year, before 2020: low n 208 gross -0.8 (t -0.3), mid n 247 gross +5.1 (t +1.8), high n 197 gross -0.6 (t -0.2)
+   by sigma against its last year, 2020 on: low n 224 gross +4.3 (t +1.4), mid n 184 gross +3.7 (t +1.1), high n 235 gross -0.7 (t -0.3)
+   by wildness at the break, before 2020: low n 191 gross +2.7 (t +1.0), mid n 247 gross +7.0 (t +2.4), high n 214 gross -6.0 (t -2.1)
+   by wildness at the break, 2020 on: low n 241 gross +4.7 (t +1.7), mid n 184 gross +2.0 (t +0.6), high n 218 gross -0.1 (t -0.0)

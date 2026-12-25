@@ -1,0 +1,90 @@
+=== NQ
+days without a map: 27. raw judge: room in targets, 5/25/50 percentile [0.1 2.7 6. ], odds of target 5/50 % [0.903 0.947]
+   no filter
+     choose (scaled): n 550 losers 18 win 96.7% avg -0.72 pts $-1.4 avg win 6 avg loss -209 total $-788 t -0.5
+     JUDGE  (raw):    n 507 losers 7 win 98.6% avg +9.84 pts $+19.7 avg win 12 avg loss -143 total $9,982 | skipped 0, better than random skipping: total 6%, fewer losers 0%
+   room to next line >= 1 x target
+     choose (scaled): n 489 losers 18 win 96.3% avg -1.60 pts $-3.2 avg win 6 avg loss -209 total $-1,562 t -0.9
+     JUDGE  (raw):    n 455 losers 6 win 98.7% avg +10.08 pts $+20.2 avg win 12 avg loss -141 total $9,169 | skipped 52, better than random skipping: total 72%, fewer losers 45%
+   room to next line >= 2 x target
+     choose (scaled): n 455 losers 17 win 96.3% avg -1.69 pts $-3.4 avg win 6 avg loss -208 total $-1,539 t -0.8
+     JUDGE  (raw):    n 404 losers 5 win 98.8% avg +10.45 pts $+20.9 avg win 12 avg loss -118 total $8,447 | skipped 103, better than random skipping: total 87%, fewer losers 57%
+   room to next line >= 3 x target
+     choose (scaled): n 415 losers 15 win 96.4% avg -0.94 pts $-1.9 avg win 6 avg loss -193 total $-781 t -0.6
+     JUDGE  (raw):    n 369 losers 5 win 98.6% avg +10.29 pts $+20.6 avg win 12 avg loss -118 total $7,596 | skipped 138, better than random skipping: total 76%, fewer losers 40%
+   room to next line >= 5 x target
+     choose (scaled): n 331 losers 12 win 96.4% avg -0.47 pts $-0.9 avg win 6 avg loss -178 total $-311 t -0.4
+     JUDGE  (raw):    n 279 losers 5 win 98.2% avg +9.92 pts $+19.8 avg win 12 avg loss -118 total $5,533 | skipped 228, better than random skipping: total 52%, fewer losers 9%
+   room to next line >= 10 x target
+     choose (scaled): n 172 losers 6 win 96.5% avg -2.79 pts $-5.6 avg win 6 avg loss -248 total $-959 t -0.9
+     JUDGE  (raw):    n 124 losers 1 win 99.2% avg +10.14 pts $+20.3 avg win 12 avg loss -218 total $2,513 | skipped 383, better than random skipping: total 55%, fewer losers 54%
+   room to next line >= 15 x target
+     choose (scaled): n 74 losers 2 win 97.3% avg -0.72 pts $-1.4 avg win 6 avg loss -241 total $-107 t -0.3
+     JUDGE  (raw):    n 45 losers 1 win 97.8% avg +7.01 pts $+14.0 avg win 12 avg loss -218 total $631 | skipped 462, better than random skipping: total 22%, fewer losers 12%
+   map odds of target >= 90%
+     choose (scaled): n 550 losers 18 win 96.7% avg -0.72 pts $-1.4 avg win 6 avg loss -209 total $-788 t -0.5
+     JUDGE  (raw):    n 485 losers 7 win 98.6% avg +9.81 pts $+19.6 avg win 12 avg loss -143 total $9,511 | skipped 22, better than random skipping: total 69%, fewer losers 0%
+   map odds of target >= 93%
+     choose (scaled): n 493 losers 15 win 97.0% avg -0.48 pts $-1.0 avg win 6 avg loss -216 total $-471 t -0.4
+     JUDGE  (raw):    n 364 losers 2 win 99.5% avg +11.31 pts $+22.6 avg win 12 avg loss -122 total $8,237 | skipped 143, better than random skipping: total 99%, fewer losers 98%
+   map odds of target >= 95%
+     choose (scaled): n 373 losers 11 win 97.1% avg -1.09 pts $-2.2 avg win 6 avg loss -240 total $-815 t -0.6
+     JUDGE  (raw):    n 230 losers 1 win 99.6% avg +10.97 pts $+21.9 avg win 12 avg loss -218 total $5,047 | skipped 277, better than random skipping: total 86%, fewer losers 90%
+   map odds of target >= 97%
+     choose (scaled): n 128 losers 4 win 96.9% avg -1.20 pts $-2.4 avg win 6 avg loss -216 total $-307 t -0.6
+     JUDGE  (raw):    n 58 losers 0 win 100.0% avg +11.39 pts $+22.8 avg win 11 avg loss nan total $1,321 | skipped 449, better than random skipping: total 56%, fewer losers 57%
+   not past line 50
+     choose (scaled): n 321 losers 12 win 96.3% avg -1.08 pts $-2.2 avg win 6 avg loss -192 total $-691 t -0.3
+     JUDGE  (raw):    n 286 losers 6 win 97.9% avg +9.32 pts $+18.6 avg win 12 avg loss -124 total $5,332 | skipped 221, better than random skipping: total 30%, fewer losers 2%
+ * not past line 64
+     choose (scaled): n 399 losers 13 win 96.7% avg -0.50 pts $-1.0 avg win 6 avg loss -204 total $-397 t -0.0
+     JUDGE  (raw):    n 355 losers 7 win 98.0% avg +9.01 pts $+18.0 avg win 12 avg loss -143 total $6,398 | skipped 152, better than random skipping: total 9%, fewer losers 0%
+   not past line 80
+     choose (scaled): n 501 losers 18 win 96.4% avg -1.41 pts $-2.8 avg win 6 avg loss -209 total $-1,412 t -0.8
+     JUDGE  (raw):    n 445 losers 7 win 98.4% avg +9.61 pts $+19.2 avg win 12 avg loss -143 total $8,552 | skipped 62, better than random skipping: total 36%, fewer losers 0%
+ walk-forward of the filter choice, Jul 2021 - Dec 2026, scaled to today's price: with filter n 573 losers 20 win 96.5% avg +1.36 pts $+2.7 avg win 12 avg loss -283 total $1,556 | without n 828 losers 21 win 97.5% avg +3.78 pts $+7.6 avg win 11 avg loss -292 total $6,262 | beats random skipping 3%
+=== ES
+days without a map: 32. raw judge: room in targets, 5/25/50 percentile [0.1 2.5 5.5], odds of target 5/50 % [0.898 0.943]
+   no filter
+     choose (scaled): n 532 losers 21 win 96.1% avg -0.66 pts $-3.3 avg win 1 avg loss -45 total $-1,760 t -1.6
+     JUDGE  (raw):    n 511 losers 19 win 96.3% avg -0.00 pts $-0.0 avg win 2 avg loss -55 total $-8 | skipped 0, better than random skipping: total 8%, fewer losers 0%
+   room to next line >= 1 x target
+     choose (scaled): n 479 losers 17 win 96.5% avg -0.39 pts $-1.9 avg win 1 avg loss -43 total $-928 t -1.0
+     JUDGE  (raw):    n 447 losers 19 win 95.7% avg -0.32 pts $-1.6 avg win 2 avg loss -55 total $-705 | skipped 64, better than random skipping: total 2%, fewer losers 0%
+   room to next line >= 2 x target
+     choose (scaled): n 445 losers 14 win 96.9% avg -0.26 pts $-1.3 avg win 1 avg loss -44 total $-573 t -0.8
+     JUDGE  (raw):    n 400 losers 19 win 95.2% avg -0.59 pts $-3.0 avg win 2 avg loss -55 total $-1,190 | skipped 111, better than random skipping: total 0%, fewer losers 0%
+   room to next line >= 3 x target
+     choose (scaled): n 403 losers 13 win 96.8% avg -0.33 pts $-1.6 avg win 1 avg loss -45 total $-660 t -0.8
+     JUDGE  (raw):    n 369 losers 18 win 95.1% avg -0.74 pts $-3.7 avg win 2 avg loss -57 total $-1,372 | skipped 142, better than random skipping: total 1%, fewer losers 0%
+   room to next line >= 5 x target
+     choose (scaled): n 327 losers 10 win 96.9% avg -0.28 pts $-1.4 avg win 1 avg loss -45 total $-465 t -0.7
+     JUDGE  (raw):    n 275 losers 12 win 95.6% avg -0.76 pts $-3.8 avg win 2 avg loss -65 total $-1,044 | skipped 236, better than random skipping: total 7%, fewer losers 14%
+ * room to next line >= 10 x target
+     choose (scaled): n 180 losers 5 win 97.2% avg +0.08 pts $+0.4 avg win 1 avg loss -36 total $68 t +0.0
+     JUDGE  (raw):    n 119 losers 5 win 95.8% avg -0.67 pts $-3.3 avg win 2 avg loss -65 total $-398 | skipped 392, better than random skipping: total 25%, fewer losers 27%
+   room to next line >= 15 x target
+     choose (scaled): n 89 losers 2 win 97.8% avg -0.38 pts $-1.9 avg win 1 avg loss -62 total $-169 t -0.3
+     JUDGE  (raw):    n 40 losers 1 win 97.5% avg -0.29 pts $-1.4 avg win 2 avg loss -94 total $-57 | skipped 471, better than random skipping: total 39%, fewer losers 45%
+   map odds of target >= 90%
+     choose (scaled): n 530 losers 20 win 96.2% avg -0.58 pts $-2.9 avg win 1 avg loss -45 total $-1,533 t -1.4
+     JUDGE  (raw):    n 483 losers 18 win 96.3% avg -0.11 pts $-0.6 avg win 2 avg loss -58 total $-274 | skipped 28, better than random skipping: total 33%, fewer losers 34%
+   map odds of target >= 93%
+     choose (scaled): n 481 losers 17 win 96.5% avg -0.56 pts $-2.8 avg win 1 avg loss -48 total $-1,359 t -1.4
+     JUDGE  (raw):    n 353 losers 10 win 97.2% avg -0.09 pts $-0.5 avg win 2 avg loss -76 total $-162 | skipped 158, better than random skipping: total 42%, fewer losers 91%
+   map odds of target >= 95%
+     choose (scaled): n 367 losers 13 win 96.5% avg -0.73 pts $-3.7 avg win 1 avg loss -52 total $-1,342 t -1.4
+     JUDGE  (raw):    n 196 losers 7 win 96.4% avg -0.43 pts $-2.1 avg win 2 avg loss -71 total $-420 | skipped 315, better than random skipping: total 28%, fewer losers 47%
+   map odds of target >= 97%
+     choose (scaled): n 153 losers 5 win 96.7% avg -0.68 pts $-3.4 avg win 1 avg loss -53 total $-518 t -0.9
+     JUDGE  (raw):    n 37 losers 0 win 100.0% avg +2.03 pts $+10.1 avg win 2 avg loss nan total $376 | skipped 474, better than random skipping: total 79%, fewer losers 76%
+   not past line 50
+     choose (scaled): n 306 losers 10 win 96.7% avg -0.23 pts $-1.2 avg win 1 avg loss -42 total $-359 t -0.5
+     JUDGE  (raw):    n 312 losers 14 win 95.5% avg -0.46 pts $-2.3 avg win 2 avg loss -56 total $-710 | skipped 199, better than random skipping: total 16%, fewer losers 8%
+   not past line 64
+     choose (scaled): n 389 losers 14 win 96.4% avg -0.37 pts $-1.8 avg win 1 avg loss -42 total $-715 t -0.8
+     JUDGE  (raw):    n 388 losers 16 win 95.9% avg -0.25 pts $-1.3 avg win 2 avg loss -56 total $-489 | skipped 123, better than random skipping: total 22%, fewer losers 12%
+   not past line 80
+     choose (scaled): n 476 losers 19 win 96.0% avg -0.59 pts $-2.9 avg win 1 avg loss -43 total $-1,397 t -1.4
+     JUDGE  (raw):    n 460 losers 18 win 96.1% avg -0.03 pts $-0.1 avg win 2 avg loss -53 total $-61 | skipped 51, better than random skipping: total 49%, fewer losers 12%
+ walk-forward of the filter choice, Jul 2021 - Dec 2026, scaled to today's price: with filter n 235 losers 16 win 93.2% avg -2.60 pts $-13.0 avg win 2 avg loss -67 total $-3,056 | without n 821 losers 36 win 95.6% avg -1.09 pts $-5.4 avg win 2 avg loss -69 total $-4,464 | beats random skipping 5%
