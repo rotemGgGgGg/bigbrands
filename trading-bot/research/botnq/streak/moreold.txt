@@ -1,0 +1,36 @@
+672 versions, rank correlation of the average before / last year -0.09
+base since 08:45, age 10+, until 12:00, target 10: n  153 losers  2.6 (98.3%) avg +10.00 worst end  +6.54 | n   78 losers  0.2 (99.7%) avg +10.42 worst end  +4.94
+most points before, win 97.5 %+, every end in profit
+  since 00:00, age 10+, until 15:00, Wed too, target 10: n  315 losers  6.9 (97.8%) avg  +8.26 worst end  +4.95 | n  122 losers  3.6 (97.0%) avg  +2.35 worst end  -3.89
+  since 18:00, age 10+, until 14:00, Wed too, both sides, target 10: n  321 losers  6.5 (98.0%) avg  +8.04 worst end  +5.44 | n  131 losers  6.9 (94.7%) avg  -0.99 worst end  -4.14
+  since 18:00, age 10+, until 14:00, Wed too, target 10: n  317 losers  6.5 (97.9%) avg  +7.97 worst end  +5.30 | n  130 losers  5.9 (95.5%) avg  -0.53 worst end  -3.73
+  since 00:00, age 10+, until 14:00, Wed too, target 10: n  286 losers  4.9 (98.3%) avg  +8.63 worst end  +5.12 | n  114 losers  3.6 (96.8%) avg  +1.79 worst end  -4.76
+  since 00:00, age 10+, until 15:00, Wed too, both sides, target 10: n  372 losers  9.0 (97.6%) avg  +6.49 worst end  +3.94 | n  150 losers  4.6 (96.9%) avg  +2.10 worst end  -2.45
+  since 18:00, age 10+, until 13:00, Wed too, both sides, target 10: n  283 losers  4.5 (98.4%) avg  +8.31 worst end  +5.34 | n  121 losers  6.9 (94.3%) avg  -1.90 worst end  -5.01
+  since 00:00, age 10+, until 13:00, Wed too, target 10: n  254 losers  2.9 (98.8%) avg  +9.20 worst end  +5.22 | n  103 losers  2.6 (97.4%) avg  +5.81 worst end  -1.26
+  since 18:00, age 10+, until 13:00, Wed too, target 10: n  280 losers  4.5 (98.4%) avg  +8.23 worst end  +5.18 | n  120 losers  5.9 (95.1%) avg  -1.41 worst end  -4.58
+  since 00:00, age 10+, until 14:00, Wed too, both sides, target 10: n  338 losers  7.0 (97.9%) avg  +6.59 worst end  +3.92 | n  140 losers  4.6 (96.7%) avg  +1.58 worst end  -3.14
+  since 18:00, age 20+, until 14:00, Wed too, both sides, target 10: n  272 losers  5.0 (98.2%) avg  +8.14 worst end  +4.85 | n  111 losers  6.8 (93.8%) avg  -2.83 worst end  -4.41
+  since 18:00, age 20+, until 14:00, Wed too, target 10: n  268 losers  5.0 (98.1%) avg  +8.05 worst end  +4.66 | n  110 losers  5.8 (94.7%) avg  -2.30 worst end  -3.87
+  since 00:00, age 20+, until 15:00, Wed too, target 10: n  258 losers  5.3 (97.9%) avg  +8.34 worst end  +4.30 | n   97 losers  3.4 (96.5%) avg  +0.89 worst end  -3.62
+marginals
+  start 18:00: n  231 avg  +7.23 losers 3.9% | n   96 avg  -3.85 losers 6.6%
+  start 00:00: n  221 avg  +7.96 losers 2.8% | n   90 avg  +1.48 losers 4.3%
+  start 07:00: n  204 avg  +4.78 losers 4.9% | n   84 avg  -3.08 losers 5.3%
+  start 08:00: n  194 avg  +5.85 losers 4.8% | n   84 avg -11.86 losers 7.2%
+  start 08:30: n  191 avg  +3.43 losers 5.4% | n   84 avg  +5.81 losers 3.2%
+  start 08:45: n  176 avg  +5.18 losers 5.4% | n   82 avg  +4.92 losers 3.6%
+  start 09:00: n  169 avg  +6.32 losers 5.4% | n   80 avg  +5.58 losers 3.2%
+  age 10: n  256 avg  +5.79 losers 4.5% | n  112 avg  +2.31 losers 4.0%
+  age 20: n  191 avg  +6.18 losers 4.6% | n   83 avg  +0.26 losers 4.6%
+  age 30: n  148 avg  +5.49 losers 4.8% | n   62 avg  -3.00 losers 5.8%
+  until 12:00: n  166 avg  +6.77 losers 3.6% | n   76 avg  +0.59 losers 4.1%
+  until 13:00: n  188 avg  +6.48 losers 4.0% | n   82 avg  -0.71 losers 5.2%
+  until 14:00: n  209 avg  +5.48 losers 5.1% | n   90 avg  -0.56 losers 5.1%
+  until 15:00: n  229 avg  +4.55 losers 6.0% | n   95 avg  +0.12 losers 4.8%
+  Wednesday False: n  176 avg  +6.89 losers 4.3% | n   77 avg  +0.14 losers 4.9%
+  Wednesday True: n  220 avg  +4.75 losers 5.0% | n   95 avg  -0.42 losers 4.7%
+  with the day False: n  228 avg  +5.83 losers 4.5% | n   98 avg  -1.63 losers 5.2%
+  with the day True: n  168 avg  +5.81 losers 4.8% | n   74 avg  +1.35 losers 4.4%
+  target (10, 250, 1, 20): n  199 avg  +6.09 losers 3.0% | n   86 avg  -0.11 losers 3.8%
+  target (15, 250, 1, 20): n  197 avg  +5.55 losers 6.3% | n   85 avg  -0.17 losers 5.8%

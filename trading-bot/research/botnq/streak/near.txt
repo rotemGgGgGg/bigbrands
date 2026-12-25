@@ -1,0 +1,60 @@
+
+fresh 1 old 1, first account 4, keep $4750
+   near ends, all weeks: 1st payout mo 14.8, by 9/12:  0% 22%, ever 75%, burned 1+ 46% both 25%, mean $5,588 median $5,503, yr2 $481/mo
+   near ends, last year: 1st payout mo  nan, by 9/12:  0% 17%, ever 50%, burned 1+ 69% both 51%, mean $3,179 median $-206, yr2 $288/mo
+   10:05, all weeks:     1st payout mo 12.1, by 9/12:  0% 48%, ever 100%, burned 1+  2% both  0%, mean $11,930 median $12,294, yr2 $971/mo
+   by end, both burned / ever paid: 10:02 43%/57%, 10:03 40%/59%, 10:04 15%/83%, 10:06 13%/89%, 10:07 24%/75%, 10:08 14%/83%
+
+fresh 1 old 1, first account 4, keep $15000
+   near ends, all weeks: 1st payout mo 14.6, by 9/12:  0% 25%, ever 75%, burned 1+ 44% both 24%, mean $12,543 median $6,782, yr2 $1,071/mo
+   near ends, last year: 1st payout mo 23.7, by 9/12:  1% 17%, ever 50%, burned 1+ 67% both 49%, mean $7,180 median $-141, yr2 $633/mo
+   10:05, all weeks:     1st payout mo 12.0, by 9/12:  0% 53%, ever 100%, burned 1+  2% both  0%, mean $32,244 median $33,112, yr2 $2,689/mo
+   by end, both burned / ever paid: 10:02 42%/59%, 10:03 39%/59%, 10:04 15%/83%, 10:06 11%/89%, 10:07 24%/75%, 10:08 13%/84%
+
+fresh 1 old 1, first account 5, keep $4750
+   near ends, all weeks: 1st payout mo 12.4, by 9/12:  2% 47%, ever 72%, burned 1+ 52% both 29%, mean $6,472 median $6,287, yr2 $499/mo
+   near ends, last year: 1st payout mo 20.4, by 9/12:  3% 30%, ever 52%, burned 1+ 69% both 54%, mean $3,807 median $429, yr2 $310/mo
+   10:05, all weeks:     1st payout mo 10.4, by 9/12:  5% 84%, ever 100%, burned 1+  5% both  0%, mean $13,763 median $14,146, yr2 $1,010/mo
+   by end, both burned / ever paid: 10:02 53%/49%, 10:03 42%/58%, 10:04 22%/78%, 10:06 17%/89%, 10:07 24%/78%, 10:08 18%/83%
+
+fresh 1 old 1, first account 5, keep $15000
+   near ends, all weeks: 1st payout mo 12.2, by 9/12:  3% 49%, ever 73%, burned 1+ 51% both 28%, mean $15,122 median $8,313, yr2 $1,277/mo
+   near ends, last year: 1st payout mo 20.1, by 9/12:  4% 31%, ever 52%, burned 1+ 68% both 52%, mean $8,826 median $-124, yr2 $764/mo
+   10:05, all weeks:     1st payout mo 10.2, by 9/12:  7% 87%, ever 100%, burned 1+  5% both  0%, mean $38,440 median $38,979, yr2 $3,193/mo
+   by end, both burned / ever paid: 10:02 51%/50%, 10:03 39%/59%, 10:04 22%/78%, 10:06 16%/89%, 10:07 25%/78%, 10:08 18%/84%
+
+fresh 1 old 1, first account 8, keep $4750
+   near ends, all weeks: 1st payout mo 12.3, by 9/12: 26% 48%, ever 62%, burned 1+ 72% both 42%, mean $6,300 median $5,648, yr2 $432/mo
+   near ends, last year: 1st payout mo  nan, by 9/12: 18% 34%, ever 45%, burned 1+ 84% both 63%, mean $3,803 median $-600, yr2 $272/mo
+   10:05, all weeks:     1st payout mo  8.8, by 9/12: 51% 88%, ever 97%, burned 1+ 48% both  3%, mean $14,531 median $15,127, yr2 $979/mo
+   by end, both burned / ever paid: 10:02 63%/41%, 10:03 56%/52%, 10:04 35%/65%, 10:06 27%/76%, 10:07 38%/66%, 10:08 36%/69%
+
+fresh 1 old 1, first account 8, keep $15000
+   near ends, all weeks: 1st payout mo 12.2, by 9/12: 28% 49%, ever 62%, burned 1+ 70% both 41%, mean $15,423 median $4,442, yr2 $1,292/mo
+   near ends, last year: 1st payout mo  nan, by 9/12: 20% 36%, ever 45%, burned 1+ 84% both 60%, mean $9,290 median $-600, yr2 $792/mo
+   10:05, all weeks:     1st payout mo  8.7, by 9/12: 53% 91%, ever 97%, burned 1+ 48% both  3%, mean $41,593 median $43,589, yr2 $3,428/mo
+   by end, both burned / ever paid: 10:02 62%/41%, 10:03 51%/52%, 10:04 35%/65%, 10:06 26%/76%, 10:07 38%/66%, 10:08 34%/69%
+
+fresh 1 old 1, first account 10, keep $4750
+   near ends, all weeks: 1st payout mo 12.4, by 9/12: 27% 48%, ever 59%, burned 1+ 76% both 45%, mean $6,273 median $5,268, yr2 $420/mo
+   near ends, last year: 1st payout mo  nan, by 9/12: 18% 33%, ever 42%, burned 1+ 87% both 65%, mean $3,683 median $-600, yr2 $260/mo
+   10:05, all weeks:     1st payout mo  8.9, by 9/12: 50% 92%, ever 97%, burned 1+ 52% both  3%, mean $14,933 median $15,708, yr2 $983/mo
+   by end, both burned / ever paid: 10:02 63%/39%, 10:03 57%/50%, 10:04 37%/64%, 10:06 28%/76%, 10:07 41%/66%, 10:08 42%/62%
+
+fresh 1 old 1, first account 10, keep $15000
+   near ends, all weeks: 1st payout mo 12.3, by 9/12: 28% 49%, ever 60%, burned 1+ 75% both 44%, mean $15,643 median $3,115, yr2 $1,285/mo
+   near ends, last year: 1st payout mo  nan, by 9/12: 19% 34%, ever 43%, burned 1+ 87% both 62%, mean $9,151 median $-600, yr2 $768/mo
+   10:05, all weeks:     1st payout mo  8.9, by 9/12: 51% 92%, ever 97%, burned 1+ 52% both  3%, mean $42,993 median $45,283, yr2 $3,492/mo
+   by end, both burned / ever paid: 10:02 63%/39%, 10:03 53%/50%, 10:04 37%/64%, 10:06 27%/76%, 10:07 42%/66%, 10:08 39%/62%
+
+fresh 0.5 old 1, first account 8, keep $15000
+   near ends, all weeks: 1st payout mo 14.4, by 9/12:  2% 30%, ever 84%, burned 1+ 51% both 11%, mean $11,604 median $10,084, yr2 $992/mo
+   near ends, last year: 1st payout mo 16.6, by 9/12:  3% 23%, ever 70%, burned 1+ 63% both 22%, mean $7,694 median $3,426, yr2 $672/mo
+   10:05, all weeks:     1st payout mo 11.2, by 9/12:  4% 57%, ever 98%, burned 1+ 39% both  2%, mean $22,668 median $23,574, yr2 $1,900/mo
+   by end, both burned / ever paid: 10:02 18%/75%, 10:03 16%/78%, 10:04 8%/88%, 10:06 6%/91%, 10:07 11%/87%, 10:08 11%/88%
+
+fresh 0 old 1, first account 8, keep $15000
+   near ends, all weeks: 1st payout mo 19.6, by 9/12:  0%  0%, ever 77%, burned 1+ 51% both  6%, mean $3,320 median $2,212, yr2 $314/mo
+   near ends, last year: 1st payout mo 16.8, by 9/12:  0%  3%, ever 81%, burned 1+ 45% both  8%, mean $6,828 median $5,860, yr2 $604/mo
+   10:05, all weeks:     1st payout mo 18.0, by 9/12:  0%  0%, ever 85%, burned 1+ 47% both  5%, mean $4,284 median $3,677, yr2 $394/mo
+   by end, both burned / ever paid: 10:02 4%/82%, 10:03 5%/82%, 10:04 5%/84%, 10:06 5%/72%, 10:07 8%/68%, 10:08 8%/77%
