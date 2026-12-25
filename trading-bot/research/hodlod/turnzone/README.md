@@ -27,3 +27,11 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - Survives 5 and 15 minutes late, 2 more ticks, exit 15:55, stops of .3 and .5 sigma, and the neighbouring odds (all 20 positive on NQ in both periods).
    - ES weak: +1.6 / +1.3 pts, t under 1, beats 93-95 % of random, negative in 2016-19. Gold negative until 2023, +2.6 after.
    - Weak points: stop about 240 NQ pts, deepest fall 2,808 pts ($5,616 on one MNQ), half of the average comes from the best 10 trades, 2025 lost, t is only about 2. The idea came after seeing that the 90 % signals of `isin.py` leaned positive on NQ. Best hour 09:30-10:30 (NQ +24.6, ES +4.6 pts) was seen afterwards, not chosen.
+12. **Smaller stop (`tighten.py`, `tightcheck.py`).** Same signal as section 11, 320 versions of entry, stop, exit, start hour and agreement with the other index, chosen on NQ 2020 - Jun 2023.
+   - PICK: signals from 09:30 to 12:00, enter at once, stop .3 sigma (NQ median 56 pts 2020-2026), then trail .5 sigma behind the best price, out 16:45.
+   - NQ judge: 508 trades, 38 % wins, +7.7 pts, avg win 118, avg loss 60, deepest fall 1,025 pts ($2,050 a MNQ; section 11 had 2,201 in the same years), t 1.6. ES judge +1.5 pts, t 1.4.
+   - Chosen again every year 2019-2026: NQ 1,179 trades, +8.0 pts, t 3.1, 7 of 8 years positive, deepest fall 1,321.
+   - Whole choice on days swapped inside the quarter, 45 runs: every-year t at most 1.76 (real 3.11), judge above the real 1.60 in one run of 45.
+   - Limits back toward the low make it worse (the good days do not come back). Agreement of the other index adds nothing.
+   - Weak points: 15 minutes late leaves +.7 in the judge; 2025 about zero; losing run 13; the signal itself was picked in section 11 on the same years.
+   - FROZEN 25 Dec 2026: "old map" 90 % / 25 %, 09:30-12:00 New York, first signal of the day, stop .3 sigma, trail .5 sigma, out 16:45, NQ and ES. Days after this date are the clean test.

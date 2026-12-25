@@ -1,0 +1,33 @@
+320 versions, share positive: NQ choose 62%, NQ judge 53%, NQ 2016-19 55%, ES choose 34%, ES judge 29%; rank agreement NQ choose - judge +0.81
+  entry       0: +2.4 / +1.6 (ES +1.3 / +1.3) | 0.1: +1.1 / +1.7 (ES -0.3 / -0.6) | 0.2: -0.5 / -0.7 (ES -0.8 / -0.7) | 0.3: -0.3 / -1.1 (ES -1.5 / -1.3)
+  stop        0.15: +0.7 / +0.1 (ES -0.8 / -0.6) | 0.2: +0.5 / +0.3 (ES -0.5 / -0.7) | 0.3: +0.5 / +0.4 (ES -0.5 / -0.5) | 0.5: +0.3 / +0.3 (ES -0.2 / -0.7) | 9: +0.8 / +0.8 (ES +0.1 / -0.5)
+  exit        16:45: +0.6 / +0.7 (ES -0.4 / -0.6) | 1 sigma: +0.5 / +0.5 (ES -0.7 / -0.4) | to entry: +0.5 / +0.4 (ES -0.3 / -0.8) | trail .5: +0.7 / +0.4 (ES -0.3 / -0.5)
+  from        0: +0.5 / +0.5 (ES -0.3 / -0.8) | 930: +0.5 / +0.7 (ES -0.4 / -0.4)
+  other index 0: +0.6 / +0.6 (ES -0.4 / -0.6) | 0.7: +0.5 / +0.5 (ES -0.3 / -0.6)
+
+as it was: 
+  NQ 2016-19 n 567 win 51% +3.2 (t +1.2) W 38 L -32 fall 553 total 1816 | 2020-23 n 583 win 58% +10.6 (t +2.1) W 100 L -111 fall 2808 total 6161 | 2023-26 n 558 win 55% +14.7 (t +2.0) W 137 L -133 fall 2201 total 8218
+  ES 2016-19 n 578 win 46% -0.4 (t -1.5) W 12 L -11 fall 587 total -252 | 2020-23 n 605 win 53% +1.6 (t +0.9) W 26 L -26 fall 678 total 945 | 2023-26 n 570 win 52% +1.3 (t +0.8) W 27 L -27 fall 499 total 718
+
+PICK at once, stop 0.3, trail .5, from 09:30, alone
+  NQ 2016-19 n 531 win 39% +1.7 (t +1.6) W 28 L -15 fall 380 total 879 | 2020-23 n 540 win 43% +8.9 (t +3.1) W 82 L -46 fall 808 total 4807 | 2023-26 n 508 win 38% +7.7 (t +1.6) W 118 L -60 fall 1025 total 3899
+  ES 2016-19 n 519 win 36% -0.3 (t -1.3) W 8 L -5 fall 295 total -150 | 2020-23 n 505 win 38% +1.6 (t +1.9) W 23 L -12 fall 229 total 809 | 2023-26 n 494 win 38% +1.5 (t +1.4) W 23 L -12 fall 309 total 736
+
+at once, stop 0.3, trail .5, from 09:30, other index agrees
+  NQ 2016-19 n 497 win 38% +1.4 (t +1.2) W 28 L -15 fall 380 total 680 | 2020-23 n 508 win 42% +9.1 (t +3.1) W 85 L -46 fall 808 total 4631 | 2023-26 n 482 win 38% +8.1 (t +1.6) W 118 L -60 fall 1265 total 3919
+  ES 2016-19 n 492 win 36% -0.2 (t -0.9) W 8 L -5 fall 251 total -89 | 2020-23 n 464 win 38% +1.3 (t +1.5) W 23 L -12 fall 213 total 611 | 2023-26 n 480 win 39% +1.7 (t +1.6) W 23 L -12 fall 309 total 812
+
+at once, stop 0.2, 1 sigma, from 09:30, alone
+  NQ 2016-19 n 531 win 30% +1.7 (t +1.6) W 36 L -13 fall 328 total 920 | 2020-23 n 540 win 31% +7.5 (t +3.1) W 103 L -36 fall 781 total 4051 | 2023-26 n 508 win 29% +7.2 (t +1.8) W 144 L -48 fall 932 total 3664
+  ES 2016-19 n 519 win 24% -0.7 (t -3.1) W 11 L -4 fall 426 total -386 | 2020-23 n 505 win 30% +1.4 (t +2.0) W 26 L -9 fall 236 total 717 | 2023-26 n 494 win 28% +0.8 (t +0.8) W 29 L -10 fall 354 total 407
+
+at once, stop 0.2, 1 sigma, from 09:30, other index agrees
+  NQ 2016-19 n 497 win 29% +1.5 (t +1.3) W 36 L -13 fall 328 total 751 | 2020-23 n 508 win 32% +7.6 (t +3.0) W 104 L -37 fall 781 total 3849 | 2023-26 n 482 win 29% +7.5 (t +1.8) W 144 L -49 fall 887 total 3595
+  ES 2016-19 n 492 win 25% -0.7 (t -2.6) W 11 L -5 fall 368 total -326 | 2020-23 n 464 win 30% +1.1 (t +1.6) W 27 L -10 fall 236 total 528 | 2023-26 n 480 win 28% +0.9 (t +0.9) W 29 L -10 fall 342 total 445
+
+at once, stop 0.2, trail .5, from 09:30, other index agrees
+  NQ 2016-19 n 497 win 32% +1.6 (t +1.5) W 30 L -12 fall 322 total 770 | 2020-23 n 508 win 35% +7.1 (t +3.0) W 85 L -35 fall 743 total 3591 | 2023-26 n 482 win 32% +7.1 (t +1.7) W 117 L -45 fall 1205 total 3424
+  ES 2016-19 n 492 win 30% -0.2 (t -1.2) W 9 L -4 fall 279 total -98 | 2020-23 n 464 win 32% +1.0 (t +1.3) W 23 L -9 fall 206 total 481 | 2023-26 n 480 win 31% +1.2 (t +1.3) W 24 L -9 fall 274 total 568
+
+chosen again every year, NQ 2019-2026: n 1179 win 31% +8.0 pts t +3.1 deepest fall 1321 total 9451 | 2019 +3, 2020 -2, 2021 +7, 2022 +5, 2023 +7, 2024 +18, 2025 +8, 2026 +18
+  last picks: at once, stop 0.3, 16:45, from 09:30, alone ; at once, stop 0.2, 16:45, from 09:30, alone ; at once, stop 0.2, 16:45, from 09:30, alone
