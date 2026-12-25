@@ -1,0 +1,60 @@
+
+current plan (all trades the same size)
+weights fresh 1 old 1, evaluation 10, keep $4750, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  1% 16% 29%, ever 37%, burned 1+ 89% both 71%, 24 mo mean $2,722 median $-600, yr2 $197/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  1% 12% 22%, ever 27%, burned 1+ 92% both 79%, 24 mo mean $2,058 median $-600, yr2 $163/mo
+   10:05 only, all weeks:      1st payout mo  8.9, by 6/9/12:  2% 50% 92%, ever 97%, burned 1+ 52% both  3%, 24 mo mean $14,933 median $15,708, yr2 $983/mo
+weights fresh 1 old 1, evaluation 10, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  1% 17% 30%, ever 38%, burned 1+ 88% both 70%, 24 mo mean $6,331 median $-600, yr2 $545/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  1% 12% 22%, ever 28%, burned 1+ 92% both 79%, 24 mo mean $5,422 median $-600, yr2 $477/mo
+   10:05 only, all weeks:      1st payout mo  8.9, by 6/9/12:  4% 51% 92%, ever 97%, burned 1+ 52% both  3%, 24 mo mean $42,993 median $45,283, yr2 $3,492/mo
+
+most likely to be paid within 12 months (all weeks)
+weights fresh 1 old 1, evaluation 15, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  8% 17% 31%, ever 37%, burned 1+ 90% both 72%, 24 mo mean $6,238 median $-600, yr2 $525/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  6% 11% 22%, ever 27%, burned 1+ 94% both 79%, 24 mo mean $5,214 median $-600, yr2 $456/mo
+   10:05 only, all weeks:      1st payout mo  9.1, by 6/9/12: 24% 48% 94%, ever 96%, burned 1+ 62% both  4%, 24 mo mean $43,677 median $44,802, yr2 $3,473/mo
+weights fresh 1 old 1, evaluation 15, keep $4750, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  7% 16% 30%, ever 37%, burned 1+ 91% both 72%, 24 mo mean $2,678 median $-600, yr2 $187/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  5% 11% 22%, ever 27%, burned 1+ 95% both 80%, 24 mo mean $1,971 median $-600, yr2 $155/mo
+   10:05 only, all weeks:      1st payout mo  9.1, by 6/9/12: 22% 45% 93%, ever 96%, burned 1+ 62% both  4%, 24 mo mean $15,115 median $15,537, yr2 $982/mo
+weights fresh 1 old 1, evaluation 15, keep $15000, 1 per $1500
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  7% 16% 30%, ever 37%, burned 1+ 85% both 63%, 24 mo mean $3,855 median $-600, yr2 $355/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  5% 11% 22%, ever 27%, burned 1+ 91% both 73%, 24 mo mean $2,977 median $-600, yr2 $287/mo
+   10:05 only, all weeks:      1st payout mo  9.1, by 6/9/12: 22% 46% 93%, ever 96%, burned 1+ 62% both  4%, 24 mo mean $26,102 median $26,556, yr2 $2,175/mo
+weights fresh 1 old 1, evaluation 10, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  1% 17% 30%, ever 38%, burned 1+ 88% both 70%, 24 mo mean $6,331 median $-600, yr2 $545/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  1% 12% 22%, ever 28%, burned 1+ 92% both 79%, 24 mo mean $5,422 median $-600, yr2 $477/mo
+   10:05 only, all weeks:      1st payout mo  8.9, by 6/9/12:  4% 51% 92%, ever 97%, burned 1+ 52% both  3%, 24 mo mean $42,993 median $45,283, yr2 $3,492/mo
+
+most money (all weeks)
+weights fresh 1 old 1, evaluation 10, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  1% 17% 30%, ever 38%, burned 1+ 88% both 70%, 24 mo mean $6,331 median $-600, yr2 $545/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  1% 12% 22%, ever 28%, burned 1+ 92% both 79%, 24 mo mean $5,422 median $-600, yr2 $477/mo
+   10:05 only, all weeks:      1st payout mo  8.9, by 6/9/12:  4% 51% 92%, ever 97%, burned 1+ 52% both  3%, 24 mo mean $42,993 median $45,283, yr2 $3,492/mo
+weights fresh 1 old 1, evaluation 8, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  0% 16% 30%, ever 39%, burned 1+ 86% both 69%, 24 mo mean $6,312 median $-600, yr2 $554/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  0% 12% 23%, ever 29%, burned 1+ 90% both 77%, 24 mo mean $5,442 median $-600, yr2 $486/mo
+   10:05 only, all weeks:      1st payout mo  8.7, by 6/9/12:  0% 53% 91%, ever 97%, burned 1+ 48% both  3%, 24 mo mean $41,593 median $43,589, yr2 $3,428/mo
+weights fresh 1 old 1, evaluation 5, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo  nan, by 6/9/12:  0%  2% 27%, ever 45%, burned 1+ 77% both 61%, 24 mo mean $6,312 median $-600, yr2 $559/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  0%  2% 19%, ever 33%, burned 1+ 81% both 71%, 24 mo mean $5,231 median $-600, yr2 $473/mo
+   10:05 only, all weeks:      1st payout mo 10.2, by 6/9/12:  0%  7% 87%, ever 100%, burned 1+  5% both  0%, 24 mo mean $38,440 median $38,979, yr2 $3,193/mo
+weights fresh 0.5 old 1, evaluation 15, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo 19.2, by 6/9/12:  0% 14% 23%, ever 56%, burned 1+ 75% both 39%, 24 mo mean $6,288 median $153, yr2 $558/mo
+   average of ends, last year: 1st payout mo  nan, by 6/9/12:  0% 10% 16%, ever 45%, burned 1+ 83% both 51%, 24 mo mean $5,044 median $-600, yr2 $459/mo
+   10:05 only, all weeks:      1st payout mo  9.3, by 6/9/12:  0% 48% 57%, ever 98%, burned 1+ 47% both  2%, 24 mo mean $26,211 median $26,792, yr2 $2,197/mo
+
+fewest double burns, with payouts in 50 %+
+weights fresh 0 old 1, evaluation 5, keep $15000, 1 per $1000
+   average of ends, all weeks: 1st payout mo 21.7, by 6/9/12:  0%  0%  0%, ever 64%, burned 1+ 20% both  8%, 24 mo mean $1,559 median $1,049, yr2 $160/mo
+   average of ends, last year: 1st payout mo 20.0, by 6/9/12:  0%  0%  0%, ever 76%, burned 1+ 19% both 11%, 24 mo mean $2,872 median $2,817, yr2 $269/mo
+   10:05 only, all weeks:      1st payout mo 20.8, by 6/9/12:  0%  0%  0%, ever 82%, burned 1+  3% both  0%, 24 mo mean $1,897 median $1,565, yr2 $184/mo
+weights fresh 0 old 1, evaluation 5, keep $15000, 1 per $1500
+   average of ends, all weeks: 1st payout mo 22.0, by 6/9/12:  0%  0%  0%, ever 62%, burned 1+ 20% both  8%, 24 mo mean $763 median $635, yr2 $94/mo
+   average of ends, last year: 1st payout mo 20.3, by 6/9/12:  0%  0%  0%, ever 75%, burned 1+ 19% both 11%, 24 mo mean $1,465 median $1,555, yr2 $152/mo
+   10:05 only, all weeks:      1st payout mo 21.2, by 6/9/12:  0%  0%  0%, ever 81%, burned 1+  3% both  0%, 24 mo mean $994 median $954, yr2 $109/mo
+weights fresh 0 old 1, evaluation 5, keep $4750, 1 per $1000
+   average of ends, all weeks: 1st payout mo 22.0, by 6/9/12:  0%  0%  0%, ever 64%, burned 1+ 21% both  8%, 24 mo mean $1,124 median $936, yr2 $124/mo
+   average of ends, last year: 1st payout mo 20.3, by 6/9/12:  0%  0%  0%, ever 76%, burned 1+ 19% both 11%, 24 mo mean $1,927 median $2,255, yr2 $190/mo
+   10:05 only, all weeks:      1st payout mo 21.2, by 6/9/12:  0%  0%  0%, ever 82%, burned 1+  3% both  0%, 24 mo mean $1,460 median $1,346, yr2 $148/mo

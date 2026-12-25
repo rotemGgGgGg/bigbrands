@@ -1,0 +1,15 @@
+current version by age of the level (before | last year)
+  0-5 min: n  146 los   1 win 99.3% avg +11.92 long 122 dd   51 | n   47 los   1 win 97.9% avg +10.93 long  46 dd   38
+  5-10 min: n   26 los   0 win 100.0% avg +12.53 long  26 dd    0 | n   13 los   1 win 92.3% avg  -4.97 long  10 dd  218
+  10-20 min: n   50 los   0 win 100.0% avg +11.22 long  50 dd    0 | n   33 los   0 win 100.0% avg +11.52 long  33 dd    0
+  20-80 min: n  103 los   4 win 96.1% avg  +9.92 long  49 dd  155 | n   53 los   0 win 100.0% avg +11.27 long  53 dd    0
+  0-10 min: n  172 los   1 win 99.4% avg +12.01 long 140 dd   51 | n   60 los   2 win 96.7% avg  +7.49 long  52 dd  218
+  10-80 min: n  153 los   4 win 97.4% avg +10.34 long  75 dd  155 | n   86 los   0 win 100.0% avg +11.37 long  86 dd    0
+trades at age 20+ shared with the 10:05 end: {'09:50': '64 of 103', '10:00': '139 of 170', '10:05': '158 of 158', '10:10': '135 of 165', '10:20': '104 of 163'}
+ES scale 0.194
+  NQ age 0+, 31 ends: n  324 losers 10.5 avg  +5.74 worst  -2.08 | n  148 losers  3.9 avg  +3.31 worst  -5.78
+  NQ age 10+, 31 ends: n  160 losers  4.6 avg  +9.72 worst  +5.86 | n   78 losers  0.3 avg +10.46 worst  +4.89
+  NQ age 20+, 31 ends: n  104 losers  3.5 avg +10.51 worst  +9.05 | n   54 losers  0.0 avg +11.31 worst +10.96
+  ES age 0+, 31 ends: n  331 losers 19.8 avg  -4.82 worst  -8.50 | n  152 losers  6.2 avg  -5.54 worst -22.49
+  ES age 10+, 31 ends: n  177 losers 10.9 avg  -3.84 worst  -7.77 | n   85 losers  2.4 avg  -1.73 worst -11.92
+  ES age 20+, 31 ends: n  120 losers  7.9 avg  -4.59 worst  -8.56 | n   60 losers  1.7 avg  -3.88 worst -16.82

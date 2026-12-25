@@ -1,0 +1,15 @@
+end 10:00
+   old 10+  all n 249 losers  6 win 97.6% avg  +7.42 longest  79 worst -483 | tick year n  79 losers  1 win 98.7% avg  +7.06 longest  43 worst -320
+   fresh    all n 245 losers  6 win 97.6% avg  +5.37 longest  64 worst -483 | tick year n  74 losers  1 win 98.6% avg  +9.19 longest  62 worst -207
+end 10:03
+   old 10+  all n 229 losers  5 win 97.8% avg  +9.42 longest  71 worst -320 | tick year n  81 losers  1 win 98.8% avg  +7.55 longest  47 worst -320
+   fresh    all n 248 losers  7 win 97.2% avg  +4.28 longest 114 worst -483 | tick year n  68 losers  4 win 94.1% avg  -8.84 longest  30 worst -483
+end 10:05
+   old 10+  all n 239 losers  5 win 97.9% avg  +9.33 longest  75 worst -320 | tick year n  86 losers  1 win 98.8% avg  +7.53 longest  53 worst -320
+   fresh    all n 235 losers  2 win 99.1% avg +11.11 longest 140 worst -207 | tick year n  62 losers  1 win 98.4% avg  +8.63 longest  52 worst -207
+end 10:07
+   old 10+  all n 231 losers  6 win 97.4% avg  +8.33 longest  74 worst -320 | tick year n  79 losers  2 win 97.5% avg  +4.55 longest  32 worst -320
+   fresh    all n 237 losers  5 win 97.9% avg  +5.85 longest  95 worst -483 | tick year n  69 losers  2 win 97.1% avg  -1.72 longest  31 worst -480
+end 10:10
+   old 10+  all n 225 losers  6 win 97.3% avg  +8.19 longest  68 worst -320 | tick year n  77 losers  2 win 97.4% avg  +4.08 longest  29 worst -320
+   fresh    all n 234 losers  6 win 97.4% avg  +1.55 longest  61 worst -484 | tick year n  67 losers  3 win 95.5% avg -10.05 longest  28 worst -484

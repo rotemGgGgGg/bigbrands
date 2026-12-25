@@ -1,0 +1,10 @@
+"""Plain trade statistics of the current version (08:45-10:05, entries before 12:00, target 10, stop 250, one add), after fees, per 1 MNQ first entry: overall, by year, by month.   python stats.py -> stats.txt"""
+import numpy as np, pandas as pd, streak_search as Q, final as F, tick_engine as TT
+if __name__ == "__main__":
+    TT.swap(); Q.WN.append((525, 605, 115)); X = F.run((10, 250, 1, 20, "not Wednesday", "day direction with"), len(Q.WN) - 1).reset_index(drop=True); print(list(X.columns)); X["p"] = X.pts - .28 * (X.adds + 1); X["day"] = pd.to_datetime(X.date); X = X.sort_values(["day", "minute"], kind="stable").reset_index(drop=True); X["usd"] = 2 * X.p
+    def runs(p): k = np.flatnonzero(np.r_[True, p <= 0, True]); return np.diff(k) - 1
+    def line(n, G): p = G.usd.values; w, l = p[p > 0], p[p <= 0]; r = runs(p); return f"{n}: trades {len(p)}, losers {len(l)}, win {len(w)/len(p):.1%}, avg win ${w.mean():.1f}, avg loss ${l.mean() if len(l) else 0:.1f}, worst ${p.min():.0f}, total ${p.sum():,.0f}, avg ${p.mean():.1f}, longest run {r.max()}, profit factor {w.sum()/-l.sum() if len(l) else float('inf'):.2f}"
+    print(X.day.min().date(), X.day.max().date(), X.src.value_counts().to_dict()); print(line("all", X)); print("all runs between losers", runs(X.usd.values), "max losers in a row", max((len(list(g)) for k, g in __import__('itertools').groupby(X.usd <= 0) if k), default=0)); print("median win", X.usd[X.usd > 0].median(), "trades with add", (X.adds > 0).mean()); eq = np.r_[0, X.usd.cumsum()]; print("max drawdown per MNQ", (np.maximum.accumulate(eq) - eq).max())
+    for y, G in X.groupby(X.day.dt.year): print(line(y, G))
+    print(line("last 12 months", X[X.day > X.day.max() - pd.DateOffset(years=1)]))
+    M = X.groupby(X.day.dt.to_period("M")).usd.agg(["size", lambda s: (s <= 0).sum(), "sum"]); print(M.to_string(header=["n", "losers", "usd"])); print("positive months", (M["sum"] > 0).sum(), "of", len(M), "losers' dates", [(str(d.date()), round(u)) for d, u in zip(X.day[X.usd <= 0], X.usd[X.usd <= 0])])

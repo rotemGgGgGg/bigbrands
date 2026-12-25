@@ -1,0 +1,40 @@
+720 exits, trades 1279 / 555 / 3489, 12s
+positive in choosing 170, of those also next year 155, and also 2018-23 0
+best by t on the choosing period (candle minutes, exit, number, target, stop)
+   (5, 'profit', 0, 0, 200) | win 93% avg +3.33 (t +2.4) winner 14 loser -138 | next year win 92% avg +6.65 (t +2.2) winner 23 loser -172 | 2018-23 -1.55
+   (15, 'profit', 0, 30, 200) | win 91% avg +3.16 (t +2.3) winner 17 loser -129 | next year win 90% avg +2.83 (t +1.1) winner 22 loser -163 | 2018-23 -2.71
+   (15, 'profit', 20, 30, 200) | win 84% avg +4.02 (t +2.3) winner 28 loser -118 | next year win 87% avg +4.43 (t +1.6) winner 28 loser -162 | 2018-23 -2.93
+   (5, 'profit', 20, 30, 200) | win 84% avg +3.88 (t +2.3) winner 27 loser -120 | next year win 88% avg +5.34 (t +1.9) winner 28 loser -160 | 2018-23 -2.88
+   (5, 'profit', 0, 30, 200) | win 94% avg +2.58 (t +2.2) winner 12 loser -136 | next year win 94% avg +4.90 (t +2.3) winner 17 loser -168 | 2018-23 -2.72
+   (15, 'profit', 20, 0, 200) | win 78% avg +4.94 (t +2.1) winner 43 loser -125 | next year win 76% avg +2.84 (t +0.6) winner 56 loser -168 | 2018-23 -1.50
+   (1, 'profit', 0, 15, 200) | win 97% avg +1.54 (t +2.0) winner 6 loser -125 | next year win 96% avg +1.46 (t +1.0) winner 8 loser -172 | 2018-23 -2.37
+   (15, 'profit', 10, 30, 200) | win 86% avg +3.32 (t +2.0) winner 24 loser -125 | next year win 88% avg +3.31 (t +1.2) winner 26 loser -163 | 2018-23 -2.60
+   (15, 'profit', 10, 0, 200) | win 83% avg +4.15 (t +2.0) winner 32 loser -131 | next year win 79% avg +0.70 (t +0.2) winner 46 loser -171 | 2018-23 -1.69
+   (5, 'profit', 3, 0, 200) | win 91% avg +2.97 (t +1.9) winner 17 loser -136 | next year win 90% avg +6.88 (t +2.1) winner 27 loser -166 | 2018-23 -1.26
+most points a trade with 90%+ wins
+   (5, 'profit', 0, 0, 200) | win 93% avg +3.33 (t +2.4) winner 14 loser -138 | next year win 92% avg +6.65 (t +2.2) winner 23 loser -172 | 2018-23 -1.55
+   (15, 'profit', 0, 30, 200) | win 91% avg +3.16 (t +2.3) winner 17 loser -129 | next year win 90% avg +2.83 (t +1.1) winner 22 loser -163 | 2018-23 -2.71
+   (5, 'profit', 3, 0, 200) | win 91% avg +2.97 (t +1.9) winner 17 loser -136 | next year win 90% avg +6.88 (t +2.1) winner 27 loser -166 | 2018-23 -1.26
+   (5, 'profit', 0, 30, 200) | win 94% avg +2.58 (t +2.2) winner 12 loser -136 | next year win 94% avg +4.90 (t +2.3) winner 17 loser -168 | 2018-23 -2.72
+   (15, 'profit', 10, 15, 200) | win 91% avg +2.27 (t +1.9) winner 14 loser -123 | next year win 93% avg +1.20 (t +0.6) winner 14 loser -159 | 2018-23 -3.01
+   (5, 'profit', 10, 15, 200) | win 92% avg +2.15 (t +1.8) winner 14 loser -124 | next year win 93% avg +1.17 (t +0.6) winner 14 loser -159 | 2018-23 -2.98
+plain candle exits, stop 60, no target
+   (1, 'close', 0, 0, 60) | win 38% avg -1.01 (t -2.7) winner 10 loser -8 | filtered win 44% avg -1.23 (t -2.2) winner 9 loser -9 | 2018-23 -1.34
+   (1, 'close', 1, 0, 60) | win 42% avg -0.69 (t -1.2) winner 15 loser -12 | filtered win 48% avg -1.06 (t -1.3) winner 14 loser -15 | 2018-23 -1.37
+   (1, 'profit', 0, 0, 60) | win 89% avg +0.18 (t +0.3) winner 8 loser -61 | filtered win 88% avg +0.06 (t +0.1) winner 8 loser -62 | 2018-23 -1.40
+   (1, 'profit', 10, 0, 60) | win 78% avg +0.38 (t +0.5) winner 18 loser -60 | filtered win 77% avg -0.06 (t -0.0) winner 18 loser -62 | 2018-23 -1.56
+   (2, 'close', 0, 0, 60) | win 39% avg -1.06 (t -2.3) winner 12 loser -10 | filtered win 46% avg -1.32 (t -2.0) winner 11 loser -12 | 2018-23 -1.29
+   (2, 'close', 1, 0, 60) | win 44% avg +0.12 (t +0.1) winner 20 loser -15 | filtered win 48% avg -0.34 (t -0.3) winner 20 loser -19 | 2018-23 -1.40
+   (2, 'profit', 0, 0, 60) | win 86% avg +0.10 (t +0.1) winner 10 loser -61 | filtered win 84% avg -0.56 (t -0.5) winner 11 loser -62 | 2018-23 -1.51
+   (2, 'profit', 10, 0, 60) | win 75% avg +0.49 (t +0.5) winner 20 loser -61 | filtered win 75% avg +0.30 (t +0.2) winner 21 loser -62 | 2018-23 -1.82
+   (5, 'close', 0, 0, 60) | win 43% avg -0.20 (t -0.3) winner 19 loser -14 | filtered win 47% avg -1.02 (t -1.0) winner 19 loser -18 | 2018-23 -1.18
+   (5, 'close', 1, 0, 60) | win 44% avg +0.54 (t +0.5) winner 29 loser -22 | filtered win 46% avg +0.03 (t +0.0) winner 33 loser -28 | 2018-23 -1.32
+   (5, 'profit', 0, 0, 60) | win 81% avg +1.00 (t +1.0) winner 16 loser -61 | filtered win 78% avg +0.60 (t +0.4) winner 19 loser -62 | 2018-23 -1.46
+   (5, 'profit', 10, 0, 60) | win 71% avg +1.06 (t +0.9) winner 27 loser -61 | filtered win 69% avg +0.12 (t +0.1) winner 28 loser -61 | 2018-23 -1.46
+against 40 random-entry versions (whole 38 months)
+   (5, 'profit', 0, 0, 200) ours +4.33 random -2.87 beats 100%
+   (15, 'profit', 0, 30, 200) ours +3.06 random -3.00 beats 100%
+   (15, 'profit', 20, 30, 200) ours +4.14 random -3.48 beats 100%
+   (5, 'profit', 20, 30, 200) ours +4.32 random -3.36 beats 100%
+   (5, 'profit', 3, 0, 200) ours +4.15 random -2.84 beats 100%
+18s

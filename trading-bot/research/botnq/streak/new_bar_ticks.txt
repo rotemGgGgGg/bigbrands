@@ -1,0 +1,18 @@
+2025-12-16 - 2026-11-27, 11.4 months, signals 552 of 558, kept 223, level on ticks differs from bars by more than 1 point: 101
+stop  60 delay 0.00 | kept 223 (20/mo) losers 5 pts +0.63 | all signals 552 losers 16 pts +0.28 | random filters with as few losers 32% | 32 MNQ $789/mo, bought 4 burned 3 payouts 0 net -1,852
+stop  60 delay 0.05 | kept 222 (20/mo) losers 8 pts -0.20 | all signals 552 losers 22 pts -0.45 | random filters with as few losers 44% | 32 MNQ $-248/mo, bought 8 burned 7 payouts 0 net -3,704
+stop  60 delay 0.25 | kept 222 (20/mo) losers 7 pts +0.11 | all signals 552 losers 15 pts +0.38 | random filters with as few losers 78% | 32 MNQ $138/mo, bought 6 burned 5 payouts 3 net -1,250
+stop  60 delay 1.00 | kept 222 (20/mo) losers 8 pts -0.20 | all signals 552 losers 23 pts -0.54 | random filters with as few losers 37% | 32 MNQ $-247/mo, bought 6 burned 5 payouts 0 net -2,778
+stop 100 delay 0.00 | kept 223 (20/mo) losers 2 pts +1.12 | all signals 552 losers 8 pts +0.70 | random filters with as few losers 30% | 20 MNQ $880/mo, bought 3 burned 2 payouts 0 net -1,389
+stop 100 delay 0.05 | kept 222 (20/mo) losers 7 pts -1.20 | all signals 552 losers 15 pts -0.74 | random filters with as few losers 79% | 20 MNQ $-938/mo, bought 7 burned 6 payouts 0 net -3,241
+stop 100 delay 0.25 | kept 222 (20/mo) losers 6 pts -0.73 | all signals 552 losers 10 pts +0.19 | random filters with as few losers 95% | 20 MNQ $-573/mo, bought 6 burned 5 payouts 0 net -2,778
+stop 100 delay 1.00 | kept 222 (20/mo) losers 5 pts -0.26 | all signals 552 losers 13 pts -0.36 | random filters with as few losers 56% | 20 MNQ $-202/mo, bought 4 burned 3 payouts 0 net -1,852
+stop 150 delay 0.00 | kept 223 (20/mo) losers 0 pts +2.05 | all signals 552 losers 4 pts +1.17 | random filters with as few losers 12% | 14 MNQ $1,125/mo, bought 1 burned 0 payouts 0 net -463
+stop 150 delay 0.05 | kept 221 (19/mo) losers 4 pts -0.76 | all signals 552 losers 10 pts -0.73 | random filters with as few losers 63% | 14 MNQ $-411/mo, bought 4 burned 3 payouts 0 net -1,852
+stop 150 delay 0.25 | kept 221 (19/mo) losers 3 pts -0.06 | all signals 552 losers 7 pts +0.09 | random filters with as few losers 72% | 14 MNQ $-33/mo, bought 3 burned 2 payouts 0 net -1,389
+stop 150 delay 1.00 | kept 222 (20/mo) losers 3 pts -0.02 | all signals 552 losers 8 pts -0.17 | random filters with as few losers 59% | 14 MNQ $-13/mo, bought 4 burned 3 payouts 0 net -1,852
+stop 200 delay 0.00 | kept 223 (20/mo) losers 0 pts +2.05 | all signals 552 losers 3 pts +1.27 | random filters with as few losers 21% | 10 MNQ $803/mo, bought 1 burned 0 payouts 0 net -463
+stop 200 delay 0.05 | kept 220 (19/mo) losers 3 pts +0.34 | all signals 552 losers 9 pts -0.69 | random filters with as few losers 47% | 10 MNQ $131/mo, bought 2 burned 1 payouts 0 net -926
+stop 200 delay 0.25 | kept 220 (19/mo) losers 2 pts +0.22 | all signals 552 losers 6 pts -0.15 | random filters with as few losers 56% | 10 MNQ $84/mo, bought 2 burned 1 payouts 0 net -926
+stop 200 delay 1.00 | kept 222 (20/mo) losers 2 pts +0.22 | all signals 552 losers 7 pts -0.52 | random filters with as few losers 40% | 10 MNQ $86/mo, bought 3 burned 2 payouts 0 net -1,389
+losers at stop 150: [('2026-03-16', -154.2), ('2026-03-26', -155.2), ('2026-05-18', -152.2), ('2026-10-09', -150.4)]

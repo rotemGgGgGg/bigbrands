@@ -1,0 +1,53 @@
+['date', 'side', 'minute', 'level', 'pts', 'exit', 'adds', 'worst', 'src']
+2023-10-24 2026-12-11 {'bars': 326, 'ticks': 148}
+all: trades 474, losers 7, win 98.5%, avg win $24.1, avg loss $-225.1, worst $-641, total $9,682, avg $20.4, longest run 165, profit factor 7.14
+all runs between losers [ 14  87 165   6  42  69  58  26] max losers in a row 1
+median win 18.1 trades with add 0.33755274261603374
+max drawdown per MNQ 640.8000000000002
+2023: trades 33, losers 1, win 97.0%, avg win $25.5, avg loss $-23.4, worst $-23, total $791, avg $24.0, longest run 18, profit factor 34.81
+2024: trades 152, losers 1, win 99.3%, avg win $23.7, avg loss $-309.8, worst $-310, total $3,274, avg $21.5, longest run 82, profit factor 11.57
+2025: trades 144, losers 3, win 97.9%, avg win $25.2, avg loss $-62.7, worst $-103, total $3,360, avg $23.3, longest run 83, profit factor 18.87
+2026: trades 145, losers 2, win 98.6%, avg win $23.2, avg loss $-527.3, worst $-641, total $2,258, avg $15.6, longest run 59, profit factor 3.14
+last 12 months: trades 151, losers 2, win 98.7%, avg win $23.6, avg loss $-527.3, worst $-641, total $2,457, avg $16.3, longest run 65, profit factor 3.33
+          n losers    usd
+day                      
+2023-10   5      0  162.9
+2023-11  14      1  284.3
+2023-12  14      0  343.9
+2024-01  11      0  271.5
+2024-02  11      0  289.6
+2024-03   7      0  126.7
+2024-04  12      0  325.8
+2024-05  12      0  271.5
+2024-06  11      0  235.3
+2024-07  17      1   88.4
+2024-08  14      0  343.9
+2024-09  18      0  416.3
+2024-10  10      0  217.2
+2024-11  15      0  362.0
+2024-12  14      0  325.8
+2025-01  10      0  271.5
+2025-02  13      0  253.4
+2025-03  12      0  307.7
+2025-04  16      0  343.9
+2025-05  10      0  253.4
+2025-06  12      0  289.6
+2025-07  12      1  150.6
+2025-08  11      1  184.5
+2025-09  15      0  434.4
+2025-10  11      0  307.7
+2025-11  12      1  255.2
+2025-12  10      0  307.7
+2026-01  11      0  217.2
+2026-02  15      0  343.9
+2026-03  13      0  271.5
+2026-04  14      0  343.9
+2026-05  14      1 -315.0
+2026-06  11      0  199.1
+2026-07  14      0  343.9
+2026-08  13      0  362.0
+2026-09   9      0  217.2
+2026-10  13      1 -142.3
+2026-11  13      0  307.7
+2026-12   5      0  108.6
+positive months 37 of 39 losers' dates [('2023-11-23', -23), ('2024-07-09', -310), ('2025-07-28', -103), ('2025-08-18', -51), ('2025-11-27', -34), ('2026-05-11', -641), ('2026-10-09', -414)]

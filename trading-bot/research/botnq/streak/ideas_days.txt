@@ -1,0 +1,34 @@
+all                                     45/mo choose +3.79 t+2.7 win 94% big losers 2.5/mo dd 1195 | next year +6.67 t+2.1 win 92% big 3.6/mo dd 1121 | 2018-23 -1.34
+stop the day after a loss               44/mo choose +3.68 t+2.6 win 94% big losers 2.5/mo dd 1195 | next year +6.73 t+2.1 win 92% big 3.3/mo dd 1068 | 2018-23 -1.11
+first trade of the day only             22/mo choose +2.79 t+1.5 win 95% big losers 1.0/mo dd 717 | next year +8.29 t+1.6 win 94% big 1.4/mo dd 694 | 2018-23 -2.21
+at most 2 a day                         40/mo choose +3.16 t+2.1 win 94% big losers 2.3/mo dd 1261 | next year +5.44 t+1.6 win 91% big 3.3/mo dd 1018 | 2018-23 -1.80
+bot 1 only                              24/mo choose +3.15 t+1.8 win 95% big losers 1.2/mo dd 644 | next year +8.59 t+1.8 win 93% big 1.8/mo dd 793 | 2018-23 -1.74
+bot 2 only                              21/mo choose +4.53 t+2.0 win 93% big losers 1.3/mo dd 1012 | next year +4.49 t+1.2 win 90% big 1.8/mo dd 881 | 2018-23 -0.88
+with the day                            33/mo choose +4.90 t+2.9 win 94% big losers 1.8/mo dd 601 | next year +10.44 t+2.8 win 93% big 2.2/mo dd 694 | 2018-23 -1.69
+day after a losing day off              39/mo choose +4.12 t+2.7 win 94% big losers 2.2/mo dd 962 | next year +8.40 t+2.7 win 93% big 2.6/mo dd 653 | 2018-23 -0.84
+only when last 40 trades made money     22/mo choose +4.98 t+2.2 win 95% big losers 1.0/mo dd 713 | next year +8.36 t+2.1 win 92% big 1.9/mo dd 791 | 2018-23 -1.80
+no first Friday (jobs)                  43/mo choose +4.26 t+3.0 win 94% big losers 2.3/mo dd 1205 | next year +6.28 t+1.9 win 92% big 3.6/mo dd 1104 | 2018-23 -1.45
+no 10-14 of the month (CPI)             37/mo choose +3.37 t+2.2 win 94% big losers 2.0/mo dd 1034 | next year +8.00 t+2.3 win 92% big 2.7/mo dd 591 | 2018-23 -2.20
+no Mon                                  37/mo choose +4.27 t+2.9 win 94% big losers 2.0/mo dd 1068 | next year +5.39 t+1.8 win 92% big 2.8/mo dd 897 | 2018-23 -1.09
+no Tue                                  36/mo choose +4.11 t+2.5 win 94% big losers 1.9/mo dd 776 | next year +6.35 t+1.7 win 91% big 3.2/mo dd 1395 | 2018-23 -1.08
+no Wed                                  36/mo choose +3.01 t+1.8 win 93% big losers 2.2/mo dd 1244 | next year +7.38 t+2.0 win 91% big 2.9/mo dd 924 | 2018-23 -1.76
+no Thu                                  36/mo choose +3.75 t+2.3 win 94% big losers 2.1/mo dd 986 | next year +7.42 t+2.1 win 92% big 2.7/mo dd 714 | 2018-23 -1.48
+no Fri                                  36/mo choose +3.80 t+2.4 win 94% big losers 1.9/mo dd 1240 | next year +6.82 t+1.8 win 92% big 2.8/mo dd 832 | 2018-23 -1.29
+
+pairs of filters keeping 15+ a month, fewest big losers: [share of big losers, points | next year: share, points], median of the best 20
+  real [0.027, 4.415, 0.062, 2.563]
+  shuffled
+    [0.036, 7.3, 0.075, 6.9]
+    [0.041, 6.124, 0.084, 6.209]
+    [0.033, 8.122, 0.074, 6.717]
+    [0.033, 8.645, 0.076, 6.355]
+    [0.036, 7.361, 0.084, 7.028]
+    [0.031, 7.241, 0.088, 1.844]
+    [0.033, 8.226, 0.082, 8.726]
+    [0.024, 9.467, 0.078, 7.942]
+   [('run_5', -1, 0.1), ('run_120', -1, 0.13)] 16/mo big 2.1% avg +4.3 | next year big 4.5% avg +4.8
+   [('run_5', -1, 0.074), ('run_60', -1, 0.123)] 16/mo big 2.2% avg +3.4 | next year big 5.0% avg +2.0
+   [('run_60', -1, 0.154), ('run_120', -1, 0.13)] 17/mo big 2.3% avg +4.4 | next year big 6.8% avg +0.3
+   [('run_60', -1, 0.123), ('dow', 0, 4.0)] 16/mo big 2.4% avg +5.3 | next year big 7.3% avg +1.6
+   [('run_5', -1, 0.074), ('run_15', -1, 0.089)] 18/mo big 2.4% avg +3.6 | next year big 6.4% avg +0.4
+   [('run_5', -1, 0.074), ('trend20', 1, -0.244)] 15/mo big 2.5% avg +5.1 | next year big 6.7% avg +1.4

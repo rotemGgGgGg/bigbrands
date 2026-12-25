@@ -1,0 +1,17 @@
+
+run_60 >= 0.159, prev_dir >= -0.694 | 693 trades, 19/mo, losers ['2024-04-01', '2025-07-28'], points 1229
+  2018 - Oct 2023: 1341 trades, losers 40 (1 in 34), points a trade -2.79
+  12 MNQ, stop $3,648: $793/mo before splits | accounts bought 2 burned 1 payouts 24 net 11,122, avg 345/mo
+  14 MNQ, stop $4,256: $925/mo before splits | accounts bought 2 burned 1 payouts 36 net 16,196, avg 493/mo
+
+run_60 >= 0.159, prev_range <= 1.451 | 674 trades, 18/mo, losers ['2024-04-01', '2025-07-28'], points 1190
+  2018 - Oct 2023: 1271 trades, losers 39 (1 in 33), points a trade -2.88
+  12 MNQ, stop $3,648: $768/mo before splits | accounts bought 2 burned 1 payouts 22 net 10,148, avg 311/mo
+  14 MNQ, stop $4,256: $896/mo before splits | accounts bought 2 burned 1 payouts 33 net 15,060, avg 452/mo
+
+run_60 >= 0.159, beyond >= -0.870 | 673 trades, 18/mo, losers ['2024-04-01', '2025-07-28'], points 1188
+  2018 - Oct 2023: 1344 trades, losers 40 (1 in 34), points a trade -2.82
+  12 MNQ, stop $3,648: $767/mo before splits | accounts bought 2 burned 1 payouts 22 net 10,015, avg 309/mo
+  14 MNQ, stop $4,256: $894/mo before splits | accounts bought 2 burned 1 payouts 31 net 13,975, avg 452/mo
+
+MNQ needed for his $143,000 at +3 a trade, 762 trades: 46 -> a 150-point stop would then cost $ 13823

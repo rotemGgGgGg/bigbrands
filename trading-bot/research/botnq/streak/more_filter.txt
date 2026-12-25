@@ -1,0 +1,33 @@
+122 ranges x 232 filters = 28,304; pass on to-Dec25 (130+ trades, losers 1.15 % or less as in B, 7+ points): 113; on shuffled outcomes 130 (max 188)
+  chosen period: the passing ones together 20133 trades, losers 0.69%, mean +11.04 | all ranges, with the day only: losers 4.22%, mean -4.11
+  last year: the passing ones together 9806 trades, losers 2.81%, mean -3.65 | all ranges, with the day only: losers 3.01%, mean -3.41
+  2018-Oct23: the passing ones together 59322 trades, losers 3.07%, mean -5.30 | all ranges, with the day only: losers 3.72%, mean -5.69
+  of the passing: last year also losers <= 2 % and mean > 5: 20%; old years also profitable 8%
+
+best of each range
+  09:00-10:05 50+ with the day + not Tue               chosen 1/255 +12.0 | last year 4/125 -0.6 | old 23/821 -0.3
+  08:30-09:35 wild + not Thu                           chosen 1/245 +11.7 | last year 5/145 -15.2 | old 24/730 -12.5
+  05:00-11:00 yesterday with + not Mon                 chosen 0/181 +13.2 | last year 2/70 -3.0 | old 12/454 -0.6
+  02:00-08:00 wild + not Mon                           chosen 1/209 +9.6 | last year 4/139 -2.4 | old 17/615 -10.4
+  04:00-05:05 calm + not Fri                           chosen 1/206 +11.8 | last year 0/55 +12.5 | old 21/599 -5.8
+  09:30-10:00 yesterday against + long                 chosen 0/153 +13.1 | last year 4/73 -25.6 | old 14/443 -0.6
+  02:00-06:00 long + not Wed                           chosen 2/239 +10.4 | last year 2/102 -3.4 | old 20/589 -7.5
+  04:00-04:30 20 days against + calm                   chosen 0/149 +13.2 | last year 1/41 +7.0 | old 14/401 -6.4
+  05:00-08:00 yesterday against + long                 chosen 1/181 +9.3 | last year 3/84 -10.6 | old 14/512 -4.8
+  04:00-04:45 yesterday against + calm                 chosen 0/137 +13.1 | last year 1/36 -9.6 | old 13/390 -4.8
+  04:00-04:15 against the day + calm                   chosen 0/136 +13.0 | last year 3/42 -13.2 | old 12/397 -2.4
+  00:00-04:00 against the day                          chosen 0/135 +12.5 | last year 1/60 -2.0 | old 3/306 +3.3
+  09:30-09:45 against the day + 20 days with           chosen 0/133 +13.3 | last year 3/61 -28.7 | old 12/340 -12.3
+  09:00-09:15 20 days with + short                     chosen 0/133 +14.2 | last year 5/109 -18.6 | old 12/450 -6.1
+  03:00-03:15 50+ with the day + yesterday against     chosen 0/131 +14.0 | last year 4/85 -26.1 | old 15/411 -12.5
+  03:00-04:05 20 days against + calm                   chosen 0/130 +14.1 | last year 0/37 +13.9 | old 10/316 -6.7
+  05:00-07:00 yesterday against + calm                 chosen 1/170 +8.8 | last year 1/45 +6.9 | old 16/454 -8.4
+  04:00-10:00 yesterday against + not Thu              chosen 2/212 +7.8 | last year 0/87 +13.5 | old 21/589 -2.3
+  06:00-08:00 wild + long                              chosen 1/169 +7.9 | last year 1/96 +3.5 | old 7/469 +0.1
+  06:00-07:30 wild + long                              chosen 1/167 +8.5 | last year 2/98 -4.5 | old 12/476 -5.8
+  04:00-08:00 yesterday against + calm                 chosen 1/159 +14.1 | last year 0/38 +13.3 | old 15/429 -4.1
+  05:00-09:00 against the day + not Thu                chosen 1/157 +12.0 | last year 3/79 -18.8 | old 20/483 -9.8
+  04:00-07:00 yesterday against + calm                 chosen 1/153 +8.6 | last year 0/36 +13.8 | old 15/423 -8.7
+  02:00-03:00 against the day + yesterday against      chosen 1/153 +7.7 | last year 1/74 +2.9 | old 12/389 -10.1
+  09:00-09:45 20 days with + wild                      chosen 1/152 +7.1 | last year 4/89 -8.5 | old 14/433 -10.8
+7s

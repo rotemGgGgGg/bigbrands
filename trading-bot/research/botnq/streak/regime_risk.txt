@@ -1,0 +1,20 @@
+2011-17        2 MNQ, 83 months: bought 9 burned 8 payouts 0 net -4,167 | start days avg -56/mo, positive 0%
+2011-17        3 MNQ, 83 months: bought 20 burned 19 payouts 0 net -9,260 | start days avg -110/mo, positive 0%
+2018-Oct 23    2 MNQ, 70 months: bought 9 burned 8 payouts 0 net -4,167 | start days avg -51/mo, positive 0%
+2018-Oct 23    3 MNQ, 70 months: bought 17 burned 16 payouts 2 net -6,426 | start days avg -99/mo, positive 0%
+Oct 23-Nov 26  2 MNQ, 37 months: bought 1 burned 0 payouts 22 net 16,760 | start days avg 509/mo, positive 100%
+Oct 23-Nov 26  3 MNQ, 37 months: bought 2 burned 1 payouts 26 net 23,164 | start days avg 685/mo, positive 100%
+
+kill switch: stop for good after a drop of Y points from the peak; start on every 20th trade
+  Y  500 2011-17        stopped 100% of starts, median after 2 months; points at the end, median -192, worst -659
+  Y  500 2018-Oct 23    stopped 100% of starts, median after 2 months; points at the end, median -171, worst -621
+  Y  500 Oct 23-Nov 26  stopped 100% of starts, median after 7 months; points at the end, median +1341, worst -540
+  Y  700 2011-17        stopped 100% of starts, median after 3 months; points at the end, median -248, worst -877
+  Y  700 2018-Oct 23    stopped 100% of starts, median after 4 months; points at the end, median -185, worst -816
+  Y  700 Oct 23-Nov 26  stopped 0% of starts, median after nan months; points at the end, median +6561, worst +4075
+  Y  900 2011-17        stopped 100% of starts, median after 5 months; points at the end, median -351, worst -1059
+  Y  900 2018-Oct 23    stopped 100% of starts, median after 7 months; points at the end, median +111, worst -1005
+  Y  900 Oct 23-Nov 26  stopped 0% of starts, median after nan months; points at the end, median +6561, worst +4075
+  Y 1200 2011-17        stopped 81% of starts, median after 6 months; points at the end, median -562, worst -1289
+  Y 1200 2018-Oct 23    stopped 100% of starts, median after 11 months; points at the end, median +63, worst -1283
+  Y 1200 Oct 23-Nov 26  stopped 0% of starts, median after nan months; points at the end, median +6561, worst +4075

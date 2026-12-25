@@ -1,0 +1,20 @@
+his claim: 762 trades, 0 losers, $143,000
+
+real measures
+  t4 s100 adds 1x40 | ('run_60', 1) ('trend5', 1) | 704 trades | filled at the level: losers 0, $44,367 | realistic: losers 5, $27,260
+  t4 s100 adds 2x40 | ('run_60', 1) ('trend5', 1) | 704 trades | filled at the level: losers 0, $36,391 | realistic: losers 4, $22,716
+  t3 s150 adds 0x0 | ('run_60', 1) ('prev_dir', 1) | 698 trades | filled at the level: losers 0, $34,342 | realistic: losers 2, $29,746
+  t3 s150 adds 0x0 | ('run_60', 1) ('prev_range', -1) | 678 trades | filled at the level: losers 0, $33,358 | realistic: losers 2, $28,762
+  t3 s150 adds 0x0 | ('run_60', 1) ('beyond', 1) | 678 trades | filled at the level: losers 0, $33,358 | realistic: losers 2, $28,762
+  t3 s200 adds 0x0 | ('beyond', 1) ('bars', 1) | 843 trades | filled at the level: losers 0, $31,107 | realistic: losers 6, $19,218
+shuffled measures 1
+  t3 s150 adds 0x0 | ('run_15', 1) ('age', 1) | 685 trades | filled at the level: losers 1, $32,934 | realistic: losers 5, $24,042
+shuffled measures 2
+  t4 s200 adds 1x20 | ('run_30', 1) ('prev_range', -1) | 663 trades | filled at the level: losers 0, $21,062 | realistic: losers 4, $8,265
+shuffled measures 3
+  t4 s200 adds 1x20 | ('after', 1) ('prev_range', -1) | 715 trades | filled at the level: losers 0, $22,370 | realistic: losers 3, $16,555
+shuffled measures 4
+  t3 s150 adds 0x0 | ('run_120', -1) ('bars', -1) | 738 trades | filled at the level: losers 1, $32,620 | realistic: losers 9, $10,060
+shuffled measures 5
+  t4 s200 adds 1x20 | ('run_5', 1) ('bars', 1) | 771 trades | filled at the level: losers 1, $22,066 | realistic: losers 3, $17,432
+68s

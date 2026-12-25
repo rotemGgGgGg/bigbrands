@@ -1,0 +1,33 @@
+16 Dec:
+                   minute  side  bot   pts  minutes_after_range  age_of_level     width
+1844 2026-12-16 07:32:00     1    1   3.0                   92           429  0.183379
+1845 2026-12-16 06:03:00    -1    1 -60.0                    3            27  0.183379
+1846 2026-12-16 11:02:00    -1    2   3.0                   57            67  0.294962
+rebuilt trades on his charted days 24 losers among them on bars 0
+outside: 1788 trades, 39 losers (2.2%), since 25 Jul 2025 19
+feature | loser | his winners low..high | rank of the loser among them | cut from HIS trades: trades dropped, losers dropped, chance p
+  minutes_after_range     3.000 |    0.000.. 237.000 |   8% | inside the winners
+  age_of_level           27.000 |    2.000.. 570.000 |  15% | inside the winners
+  width                   0.183 |    0.149..   0.533 |   8% | inside the winners
+  adr                     0.032 |    0.025..   0.051 |  46% | inside the winners
+  run_5m                  0.042 |    0.017..   0.196 |  19% | inside the winners
+  run_15m                 0.023 |    0.006..   0.287 |   4% | inside the winners
+  run_30m                 0.035 |    0.023..   0.333 |   4% | inside the winners
+  run_60m                 0.106 |    0.034..   0.317 |  31% | inside the winners
+  from_day_open          -0.490 |   -0.595..   0.750 |   8% | inside the winners
+  from_prev_close        -0.502 |   -0.585..   0.749 |   8% | inside the winners
+  beyond_prev_day        -0.572 |   -1.423..   0.328 |  27% | inside the winners
+  trend_24h              -0.146 |   -1.320..   1.678 |  31% | inside the winners
+  trend_6h                0.067 |   -0.065..   0.464 |  46% | inside the winners
+  over_mean              -0.154 |   -0.317..   0.612 |  12% | inside the winners
+  vol_5m                  1.006 |    0.601..   6.979 |  35% | inside the winners
+  bar_range               0.016 |    0.013..   0.075 |  12% | inside the winners
+  open_gap               -0.002 |   -0.002..   0.005 |   8% | inside the winners
+  dist_before             0.021 |    0.007..   0.206 |  46% | inside the winners
+  day_range_used          0.817 |    0.198..   1.023 |  88% | inside the winners
+
+best single cut leaving 43 % of trades: ('day_range_used', 1) leaves 11 of 39 losers; shuffled losers do as well 71% (median 11)
+chosen on the first half: ('vol_5m', -1) 1 of 18 | second half 11 of 21, expected by luck 9.3
+pairs of cuts, 428, keeping 41%: fewest losers 8, shuffled as good 47% (median 9)
+
+if the live bot kept only 43 % of the signals, 24 or more taken of 25 has a chance of 2e-08

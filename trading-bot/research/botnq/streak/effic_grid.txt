@@ -1,0 +1,46 @@
+rank correlation of return on risk, to Dec 2025 against the last year: 0.19
+best 10 by the first period
+  target 15 stop 200 adds 2x10: 504 trades, losers 21, longest  86, mean +13.65, risk  575 points | return on risk: to Dec25 2.80%, last year +1.38% (rank 24/160), old -0.86%
+  target 12 stop 200 adds 1x20: 504 trades, losers 19, longest  91, mean +8.25, risk  383 points | return on risk: to Dec25 2.78%, last year +0.70% (rank 75/160), old -0.85%
+  target 12 stop 200 adds 2x10: 504 trades, losers 15, longest 158, mean +12.60, risk  575 points | return on risk: to Dec25 2.71%, last year +0.99% (rank 53/160), old -1.06%
+  target 12 stop 100 adds 2x10: 504 trades, losers 31, longest  75, mean +4.40, risk  275 points | return on risk: to Dec25 2.69%, last year -0.93% (rank 126/160), old -3.72%
+  target 15 stop 200 adds 1x20: 504 trades, losers 26, longest  86, mean +8.48, risk  383 points | return on risk: to Dec25 2.69%, last year +1.11% (rank 44/160), old -0.63%
+  target 12 stop 100 adds 1x20: 504 trades, losers 36, longest  59, mean +2.97, risk  183 points | return on risk: to Dec25 2.67%, last year -0.82% (rank 120/160), old -3.17%
+  target 15 stop 100 adds 2x20: 504 trades, losers 38, longest  59, mean +4.44, risk  245 points | return on risk: to Dec25 2.65%, last year -0.12% (rank 102/160), old -2.63%
+  target 15 stop 100 adds 2x10: 504 trades, losers 42, longest  59, mean +4.13, risk  275 points | return on risk: to Dec25 2.60%, last year -1.05% (rank 132/160), old -3.69%
+  target 15 stop 100 adds 1x20: 504 trades, losers 47, longest  59, mean +2.80, risk  183 points | return on risk: to Dec25 2.57%, last year -0.88% (rank 123/160), old -3.06%
+  target 15 stop 150 adds 2x10: 504 trades, losers 30, longest  59, mean +6.94, risk  425 points | return on risk: to Dec25 2.55%, last year -0.48% (rank 112/160), old -1.80%
+target 10, all
+  target 10 stop 150 adds 0x 0: 504 trades, losers 35, longest  60, mean +0.89, risk  152 points | return on risk: to Dec25 0.82%, last year +0.04% (rank 97/160), old -1.47%
+  target 10 stop 150 adds 1x10: 504 trades, losers 26, longest  60, mean +1.23, risk  293 points | return on risk: to Dec25 1.24%, last year -1.48% (rank 144/160), old -2.19%
+  target 10 stop 150 adds 1x20: 504 trades, losers 19, longest  94, mean +4.04, risk  283 points | return on risk: to Dec25 2.14%, last year -0.23% (rank 107/160), old -1.16%
+  target 10 stop 150 adds 1x30: 504 trades, losers 22, longest  77, mean +1.87, risk  273 points | return on risk: to Dec25 1.44%, last year -1.05% (rank 133/160), old -1.35%
+  target 10 stop 150 adds 1x40: 504 trades, losers 21, longest  77, mean +1.31, risk  263 points | return on risk: to Dec25 0.80%, last year -0.21% (rank 106/160), old -1.41%
+  target 10 stop 150 adds 2x10: 504 trades, losers 19, longest  94, mean +4.14, risk  425 points | return on risk: to Dec25 1.72%, last year -0.75% (rank 116/160), old -1.64%
+  target 10 stop 150 adds 2x20: 504 trades, losers 14, longest  94, mean +4.41, risk  395 points | return on risk: to Dec25 1.67%, last year -0.16% (rank 104/160), old -1.29%
+  target 10 stop 150 adds 2x30: 504 trades, losers 19, longest  77, mean +0.30, risk  365 points | return on risk: to Dec25 0.84%, last year -1.67% (rank 150/160), old -1.21%
+  target 10 stop 200 adds 0x 0: 504 trades, losers 27, longest 123, mean +3.06, risk  202 points | return on risk: to Dec25 1.39%, last year +1.82% (rank 8/160), old -0.50%
+  target 10 stop 200 adds 1x10: 504 trades, losers 17, longest 133, mean +6.10, risk  393 points | return on risk: to Dec25 1.89%, last year +0.76% (rank 71/160), old -1.08%
+  target 10 stop 200 adds 1x20: 504 trades, losers 12, longest 158, mean +8.21, risk  383 points | return on risk: to Dec25 2.50%, last year +1.32% (rank 31/160), old -0.54%
+  target 10 stop 200 adds 1x30: 504 trades, losers 16, longest 158, mean +4.85, risk  373 points | return on risk: to Dec25 1.63%, last year +0.53% (rank 86/160), old -0.59%
+  target 10 stop 200 adds 1x40: 504 trades, losers 15, longest 158, mean +3.97, risk  363 points | return on risk: to Dec25 1.29%, last year +0.62% (rank 79/160), old -0.65%
+  target 10 stop 200 adds 2x10: 504 trades, losers 12, longest 158, mean +10.41, risk  575 points | return on risk: to Dec25 2.19%, last year +0.94% (rank 58/160), old -0.82%
+  target 10 stop 200 adds 2x20: 504 trades, losers  9, longest 158, mean +8.58, risk  545 points | return on risk: to Dec25 1.89%, last year +0.84% (rank 66/160), old -0.69%
+  target 10 stop 200 adds 2x30: 504 trades, losers 13, longest 158, mean +4.23, risk  515 points | return on risk: to Dec25 1.15%, last year +0.06% (rank 94/160), old -0.67%
+  target 10 stop 300 adds 0x 0: 504 trades, losers 23, longest 123, mean +4.35, risk  302 points | return on risk: to Dec25 1.24%, last year +1.91% (rank 5/160), old -0.35%
+  target 10 stop 300 adds 1x10: 504 trades, losers 15, longest 143, mean +7.36, risk  593 points | return on risk: to Dec25 1.26%, last year +1.19% (rank 40/160), old -0.84%
+  target 10 stop 300 adds 1x20: 504 trades, losers 10, longest 168, mean +9.80, risk  583 points | return on risk: to Dec25 1.84%, last year +1.32% (rank 30/160), old -0.37%
+  target 10 stop 300 adds 1x30: 504 trades, losers 13, longest 168, mean +7.60, risk  573 points | return on risk: to Dec25 1.45%, last year +1.04% (rank 52/160), old -0.33%
+  target 10 stop 300 adds 1x40: 504 trades, losers 12, longest 168, mean +6.26, risk  563 points | return on risk: to Dec25 1.12%, last year +1.09% (rank 47/160), old -0.25%
+  target 10 stop 300 adds 2x10: 504 trades, losers 10, longest 168, mean +12.80, risk  875 points | return on risk: to Dec25 1.63%, last year +1.07% (rank 49/160), old -0.55%
+  target 10 stop 300 adds 2x20: 504 trades, losers  7, longest 168, mean +10.85, risk  845 points | return on risk: to Dec25 1.41%, last year +0.99% (rank 54/160), old -0.40%
+  target 10 stop 300 adds 2x30: 504 trades, losers 10, longest 215, mean +8.09, risk  815 points | return on risk: to Dec25 1.10%, last year +0.74% (rank 73/160), old -0.40%
+  adds 0x0: average over 20 target/stop pairs, to Dec25 1.05%, last year +0.81%, old -1.29%
+  adds 1x10: average over 20 target/stop pairs, to Dec25 1.57%, last year +0.01%, old -1.77%
+  adds 1x20: average over 20 target/stop pairs, to Dec25 2.13%, last year +0.35%, old -1.24%
+  adds 1x30: average over 20 target/stop pairs, to Dec25 1.64%, last year +0.23%, old -1.11%
+  adds 1x40: average over 20 target/stop pairs, to Dec25 1.40%, last year +0.34%, old -1.34%
+  adds 2x10: average over 20 target/stop pairs, to Dec25 2.02%, last year +0.28%, old -1.54%
+  adds 2x20: average over 20 target/stop pairs, to Dec25 1.76%, last year +0.09%, old -1.25%
+  adds 2x30: average over 20 target/stop pairs, to Dec25 1.11%, last year -0.18%, old -1.23%
+8s

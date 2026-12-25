@@ -1,0 +1,48 @@
+with the day; (stop, -, escape at 0 after n candles, -)
+   (60, 0, 0, 0) 36/mo choose +2.05 t+1.7 win 84% big losers 5.5/mo dd 579 | next year +2.92 t+1.0 win 75% big 8.9/mo dd 1201 | 2018-23 -1.49
+   (60, 0, 4, 0) 36/mo choose +1.48 t+1.2 win 86% big losers 5.1/mo dd 637 | next year +2.73 t+0.9 win 76% big 8.6/mo dd 1143 | 2018-23 -1.45
+   (60, 0, 16, 0) 36/mo choose +1.81 t+1.5 win 84% big losers 5.5/mo dd 602 | next year +2.87 t+1.0 win 75% big 8.9/mo dd 1211 | 2018-23 -1.74
+   (100, 0, 0, 0) 35/mo choose +2.15 t+1.5 win 90% big losers 3.5/mo dd 976 | next year +5.39 t+1.6 win 85% big 5.2/mo dd 679 | 2018-23 -1.91
+   (100, 0, 4, 0) 35/mo choose +1.71 t+1.3 win 91% big losers 3.0/mo dd 993 | next year +4.87 t+1.5 win 86% big 4.7/mo dd 608 | 2018-23 -1.97
+   (100, 0, 16, 0) 35/mo choose +1.89 t+1.3 win 90% big losers 3.4/mo dd 1014 | next year +5.57 t+1.7 win 86% big 5.0/mo dd 679 | 2018-23 -2.18
+   (150, 0, 0, 0) 34/mo choose +3.42 t+2.1 win 93% big losers 2.4/mo dd 713 | next year +7.95 t+2.2 win 90% big 3.2/mo dd 664 | 2018-23 -1.60
+   (150, 0, 4, 0) 34/mo choose +2.76 t+1.9 win 94% big losers 1.9/mo dd 595 | next year +7.75 t+2.3 win 92% big 2.7/mo dd 646 | 2018-23 -2.50
+   (150, 0, 16, 0) 34/mo choose +2.80 t+1.8 win 93% big losers 2.2/mo dd 797 | next year +8.62 t+2.5 win 91% big 3.0/mo dd 726 | 2018-23 -2.08
+   (200, 0, 0, 0) 33/mo choose +4.90 t+2.9 win 94% big losers 1.8/mo dd 601 | next year +10.44 t+2.8 win 93% big 2.2/mo dd 694 | 2018-23 -1.69
+   (200, 0, 4, 0) 34/mo choose +3.86 t+2.6 win 95% big losers 1.4/mo dd 754 | next year +10.96 t+3.3 win 95% big 1.6/mo dd 694 | 2018-23 -2.45
+   (200, 0, 16, 0) 34/mo choose +4.11 t+2.6 win 95% big losers 1.7/mo dd 647 | next year +11.86 t+3.4 win 94% big 1.8/mo dd 756 | 2018-23 -2.03
+   (300, 0, 0, 0) 33/mo choose +5.68 t+3.3 win 95% big losers 1.6/mo dd 629 | next year +11.05 t+2.7 win 94% big 1.8/mo dd 1312 | 2018-23 -2.10
+   (300, 0, 4, 0) 34/mo choose +4.59 t+3.0 win 96% big losers 1.2/mo dd 943 | next year +10.90 t+3.1 win 96% big 1.2/mo dd 1165 | 2018-23 -2.85
+   (300, 0, 16, 0) 33/mo choose +5.34 t+3.3 win 95% big losers 1.4/mo dd 666 | next year +11.92 t+3.1 win 95% big 1.4/mo dd 1374 | 2018-23 -2.51
+
+against random filters of the same size (38 months): points +6.62, random as good 0.9%; big losers 71, random as few 5.0%; against the day -0.79
+by year {2018: -2.9, 2019: -0.6, 2020: -5.1, 2021: 1.9, 2022: 1.8, 2023: -5.3, 2024: 5.3, 2025: 5.1, 2026: 11.2}
+accounts MFFU Rapid 150K, 38 months / next year alone
+   (100, 0, 0, 0)  2 MNQ | bought 1 burned 0 payouts 2 net 2,642, avg 117/mo | next year bought 1 payouts 0 net -463
+   (100, 0, 0, 0)  3 MNQ | bought 2 burned 1 payouts 14 net 13,339, avg 279/mo | next year bought 1 payouts 1 net 894
+   (100, 0, 0, 0)  4 MNQ | bought 4 burned 3 payouts 6 net 10,248, avg 328/mo | next year bought 1 payouts 1 net 2,726
+   (100, 0, 0, 0)  5 MNQ | bought 6 burned 5 payouts 14 net 19,267, avg 530/mo | next year bought 2 payouts 5 net 9,428
+   (100, 0, 0, 0)  6 MNQ | bought 8 burned 8 payouts 13 net 17,169, avg 493/mo | next year bought 2 payouts 6 net 10,951
+   (100, 0, 0, 0)  8 MNQ | bought 14 burned 14 payouts 19 net 22,332, avg 573/mo | next year bought 4 payouts 5 net 8,666
+   (100, 0, 0, 0) 10 MNQ | bought 19 burned 19 payouts 21 net 29,044, avg 881/mo | next year bought 4 payouts 6 net 16,000
+   (200, 0, 0, 0)  2 MNQ | bought 1 burned 0 payouts 22 net 16,760, avg 511/mo | next year bought 1 payouts 2 net 2,197
+   (200, 0, 0, 0)  3 MNQ | bought 2 burned 1 payouts 26 net 23,164, avg 688/mo | next year bought 1 payouts 9 net 9,745
+   (200, 0, 0, 0)  4 MNQ | bought 6 burned 5 payouts 34 net 29,682, avg 787/mo | next year bought 3 payouts 7 net 10,250
+   (200, 0, 0, 0)  5 MNQ | bought 8 burned 7 payouts 45 net 42,412, avg 1,132/mo | next year bought 3 payouts 11 net 16,275
+   (200, 0, 0, 0)  6 MNQ | bought 10 burned 10 payouts 44 net 48,296, avg 1,257/mo | next year bought 5 payouts 9 net 14,674
+   (200, 0, 0, 0)  8 MNQ | bought 16 burned 16 payouts 43 net 41,710, avg 1,176/mo | next year bought 3 payouts 12 net 24,374
+   (200, 0, 0, 0) 10 MNQ | bought 21 burned 21 payouts 39 net 49,979, avg 1,478/mo | next year bought 6 payouts 10 net 23,132
+   (200, 0, 4, 0)  2 MNQ | bought 1 burned 0 payouts 22 net 15,953, avg 527/mo | next year bought 1 payouts 4 net 3,855
+   (200, 0, 4, 0)  3 MNQ | bought 3 burned 2 payouts 29 net 24,419, avg 707/mo | next year bought 2 payouts 5 net 4,951
+   (200, 0, 4, 0)  4 MNQ | bought 4 burned 3 payouts 26 net 25,582, avg 781/mo | next year bought 2 payouts 7 net 10,186
+   (200, 0, 4, 0)  5 MNQ | bought 9 burned 8 payouts 35 net 37,062, avg 1,103/mo | next year bought 2 payouts 10 net 16,080
+   (200, 0, 4, 0)  6 MNQ | bought 11 burned 11 payouts 34 net 38,897, avg 1,156/mo | next year bought 3 payouts 8 net 14,299
+   (200, 0, 4, 0)  8 MNQ | bought 15 burned 15 payouts 37 net 44,328, avg 1,418/mo | next year bought 4 payouts 12 net 24,572
+   (200, 0, 4, 0) 10 MNQ | bought 31 burned 31 payouts 43 net 39,945, avg 1,248/mo | next year bought 11 payouts 10 net 20,033
+   (300, 0, 0, 0)  2 MNQ | bought 2 burned 1 payouts 18 net 12,088, avg 360/mo | next year bought 1 payouts 2 net 2,169
+   (300, 0, 0, 0)  3 MNQ | bought 3 burned 2 payouts 39 net 30,661, avg 866/mo | next year bought 2 payouts 1 net 2,161
+   (300, 0, 0, 0)  4 MNQ | bought 6 burned 5 payouts 52 net 46,488, avg 1,508/mo | next year bought 3 payouts 9 net 11,648
+   (300, 0, 0, 0)  5 MNQ | bought 10 burned 9 payouts 39 net 40,254, avg 1,273/mo | next year bought 4 payouts 12 net 16,515
+   (300, 0, 0, 0)  6 MNQ | bought 14 burned 14 payouts 52 net 56,317, avg 1,771/mo | next year bought 6 payouts 18 net 23,658
+   (300, 0, 0, 0)  8 MNQ | bought 27 burned 27 payouts 42 net 31,114, avg 831/mo | next year bought 11 payouts 9 net 13,534
+   (300, 0, 0, 0) 10 MNQ | bought 37 burned 37 payouts 34 net 41,042, avg 1,258/mo | next year bought 15 payouts 12 net 20,957
