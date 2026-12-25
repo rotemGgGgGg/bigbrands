@@ -1,0 +1,40 @@
+
+target 4: correlation said-real NQ 16-19 +0.034 NQ 20-23 +0.027 NQ 23-26 +0.013 ES 16-19 +0.030 ES 20-23 +0.029 ES 23-26 +0.018
+  expects +0.0R NQ: 16-19 n 179 win 21% -0.12R -0.2 pts (t -0.8) risk 12 | 20-23 n 648 win 25% +0.13R +3.3 pts (t +1.6) risk 21 | 23-26 n 620 win 24% +0.07R +1.6 pts (t +0.8) risk 27
+  expects +0.0R ES: 16-19 n 31 win 16% -0.37R -2.6 pts (t -1.1) risk 5 | 20-23 n 104 win 25% +0.02R -0.3 pts (t +0.1) risk 8 | 23-26 n 76 win 21% -0.10R -1.1 pts (t -0.4) risk 8
+  expects +0.1R NQ: 16-19 n 31 win 23% -0.10R +1.0 pts (t -0.3) risk 15 | 20-23 n 81 win 16% -0.30R -9.5 pts (t -1.5) risk 25 | 23-26 n 47 win 30% +0.37R +9.3 pts (t +1.1) risk 28
+  expects +0.1R ES: 
+  expects +0.2R NQ: 
+  expects +0.2R ES: 
+  expects +0.3R NQ: 
+  expects +0.3R ES: 
+
+target 6: correlation said-real NQ 16-19 +0.032 NQ 20-23 +0.026 NQ 23-26 +0.015 ES 16-19 +0.027 ES 20-23 +0.030 ES 23-26 +0.018
+  expects +0.0R NQ: 16-19 n 210 win 20% -0.01R +0.6 pts (t -0.1) risk 11 | 20-23 n 878 win 17% -0.02R +0.8 pts (t -0.2) risk 18 | 23-26 n 799 win 19% +0.04R +2.4 pts (t +0.4) risk 24
+  expects +0.0R ES: 16-19 n 53 win 11% -0.46R -2.7 pts (t -1.6) risk 5 | 20-23 n 203 win 19% -0.00R +0.1 pts (t -0.0) risk 7 | 23-26 n 131 win 20% -0.12R -0.8 pts (t -0.6) risk 8
+  expects +0.1R NQ: 16-19 n 46 win 17% -0.27R -0.1 pts (t -0.9) risk 13 | 20-23 n 227 win 19% +0.11R +4.3 pts (t +0.7) risk 21 | 23-26 n 152 win 18% -0.03R -1.4 pts (t -0.2) risk 24
+  expects +0.1R ES: 20-23 n 24 win 21% +0.10R +1.2 pts (t +0.2) risk 7
+  expects +0.2R NQ: 20-23 n 16 win 25% +0.38R +12.2 pts (t +0.5) risk 30 | 23-26 n 15 win 20% +0.32R +9.1 pts (t +0.4) risk 20
+  expects +0.2R ES: 
+  expects +0.3R NQ: 
+  expects +0.3R ES: 
+
+target 10: correlation said-real NQ 16-19 +0.023 NQ 20-23 +0.027 NQ 23-26 +0.021 ES 16-19 +0.022 ES 20-23 +0.032 ES 23-26 +0.021
+  expects +0.0R NQ: 16-19 n 318 win 15% -0.02R +0.2 pts (t -0.1) risk 10 | 20-23 n 1149 win 13% +0.02R +1.7 pts (t +0.2) risk 13 | 23-26 n 1100 win 14% +0.10R +3.0 pts (t +1.0) risk 22
+  expects +0.0R ES: 16-19 n 88 win 9% -0.58R -2.9 pts (t -2.5) risk 5 | 20-23 n 408 win 14% -0.00R -0.1 pts (t -0.0) risk 6 | 23-26 n 270 win 20% +0.12R +0.9 pts (t +0.6) risk 7
+  expects +0.1R NQ: 16-19 n 123 win 19% +0.23R +3.3 pts (t +0.8) risk 11 | 20-23 n 540 win 16% +0.22R +5.3 pts (t +1.6) risk 14 | 23-26 n 362 win 18% +0.24R +6.3 pts (t +1.4) risk 24
+  expects +0.1R ES: 16-19 n 32 win 19% +0.15R +0.9 pts (t +0.3) risk 5 | 20-23 n 117 win 18% +0.48R +3.7 pts (t +1.4) risk 6 | 23-26 n 36 win 17% +0.18R +0.9 pts (t +0.3) risk 8
+  expects +0.2R NQ: 16-19 n 22 win 18% -0.20R +0.9 pts (t -0.5) risk 13 | 20-23 n 166 win 20% +0.85R +13.0 pts (t +2.7) risk 16 | 23-26 n 54 win 15% +0.40R +9.8 pts (t +0.8) risk 24
+  expects +0.2R ES: 20-23 n 30 win 27% +1.77R +11.5 pts (t +2.0) risk 6
+  expects +0.3R NQ: 20-23 n 40 win 22% +1.02R +13.1 pts (t +1.5) risk 16
+  expects +0.3R ES: 
+
+target 16:45: correlation said-real NQ 16-19 +0.003 NQ 20-23 +0.005 NQ 23-26 -0.002 ES 16-19 +0.009 ES 20-23 +0.002 ES 23-26 +0.012
+  expects +0.0R NQ: 16-19 n 240 win 13% -0.35R -4.0 pts (t -1.9) risk 11 | 20-23 n 708 win 20% +0.28R +7.9 pts (t +2.4) risk 23 | 23-26 n 699 win 19% +0.08R +3.0 pts (t +0.7) risk 27
+  expects +0.0R ES: 16-19 n 64 win 12% -0.62R -2.7 pts (t -3.0) risk 5 | 20-23 n 211 win 15% -0.26R -1.7 pts (t -1.6) risk 7 | 23-26 n 172 win 25% +0.06R +0.4 pts (t +0.3) risk 7
+  expects +0.1R NQ: 16-19 n 69 win 23% -0.11R -0.0 pts (t -0.4) risk 12 | 20-23 n 229 win 21% -0.03R +0.8 pts (t -0.2) risk 20 | 23-26 n 242 win 20% +0.03R +2.1 pts (t +0.2) risk 26
+  expects +0.1R ES: 16-19 n 13 win 23% -0.30R -0.4 pts (t -0.6) risk 5 | 20-23 n 22 win 14% -0.20R -1.1 pts (t -0.3) risk 7 | 23-26 n 14 win 0% -1.13R -7.9 pts (t -200.3) risk 7
+  expects +0.2R NQ: 16-19 n 18 win 22% +0.15R +8.8 pts (t +0.2) risk 12 | 20-23 n 25 win 28% +0.63R +9.9 pts (t +1.0) risk 16 | 23-26 n 29 win 24% +0.33R +4.5 pts (t +0.6) risk 23
+  expects +0.2R ES: 
+  expects +0.3R NQ: 
+  expects +0.3R ES: 

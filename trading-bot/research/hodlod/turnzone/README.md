@@ -44,5 +44,5 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
      - Chosen again every year 2019-2026: 1,028 trades, +6.5 pts, t 3.2, 8 of 8 years positive, deepest fall 1,274.
      - Whole choice on signals moved to other days, 50 runs: judge at most t 1.87 (real 2.1), every-year at most 2.42 (real 3.2).
      - ES: judge about zero (-.2). NQ only.
-     - Weak points: losing run 17 trades, deepest fall 1,488 pts ($2,976 a MNQ); one minute late leaves +2.2 in the judge; stops of 15-25 points leave +.8 to +1.6. Last year on 1-second bars (94 days, out 16:00): positive but thin, see `rr4sec.txt`. The signal was picked in section 11 on the same years.
+     - Weak points: losing run 17 trades, deepest fall 1,488 pts ($2,976 a MNQ); one minute late leaves +2.2 in the judge; stops of 15-25 points leave +.8 to +1.6. Last year on 1-second bars (94 days, out 16:00): +1.2 pts a trade against +2.7 on minutes, and one minute late loses 5.2 on both. The signal was picked in section 11 on the same years.
      - FROZEN 26 Dec 2026 exactly as written here; later days are the clean test.
