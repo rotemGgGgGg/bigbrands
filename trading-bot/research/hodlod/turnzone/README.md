@@ -1,0 +1,7 @@
+# Turn zone: a level that catches the day's low / high (25 Dec 2026)
+NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 points now).
+
+1. **Known in advance (`zones.py`)**: 35 kinds of level (yesterday, week, Asia, London, overnight, opening range, value area, map lines, range from the other end, round numbers). When price reaches one as a new low / high of the day, a .2u zone holds 15-35 %, and random levels .07-.35u away hold the same. No kind is better in all three periods or markets. If anything yesterday's and the 2 / 5-day extremes hold a little LESS.
+2. **All of them in a learning machine (`smart_touch.py`)**, trained on earlier years only: AUC .59-.65 against .59-.64 for the map's odds alone. Buying its best zones loses in most periods. (First run showed .65-.70 and +19 points on NQ: that was look-ahead, levels not formed yet were counted and the best touch of the day was picked afterwards. Fixed.)
+3. **Drawn after the bounce (`smart_turn.py`, `retest.py`)**: first moment the map says 80 % that the low / high is in. It holds (.1u spare) 83-92 % in EVERY year 2016-2026 on all three; the 90 % version 90-96 %. Median time 11:00 NY on NQ, on 75 % of day-sides, price already about .9u away. The machine adds nothing to the map here either.
+4. **But it is not an entry**: price comes back to the zone in about 20 % of cases, and then it holds only 34-48 %. Buying the return loses in all 18 market / period / threshold cells.
