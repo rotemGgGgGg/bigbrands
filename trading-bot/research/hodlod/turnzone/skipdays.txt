@@ -1,0 +1,38 @@
+
+=== signal (0.9, 0.25, (930, 990)), % of sigma a day
+  all days: n 253 +10.7 (t +2.7) | n 288 +9.6 (t +3.1) | n 296 +6.8 (t +2.3)
+  124 filters, does the gain repeat? rank agreement 2020-23 - judge -0.05, 2016-19 - judge +0.29, 2016-19 - 2020-23 +0.32
+  PICK first, then next by t
+    drop high third of o                        n 177 +14.6 (t +3.0) | n 183 +14.9 (t +3.8) | n 209 +8.2 (t +2.3)
+    drop high third of oth                      n 175 +14.0 (t +2.9) | n 185 +13.5 (t +3.7) | n 202 +7.7 (t +2.1)
+    drop high half  of o                        n 131 +15.8 (t +2.9) | n 140 +15.8 (t +3.6) | n 152 +7.1 (t +1.7)
+    drop high half  of oth                      n 128 +15.0 (t +2.7) | n 143 +14.9 (t +3.5) | n 152 +11.0 (t +2.6)
+    drop low third  of sig                      n 112 +12.7 (t +2.1) | n 248 +11.8 (t +3.5) | n 229 +5.7 (t +1.9)
+    drop high third of wild                     n 164 +10.8 (t +2.3) | n 196 +12.0 (t +3.3) | n 187 +6.5 (t +1.9)
+  help most in both early periods
+    drop high third of o                        n 177 +14.6 (t +3.0) | n 183 +14.9 (t +3.8) | n 209 +8.2 (t +2.3)
+    drop high third of oth                      n 175 +14.0 (t +2.9) | n 185 +13.5 (t +3.7) | n 202 +7.7 (t +2.1)
+    drop high half  of o                        n 131 +15.8 (t +2.9) | n 140 +15.8 (t +3.6) | n 152 +7.1 (t +1.7)
+    drop high half  of oth                      n 128 +15.0 (t +2.7) | n 143 +14.9 (t +3.5) | n 152 +11.0 (t +2.6)
+    drop low third  of up from 18:00 with trade n 170 +13.0 (t +2.6) | n 190 +11.9 (t +3.1) | n 206 +6.7 (t +1.9)
+    drop high half  of age                      n 127 +17.0 (t +2.7) | n 144 +12.6 (t +2.6) | n 141 +2.5 (t +0.6)
+  gain of the pick in the judge +1.3, better than 72% of placebos; chosen every year: kept n 451 +9.7 (t +3.9) against all days +8.4 (t +4.1), better than 83%
+
+=== signal (0.9, 0.4, (930, 1080)), % of sigma a day
+  all days: n 646 +4.2 (t +1.9) | n 628 +6.1 (t +3.1) | n 592 +4.0 (t +2.1)
+  124 filters, does the gain repeat? rank agreement 2020-23 - judge +0.19, 2016-19 - judge +0.38, 2016-19 - 2020-23 +0.38
+  PICK first, then next by t
+    drop high third of oth                      n 427 +7.0 (t +2.6) | n 422 +10.8 (t +4.5) | n 403 +4.8 (t +2.1)
+    drop high third of o                        n 401 +6.4 (t +2.3) | n 445 +9.2 (t +3.9) | n 423 +5.5 (t +2.4)
+    drop high half  of o                        n 304 +9.1 (t +2.8) | n 334 +9.8 (t +3.6) | n 340 +5.2 (t +2.1)
+    drop high half  of oth                      n 306 +7.1 (t +2.3) | n 331 +9.1 (t +3.6) | n 321 +4.5 (t +1.8)
+    drop high third of rvol                     n 423 +6.3 (t +2.4) | n 426 +8.2 (t +3.6) | n 396 +3.5 (t +1.7)
+    drop low third  of p                        n 478 +4.9 (t +1.9) | n 371 +9.1 (t +3.5) | n 392 +3.6 (t +1.6)
+  help most in both early periods
+    drop high third of oth                      n 427 +7.0 (t +2.6) | n 422 +10.8 (t +4.5) | n 403 +4.8 (t +2.1)
+    drop high half  of o                        n 304 +9.1 (t +2.8) | n 334 +9.8 (t +3.6) | n 340 +5.2 (t +2.1)
+    drop high third of rvol                     n 423 +6.3 (t +2.4) | n 426 +8.2 (t +3.6) | n 396 +3.5 (t +1.7)
+    drop high third of o                        n 401 +6.4 (t +2.3) | n 445 +9.2 (t +3.9) | n 423 +5.5 (t +2.4)
+    drop low half   of age2                     n 326 +7.1 (t +2.2) | n 311 +8.9 (t +3.2) | n 300 +3.3 (t +1.3)
+    drop low half   of vwap                     n 296 +7.2 (t +2.1) | n 341 +9.3 (t +3.2) | n 322 +6.3 (t +2.3)
+  gain of the pick in the judge +0.9, better than 74% of placebos; chosen every year: kept n 903 +6.9 (t +4.2) against all days +5.1 (t +3.9), better than 95%

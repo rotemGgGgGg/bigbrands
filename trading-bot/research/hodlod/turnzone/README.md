@@ -46,3 +46,11 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
      - ES: judge about zero (-.2). NQ only.
      - Weak points: losing run 17 trades, deepest fall 1,488 pts ($2,976 a MNQ); one minute late leaves +2.2 in the judge; stops of 15-25 points leave +.8 to +1.6. Last year on 1-second bars (94 days, out 16:00): +1.2 pts a trade against +2.7 on minutes, and one minute late loses 5.2 on both. The signal was picked in section 11 on the same years.
      - FROZEN 26 Dec 2026 exactly as written here; later days are the clean test.
+14. **Running the stop, 26 Dec 2026 (`manage.py`, `skipdays.py`, `final40.py`, `lockcheck.py`).** 17,280 rules around section 13: 10 stops of 20-40 points, 24 ways to move the stop, 6 targets, 1-3 tries, 4 signals; every rule scored as the average of entering 0, 2 and 5 minutes late.
+   - Chosen again every year 2019-2026: t 3.7, 8 of 8 years positive; 8 runs on signals moved to other days reach at most 1.8. The single pick of 2020 - Jun 2023 (until 12:00, lock after 2R, 1:8) is weaker in the judge: +4.9 pts, last 12 months -1.2.
+   - **The yearly choice settled for 2024-2026 on: section 13's signal and re-entry, stop 35, stop moved to +1R once 3R was reached, no target, out 16:45, 3 tries.** NQ judge: 504 trades, 31 % wins (zero at 24 %), avg win 112, loss 35, +10.5 pts a trade, t 2.6, fall 1,144; section 13's rule: +6.4. 2025 is -72 pts.
+   - Checked by a second code (same trades), and on 1-second bars of the last year (94 days, out 16:00): +7.7 pts against +1.2 for section 13's rule; 1 / 2 / 5 minutes late +5.7 / +1.0 / +7.2.
+   - Stops under 28 points, trailing stops and moving to entry after 1R all score lower. 30-33 is close to 35-40.
+   - Throwing days away: 124 filters on two signals. Best: the other end's odds in the lower two thirds. It gains +1.3 % of sigma a day in the judge, better than only 72 % of shuffled days, so it is NOT added.
+   - Weak points: without the ten best trades the judge is -.9 pts a trade; the gain over section 13 is t 1.6 in the judge; losing run 13 (20 in 2020-23); avg win is 3.2 times the loss, not 4; ES was not run here.
+   - FROZEN 26 Dec 2026 next to section 13; later days are the clean test for both.

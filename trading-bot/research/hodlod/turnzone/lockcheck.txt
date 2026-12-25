@@ -1,0 +1,7 @@
+separate code: +4.7 | +11.4 | +10.5 | +10.9 (1349 trades) | manage.py +4.7 | +11.4 | +10.5 | +10.9 (1349 trades)
+last year, 94 days, out 16:00, 0 min late: minutes +8.2, seconds +7.7 pts a trade (total +1424, 186 trades) | old rule on seconds +1.2 (total +224)
+last year, 94 days, out 16:00, 1 min late: minutes +8.1, seconds +5.7 pts a trade (total +1083, 189 trades) | old rule on seconds -5.2 (total -996)
+last year, 94 days, out 16:00, 2 min late: minutes +2.6, seconds +1.0 pts a trade (total +183, 182 trades) | old rule on seconds +0.5 (total +81)
+last year, 94 days, out 16:00, 5 min late: minutes +7.0, seconds +7.2 pts a trade (total +1245, 174 trades) | old rule on seconds +4.0 (total +684)
+gain over the old rule, % of sigma a day: 2016-19 +7.9 (t +2.9) | 2020-23 +0.8 (t +0.4) | JUDGE +4.0 (t +1.6) | last 12 months +4.9 (t +0.9)
+t of the rule after dropping its best days of the judge: best 0: +9.1%, best 3: +5.9%, best 5: +4.3%, best 10: +1.1%

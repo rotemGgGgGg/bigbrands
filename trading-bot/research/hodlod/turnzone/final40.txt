@@ -1,0 +1,70 @@
+
+old: stop 40, 1:4
+    2016-19         trades  377 (8 a month) win 32% (zero at 28%) avg win 34 loss 13 = 1:2.6 | +1.8 pts a trade (t +1.8) | +175 pts a year | fall 229 | losing run 10
+    2020-23         trades  462 (11 a month) win 32% (zero at 24%) avg win 104 loss 33 = 1:3.1 | +11.2 pts a trade (t +3.7) | +1478 pts a year | fall 787 | losing run 17
+    JUDGE           trades  498 (12 a month) win 28% (zero at 24%) avg win 121 loss 38 = 1:3.2 | +6.4 pts a trade (t +2.1) | +926 pts a year | fall 1488 | losing run 15
+    last 12 months  trades  186 (15 a month) win 24% (zero at 22%) avg win 141 loss 41 = 1:3.5 | +3.3 pts a trade (t +0.2) | +620 pts a year | fall 1488 | losing run 15
+
+old: stop 40, 1:4 + FILTER
+    2016-19         trades  266 (6 a month) win 33% (zero at 27%) avg win 35 loss 13 = 1:2.7 | +2.6 pts a trade (t +2.1) | +170 pts a year | fall 267 | losing run 13
+    2020-23         trades  283 (7 a month) win 37% (zero at 24%) avg win 105 loss 33 = 1:3.2 | +18.0 pts a trade (t +4.7) | +1458 pts a year | fall 497 | losing run 14
+    JUDGE           trades  358 (9 a month) win 30% (zero at 24%) avg win 122 loss 38 = 1:3.2 | +9.3 pts a trade (t +2.3) | +969 pts a year | fall 961 | losing run 11
+    last 12 months  trades  129 (11 a month) win 28% (zero at 22%) avg win 141 loss 41 = 1:3.4 | +9.9 pts a trade (t +1.0) | +1273 pts a year | fall 961 | losing run 11
+
+stop 35, lock +1R after 3R, 16:45
+    2016-19         trades  372 (8 a month) win 35% (zero at 25%) avg win 38 loss 13 = 1:2.9 | +4.7 pts a trade (t +3.1) | +436 pts a year | fall 229 | losing run 8
+    2020-23         trades  473 (11 a month) win 34% (zero at 25%) avg win 95 loss 31 = 1:3.0 | +11.4 pts a trade (t +3.4) | +1541 pts a year | fall 768 | losing run 20
+    JUDGE           trades  504 (12 a month) win 31% (zero at 24%) avg win 112 loss 35 = 1:3.2 | +10.5 pts a trade (t +2.6) | +1527 pts a year | fall 1144 | losing run 13
+    last 12 months  trades  189 (16 a month) win 26% (zero at 20%) avg win 145 loss 36 = 1:4.0 | +10.9 pts a trade (t +0.9) | +2063 pts a year | fall 1144 | losing run 13
+
+stop 35, lock +1R after 3R, 16:45 + FILTER
+    2016-19         trades  264 (6 a month) win 36% (zero at 25%) avg win 39 loss 13 = 1:2.9 | +5.3 pts a trade (t +2.9) | +351 pts a year | fall 201 | losing run 13
+    2020-23         trades  293 (7 a month) win 39% (zero at 25%) avg win 92 loss 31 = 1:2.9 | +16.3 pts a trade (t +4.0) | +1369 pts a year | fall 477 | losing run 14
+    JUDGE           trades  363 (9 a month) win 31% (zero at 24%) avg win 110 loss 35 = 1:3.1 | +10.4 pts a trade (t +2.4) | +1093 pts a year | fall 1188 | losing run 11
+    last 12 months  trades  132 (11 a month) win 28% (zero at 23%) avg win 125 loss 36 = 1:3.4 | +8.9 pts a trade (t +0.6) | +1172 pts a year | fall 1107 | losing run 11
+
+same, target 1:8
+    2016-19         trades  372 (8 a month) win 35% (zero at 25%) avg win 38 loss 13 = 1:2.9 | +4.7 pts a trade (t +3.1) | +434 pts a year | fall 229 | losing run 8
+    2020-23         trades  473 (11 a month) win 34% (zero at 25%) avg win 94 loss 31 = 1:3.0 | +10.9 pts a trade (t +3.5) | +1475 pts a year | fall 768 | losing run 20
+    JUDGE           trades  504 (12 a month) win 31% (zero at 25%) avg win 107 loss 35 = 1:3.1 | +8.8 pts a trade (t +2.8) | +1286 pts a year | fall 1159 | losing run 13
+    last 12 months  trades  189 (16 a month) win 26% (zero at 22%) avg win 125 loss 36 = 1:3.5 | +5.7 pts a trade (t +0.8) | +1076 pts a year | fall 1098 | losing run 13
+
+same, target 1:8 + FILTER
+    2016-19         trades  264 (6 a month) win 36% (zero at 25%) avg win 39 loss 13 = 1:3.0 | +5.5 pts a trade (t +3.1) | +366 pts a year | fall 201 | losing run 13
+    2020-23         trades  293 (7 a month) win 39% (zero at 25%) avg win 92 loss 31 = 1:2.9 | +16.3 pts a trade (t +4.2) | +1365 pts a year | fall 477 | losing run 14
+    JUDGE           trades  363 (9 a month) win 31% (zero at 24%) avg win 111 loss 35 = 1:3.1 | +10.6 pts a trade (t +2.7) | +1119 pts a year | fall 998 | losing run 11
+    last 12 months  trades  132 (11 a month) win 28% (zero at 23%) avg win 124 loss 36 = 1:3.4 | +8.6 pts a trade (t +1.0) | +1137 pts a year | fall 998 | losing run 11
+
+grid pick: until 12:00, stop 40, lock +1R after 2R, 1:8
+    2016-19         trades  877 (18 a month) win 37% (zero at 33%) avg win 25 loss 12 = 1:2.0 | +1.5 pts a trade (t +1.4) | +340 pts a year | fall 495 | losing run 11
+    2020-23         trades  901 (21 a month) win 40% (zero at 32%) avg win 72 loss 33 = 1:2.1 | +8.2 pts a trade (t +4.2) | +2114 pts a year | fall 948 | losing run 13
+    JUDGE           trades  891 (22 a month) win 38% (zero at 34%) avg win 74 loss 38 = 1:1.9 | +4.9 pts a trade (t +2.5) | +1272 pts a year | fall 1876 | losing run 21
+    last 12 months  trades  321 (27 a month) win 32% (zero at 33%) avg win 81 loss 41 = 1:2.0 | -1.2 pts a trade (t -0.4) | -389 pts a year | fall 1876 | losing run 21
+
+grid pick: until 12:00, stop 40, lock +1R after 2R, 1:8 + FILTER
+    2016-19         trades  555 (12 a month) win 38% (zero at 32%) avg win 27 loss 12 = 1:2.2 | +2.4 pts a trade (t +1.7) | +341 pts a year | fall 243 | losing run 9
+    2020-23         trades  634 (15 a month) win 41% (zero at 31%) avg win 77 loss 34 = 1:2.3 | +11.5 pts a trade (t +4.8) | +2096 pts a year | fall 900 | losing run 18
+    JUDGE           trades  632 (15 a month) win 40% (zero at 34%) avg win 73 loss 38 = 1:1.9 | +6.2 pts a trade (t +2.7) | +1149 pts a year | fall 844 | losing run 15
+    last 12 months  trades  218 (18 a month) win 34% (zero at 31%) avg win 90 loss 41 = 1:2.2 | +4.3 pts a trade (t +0.7) | +924 pts a year | fall 844 | losing run 15
+
+stop 35, lock, 16:45: points a trade 2016-19 | 2020-23 | judge | last 12 months
+  all     0 min late +4.7 | +11.4 | +10.5 | +10.9      old rule +1.8 | +11.2 | +6.4 | +3.3
+  all     1 min late +4.3 | +10.4 | +9.1 | +9.4      old rule +1.1 | +8.3 | +2.2 | -5.5
+  all     2 min late +4.1 | +8.3 | +7.1 | +2.8      old rule +0.7 | +7.2 | +2.8 | -1.2
+  all     3 min late +3.0 | +11.4 | +8.0 | +6.9      old rule +0.9 | +9.4 | +2.6 | -0.5
+  all     5 min late +4.0 | +11.7 | +6.6 | +8.0      old rule +1.6 | +8.6 | +5.8 | +5.5
+  all    10 min late +2.3 | +9.5 | -0.0 | -4.5      old rule +0.3 | +7.4 | +5.1 | +3.9
+  +1 pt cost    +3.7 | +10.4 | +9.5 | +9.9
+  by year 2016 +164, 2017 +344, 2018 +536, 2019 +694, 2020 +1265, 2021 +1494, 2022 +2479, 2023 +872, 2024 +2434, 2025 -72, 2026 +2181
+  buy +5.7 | +14.2 | +7.0 | +13.3   sell +3.6 | +8.4 | +14.0 | +9.1
+  share of trades reaching 4R or more in the judge 9%; without the best 10 trades of the judge -0.9
+  filter  0 min late +5.3 | +16.3 | +10.4 | +8.9
+  filter  1 min late +5.8 | +16.6 | +8.7 | +4.8
+  filter  2 min late +5.7 | +13.1 | +8.7 | +2.7
+  filter  3 min late +4.4 | +17.2 | +11.9 | +11.4
+  filter  5 min late +5.9 | +15.5 | +8.6 | +10.1
+  filter 10 min late +2.9 | +15.8 | +0.7 | -6.1
+  +1 pt cost    +4.3 | +15.3 | +9.4 | +7.9
+  by year 2016 -10, 2017 +358, 2018 +468, 2019 +581, 2020 +748, 2021 +1942, 2022 +1964, 2023 +1016, 2024 +1917, 2025 -265, 2026 +1230
+  buy +5.8 | +13.1 | +7.4 | +14.2   sell +4.7 | +20.4 | +13.4 | +4.0
+  share of trades reaching 4R or more in the judge 10%; without the best 10 trades of the judge -2.6
