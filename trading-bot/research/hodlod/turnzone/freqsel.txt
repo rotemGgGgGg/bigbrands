@@ -1,0 +1,60 @@
+
+=== win 4 x loss for real: best 6 (different window / trigger)
+  this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 3 a day | stop 35 entry after 2 target 16:45
+     score 2.36 | 16-19 t +2.5 13/month win 22% 1:4.9 +2.9 pts | 20-23 t +2.3 15/month win 20% 1:5.3 +5.9 pts | JUDGE t +2.1 17/month win 14% 1:7.9 +7.8 pts
+  this end 85%+, other <= 15% | 09:30-11:00 | none | up to 5 a day | stop 35 entry after 2 target 16:45
+     score 2.26 | 16-19 t +2.5 13/month win 22% 1:4.9 +2.7 pts | 20-23 t +2.2 15/month win 19% 1:5.3 +5.3 pts | JUDGE t +2.0 17/month win 14% 1:7.8 +7.0 pts
+  this end 60%+, other <= 40% | 09:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 30 entry after 2 target 1:10
+     score 1.78 | 16-19 t +2.0 14/month win 26% 1:3.7 +2.2 pts | 20-23 t +2.2 15/month win 21% 1:4.7 +4.9 pts | JUDGE t +1.2 14/month win 19% 1:4.6 +1.7 pts
+  this end 40%+, other <= 100% | 09:30-15:30 | with us last 30 min | up to 1 a day | stop 35 entry after 2 target 16:45
+     score 1.76 | 16-19 t +1.9 21/month win 19% 1:5.5 +2.0 pts | 20-23 t +1.9 21/month win 16% 1:6.7 +5.0 pts | JUDGE t +2.5 21/month win 14% 1:8.0 +8.0 pts
+  this end 85%+, other <= 15% | 09:30-15:30 | none | up to 5 a day | stop 35 entry after 2 target 16:45
+     score 1.58 | 16-19 t +1.7 27/month win 23% 1:3.8 +1.4 pts | 20-23 t +2.9 33/month win 23% 1:4.1 +4.4 pts | JUDGE t +0.8 37/month win 17% 1:5.2 +0.7 pts
+  this end 40%+, other <= 100% | 09:30-11:00 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 25 entry after 2 target 16:45
+     score 1.56 | 16-19 t +1.2 15/month win 19% 1:4.9 +1.3 pts | 20-23 t +1.1 15/month win 14% 1:7.0 +1.6 pts | JUDGE t -0.5 15/month win 10% 1:8.9 -0.2 pts
+  chosen again every year: t +2.8, 20 a month, win 16%, 1:6.4, +4.1 pts | 2019 +655, 2020 -193, 2021 +1038, 2022 +1396, 2023 +866, 2024 +2323, 2025 +525, 2026 +1212
+     2019 this end 75%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 30 entry after 2 target 16:45
+     2020 this end 85%+, other <= 40% | 09:30-11:00 | none | up to 5 a day | stop 30 entry after 2 target 16:45
+     2021 this end 60%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 2 a day | stop 35 entry after 2 target 16:45
+     2022 this end 75%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 35 entry after 2 target 16:45
+     2023 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 3 a day | stop 35 entry after 2 target 1:10
+     2024 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 40 entry after 2 target 1:10
+     2025 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 35 entry after 2 target 16:45
+     2026 this end 85%+, other <= 15% | 09:30-11:00 | none | up to 5 a day | stop 25 entry after 2 target 16:45
+
+=== target 1:4 or more: best 6 (different window / trigger)
+  this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 3 a day | stop 35 entry after 2 target 16:45
+     score 2.36 | 16-19 t +2.5 13/month win 22% 1:4.9 +2.9 pts | 20-23 t +2.3 15/month win 20% 1:5.3 +5.9 pts | JUDGE t +2.1 17/month win 14% 1:7.9 +7.8 pts
+  this end 85%+, other <= 15% | 09:30-11:00 | none | up to 5 a day | stop 35 entry after 2 target 16:45
+     score 2.26 | 16-19 t +2.5 13/month win 22% 1:4.9 +2.7 pts | 20-23 t +2.2 15/month win 19% 1:5.3 +5.3 pts | JUDGE t +2.0 17/month win 14% 1:7.8 +7.0 pts
+  this end 60%+, other <= 40% | 09:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 30 entry after 2 target 1:10
+     score 1.78 | 16-19 t +2.0 14/month win 26% 1:3.7 +2.2 pts | 20-23 t +2.2 15/month win 21% 1:4.7 +4.9 pts | JUDGE t +1.2 14/month win 19% 1:4.6 +1.7 pts
+  this end 40%+, other <= 100% | 09:30-15:30 | with us last 30 min | up to 1 a day | stop 35 entry after 2 target 16:45
+     score 1.76 | 16-19 t +1.9 21/month win 19% 1:5.5 +2.0 pts | 20-23 t +1.9 21/month win 16% 1:6.7 +5.0 pts | JUDGE t +2.5 21/month win 14% 1:8.0 +8.0 pts
+  this end 85%+, other <= 15% | 09:30-15:30 | none | up to 5 a day | stop 35 entry after 2 target 16:45
+     score 1.58 | 16-19 t +1.7 27/month win 23% 1:3.8 +1.4 pts | 20-23 t +2.9 33/month win 23% 1:4.1 +4.4 pts | JUDGE t +0.8 37/month win 17% 1:5.2 +0.7 pts
+  this end 40%+, other <= 100% | 09:30-11:00 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 25 entry after 2 target 16:45
+     score 1.56 | 16-19 t +1.2 15/month win 19% 1:4.9 +1.3 pts | 20-23 t +1.1 15/month win 14% 1:7.0 +1.6 pts | JUDGE t -0.5 15/month win 10% 1:8.9 -0.2 pts
+  chosen again every year: t +2.4, 19 a month, win 19%, 1:5.0, +3.6 pts | 2019 +468, 2020 -41, 2021 +1038, 2022 +1396, 2023 +866, 2024 +2323, 2025 -509, 2026 +1212
+     2019 this end 85%+, other <= 25% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 25 lock 3 1 target 16:45
+     2020 this end 85%+, other <= 25% | 09:30-11:00 | none | up to 5 a day | stop 30 lock 3 1 target 16:45
+     2021 this end 60%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 2 a day | stop 35 entry after 2 target 16:45
+     2022 this end 75%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 35 entry after 2 target 16:45
+     2023 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 3 a day | stop 35 entry after 2 target 1:10
+     2024 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 40 entry after 2 target 1:10
+     2025 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 25 lock 3 1 target 16:45
+     2026 this end 85%+, other <= 15% | 09:30-11:00 | none | up to 5 a day | stop 25 entry after 2 target 16:45
+
+PLACEBO, whole choice on states moved to other days: score, judge, every year (win 4 x loss | target 4+). Real: first and last lines above
+0.87 -0.71 0.22 | 1.01 0.15 0.24
+-0.40 0.87 1.30 | -0.32 0.43 0.89
+0.78 -0.22 -0.54 | 0.78 -0.15 -0.85
+0.65 1.51 1.11 | 0.65 1.51 0.29
+0.34 -1.27 -1.19 | 0.34 -1.27 -1.04
+0.87 0.09 -0.01 | 1.05 0.13 0.45
+0.76 -1.44 -0.24 | 1.02 -2.15 -0.57
+0.63 -1.21 -1.43 | 0.63 -1.21 -1.72
+0.11 -1.80 -1.65 | 0.11 -1.80 -1.37
+0.39 -0.44 2.46 | 0.59 0.25 1.79
+0.03 -0.06 0.72 | 0.10 -1.71 0.03
+0.21 1.12 1.55 | 0.23 1.01 1.82

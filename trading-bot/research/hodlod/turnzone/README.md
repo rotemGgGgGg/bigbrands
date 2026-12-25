@@ -54,3 +54,11 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - Throwing days away: 124 filters on two signals. Best: the other end's odds in the lower two thirds. It gains +1.3 % of sigma a day in the judge, better than only 72 % of shuffled days, so it is NOT added.
    - Weak points: without the ten best trades the judge is -.9 pts a trade; the gain over section 13 is t 1.6 in the judge; losing run 13 (20 in 2020-23); avg win is 3.2 times the loss, not 4; ES was not run here.
    - FROZEN 26 Dec 2026 next to section 13; later days are the clean test for both.
+15. **15 to 120 trades a month, stop at most 40, real win at least 4 times the loss, 26 Dec 2026 (`freq.py`, `freqsel.py`, `freqcheck.py`).** 134,400 rules on NQ around the clock (18:30-15:30).
+   - Chosen by the best t of 2020 - Jun 2023 alone: fails (judge t .4). Chosen by the lower t of the two earlier halves (2016-19 and 2020 - Jun 2023), averaged with neighbours: score 2.36, 12 whole choices on shuffled days reach at most 1.05. This was the second way of choosing tried.
+   - **Pick: this end 85 %+ (raw map odds), other end at most 15 %, 09:30-11:00, price with us over the last 30 minutes; enter at the 5-minute mark; again at the next mark after a stop, up to 3 a day; stop 35; stop to entry after 2R; no target, out 16:45.**
+   - Judge: 690 trades, 17 a month, 14 % wins, 64 % full stops, 22 % back at entry; avg win 209 = 6.3 times the stop; +7.8 pts a trade, t 2.1. Every year 2016-2026 is positive. Chosen again every year: 20 a month, +4.1 pts, t 2.8, 7 of 8 years positive (shuffled days at most 2.46).
+   - Not fragile: 1-5 minutes late +6.3 to +7.6; stops 20-40 +6.4 to +8.3; +2 pts of cost +5.8; 1-second bars of the last year (155 days, out 16:00) +6.6 at once, +5.3 a minute late.
+   - Weak points: losing run 45 trades, fall 1,362 pts; without the ten best trades the judge is -1.3 pts a trade; a fixed 1:4 target leaves only +3.8. The 17 a month is an average, single months go down to 6.
+   - More trades with 75 % / 25 %: 27 a month, +5.1 pts, t 1.9 (`freqcheck.txt`).
+   - FROZEN 26 Dec 2026; later days are the clean test. NQ only.

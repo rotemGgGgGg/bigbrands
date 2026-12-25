@@ -1,0 +1,122 @@
+134400 rules, 46% trade 15-120 a month; of them positive 2016-19 34%, 2020-23 83%, judge 62%; rank agreement choose-judge +0.39, 2016-19-judge +0.50
+median t 2016-19 / 2020-23 / judge
+ this end
+   0.4                                                       -1.3 / +0.4 / +0.1
+   0.6                                                       -0.5 / +0.8 / +0.0
+   0.75                                                      -0.0 / +1.6 / +0.6
+   0.85                                                      +0.1 / +1.7 / +0.6
+ other end
+   0.15                                                      +0.1 / +1.4 / +0.6
+   0.25                                                      -0.2 / +1.4 / +0.5
+   0.4                                                       -0.6 / +1.1 / +0.2
+   1.01                                                      -1.5 / +0.8 / -0.0
+ window
+   18:30-15:30                                               -0.8 / +1.0 / +0.4
+   18:30-03:00                                               -0.3 / +0.3 / +0.9
+   03:00-09:30                                               -1.2 / -0.7 / -0.3
+   09:30-11:00                                               +0.5 / +1.4 / +1.3
+   09:30-15:30                                               -0.1 / +1.8 / +0.6
+   03:00-12:00                                               -0.6 / +0.8 / +0.2
+   12:00-15:30                                               -1.1 / +1.1 / -0.4
+ trigger
+   none                                                      -0.5 / +1.2 / +0.4
+   against us last 30 min                                    -0.7 / +1.0 / +0.3
+   with us last 30 min                                       -0.3 / +1.2 / +0.5
+   within .25 sigma of the end                               -2.7 / -2.5 / -0.3
+   turn: 30-min low, then a 5-min close over the bar before  -0.8 / +0.6 / -0.3
+ trades a day
+   1                                                         -0.2 / +1.1 / +0.7
+   2                                                         -0.4 / +1.1 / +0.4
+   3                                                         -0.6 / +1.1 / +0.3
+   5                                                         -0.7 / +1.1 / +0.2
+   8                                                         -0.7 / +1.1 / +0.0
+ stop
+   25                                                        -0.5 / +0.9 / +0.1
+   30                                                        -0.5 / +1.1 / +0.3
+   35                                                        -0.5 / +1.2 / +0.3
+   40                                                        -0.5 / +1.3 / +0.4
+ management
+   ('fixed',)                                                -0.6 / +1.1 / +0.3
+   ('lock', 3, 1)                                            -0.5 / +1.1 / +0.3
+   ('entry after', 2)                                        -0.5 / +1.1 / +0.3
+ target
+   4                                                         -1.4 / +0.7 / +0.1
+   6                                                         -0.7 / +1.1 / +0.2
+   10                                                        -0.2 / +1.4 / +0.4
+   99                                                        +0.0 / +1.3 / +0.4
+
+=== target 1:4 or more: PICK, then best of other states
+  this end 85%+, other <= 100% | 18:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 40 lock 3 1 target 1:6
+     2016-19  t -0.0  16 a month, win 33%, 1:2.1, +0.4 pts a trade
+     2020-23  t +3.8  17 a month, win 38%, 1:2.3, +8.8 pts a trade
+     judge    t +0.4  17 a month, win 31%, 1:2.3, +1.6 pts a trade
+  this end 85%+, other <= 100% | 09:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 40 lock 3 1 target 1:6
+     2016-19  t +0.2  16 a month, win 34%, 1:2.1, +0.5 pts a trade
+     2020-23  t +3.8  17 a month, win 38%, 1:2.4, +9.2 pts a trade
+     judge    t +0.4  17 a month, win 31%, 1:2.3, +1.5 pts a trade
+  this end 85%+, other <= 25% | 18:30-15:30 | against us last 30 min | up to 2 a day | stop 25 entry after 2 target 1:6
+     2016-19  t +0.8  12 a month, win 28%, 1:3.0, +1.3 pts a trade
+     2020-23  t +3.3  16 a month, win 26%, 1:3.9, +5.8 pts a trade
+     judge    t +2.5  17 a month, win 21%, 1:5.0, +4.9 pts a trade
+  this end 85%+, other <= 15% | 09:30-15:30 | with us last 30 min | up to 8 a day | stop 40 entry after 2 target 1:6
+     2016-19  t +1.1  29 a month, win 24%, 1:3.5, +0.8 pts a trade
+     2020-23  t +3.3  33 a month, win 25%, 1:3.8, +5.4 pts a trade
+     judge    t +0.7  39 a month, win 19%, 1:4.3, +0.8 pts a trade
+  this end 85%+, other <= 15% | 09:30-15:30 | none | up to 8 a day | stop 40 entry after 2 target 1:6
+     2016-19  t +1.0  29 a month, win 24%, 1:3.6, +0.7 pts a trade
+     2020-23  t +3.3  33 a month, win 25%, 1:3.8, +5.3 pts a trade
+     judge    t +0.7  40 a month, win 19%, 1:4.3, +0.8 pts a trade
+  chosen again every year: t +2.0, 2425 trades = 26 a month, win 21%, 1:4.4, +3.1 pts a trade | 2019 +390, 2020 +125, 2021 +1129, 2022 +2136, 2023 -395, 2024 +1899, 2025 +1021, 2026 +1318
+     2019 this end 85%+, other <= 100% | 09:30-11:00 | none | up to 8 a day | stop 25 entry after 2 target 16:45
+     2020 this end 75%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 3 a day | stop 40 lock 3 1 target 16:45
+     2021 this end 75%+, other <= 40% | 09:30-15:30 | against us last 30 min | up to 3 a day | stop 25 entry after 2 target 16:45
+     2022 this end 75%+, other <= 40% | 09:30-15:30 | against us last 30 min | up to 3 a day | stop 40 entry after 2 target 1:10
+     2023 this end 75%+, other <= 40% | 09:30-15:30 | against us last 30 min | up to 3 a day | stop 40 entry after 2 target 1:10
+     2024 this end 85%+, other <= 15% | 09:30-15:30 | with us last 30 min | up to 8 a day | stop 40 entry after 2 target 16:45
+     2025 this end 40%+, other <= 100% | 09:30-11:00 | with us last 30 min | up to 1 a day | stop 35 lock 3 1 target 16:45
+     2026 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 25 entry after 2 target 16:45
+
+=== average win at least 4 x average loss: PICK, then best of other states
+  this end 85%+, other <= 100% | 18:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 8 a day | stop 25 entry after 2 target 16:45
+     2016-19  t -0.1  26 a month, win 28%, 1:2.7, +0.4 pts a trade
+     2020-23  t +3.3  32 a month, win 25%, 1:4.1, +4.9 pts a trade
+     judge    t -0.3  34 a month, win 17%, 1:4.5, -1.0 pts a trade
+  this end 85%+, other <= 100% | 09:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 25 entry after 2 target 1:10
+     2016-19  t +0.4  16 a month, win 29%, 1:2.8, +1.0 pts a trade
+     2020-23  t +2.9  17 a month, win 26%, 1:4.1, +6.0 pts a trade
+     judge    t +0.2  17 a month, win 19%, 1:4.3, +0.4 pts a trade
+  this end 60%+, other <= 40% | 09:30-15:30 | against us last 30 min | up to 8 a day | stop 40 entry after 2 target 1:10
+     2016-19  t +1.1  28 a month, win 25%, 1:3.4, +1.1 pts a trade
+     2020-23  t +2.9  33 a month, win 23%, 1:4.1, +5.1 pts a trade
+     judge    t +0.3  39 a month, win 19%, 1:4.4, -0.1 pts a trade
+  this end 85%+, other <= 15% | 09:30-15:30 | with us last 30 min | up to 8 a day | stop 35 entry after 2 target 16:45
+     2016-19  t +1.8  27 a month, win 24%, 1:3.8, +1.4 pts a trade
+     2020-23  t +2.9  33 a month, win 23%, 1:4.1, +4.5 pts a trade
+     judge    t +1.0  37 a month, win 17%, 1:5.2, +1.3 pts a trade
+  this end 85%+, other <= 25% | 18:30-15:30 | against us last 30 min | up to 2 a day | stop 25 entry after 2 target 1:10
+     2016-19  t +1.2  12 a month, win 28%, 1:3.2, +2.0 pts a trade
+     2020-23  t +3.0  16 a month, win 25%, 1:4.1, +5.9 pts a trade
+     judge    t +2.3  17 a month, win 19%, 1:5.6, +5.3 pts a trade
+  chosen again every year: t +1.3, 2231 trades = 23 a month, win 14%, 1:6.7, +1.7 pts a trade | 2019 +390, 2020 -45, 2021 +19, 2022 -283, 2023 -32, 2024 +1750, 2025 +607, 2026 +1318
+     2019 this end 85%+, other <= 100% | 09:30-11:00 | none | up to 8 a day | stop 25 entry after 2 target 16:45
+     2020 this end 85%+, other <= 40% | 09:30-11:00 | none | up to 5 a day | stop 25 entry after 2 target 16:45
+     2021 this end 40%+, other <= 40% | 09:30-15:30 | turn: 30-min low, then a 5-min close over the bar before | up to 1 a day | stop 25 entry after 2 target 16:45
+     2022 this end 75%+, other <= 40% | 18:30-15:30 | against us last 30 min | up to 2 a day | stop 25 entry after 2 target 1:10
+     2023 this end 75%+, other <= 40% | 09:30-15:30 | against us last 30 min | up to 8 a day | stop 25 entry after 2 target 1:10
+     2024 this end 40%+, other <= 15% | 09:30-15:30 | with us last 30 min | up to 1 a day | stop 25 entry after 2 target 16:45
+     2025 this end 85%+, other <= 15% | 09:30-11:00 | none | up to 5 a day | stop 25 entry after 2 target 1:10
+     2026 this end 85%+, other <= 15% | 09:30-11:00 | with us last 30 min | up to 5 a day | stop 25 entry after 2 target 16:45
+
+PLACEBO: t of pick while choosing, judge, every year (target 4+ | win 4 x loss). Real 3.8 0.4 2.0
+2.89 1.64 -0.08 | 2.89 1.64 1.40
+3.49 0.46 0.24 | 3.49 0.46 0.20
+1.71 1.09 -1.37 | 1.81 0.83 -0.65
+2.58 0.17 0.60 | 2.58 0.17 0.54
+2.78 -1.84 -0.92 | 2.69 -2.17 -0.40
+2.39 0.17 -0.19 | 1.82 -0.14 0.24
+2.37 0.44 -0.33 | 2.02 0.90 -0.34
+2.69 -0.87 -0.09 | 2.44 -1.02 0.27
+2.91 -1.39 -0.03 | 2.82 -0.54 0.84
+3.33 0.87 1.26 | 3.32 0.76 1.30
+2.88 1.08 1.49 | 2.62 1.24 1.51
+2.76 0.65 1.22 | 2.76 0.65 1.64
