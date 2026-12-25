@@ -1,0 +1,37 @@
+=== NQ: 168 versions
+
+S: make money choose 44%, 2012-19 4%, judge 19%; rank agreement choose-judge -0.35, 2012-19 - judge +0.11. First = PICK
+  S | old low 30+ min | any | 09:30-12 | target infR
+      choose   n 343 win 22% avg +3.4 pts $+6.8 avg win 125 loss -30 t +1.1 zone held 23%
+      2012-19  n 743 win 22% avg -0.4 pts $-0.9 avg win 31 loss -9 t -0.9 zone held 23% | random -2.9, real -1.7 (% of sigma), z +0.8
+      JUDGE    n 295 win 19% avg -1.4 pts $-2.8 avg win 175 loss -42 t -0.6 zone held 22% | random -0.1, real -1.8 (% of sigma), z -0.6
+  S | old low 90+ min | any | 09:30-12 | target infR
+      choose   n 352 win 21% avg +4.8 pts $+9.7 avg win 136 loss -31 t +1.1 zone held 23%
+      2012-19  n 765 win 21% avg -0.7 pts $-1.4 avg win 31 loss -9 t -1.2 zone held 23%
+      JUDGE    n 306 win 19% avg -1.3 pts $-2.7 avg win 179 loss -43 t -0.6 zone held 22%
+  S | old low 30+ min | gap | 09:30-12 | target infR
+      choose   n 209 win 22% avg +3.2 pts $+6.3 avg win 118 loss -28 t +1.0 zone held 22%
+      2012-19  n 452 win 19% avg -1.7 pts $-3.4 avg win 28 loss -9 t -2.3 zone held 20%
+      JUDGE    n 149 win 15% avg -8.2 pts $-16.4 avg win 155 loss -36 t -1.6 zone held 15%
+
+P: make money choose 35%, 2012-19 0%, judge 24%; rank agreement choose-judge -0.34, 2012-19 - judge -0.22. First = PICK
+  P | map 90% | back 0.7 | with the day | target infR
+      choose   n 64 win 48% avg +33.6 pts $+67.1 avg win 129 loss -56 t +1.6 zone held 58%
+      2012-19  n 127 win 39% avg -2.7 pts $-5.3 avg win 21 loss -17 t -1.9 zone held 58% | random -2.9, real -7.9 (% of sigma), z -1.1
+      JUDGE    n 67 win 33% avg -27.2 pts $-54.3 avg win 102 loss -90 t -3.2 zone held 42% | random +0.3, real -14.8 (% of sigma), z -2.6
+  P | map 90% | back 0.7 | all | target infR
+      choose   n 170 win 42% avg +17.8 pts $+35.7 avg win 122 loss -59 t +1.6 zone held 55%
+      2012-19  n 307 win 36% avg -2.2 pts $-4.3 avg win 22 loss -16 t -2.6 zone held 54%
+      JUDGE    n 131 win 39% avg -11.9 pts $-23.7 avg win 99 loss -83 t -1.9 zone held 49%
+  P | map 90% | back 0.7 | with the day | target 2R
+      choose   n 64 win 50% avg +28.6 pts $+57.3 avg win 114 loss -57 t +1.6 zone held 58%
+      2012-19  n 127 win 39% avg -3.4 pts $-6.7 avg win 19 loss -17 t -2.2 zone held 58%
+      JUDGE    n 67 win 34% avg -19.1 pts $-38.2 avg win 114 loss -89 t -2.6 zone held 42%
+
+Gap against no gap (all hours, 2R), zone held and points: choose / 2012-19 / judge
+  S | old low 30+ min | gap | all | target 2R: n 541 held 15% -0.6 (t -0.1) / n 1202 held 12% -1.8 (t -8.1) / n 476 held 10% -4.8 (t -2.3)
+  S | old low 30+ min | no gap | all | target 2R: n 617 held 15% +0.2 (t -0.0) / n 1290 held 14% -1.3 (t -6.3) / n 677 held 16% +1.0 (t +0.5)
+  S | old low 30+ min | any | all | target 2R: n 1158 held 15% -0.2 (t -0.1) / n 2492 held 13% -1.5 (t -10.1) / n 1153 held 13% -1.4 (t -0.7)
+  S | old low 90+ min | gap | all | target 2R: n 504 held 15% -0.9 (t -0.5) / n 1093 held 14% -1.7 (t -6.9) / n 439 held 10% -5.2 (t -2.4)
+  S | old low 90+ min | no gap | all | target 2R: n 518 held 16% -1.5 (t -0.8) / n 1121 held 14% -1.4 (t -6.6) / n 582 held 17% +0.8 (t +0.2)
+  S | old low 90+ min | any | all | target 2R: n 1022 held 16% -1.2 (t -0.9) / n 2214 held 14% -1.6 (t -9.6) / n 1021 held 14% -1.8 (t -1.1)
