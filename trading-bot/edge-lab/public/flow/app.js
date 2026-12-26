@@ -597,7 +597,7 @@ document.getElementById("app").innerHTML = `
   <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span><span class="chip" data-tg="execs"><span class="r"></span>Trades</span>
   <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
-const cv = $("#cv"), ctx = cv.getContext("2d");
+const cv = $("#cv"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
 let dirty = true;
 const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
 const LUM = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -1286,12 +1286,18 @@ function dtb() {
 // exchange + normal path); anything far above it means the trade happened but reached us late = a real delay upstream.
 function lagNote(ts) {
   const now = Date.now(), lag = now - ts, b = Math.floor(now / 30000); if (HL.lb !== b) { HL.lb = b; HL.lags.push(Infinity); if (HL.lags.length > 4) HL.lags.shift(); }
-  HL.lags[HL.lags.length - 1] = Math.min(HL.lags[HL.lags.length - 1], lag); const base = Math.min(...HL.lags), dl = lag - base;
+  HL.lags[HL.lags.length - 1] = Math.min(HL.lags[HL.lags.length - 1], lag); const base = Math.min(...HL.lags), dl = lag - base; HL.net[HL.ni++ % 200] = dl;
   if (dl > 1000 && dl > HL.delay - (performance.now() - HL.delayAt > 60000 ? 1e9 : 0)) { HL.delay = dl; HL.delayAt = performance.now(); }
 }
-const HL = { lags: [], lb: 0, delay: 0, delayAt: 0, conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
+const HL = { net: new Float64Array(200).fill(NaN), ni: 0, ins: new Float64Array(200).fill(NaN), ii: 0, pend: 0, lags: [], lb: 0, delay: 0, delayAt: 0, conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
+const pct = (a, q) => { const v = Array.from(a).filter(Number.isFinite).sort((x, y) => x - y); return v.length ? v[Math.min(v.length - 1, Math.floor(q * v.length))] : NaN; };
+function latTxt() {   // Flow's own delay: data arrived -> on screen (p95), and how much later than usual the data itself is arriving (median)
+  const a = pct(HL.ins, 0.95), n = pct(HL.net, 0.5); if (!Number.isFinite(a)) return "";
+  return `⚡ ${a < 1 ? "<1" : a.toFixed(0)} ms` + (Number.isFinite(n) && n >= 1 ? ` · feed +${n.toFixed(0)} ms` : "");
+}
+window.__lat = () => ({ flow95: pct(HL.ins, 0.95), flow50: pct(HL.ins, 0.5), feed50: pct(HL.net, 0.5) });
 function healthTxt() {
-  const now = performance.now(), parts = [];
+  const now = performance.now(), parts = []; const lt = latTxt(); if (lt && status === "on") parts.push(lt);
   if (status === "on" && HL.lastMsg) { const g = now - HL.lastMsg; if (g > 3000) parts.push(`⚠ no data ${(g / 1000).toFixed(0)}s (NinjaTrader)`); }
   const late = HL.delayAt && now - HL.delayAt < 60000;
   if (late) parts.push(`⚠ trades arrived ${(HL.delay / 1000).toFixed(1)}s LATE (NinjaTrader / Rithmic delay)`);
@@ -1309,7 +1315,7 @@ function connect() {
   clearTimeout(retry); if (S.demo) return demo(); setStatus("wait", "connecting…");
   try { ws = new WebSocket(S.url); } catch { setStatus("off", "bad address"); return; }
   ws.onopen = () => { HL.conn++; D.src = "NinjaTrader"; setStatus("on", "NinjaTrader"); };
-  ws.onmessage = (e) => { const t = performance.now(); if (HL.lastMsg && t - HL.lastMsg > 3000 && !D.hist) { HL.feedGap = t - HL.lastMsg; HL.feedAt = t; } HL.lastMsg = t; INQ.push(e.data); };          // handled by pump() in the draw loop, a slice per frame
+  ws.onmessage = (e) => { const t = performance.now(); if (HL.lastMsg && t - HL.lastMsg > 3000 && !D.hist) { HL.feedGap = t - HL.lastMsg; HL.feedAt = t; } HL.lastMsg = t; if (!HL.pend) HL.pend = t; INQ.push(e.data); if (!fastQ) { fastQ = true; fastCh.port2.postMessage(0); } };          // handled by pump() in the draw loop, a slice per frame
   ws.onclose = () => { ARMED = false; T.on = false; panelKey = ""; setStatus("off", "NinjaTrader offline - retrying"); retry = setTimeout(connect, 3000); };
 }
 let demoT = null, faking = false;
@@ -1756,6 +1762,16 @@ setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); 
 // Each frame: handle queued data for a few ms (more while a history loads), move the slow version at most 4x a second
 // (every 1.5 s while loading), and redraw only when something changed (at most 4x a second while loading).
 let hvT = 0, drawT = 0;
+// Fast path: when a live message arrives, handle it and draw right away (the canvas is low-latency, so the frame shows
+// without waiting for the next screen refresh). At most one draw per 7 ms; the frame loop below catches the rest.
+let fastQ = false; const fastCh = new MessageChannel();
+function recLat() { if (HL.pend && !busy()) { HL.ins[HL.ii++ % 200] = performance.now() - HL.pend; HL.pend = 0; } }
+fastCh.port1.onmessage = () => {
+  fastQ = false; if (D.hist || INQ.length > 2 || document.hidden) return;
+  const now = performance.now(); if (now - drawT < 7) return;
+  pump(6); if (D.hv !== D.ver && now - hvT >= 250) { D.hv = D.ver; hvT = now; dirty = true; }
+  if (dirty) { dirty = false; drawT = now; draw(); recLat(); }
+};
 setInterval(() => { if (busy()) pump(8); }, 100);
 document.addEventListener("visibilitychange", () => { HL.lastFrame = 0; });         // keeps handling data even when the window is covered (no frames)
 (function loop() {
@@ -1765,7 +1781,7 @@ document.addEventListener("visibilitychange", () => { HL.lastFrame = 0; });     
   const loading = !!D.hist || INQ.length > 2;
   if (D.hist && !busy() && now - D.hist.t0 > 600000) D.hist = null;     // a bridge that never sent the end marker
   if (D.hv !== D.ver && now - hvT >= (loading ? 1500 : 250)) { D.hv = D.ver; hvT = now; dirty = true; }
-  if (dirty && (!loading || now - drawT > 250)) { dirty = false; drawT = now; draw(); }
+  if (dirty && (!loading || now - drawT > 250)) { dirty = false; drawT = now; draw(); if (!loading) recLat(); }
   requestAnimationFrame(loop);
 })();
 connect();
