@@ -18,7 +18,8 @@ rem 2) NinjaTrader (reopens the last saved workspace; the connection connects by
 tasklist | find /i "NinjaTrader.exe" >nul || start "" "C:\Program Files\NinjaTrader 8\bin\NinjaTrader.exe"
 
 rem 3) Flow: the desktop app (Flow.exe) if it is built/installed, otherwise the old way (Edge Lab server + browser)
-set "FLOWEXE=%LOCALAPPDATA%\Programs\Flow\Flow.exe"
+set "FLOWEXE=%LOCALAPPDATA%\Programs\flow-desktop\Flow.exe"
+if not exist "%FLOWEXE%" set "FLOWEXE=%LOCALAPPDATA%\Programs\Flow\Flow.exe"
 if not exist "%FLOWEXE%" set "FLOWEXE=%~dp0trading-bot\flow-desktop\dist\win-unpacked\Flow.exe"
 if exist "%FLOWEXE%" ( start "" "%FLOWEXE%" ) else (
   netstat -ano | find ":3007" | find "LISTENING" >nul || start "Edge Lab" /min cmd /c "cd /d trading-bot\edge-lab && npm start"
