@@ -1775,12 +1775,12 @@ setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); 
 // (every 1.5 s while loading), and redraw only when something changed (at most 4x a second while loading).
 let hvT = 0, drawT = 0;
 // Fast path: when a live message arrives, handle it and draw right away (the canvas is low-latency, so the frame shows
-// without waiting for the next screen refresh). At most one draw per 7 ms; the frame loop below catches the rest.
+// without waiting for the next screen refresh). At most one draw per 4 ms (240 Hz); the frame loop below catches the rest.
 let fastQ = false; const fastCh = new MessageChannel();
 function recLat() { if (HL.pend && !busy()) { HL.ins[HL.ii++ % 200] = performance.now() - HL.pend; HL.pend = 0; } }
 fastCh.port1.onmessage = () => {
   fastQ = false; if (D.hist || INQ.length > 2 || document.hidden) return;
-  const now = performance.now(); if (now - drawT < 7) return;
+  const now = performance.now(); if (now - drawT < 4) return;          // 4 ms = up to 240 draws a second (240 Hz screens)
   pump(6); if (D.hv !== D.ver && now - hvT >= 250) { D.hv = D.ver; hvT = now; dirty = true; }
   if (dirty) { dirty = false; drawT = now; draw(); recLat(); }
 };
