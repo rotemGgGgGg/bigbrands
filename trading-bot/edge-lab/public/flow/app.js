@@ -1286,16 +1286,16 @@ function dtb() {
 // exchange + normal path); anything far above it means the trade happened but reached us late = a real delay upstream.
 function lagNote(ts) {
   const now = Date.now(), lag = now - ts, b = Math.floor(now / 30000); if (HL.lb !== b) { HL.lb = b; HL.lags.push(Infinity); if (HL.lags.length > 4) HL.lags.shift(); }
-  HL.lags[HL.lags.length - 1] = Math.min(HL.lags[HL.lags.length - 1], lag); const base = Math.min(...HL.lags), dl = lag - base; HL.net[HL.ni++ % 200] = dl;
+  HL.lags[HL.lags.length - 1] = Math.min(HL.lags[HL.lags.length - 1], lag); const base = Math.min(...HL.lags), dl = lag - base; HL.net[HL.ni % 200] = dl; HL.raw[HL.ni++ % 200] = lag;
   if (dl > 1000 && dl > HL.delay - (performance.now() - HL.delayAt > 60000 ? 1e9 : 0)) { HL.delay = dl; HL.delayAt = performance.now(); }
 }
-const HL = { net: new Float64Array(200).fill(NaN), ni: 0, ins: new Float64Array(200).fill(NaN), ii: 0, pend: 0, lags: [], lb: 0, delay: 0, delayAt: 0, conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
+const HL = { raw: new Float64Array(200).fill(NaN), net: new Float64Array(200).fill(NaN), ni: 0, ins: new Float64Array(200).fill(NaN), ii: 0, pend: 0, lags: [], lb: 0, delay: 0, delayAt: 0, conn: 0, lastMsg: 0, feedGap: 0, feedAt: 0, pageGap: 0, pageAt: 0, lastFrame: 0 };
 const pct = (a, q) => { const v = Array.from(a).filter(Number.isFinite).sort((x, y) => x - y); return v.length ? v[Math.min(v.length - 1, Math.floor(q * v.length))] : NaN; };
 function latTxt() {   // Flow's own delay: data arrived -> on screen (p95), and how much later than usual the data itself is arriving (median)
   const a = pct(HL.ins, 0.95), n = pct(HL.net, 0.5); if (!Number.isFinite(a)) return "";
   return `⚡ ${a < 1 ? "<1" : a.toFixed(0)} ms` + (Number.isFinite(n) && n >= 1 ? ` · feed +${n.toFixed(0)} ms` : "");
 }
-window.__lat = () => ({ flow95: pct(HL.ins, 0.95), flow50: pct(HL.ins, 0.5), feed50: pct(HL.net, 0.5) });
+window.__lat = () => ({ flow95: pct(HL.ins, 0.95), flow50: pct(HL.ins, 0.5), feed50: pct(HL.net, 0.5), age50: pct(HL.raw, 0.5) });   // age50 = PC clock minus trade time (median): compare Rithmic servers with it
 function healthTxt() {
   const now = performance.now(), parts = []; const lt = latTxt(); if (lt && status === "on") parts.push(lt);
   if (status === "on" && HL.lastMsg) { const g = now - HL.lastMsg; if (g > 3000) parts.push(`⚠ no data ${(g / 1000).toFixed(0)}s (NinjaTrader)`); }
