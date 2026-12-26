@@ -448,7 +448,7 @@ function indResults(A) {
 const paneOn = () => S.cvd || indResults(bars()).some((x) => x.r && !x.r.overlay);
 function drawInds(G, pane) {
   const R = indResults(G.A); if (!R.length) return;
-  if (!pane) { for (const { r } of R) { if (!r || !r.overlay) continue; for (const pl of r.plots) polyline(G, pl, (v) => G.y(v)); for (const h of r.hlines) { ctx.strokeStyle = h.color; ctx.setLineDash([4, 4]); const yy = Math.round(G.y(h.p)) + 0.5; line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); } } return; }
+  if (!pane) { for (const { r } of R) { if (!r || !r.overlay) continue; for (const pl of r.plots) polyline(G, pl, (v) => G.y(v)); if (!G.live) for (const h of r.hlines) { ctx.strokeStyle = h.color; ctx.setLineDash([4, 4]); const yy = Math.round(G.y(h.p)) + 0.5; line(G.PX0, yy, G.PX1, yy); ctx.setLineDash([]); } } return; }
   const P = R.filter((x) => x.r && !x.r.overlay); if (!P.length) return;
   const top = G.PY1 + TS, bot = top + CH - 6; let lo = Infinity, hi = -Infinity;
   for (const { r } of P) { for (const pl of r.plots) for (let i = G.i0; i <= G.i1; i++) { const v = pl.s[i]; if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } for (const h of r.hlines) { lo = Math.min(lo, h.p); hi = Math.max(hi, h.p); } }
@@ -459,7 +459,7 @@ function drawInds(G, pane) {
   ctx.font = `10.5px ${MONOF}`; ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillStyle = rgba(S.uiText2); ctx.fillText(P.map((x) => x.r.name).join(" · ").toUpperCase(), G.PX0 + 8, top + 12);
   for (const { r } of P) for (const pl of r.plots) { const v = pl.s[G.N - 1]; if (!Number.isFinite(v)) continue; const ly = Math.max(top + 10, Math.min(bot, yy(v))); ctx.fillStyle = pl.color; rr(G.PX1 + 1, ly - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = onColor(h8(pl.color)); ctx.fillText(v.toFixed(2), G.PX1 + 8, ly); }
 }
-function polyline(G, pl, Y) { ctx.strokeStyle = pl.color; ctx.lineWidth = pl.width; ctx.beginPath(); let pen = false; for (let i = Math.max(0, G.i0 - 1); i <= Math.min(G.N - 1, G.i1 + 1); i++) { const v = pl.s[i]; if (!Number.isFinite(v)) { pen = false; continue; } const X = G.x(i), YY = Y(v); if (pen) ctx.lineTo(X, YY); else { ctx.moveTo(X, YY); pen = true; } } ctx.stroke(); ctx.lineWidth = 1; }
+function polyline(G, pl, Y) { ctx.strokeStyle = pl.color; ctx.lineWidth = pl.width; ctx.beginPath(); let pen = false; for (let i = Math.max(0, (G.d0 ?? G.i0) - 1); i <= Math.min(G.N - 1, G.d1 != null ? G.d1 : G.i1 + 1); i++) { const v = pl.s[i]; if (!Number.isFinite(v)) { pen = false; continue; } const X = G.x(i), YY = Y(v); if (pen) ctx.lineTo(X, YY); else { ctx.moveTo(X, YY); pen = true; } } ctx.stroke(); ctx.lineWidth = 1; }
 function openIndicators() {
   S.inds = S.inds || []; closeMenus(); document.querySelector(".ov.indov")?.remove();
   const ov = document.createElement("div"); ov.className = "ov indov"; document.body.append(ov);
@@ -595,15 +595,17 @@ document.getElementById("app").innerHTML = `
   <button class="sq" id="sqbtn" title="Theme"></button>
   <span class="chip tpl" id="tplbtn"><svg viewBox="0 0 24 24"><path d="M4 18L9 6M9 18l5-12M14 18l5-12"/></svg>Templates</span>
   <span class="chip" data-tg="bt"><span class="r"></span>Big Trades</span><span class="chip" data-tg="dvp"><span class="r"></span>D-VP</span><span class="chip" data-tg="vwap"><span class="r"></span>VWAP</span><span class="chip" data-tg="volBars"><span class="r"></span>VOL</span><span class="chip" data-tg="fp"><span class="r"></span>Footprint</span><span class="chip" data-tg="ladder"><span class="r"></span>Ladder</span><span class="chip" data-tg="execs"><span class="r"></span>Trades</span>
-  <div class="sp"></div><span id="clock"></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
+  <div class="sp"></div><span id="clock"></span><span class="chip" id="perfbtn" title="Performance: only what matters for trading (no glow, blur, shadows, animations, watermark, bubble halos)">⚡ Performance <span class="sw"></span></span><span class="chip" id="tpsw">Trading panel <span class="sw"></span></span>
 </div>`;
-const cv = $("#cv"), ctx = cv.getContext("2d", { alpha: false, desynchronized: true });   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
+const cv = $("#cv"), MCTX = cv.getContext("2d", { alpha: false, desynchronized: true }); let ctx = MCTX;
+// layered drawing: everything that does not move with each trade is kept on this offscreen canvas and copied in one step
+const bcv = document.createElement("canvas"), BCTX = bcv.getContext("2d", { alpha: false });   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
 let dirty = true;
 const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
 const LUM = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const onColor = (bg) => (LUM(bg) > 0.45 ? "#0b0b0bff" : "#ffffffff");
 const glassOf = () => (S.glass ? withA(S.uiGlass, Math.min(alphaOf(S.uiGlass), 0.55)) : S.uiGlass);
-const bgOf = () => (S.glass && LUM(S.bg) < 0.5 ? withA(S.bg, Math.min(alphaOf(S.bg), 0.6)) : S.bg);
+const bgOf = () => (S.glass && !S.perf && LUM(S.bg) < 0.5 ? withA(S.bg, Math.min(alphaOf(S.bg), 0.6)) : S.bg);
 function applyUi() {
   const r = document.documentElement.style, set = (k, v) => r.setProperty(k, v), gl = glassOf();
   set("--bg", rgba(withA(S.bg, 1))); set("--glass", rgba(gl)); set("--glass-2", rgba(withA(mix(gl, "#ffffff", 0.035), Math.min(S.glass ? 0.82 : 1, alphaOf(gl) + 0.25)))); set("--blur", (S.glass ? Math.max(18, S.uiBlur) : S.uiBlur) + "px");
@@ -673,29 +675,56 @@ function candleAt(G, i) {
   if (S.showBody) { ctx.fillStyle = rgba(up ? S.bodyUp : S.bodyDn); ctx.fillRect(lx, t, bw, h); }
   if (S.showBorder && bw > 2) { ctx.strokeStyle = rgba(up ? S.borderUp : S.borderDn); ctx.strokeRect(lx + 0.5, t + 0.5, bw - 1, Math.max(0, h - 1)); }
 }
-function draw() {
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
-  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = LUM(S.bg) < 0.5 ? "#000" : "#fff"; ctx.fillRect(0, 0, W, H); if (S.orbs && S.orbPower > 0 && LUM(S.bg) < 0.5) drawOrbs(W, H); ctx.fillStyle = rgba(bgOf()); ctx.fillRect(0, 0, W, H);
-  const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
-  const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
+// Layered drawing (26 Dec 2026). The BASE (background, grid, profiles, drawings, every candle / footprint / bubble except the
+// live one) is drawn on an offscreen canvas only when something besides the live candle changes: the view, the scale, a
+// setting, the mouse, the slow version (4x a second), a new candle, or once a second for safety. On every other trade only
+// the live candle column and the overlays (price line, scales, ladder, panel) are drawn over a copy of the base.
+let baseKey = "", baseAt = 0, baseVer = -1, fullGen = 0, FORCE = null;
+window.__layers = { force: (m) => { FORCE = m; dirty = true; }, stats: () => ({ full: HL.nFull || 0, part: HL.nPart || 0 }),
+  time: (m, n = 20) => { const f = FORCE; FORCE = m; const t = performance.now(); for (let i = 0; i < n; i++) draw(); const dt = (performance.now() - t) / n; FORCE = f; return dt; } };
+for (const ev of ["pointerdown", "pointerup", "pointermove", "wheel", "keydown", "keyup", "input", "change", "click", "contextmenu"]) addEventListener(ev, () => { fullGen++; }, true);
+function drawBase(G, GB, W, H) {
+  const { PX0, PY0, PY1, A, y } = G, pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
+  ctx.fillStyle = LUM(S.bg) < 0.5 ? "#000" : "#fff"; ctx.fillRect(0, 0, W, H); if (S.orbs && !S.perf && S.orbPower > 0 && LUM(S.bg) < 0.5) drawOrbs(W, H); ctx.fillStyle = rgba(bgOf()); ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
-  if (S.hgrid) { ctx.strokeStyle = rgba(S.gridColor); for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = Math.round(y(p)) + 0.5; line(PX0, yy, PX1, yy); } }
+  if (S.hgrid) { ctx.strokeStyle = rgba(S.gridColor); for (let p = Math.ceil(G.py(PY1) / pstep) * pstep; p <= G.py(PY0); p += pstep) { const yy = Math.round(y(p)) + 0.5; line(PX0, yy, G.PX1, yy); } }
   if (S.vgrid) { ctx.strokeStyle = rgba(S.gridColor); for (const [xx] of tl) { const X = Math.round(xx) + 0.5; line(X, PY0, X, PY1); } }
-  if (S.vwap) drawVwap(G);
-  drawInds(G, false);
+  if (S.vwap) drawVwap(GB);
+  drawInds(GB, false);
   if (S.avp) drawAvp(G);
   if (S.dvp && A.length) { const last = D.keys[D.keys.length - 1]; drawProfile(G, { t1: sessStart(last), t2: last + 60000 }, true); }
   if (!S.hideDr) for (const d of DR) if (d.type === "vp") drawProfile(G, d, false, d.id === V.sel);
-  if (S.watermark && G.N) drawWatermark(G);
+  if (S.watermark && !S.perf && G.N) drawWatermark(G);
   if (S.sessLines) drawSessions(G);
-  if (S.volBars) drawVolume(G);
-  if (S.fp) drawFootprint(G);
-  else for (let i = i0; i <= i1; i++) candleAt(G, i);
-  if (S.bt) drawBigs(G); else { BIGS = []; V.hb = null; }
+  if (S.volBars) drawVolume(GB);
+  if (S.fp) drawFootprint(GB); else for (let i = GB.d0; i <= GB.d1; i++) candleAt(G, i);
+  if (S.bt) drawBigs(GB); else { BIGS = []; BIGS_BASE = []; V.hb = null; }
   drawExecs(G);
-  if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
+  ctx.restore();
+}
+function draw() {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight, PW_ = Math.round(W * dpr), PH_ = Math.round(H * dpr);
+  if (cv.width !== PW_ || cv.height !== PH_) { cv.width = PW_; cv.height = PH_; }
+  if (bcv.width !== PW_ || bcv.height !== PH_) { bcv.width = PW_; bcv.height = PH_; baseKey = ""; }
+  const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
+  const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
+  const N = G.N, live = N - 1, liveT = N ? A[live].t : Infinity, now = performance.now();
+  const key = [PW_, PH_, PX0, PX1, PY0, PY1, G.py(PY0).toFixed(6), G.py(PY1).toFixed(6), V.barW, V.off, N, i0, i1, D.hv, fullGen, T.exV || 0, D.tick, S.tf, S.perf ? 1 : 0, V.sel, DR.length].join("|");
+  const full = FORCE === "full" || (FORCE !== "partial" && (key !== baseKey || now - baseAt > 1000 || changedFrom(baseVer) < liveT || !!D.hist));
+  const GB = { ...G, d0: i0, d1: Math.min(i1, live - 1) }, GL = { ...G, d0: Math.max(i0, live), d1: Math.min(i1, live), live: true };
+  if (full) { ctx = BCTX; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); try { drawBase(G, GB, W, H); } finally { ctx = MCTX; } baseKey = key; baseAt = now; baseVer = D.ver; HL.nFull = (HL.nFull || 0) + 1; }
+  else HL.nPart = (HL.nPart || 0) + 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bcv, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
+  if (GL.d0 <= GL.d1) {                                      // the live candle column, drawn every time
+    if (S.vwap) drawVwap(GL);
+    drawInds(GL, false);
+    if (S.volBars) drawVolume(GL);
+    if (S.fp) drawFootprint(GL); else candleAt(G, live);
+    if (S.bt) drawBigs(GL);
+  } else if (S.bt) BIGS = BIGS_BASE.slice();
+  if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
   if (V.magPt && (V.create || V.drag?.kind === "edit" || V.tool !== "cross")) { const X = G.x(G.iOf(V.magPt.t)), Y = G.y(V.magPt.p); ctx.strokeStyle = rgba(S.accent); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, 6, 0, 7); ctx.stroke(); ctx.fillStyle = rgba(S.accent); ctx.beginPath(); ctx.arc(X, Y, 2, 0, 7); ctx.fill(); ctx.lineWidth = 1; }
@@ -764,7 +793,7 @@ function drawFootprint(G) {
   const grp = cw >= 54 ? Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))) : Math.max(1, Math.ceil(2 / Math.max(tickH, 0.01))), rowH = tickH * grp, text = cw >= 54 && rowH >= 9;
   const fs = Math.min(11, Math.max(8, rowH - 2)), mode = S.fpMode || "profile";
   ctx.textBaseline = "middle";
-  for (let i = i0; i <= i1; i++) {
+  for (let i = G.d0 ?? i0; i <= (G.d1 ?? i1); i++) {
     const b = A[i], f0 = fpOf(b); if (!f0.lv.size) { candleAt(G, i); continue; } const xc = x(i), lx = Math.round(xc - cw / 2), half = cw / 2 - 1;
     const lv = new Map(); for (const [t, [bi, as]] of f0.lv) { const g = Math.floor(t / grp), L = lv.get(g) || [0, 0]; L[0] += bi; L[1] += as; lv.set(g, L); }
     const ks = [...lv.keys()].sort((p, q) => p - q); let mxS = 1, mxT = 1, poc = ks[0], pv = -1, tot = 0;
@@ -904,7 +933,7 @@ function drawSessions(G) {
 function drawVolume(G) {
   let mx = 0; for (let i = G.i0; i <= G.i1; i++) mx = Math.max(mx, G.A[i].v); if (!mx) return;
   const h = G.PH * 0.1, bw = Math.max(1, Math.round(V.barW * 0.72));
-  for (let i = G.i0; i <= G.i1; i++) { const b = G.A[i], hh = Math.max(1, (b.v / mx) * h), X = Math.round(G.x(i) - bw / 2); ctx.fillStyle = rgba(withA(b.c >= b.o ? S.upLabel : S.dnLabel, (S.volOp ?? 30) / 100)); ctx.fillRect(X, G.PY1 - hh, bw, hh); }
+  for (let i = G.d0 ?? G.i0; i <= (G.d1 ?? G.i1); i++) { const b = G.A[i], hh = Math.max(1, (b.v / mx) * h), X = Math.round(G.x(i) - bw / 2); ctx.fillStyle = rgba(withA(b.c >= b.o ? S.upLabel : S.dnLabel, (S.volOp ?? 30) / 100)); ctx.fillRect(X, G.PY1 - hh, bw, hh); }
 }
 function timeLabels(G) {
   const out = []; if (!G.N) return out; const minPx = 80, every = [1, 2, 5, 10, 15, 30, 60, 120, 240, 360, 720, 1440].find((m) => (m / S.tf) * V.barW >= minPx) || 1440;
@@ -912,11 +941,11 @@ function timeLabels(G) {
   for (let i = G.i0; i <= G.i1; i++) { const t = G.A[i].t, m = nyMin(t), day = NYD.format(t), nd = lastDay && day !== lastDay; if (m % every === 0 || nd) { const xx = G.x(i); if (!out.length || xx - out[out.length - 1][0] > minPx * 0.8) out.push([xx, nd ? day : hm(t)]); } lastDay = day; }
   return out;
 }
-let BIGS = []; window.__bigs = () => BIGS.map(([x, y, r, g]) => [x, y, r, g.ts, g.s, g.p]);
+let BIGS = [], BIGS_BASE = []; window.__bigs = () => BIGS.map(([x, y, r, g]) => [x, y, r, g.ts, g.s, g.p]);
 function drawBigs(G) {
   // 22 Dec 2026 fix: a bubble's size depends ONLY on its contracts (square root, from Filter min to "biggest bubble"), never on
   // the zoom or on which other bubbles are on screen - before, both changed the sizes as you zoomed or scrolled.
-  BIGS = []; if (!G.N) return; const t0 = G.tOf(G.i0), t1 = G.tOf(G.i1) + G.tfms;
+  BIGS = G.live ? BIGS_BASE.slice() : []; if (!G.N) return; const t0 = G.tOf(G.d0 ?? G.i0), t1 = G.tOf(G.d1 ?? G.i1) + G.tfms;
   const Bg = D.bigs; let lo = 0, hi = Bg.length; while (lo < hi) { const m = (lo + hi) >> 1; if (Bg[m].ts < t0) lo = m + 1; else hi = m; }
   let vis = []; for (let j = lo; j < Bg.length && Bg[j].ts < t1; j++) { const g = Bg[j]; if (g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax)) vis.push(g); }
   if (vis.length > 2500) { vis.sort((a, b) => b.s - a.s); vis = vis.slice(0, 2500); }   // zoomed far out: the biggest only
@@ -926,12 +955,13 @@ function drawBigs(G) {
   for (const g of vis) {
     const f = Math.sqrt(Math.max(0, Math.min(1, (g.s - S.filterMin) / (cap - S.filterMin)))), r = rMin + (rMax - rMin) * f;
     const xx = S.btCenter ? G.x(Math.floor(G.iOf(g.ts) + 1e-9)) : G.x(G.iOf(g.ts) - 0.5), yy = G.y(g.p), col = g.a < 0 ? S.bidColor : S.askColor;
-    if (S.btStyle === "solid") {                                    // flat disc + soft halo, the number outside (buys above, sells below)
-      ctx.fillStyle = rgba(withA(col, 0.13)); ctx.beginPath(); ctx.arc(xx, yy, r + Math.max(2, r * 0.28), 0, 7); ctx.fill();
+    const bst = S.perf ? "solid" : S.btStyle;
+    if (bst === "solid") {                                    // flat disc + soft halo, the number outside (buys above, sells below)
+      if (!S.perf) { ctx.fillStyle = rgba(withA(col, 0.13)); ctx.beginPath(); ctx.arc(xx, yy, r + Math.max(2, r * 0.28), 0, 7); ctx.fill(); }
       ctx.fillStyle = rgba(withA(col, 0.92 * alphaOf(col))); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
       ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 1; ctx.stroke();
       if (S.showText) labels.push([g.s, xx, g.a < 0 ? yy + r + 9 : yy - r - 9, Math.round(g.s), col]);
-    } else if (S.btStyle === "ring") {
+    } else if (bst === "ring") {
       ctx.fillStyle = rgba(withA(col, 0.16 + 0.14 * f)); ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill();
       ctx.strokeStyle = rgba(col); ctx.lineWidth = Math.max(1.4, Math.min(2.6, r / 6)); ctx.stroke(); ctx.lineWidth = 1;
       if (S.showText && r >= 8) labels.push([g.s, xx, yy, Math.round(g.s), null, r]);
@@ -953,6 +983,7 @@ function drawBigs(G) {
       else { ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillText(String(n), xx + 0.6, yy + 1.2); ctx.fillStyle = rgba(S.btText); ctx.fillText(String(n), xx, yy + 0.5); }
     }
   }
+  if (!G.live) BIGS_BASE = BIGS.slice();
   ctx.textAlign = "left";
 }
 let vwC = { ver: -1, key: "", pts: new Map(), bd: new Map(), st: new Map() };
@@ -979,12 +1010,12 @@ function vwapSeries(tfms) {
 function drawVwap(G) {
   const VW = vwapSeries(G.tfms), pts = VW.pts;
   ctx.strokeStyle = rgba(S.vwapColor); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); let prev = null;
-  for (let i = G.i0; i <= G.i1; i++) { const e = pts.get(G.A[i].t); if (!e) { prev = null; continue; } const xx = G.x(i), yy = G.y(e[0]); if (prev === e[1]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); prev = e[1]; }
+  for (let i = Math.max(G.i0, (G.d0 ?? G.i0) - 1); i <= (G.d1 ?? G.i1); i++) { const e = pts.get(G.A[i].t); if (!e) { prev = null; continue; } const xx = G.x(i), yy = G.y(e[0]); if (prev === e[1]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); prev = e[1]; }
   ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
   if (S.vwapBands) {                                               // volume-weighted standard deviation bands, same session reset
     const bd = VW.bd;
     for (const n of [1, 2]) for (const sg of [1, -1]) { ctx.strokeStyle = rgba(withA(S.vwapColor, n === 1 ? 0.55 : 0.35)); ctx.beginPath(); let pr = null;
-      for (let i = G.i0; i <= G.i1; i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
+      for (let i = Math.max(G.i0, (G.d0 ?? G.i0) - 1); i <= (G.d1 ?? G.i1); i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
   }
 }
 const fresh = () => { D.hv = D.ver; };
@@ -1243,7 +1274,7 @@ function drawExecs(G) {
   for (const t of trips) { if (t.x.ts < t0 && t.e.ts < t0) continue; if (t.e.ts > t1) continue; ctx.strokeStyle = rgba(withA(t.pnl >= 0 ? "#22c55eff" : "#ff5c5cff", 0.85)); line(X(t.e.ts), G.y(t.e.px), X(t.x.ts), G.y(t.x.px)); byExit.set(t.x.id, (byExit.get(t.x.id) || 0) + t.pnl); }
   ctx.setLineDash([]); let hov = null;
   for (const f of fills) { if (f.ts < t0 || f.ts > t1) continue; const x = X(f.ts), y = G.y(f.px), up = f.side > 0, col = up ? BUY : SELL, s = 8, d = up ? 1 : -1;
-    ctx.save(); ctx.shadowColor = rgba(withA(col, 0.7)); ctx.shadowBlur = 8; ctx.fillStyle = rgba(col); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.lineJoin = "round"; ctx.beginPath();
+    ctx.save(); ctx.shadowColor = rgba(withA(col, 0.7)); ctx.shadowBlur = S.perf ? 0 : 8; ctx.fillStyle = rgba(col); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.lineJoin = "round"; ctx.beginPath();
     ctx.moveTo(x, y + d * 3); ctx.lineTo(x - s, y + d * (3 + s * 1.4)); ctx.lineTo(x - s * 0.35, y + d * (3 + s * 1.4)); ctx.lineTo(x - s * 0.35, y + d * (3 + s * 2.2)); ctx.lineTo(x + s * 0.35, y + d * (3 + s * 2.2)); ctx.lineTo(x + s * 0.35, y + d * (3 + s * 1.4)); ctx.lineTo(x + s, y + d * (3 + s * 1.4));
     ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke(); ctx.restore();
     const r = byExit.get(f.id); if (r != null) { const txt = `${r >= 0 ? "+" : "−"}$${Math.abs(r).toFixed(0)}`; ctx.font = `700 12px Inter, ${FONTF}`; const w = ctx.measureText(txt).width + 12, yy = y + d * (3 + s * 1.2);
@@ -1269,7 +1300,7 @@ function drawLive(G) {
     else { const v = eP ? (l.p - eP) * b.side * b.qty * pv : null; segs = [[String(b.qty), "#2a2e39f2"], [`${off ? (off < 0 ? "↑ " : "↓ ") : ""}${b.ordOnly ? (l.w === "sl" ? "STOP" : "LIMIT") : l.w.toUpperCase()}${off ? " " + fmtP(l.p) : ""}${v == null ? "" : "  " + usdT(v)}${moving ? " · moving…" : ""}`, l.w === "sl" ? "#a3202dff" : "#0a7a5cff"]]; if (b.ordOnly) segs.push(["×", DARK]); }
     ctx.font = `700 13px ${FONTF}`; const pad = 10, h = 24, ws = segs.map(([t]) => ctx.measureText(t).width + pad * 2), W = ws.reduce((a, c) => a + c, 0);
     let X = Math.round(G.PX0 + (G.PX1 - G.PX0) * 0.62 - W / 2); X = Math.max(G.PX0 + 4, Math.min(X, G.PX1 - W - 6));
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 10; ctx.fillStyle = "#000"; rr(X, yy - h / 2, W, h, 4); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = S.perf ? 0 : 10; ctx.fillStyle = "#000"; rr(X, yy - h / 2, W, h, 4); ctx.fill(); ctx.restore();
     let x = X; segs.forEach(([t, bg], i) => { ctx.fillStyle = rgba(bg); ctx.fillRect(x, yy - h / 2, ws[i], h); ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.fillText(t, x + ws[i] / 2, yy + 0.5);
       if (t === "×") LIVEX.push({ x, y: yy - h / 2, w: ws[i], h, id: b.id }); x += ws[i]; });
     ctx.strokeStyle = rgba(lc); ctx.lineWidth = 1.5; ctx.strokeRect(X + 0.75, yy - h / 2 + 0.75, W - 1.5, h - 1.5); ctx.lineWidth = 1;
@@ -1762,6 +1793,9 @@ $("#cmdbtn").onclick = palette;
 $("#tfbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [1, 2, 3, 5, 15, 30, 60, 240].map((m) => ({ t: tfName(m), ck: S.tf === m, f: () => setTf(m) }))); };
 if ($("#barbtn")) $("#barbtn").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); menu(r.left, r.bottom + 4, [{ t: "Time bars", ck: true, f: () => {} }, { t: "Volume / range bars - coming", f: () => {} }]); };
 $("#volbtn").onclick = () => tg("volBars");
+const perfUi = () => { document.body.classList.toggle("perf", !!S.perf); $("#perfbtn")?.classList.toggle("on", !!S.perf); };
+$("#perfbtn").onclick = () => { S.perf = !S.perf; sv(SKEY, S); perfUi(); fullGen++; dirty = true; };
+perfUi();
 $("#tpbtn").onclick = () => { S.panel = !S.panel; sv(SKEY, S); panelKey = ""; dirty = true; };
 $("#sqbtn").onclick = () => openSettings("ui"); $("#tplbtn").onclick = () => openSettings("ui");
 $("#golive").onclick = () => { V.off = 0; V.auto = true; dirty = true; };

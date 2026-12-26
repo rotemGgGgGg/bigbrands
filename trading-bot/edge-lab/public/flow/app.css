@@ -395,3 +395,7 @@ body.is-glass .tfchip { background: rgba(255,255,255,.05); border: 1px solid rgb
 #tp .tlive { font: 12px Inter, system-ui, sans-serif; padding: 8px 10px; border-radius: 10px; } #tp .tlive b { font-weight: 600; } #tp .tlive i { font-size: 13px; }
 #tp .tlive button, #tp .tmg button { font: 600 11px Inter, system-ui, sans-serif; height: 24px; }
 #tp .tmg { flex-wrap: wrap; } #tp .tmg em { font: 600 11.5px Inter, system-ui, sans-serif; white-space: nowrap; }
+
+/* Performance mode (26 Dec 2026): nothing that costs drawing time and does not help trading */
+body.perf *, body.perf *::before, body.perf *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important; transition: none !important; animation: none !important; }
+#perfbtn.on { color: var(--text); }
