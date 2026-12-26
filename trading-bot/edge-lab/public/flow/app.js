@@ -829,18 +829,30 @@ function drawCvd(G) {
 }
 // Ladder: one row per price (grouped so rows stay >= 12 px). Sold at bid grows left, bought at ask grows right, both for
 // this session; resting book size on the outer edges when the bridge sends depth. Last price row lit, POC marked.
-let ladCache = { ver: -1, ss: 0, M: null };
-function ladderVol() {
-  const last = D.keys[D.keys.length - 1]; if (last == null) return new Map(); const ss = sessStart(last);
-  if (ladCache.ver === D.hv && ladCache.ss === ss) return ladCache.M;
-  const M = new Map(); for (let j = D.keys.length - 1; j >= 0 && D.keys[j] >= ss; j--) { const b = D.bars.get(D.keys[j]); for (const [t, [bi, as]] of b.lv) { const L = M.get(t) || [0, 0]; L[0] += bi; L[1] += as; M.set(t, L); } }
-  ladCache = { ver: D.hv, ss, M }; return M;
+let ladCache = { ver: -1, ss: 0, last: null, M: null };
+function ladderParts() {
+  const last = D.keys[D.keys.length - 1]; if (last == null) return [new Map()]; const ss = sessStart(last);
+  // finished minutes are summed 4x a second (slow version); the live minute is added on every draw, so the ladder moves with each trade
+  const add = (M, b) => { for (const [t, [bi, as]] of b.lv) { const L = M.get(t) || [0, 0]; L[0] += bi; L[1] += as; M.set(t, L); } };
+  if (!(ladCache.ver === D.hv && ladCache.ss === ss)) {
+    const M = new Map(); for (let j = D.keys.length - 2; j >= 0 && D.keys[j] >= ss; j--) add(M, D.bars.get(D.keys[j]));
+    ladCache = { ver: D.hv, ss, last, M };
+  } else if (ladCache.last !== last) {                       // a new minute started: fold in only the minutes that just finished
+    for (let j = D.keys.length - 2; j >= 0 && D.keys[j] >= ladCache.last; j--) add(ladCache.M, D.bars.get(D.keys[j]));
+    ladCache.last = last;
+  }
+  const lb = D.bars.get(last); return lb && lb.lv.size ? [ladCache.M, lb.lv] : [ladCache.M];
+}
+function ladderVol() {                                       // one merged map (tests); the ladder itself reads the parts without copying
+  const P = ladderParts(); if (P.length === 1) return P[0];
+  const out = new Map(P[0]); for (const [t, [bi, as]] of P[1]) { const L = out.get(t); out.set(t, L ? [L[0] + bi, L[1] + as] : [bi, as]); }
+  return out;
 }
 function drawLadder(G) {
   const X0 = G.PX1 + PS, X1 = X0 + LW, top = G.PY0, bot = G.PY1, tickH = Math.abs(G.y(0) - G.y(D.tick)), grp = Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))), rowH = tickH * grp;
   ctx.save(); ctx.fillStyle = rgba(withA(S.uiGlass, 1)); ctx.fillRect(X0, top - 1, LW, bot - top + 1); ctx.strokeStyle = rgba(S.scaleLine); line(X0 + 0.5, top, X0 + 0.5, bot);
   ctx.beginPath(); ctx.rect(X0, top, LW, bot - top); ctx.clip();
-  const vol = ladderVol(), rows = new Map(); for (const [t, [bi, as]] of vol) { const g = Math.floor(t / grp), L = rows.get(g) || [0, 0, 0, 0]; L[0] += bi; L[1] += as; rows.set(g, L); }
+  const rows = new Map(); for (const vol of ladderParts()) for (const [t, [bi, as]] of vol) { const g = Math.floor(t / grp), L = rows.get(g) || [0, 0, 0, 0]; L[0] += bi; L[1] += as; rows.set(g, L); }
   const bk = (side, k) => { for (const [, [p, s]] of D.book[side]) { const g = Math.floor(Math.round(p / D.tick) / grp), L = rows.get(g) || [0, 0, 0, 0]; L[k] += s; rows.set(g, L); } };
   bk("b", 2); bk("a", 3);
   const g0 = Math.floor(Math.round(G.py(bot) / D.tick) / grp), g1 = Math.ceil(Math.round(G.py(top) / D.tick) / grp);
