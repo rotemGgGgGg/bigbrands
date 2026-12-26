@@ -1,0 +1,97 @@
+contract changes taken out: 28 | median jump 189 points
+
+any time of day (every 30 minutes, no idea at all): 2016-19 | 2020-Jun 23 | Jul 23-26
+  all target   4 + 0 days long    -0.9 pts  25% t -2.9 |   +0.4 pts  25% t +0.6 |   -0.5 pts  23% t -0.4
+  all target   4 + 0 days short   -2.5 pts  20% t -6.7 |   -1.6 pts  22% t -1.9 |   -1.6 pts  22% t -1.5
+  all target   4 + 3 days long    -0.8 pts  22% t -2.2 |   +0.6 pts  22% t +0.8 |   -0.7 pts  21% t -0.5
+  all target   4 + 3 days short   -2.5 pts  18% t -6.5 |   -2.0 pts  19% t -2.1 |   -1.4 pts  20% t -1.2
+  all target   4 + 5 days long    -0.8 pts  22% t -2.2 |   +0.6 pts  22% t +0.8 |   -0.7 pts  21% t -0.5
+  all target   4 + 5 days short   -2.5 pts  18% t -6.5 |   -2.0 pts  19% t -2.1 |   -1.4 pts  20% t -1.2
+  all target   4 +10 days long    -0.8 pts  22% t -2.2 |   +0.6 pts  22% t +0.8 |   -0.7 pts  21% t -0.5
+  all target   4 +10 days short   -2.5 pts  18% t -6.5 |   -2.0 pts  19% t -2.1 |   -1.4 pts  20% t -1.2
+  all target  10 + 0 days long    -0.3 pts  22% t -0.7 |   +2.0 pts  21% t +1.5 |   +0.6 pts  19% t +0.2
+  all target  10 + 0 days short   -2.4 pts  17% t -5.0 |   -0.9 pts  17% t -0.8 |   -1.7 pts  16% t -0.9
+  all target  10 + 3 days long    +1.2 pts  12% t +1.2 |   +4.2 pts  12% t +2.0 |   +0.8 pts  10% t +0.3
+  all target  10 + 3 days short   -2.5 pts   8% t -4.0 |   -1.7 pts   9% t -1.1 |   -0.9 pts   9% t -0.3
+  all target  10 + 5 days long    +1.3 pts  12% t +1.3 |   +4.3 pts  11% t +2.1 |   +1.0 pts  10% t +0.3
+  all target  10 + 5 days short   -2.5 pts   8% t -4.0 |   -1.6 pts   9% t -1.0 |   -0.9 pts   9% t -0.4
+  all target  10 +10 days long    +1.3 pts  12% t +1.3 |   +4.3 pts  11% t +2.0 |   +1.1 pts  10% t +0.4
+  all target  10 +10 days short   -2.5 pts   8% t -4.0 |   -1.5 pts   9% t -0.9 |   -0.9 pts   9% t -0.3
+  all target  20 + 0 days long    -0.2 pts  22% t -0.6 |   +2.1 pts  21% t +1.6 |   +1.1 pts  18% t +0.5
+  all target  20 + 0 days short   -2.3 pts  17% t -4.4 |   -0.5 pts  17% t -0.6 |   -2.3 pts  16% t -1.1
+  all target  20 + 3 days long    +1.8 pts  11% t +1.5 |   +4.9 pts  10% t +1.7 |   +3.1 pts   8% t +0.7
+  all target  20 + 3 days short   -2.9 pts   6% t -3.1 |   -2.4 pts   7% t -1.0 |   +1.1 pts   7% t +0.3
+  all target  20 + 5 days long    +2.5 pts   9% t +1.9 |   +4.8 pts   8% t +1.5 |   +3.0 pts   7% t +0.7
+  all target  20 + 5 days short   -2.9 pts   5% t -3.2 |   -2.3 pts   6% t -1.0 |   +0.3 pts   5% t +0.1
+  all target  20 +10 days long    +3.2 pts   8% t +2.1 |   +7.2 pts   7% t +2.0 |   +2.9 pts   6% t +0.6
+  all target  20 +10 days short   -3.1 pts   4% t -3.4 |   -3.2 pts   5% t -1.1 |   +0.1 pts   5% t +0.1
+  all target 999 + 0 days long    -0.2 pts  22% t -0.6 |   +2.1 pts  21% t +1.6 |   +1.1 pts  18% t +0.4
+  all target 999 + 0 days short   -2.3 pts  17% t -4.3 |   -0.9 pts  17% t -0.8 |   -2.2 pts  16% t -1.1
+  all target 999 + 3 days long    +1.8 pts  11% t +1.4 |   +3.9 pts   9% t +1.4 |   +5.9 pts   8% t +1.1
+  all target 999 + 3 days short   -3.4 pts   6% t -3.5 |   -3.8 pts   6% t -1.2 |   -3.5 pts   6% t -0.8
+  all target 999 + 5 days long    +2.5 pts   9% t +1.9 |   +2.7 pts   7% t +1.0 |   +5.7 pts   6% t +1.0
+  all target 999 + 5 days short   -3.6 pts   4% t -3.3 |   -4.3 pts   5% t -1.2 |   -6.4 pts   5% t -1.3
+  all target 999 +10 days long    +3.9 pts   7% t +2.2 |   +5.0 pts   6% t +1.3 |   +6.7 pts   5% t +1.0
+  all target 999 +10 days short   -5.0 pts   2% t -4.4 |   -4.7 pts   3% t -0.9 |   -6.4 pts   3% t -1.2
+  be  target   4 + 3 days long    -0.9 pts  24% t -2.7 |   +0.3 pts  24% t +0.6 |   -0.7 pts  23% t -0.6
+  be  target   4 + 3 days short   -2.5 pts  20% t -6.7 |   -1.7 pts  21% t -2.0 |   -1.5 pts  22% t -1.4
+  be  target   4 + 5 days long    -0.9 pts  24% t -2.7 |   +0.3 pts  24% t +0.6 |   -0.7 pts  23% t -0.6
+  be  target   4 + 5 days short   -2.5 pts  20% t -6.7 |   -1.7 pts  21% t -2.0 |   -1.5 pts  22% t -1.4
+  be  target   4 +10 days long    -0.9 pts  24% t -2.7 |   +0.3 pts  24% t +0.6 |   -0.7 pts  23% t -0.6
+  be  target   4 +10 days short   -2.5 pts  20% t -6.7 |   -1.7 pts  21% t -2.0 |   -1.5 pts  22% t -1.4
+  be  target  10 + 3 days long    +0.5 pts  15% t +0.5 |   +3.7 pts  15% t +2.0 |   +1.3 pts  13% t +0.5
+  be  target  10 + 3 days short   -2.2 pts  12% t -4.1 |   -1.2 pts  12% t -0.9 |   -0.9 pts  13% t -0.4
+  be  target  10 + 5 days long    +0.5 pts  15% t +0.6 |   +3.7 pts  15% t +2.0 |   +1.4 pts  13% t +0.5
+  be  target  10 + 5 days short   -2.2 pts  12% t -4.2 |   -1.2 pts  12% t -0.9 |   -0.9 pts  13% t -0.4
+  be  target  10 +10 days long    +0.6 pts  15% t +0.6 |   +3.7 pts  15% t +2.0 |   +1.5 pts  13% t +0.5
+  be  target  10 +10 days short   -2.2 pts  12% t -4.2 |   -1.2 pts  12% t -0.9 |   -0.9 pts  13% t -0.4
+  be  target  20 + 3 days long    +1.2 pts  14% t +1.1 |   +4.1 pts  13% t +1.6 |   +3.6 pts  11% t +1.0
+  be  target  20 + 3 days short   -2.6 pts  10% t -3.3 |   -1.7 pts  10% t -0.9 |   +0.6 pts  10% t +0.1
+  be  target  20 + 5 days long    +1.7 pts  13% t +1.6 |   +4.4 pts  11% t +1.6 |   +3.5 pts  10% t +0.9
+  be  target  20 + 5 days short   -2.5 pts   9% t -3.2 |   -2.0 pts   9% t -1.0 |   +0.0 pts   9% t -0.0
+  be  target  20 +10 days long    +2.3 pts  12% t +1.8 |   +5.2 pts  11% t +1.8 |   +3.4 pts   9% t +0.8
+  be  target  20 +10 days short   -2.6 pts   9% t -3.4 |   -2.6 pts   8% t -1.2 |   -0.3 pts   9% t -0.1
+  be  target 999 + 3 days long    +1.2 pts  14% t +1.1 |   +3.2 pts  13% t +1.3 |   +6.2 pts  11% t +1.3
+  be  target 999 + 3 days short   -3.1 pts  10% t -3.8 |   -3.2 pts  10% t -1.2 |   -4.0 pts   9% t -1.1
+  be  target 999 + 5 days long    +1.7 pts  13% t +1.6 |   +2.6 pts  11% t +1.1 |   +5.9 pts  10% t +1.2
+  be  target 999 + 5 days short   -3.2 pts   9% t -3.4 |   -4.1 pts   8% t -1.3 |   -6.8 pts   8% t -1.7
+  be  target 999 +10 days long    +3.0 pts  11% t +2.0 |   +3.8 pts  10% t +1.2 |   +6.8 pts   9% t +1.2
+  be  target 999 +10 days short   -4.3 pts   7% t -4.5 |   -4.6 pts   7% t -1.1 |   -7.4 pts   7% t -1.7
+
+best 15 by the weaker early period: judge mean +5.6, over any-time +5.5, positive over any-time 87%
+  be    4 + 3d long  follow zone 1.35 limit       +7.1 pts  51% t +2.4 |  +23.4 pts  45% t +2.4 |   +3.0 pts  29% t +0.4 | over any-time +3.7
+  be    4 + 5d long  follow zone 1.35 limit       +7.1 pts  51% t +2.4 |  +23.4 pts  45% t +2.4 |   +3.0 pts  29% t +0.4 | over any-time +3.7
+  be    4 +10d long  follow zone 1.35 limit       +7.1 pts  51% t +2.4 |  +23.4 pts  45% t +2.4 |   +3.0 pts  29% t +0.4 | over any-time +3.7
+  all   4 + 3d long  follow zone 1.28 limit       +9.8 pts  39% t +2.4 |  +24.5 pts  35% t +2.1 |   +4.6 pts  24% t +0.5 | over any-time +5.3
+  all   4 + 5d long  follow zone 1.28 limit       +9.8 pts  39% t +2.4 |  +24.5 pts  35% t +2.1 |   +4.6 pts  24% t +0.5 | over any-time +5.3
+  all   4 +10d long  follow zone 1.28 limit       +9.8 pts  39% t +2.4 |  +24.5 pts  35% t +2.1 |   +4.6 pts  24% t +0.5 | over any-time +5.3
+  all  20 +10d long  fade push 5 2 turn           +3.2 pts   7% t +2.0 |   +6.9 pts   7% t +2.0 |   +0.2 pts   5% t +0.0 | over any-time -2.7
+  be    4 + 3d long  follow zone 1.28 limit       +8.7 pts  47% t +2.6 |  +17.7 pts  41% t +1.9 |   +0.1 pts  25% t +0.1 | over any-time +0.8
+  be    4 + 5d long  follow zone 1.28 limit       +8.7 pts  47% t +2.6 |  +17.7 pts  41% t +1.9 |   +0.1 pts  25% t +0.1 | over any-time +0.8
+  be    4 +10d long  follow zone 1.28 limit       +8.7 pts  47% t +2.6 |  +17.7 pts  41% t +1.9 |   +0.1 pts  25% t +0.1 | over any-time +0.8
+  all  10 + 5d long  follow zone 1.28 limit      +11.7 pts  20% t +1.8 |  +59.2 pts  26% t +2.6 |  +24.6 pts  16% t +1.4 | over any-time +23.7
+  all  10 +10d long  follow zone 1.28 limit      +11.7 pts  20% t +1.8 |  +59.2 pts  26% t +2.6 |  +24.6 pts  16% t +1.4 | over any-time +23.6
+  all  20 +10d long  fade push 30 2 turn          +2.5 pts   7% t +1.8 |   +9.2 pts   7% t +1.8 |   -6.9 pts   4% t -1.3 | over any-time -9.8
+  all   4 + 3d long  follow zone 1.35 limit       +7.2 pts  36% t +1.8 |  +41.2 pts  47% t +3.2 |   +8.8 pts  27% t +0.9 | over any-time +9.5
+  all   4 + 5d long  follow zone 1.35 limit       +7.2 pts  36% t +1.8 |  +41.2 pts  47% t +3.2 |   +8.8 pts  27% t +0.9 | over any-time +9.5
+
+best 15 by what they add over any-time entries, early: judge mean -2.4, over any-time -6.7, positive over any-time 40%
+  all 999 + 5d long  fade zone 1.28 limit        +19.6 pts  14% t +1.9 |  +39.1 pts  10% t +1.3 |  -12.5 pts   3% t -0.7 | over any-time -18.2
+  all 999 + 3d long  fade zone 1.28 limit        +18.1 pts  18% t +2.0 |  +24.3 pts  10% t +1.0 |   -7.6 pts   7% t -0.4 | over any-time -13.5
+  be  999 +10d long  follow zone 1.35 limit      +18.0 pts  34% t +1.6 |  +22.7 pts  23% t +1.3 |  +37.6 pts  18% t +0.8 | over any-time +30.9
+  all 999 +10d long  fade zone 1.28 limit        +18.6 pts  12% t +1.7 |  +29.1 pts   8% t +1.0 |  -11.7 pts   3% t -0.7 | over any-time -18.4
+  all 999 +10d long  follow zone 1.35 limit      +18.4 pts  13% t +1.4 |  +60.2 pts  19% t +2.1 |  +22.4 pts   4% t +0.5 | over any-time +15.7
+  all  20 + 3d long  fade zone 1.28 limit        +17.8 pts  18% t +2.1 |  +19.1 pts  10% t +0.9 |   -6.0 pts   7% t -0.3 | over any-time -9.1
+  be  999 + 5d long  fade zone 1.28 limit        +16.7 pts  15% t +1.8 |  +16.1 pts  11% t +0.6 |  -22.3 pts   5% t -1.7 | over any-time -28.2
+  all  20 + 5d long  fade zone 1.28 limit        +15.7 pts  14% t +1.8 |  +27.3 pts  10% t +1.1 |  -12.7 pts   3% t -0.7 | over any-time -15.7
+  all 999 +10d long  fade zone 1.28 turn         +16.8 pts  11% t +1.5 |  +19.3 pts   5% t +0.4 |   +9.3 pts   2% t +0.1 | over any-time +2.7
+  all 999 +10d long  follow zone 1.555 limit     +15.8 pts  13% t +1.2 |  +22.2 pts   7% t +0.5 |  -27.0 pts   3% t -1.5 | over any-time -33.7
+  all  20 +10d long  fade zone 1.28 limit        +14.7 pts  12% t +1.6 |  +23.8 pts   8% t +0.9 |  -12.7 pts   3% t -0.7 | over any-time -15.6
+  be   20 +10d long  follow zone 1.35 limit      +13.7 pts  34% t +1.6 |  +27.7 pts  26% t +1.5 |   +6.5 pts  18% t +0.4 | over any-time +3.1
+  all  20 +10d long  follow zone 1.35 limit      +14.1 pts  13% t +1.2 |  +76.1 pts  23% t +2.5 |   -8.7 pts   4% t -0.3 | over any-time -11.6
+  all   4 + 3d long  follow zone 1.28 limit       +9.8 pts  39% t +2.4 |  +24.5 pts  35% t +2.1 |   +4.6 pts  24% t +0.5 | over any-time +5.3
+  all   4 + 5d long  follow zone 1.28 limit       +9.8 pts  39% t +2.4 |  +24.5 pts  35% t +2.1 |   +4.6 pts  24% t +0.5 | over any-time +5.3
+
+real	3m23.354s
+user	0m0.015s
+sys	0m0.015s

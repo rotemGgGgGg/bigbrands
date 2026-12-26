@@ -1,0 +1,13 @@
+one entry in three is counted; trades per month (x3):
+                        type  m16  m20  m23  n2  pts2  hit2   t2
+165   follow zone 1.28 limit  3.7  3.9  4.0  55   4.6   0.2  0.5
+166   follow zone 1.35 limit  2.9  3.4  3.5  49   8.8   0.3  0.9
+167  follow zone 1.555 limit  1.9  2.1  2.5  34   6.3   0.3  0.7
+
+same-day trades that were open or entered across a contract jump, judge years, stop 40
+ exit 1:4 long all -0.72 | without them -0.79 | share 0.1%
+ exit 1:4 short all -2.09 | without them -1.94 | share 0.2%
+ exit 1:10 long all +0.25 | without them +0.10 | share 0.1%
+ exit 1:10 short all -1.65 | without them -1.50 | share 0.2%
+ exit close long all +1.70 | without them +1.61 | share 0.1%
+ exit close short all -3.03 | without them -2.89 | share 0.2%

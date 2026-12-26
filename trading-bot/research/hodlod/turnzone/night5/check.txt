@@ -1,0 +1,12 @@
+
+real: 148111 finds with 15-120 a month
+  1:3.5+ in every early block: 93756, best worst-block wins 27.5%
+  1:3.5+ in the judge: 110075, best judge wins (picked by looking) 31.5%
+  200 best early, all: early worst t 2.13+ | judge wins 19.2%, 1:4.8, +1.6 pts, median t +0.56, stop 34, 25 a month
+  200 best early, 1:3.5+ early: early worst t 2.04+ | judge wins 15.6%, 1:6.2, +1.8 pts, median t +0.52, stop 34, 25 a month
+
+shuf: 36433 finds with 15-120 a month
+  1:3.5+ in every early block: 23578, best worst-block wins 27.6%
+  1:3.5+ in the judge: 27892, best judge wins (picked by looking) 30.9%
+  200 best early, all: early worst t 1.91+ | judge wins 17.4%, 1:6.4, +2.9 pts, median t +1.00, stop 29, 23 a month
+  200 best early, 1:3.5+ early: early worst t 1.85+ | judge wins 13.3%, 1:7.9, +2.6 pts, median t +0.96, stop 28, 23 a month

@@ -1,0 +1,34 @@
+real_1.status real DONE 10.00 hours, 1101524 climbs, 120632373 rules
+real_2.status real DONE 10.00 hours, 1100246 climbs, 120681315 rules
+real_3.status real DONE 10.00 hours, 1104301 climbs, 120887937 rules
+real_4.status real DONE 10.00 hours, 1100751 climbs, 120319785 rules
+real_5.status real DONE 10.00 hours, 1099436 climbs, 120500773 rules
+shuf_1.status shuffled DONE 10.00 hours, 1241667 climbs, 128577792 rules
+shuf_2.status shuffled DONE 10.00 hours, 1243954 climbs, 128829657 rules
+shuf_3.status shuffled DONE 10.00 hours, 1241719 climbs, 128460978 rules
+
+real: 498500 finds, 293241 with 12-120 a month
+   early worst t 0.8+: 177284 | judge t +0.22, positive 62%, t 2+ 2.9%, pts +1.1
+   early worst t 1.2+: 71034 | judge t +0.35, positive 66%, t 2+ 3.4%, pts +1.4
+   early worst t 1.6+: 13119 | judge t +0.47, positive 71%, t 2+ 4.1%, pts +1.8
+   early worst t 2.0+: 1347 | judge t +0.54, positive 75%, t 2+ 4.5%, pts +1.9
+   30%+ wins with 1:3.5+ in all early blocks: 0 
+   30 ['be2', 10] ['clock', 'fade push 5 4 turn'] [['over range forecast 88 from the other end', 24, 40], ['over 5 days', 24, 37], ['yesterday', 0, 31], ['over overnight end 18:00-09:30', 6, 14]] t [3.28, 3.77, 3.59, 1.29] mo [14.5, 13.9, 15.9, 19.1] hit [0.275, 0.285, 0.229, 0.158] rr [4.49, 4.61, 5.73, 6.18] pts [4.08, 10.23, 11.83, 3.11]
+   30 ['fixed', 10] ['follow zone 0.915 limit', 'clock', 'fade zone 1.35 turn'] [['over 20 days', 18, 34], ['yesterday', 1, 31], ['over overnight end 18:00-09:30', 10, 14]] t [3.27, 3.41, 2.94, 0.51] mo [14.9, 15.8, 19.8, 25.4] hit [0.3, 0.284, 0.26, 0.18] rr [3.69, 3.96, 4.09, 4.79] pts [4.27, 8.81, 9.68, 1.27]
+   30 ['be2', 10] ['follow zone 0.915 limit', 'clock'] [['over map line 80', 32, 40], ['over first hour + half', 2, 10], ['yesterday', 7, 31], ['over 20 days', 21, 40]] t [3.29, 3.13, 2.92, 2.03] mo [13.2, 14.6, 14.6, 19.4] hit [0.303, 0.298, 0.271, 0.191] rr [3.83, 3.65, 4.13, 5.3] pts [3.77, 6.45, 9.46, 4.79]
+   40 ['fixed', 4] ['clock', 'fade zone 1.555 turn', 'fade push 30 3 turn'] [['over first 30 minutes end', 3, 11], ['over Asia end 20-00', 26, 30], ['move 1m', 13, 28], ['over 20 days', 22, 40]] t [2.88, 3.02, 2.85, 1.75] mo [13.4, 16.7, 18.6, 21.4] hit [0.362, 0.342, 0.338, 0.287] rr [2.56, 2.71, 2.67, 2.88] pts [2.84, 5.79, 8.26, 4.41]
+   40 ['fixed', 99] ['fade zone 0.745 limit', 'follow zone 1.28 limit', 'clock'] [['this end in', 35, 40], ['over Asia end 20-00', 25, 30], ['over first 30 minutes + full', 3, 11], ['over 20 days', 22, 40]] t [2.74, 3.17, 2.93, 1.34] mo [14.6, 16.9, 18.2, 19.9] hit [0.321, 0.34, 0.321, 0.256] rr [3.17, 2.94, 3.02, 3.35] pts [3.29, 7.19, 9.95, 4.32]
+   40 ['fixed', 99] ['fade push 5 4 turn', 'follow zone 1.28 limit', 'follow push 30 2 limit'] [['ES less NQ 120m', 0, 6], ['volume 10m', 2, 24], ['yesterday', 7, 37]] t [2.73, 2.91, 2.78, 2.02] mo [13.0, 15.4, 16.0, 16.3] hit [0.275, 0.264, 0.247, 0.215] rr [4.33, 4.31, 4.55, 5.02] pts [4.3, 8.92, 11.55, 10.64]
+
+shuffled: 122660 finds, 79481 with 12-120 a month
+   early worst t 0.8+: 47850 | judge t +0.47, positive 70%, t 2+ 5.6%, pts +1.7
+   early worst t 1.2+: 18720 | judge t +0.58, positive 74%, t 2+ 6.3%, pts +2.0
+   early worst t 1.6+: 3420 | judge t +0.74, positive 79%, t 2+ 8.2%, pts +2.4
+   early worst t 2.0+: 356 | judge t +0.88, positive 81%, t 2+ 7.3%, pts +2.8
+   30%+ wins with 1:3.5+ in all early blocks: 0 
+   40 ['be2', 99] ['follow zone 0.915 limit', 'fade push 5 2 turn'] [['over map line 80', 16, 26], ['over range forecast 50 from the other end', 22, 37], ['side', 2, 3], ['volume 10m', 4, 26]] t [2.79, 2.8, 3.01, 0.52] mo [14.1, 16.6, 19.0, 22.2] hit [0.188, 0.18, 0.155, 0.109] rr [7.66, 7.27, 8.82, 8.75] pts [4.88, 8.61, 13.26, 1.78]
+   40 ['trail3', 99] ['follow push 30 4 limit', 'follow push 15 2 limit', 'fade volume x6'] [['volume 10m', 6, 28], ['5 days', 34, 40], ['20 days', 21, 40]] t [2.79, 2.75, 3.06, -0.02] mo [13.1, 14.7, 13.2, 16.0] hit [0.31, 0.323, 0.305, 0.255] rr [3.4, 3.14, 3.67, 2.92] pts [3.6, 7.2, 13.99, -0.06]
+   20 ['be2', 99] ['follow zone 0.915 limit', 'follow zone 0.645 limit'] [['volume 10m', 2, 23], ['over day low', 14, 40], ['bars 10m', 10, 37]] t [2.58, 2.76, 2.85, -1.26] mo [12.7, 15.2, 16.5, 14.8] hit [0.269, 0.211, 0.16, 0.093] rr [4.21, 6.05, 8.77, 7.99] pts [3.37, 6.92, 9.12, -2.58]
+   40 ['fixed', 10] ['follow push 15 2 limit', 'fade push 30 4 turn', 'fade push 30 4 limit'] [['wild', 8, 28], ["over last week's near end", 26, 40], ['volume 3m', 0, 23]] t [2.58, 2.89, 2.98, -0.9] mo [19.4, 20.0, 23.5, 23.0] hit [0.247, 0.237, 0.22, 0.157] rr [4.25, 4.72, 5.01, 4.89] pts [3.17, 7.62, 11.09, -2.91]
+   12 ['fixed', 99] ['follow zone 0.745 limit', 'follow push 30 2 limit', 'follow zone 1.35 limit'] [['over 20 days', 21, 40], ['volume 3m', 5, 25], ['move 30m', 15, 40], ['over overnight end 18:00-09:30', 5, 13]] t [2.69, 2.58, 3.13, 0.31] mo [13.7, 17.1, 24.7, 20.6] hit [0.301, 0.237, 0.142, 0.101] rr [3.52, 4.82, 9.77, 9.32] pts [3.37, 4.92, 7.16, 0.58]
+   40 ['be2', 99] ['follow zone 0.645 limit', 'follow zone 0.915 limit', 'follow zone 1.28 limit'] [['volume 10m', 6, 27], ['over overnight end 18:00-09:30', 4, 14], ['over range forecast 50 from the other end', 21, 40], ["over yesterday's value far edge", 22, 40]] t [2.56, 2.56, 2.95, 0.93] mo [12.6, 12.3, 14.0, 13.0] hit [0.28, 0.247, 0.263, 0.199] rr [3.89, 4.68, 4.47, 4.72] pts [2.92, 7.06, 11.76, 3.91]
