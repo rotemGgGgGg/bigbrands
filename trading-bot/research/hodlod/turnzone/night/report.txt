@@ -1,0 +1,24 @@
+real_1.status real DONE 12.00 hours, 78271 climbs, 10574649 rules tried
+real_2.status real DONE 12.00 hours, 78398 climbs, 10571386 rules tried
+real_3.status real DONE 12.00 hours, 77554 climbs, 10473533 rules tried
+real_4.status real DONE 12.00 hours, 78296 climbs, 10547503 rules tried
+shuf_1.status shuffled DONE 12.00 hours, 78127 climbs, 10441965 rules tried
+shuf_2.status shuffled DONE 12.00 hours, 78256 climbs, 10419126 rules tried
+
+real: 16550 finds with 15-120 a month | early worst block 20%+: 11610, judge mean 19.6%, judge 30%+ 0.0%, 35%+ 0, -1.7 pts | early worst block 24%+: 14, judge mean 19.7%, judge 30%+ 0.0%, 35%+ 0, -1.3 pts | early worst block 26%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 28%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 30%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 35%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts
+
+shuffled: 6946 finds with 15-120 a month | early worst block 20%+: 4662, judge mean 20.0%, judge 30%+ 0.0%, 35%+ 0, -1.4 pts | early worst block 24%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 26%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 28%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 30%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts | early worst block 35%+: 0, judge mean 0.0%, judge 30%+ 0.0%, 35%+ 0, +0.0 pts
+
+best 5 by early years only, real
+   20 limit 0.0 [['over yesterday low', 0, 15], ['volume last bar', 37, 50], ['from 18:00 open', 9, 20], ['ES move 30m less NQ', 6, 20], ['above 120m low', 8, 46]] hit [0.2279, 0.2636, 0.2419, 0.2048] a month [15.1, 16.6, 18.6, 21.3] pts [0.7, 5.43, 2.97, -0.6]
+   10 limit 0.0 [['yesterday move', 0, 25], ['volume last bar', 31, 49], ['over overnight low', 10, 37], ['move 480m', 6, 16], ['other end in', 3, 28]] hit [0.2695, 0.2472, 0.2598, 0.2004] a month [10.3, 14.7, 21.3, 26.3] pts [1.69, 0.86, 1.49, -1.48]
+   15 limit 0.0 [['move 120m', 13, 23], ['this end in', 0, 22], ['above 120m low', 28, 47], ['yesterday move', 0, 23], ['over overnight low', 20, 35]] hit [0.2566, 0.248, 0.2549, 0.2193] a month [12.7, 17.0, 17.1, 20.3] pts [1.2, 2.26, 2.62, -0.06]
+   10 limit 0.0 [['side', 3, 4], ['over yesterday low', 3, 25], ['above day low', 11, 25], ['bar size', 0, 20], ['move 480m', 7, 22]] hit [0.2512, 0.2538, 0.2281, 0.1678] a month [14.4, 15.4, 25.3, 25.7] pts [1.13, 1.22, -0.05, -3.1]
+   15 limit 0.0 [['time', 0, 13], ['side', 3, 4], ['below day high', 13, 18], ['move 30m', 24, 50], ['move 240m', 13, 39]] hit [0.2494, 0.2413, 0.2201, 0.2353] a month [13.7, 17.3, 18.0, 21.4] pts [0.87, 1.69, 0.01, 1.15]
+
+best 5 by early years only, shuffled
+   20 limit 0.0 [['side', 2, 4], ['from 18:00 open', 26, 35], ['over VWAP', 29, 35], ['above 120m low', 0, 27], ['below day high', 0, 13]] hit [0.2306, 0.2256, 0.2304, 0.2214] a month [16.8, 12.0, 20.5, 23.1] pts [0.25, 0.6, 1.66, 0.64]
+   10 limit 0.0 [['over yesterday low', 11, 31], ['from 18:00 open', 30, 41], ['below 120m high', 19, 29], ['move 240m', 17, 34], ['above 30m low', 16, 32]] hit [0.2277, 0.2138, 0.236, 0.1799] a month [10.9, 16.0, 18.6, 21.7] pts [0.88, -0.4, 0.3, -2.47]
+   10 limit 0.0 [['side', 3, 4], ['over overnight low', 0, 20], ['ES move 5m less NQ', 38, 50], ['time', 0, 15], ['below 120m high', 27, 41]] hit [0.2173, 0.243, 0.2316, 0.1812] a month [16.6, 21.5, 21.0, 21.9] pts [-0.46, 0.76, 0.08, -2.44]
+   10 limit 0.0 [['ES above its low less NQ', 23, 45], ['move 480m', 16, 26], ['below 120m high', 13, 29], ['ES move 120m less NQ', 40, 47], ['over VWAP', 21, 50]] hit [0.2141, 0.25, 0.2286, 0.2081] a month [15.6, 14.8, 19.2, 16.0] pts [-0.26, 1.25, -0.07, -1.43]
+   10 limit 0.0 [['other end in', 19, 27], ['move 120m', 24, 34], ['from midnight', 22, 28], ['from 18:00 open', 1, 31], ['over VWAP', 16, 37]] hit [0.2171, 0.2176, 0.2225, 0.1753] a month [11.7, 12.9, 24.7, 22.4] pts [-0.52, -0.46, -0.37, -2.73]

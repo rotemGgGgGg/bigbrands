@@ -69,3 +69,9 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - Order flow (255 days of 1-second bid / ask volume): adds nothing to price (AUC .52-.64 with and without); surest trades 14-21 %.
    - Section 15's entry with a fixed target: 35-36 % wins comes at 1:2, where zero is 35 %. At 1:4 it wins 24 % (zero 22 %), and about zero in the last 12 months.
    - Limits: mechanical rules on 5-minute marks, at least 30 marks a month, one year of flow. It does not cover chart reading by eye or data not held here.
+17. **The 12-hour night search for 1:4 with 35 % wins, 26 Dec 2026 (`night4.py`, `night/report.txt`). Not found.** Hill climbing over sets of 2-5 conditions on section 16's 54 features, stops 10/15/20/30/40, entry at once or on a limit .5 / 1 / 2 stops better. 42 million rules tried on real days, 21 million on shuffled days. Steered by 2016 - Jun 2023 only; judge Jul 2023 - 2026.
+   - 16,550 finds with 15-120 trades a month (many are near copies). Best worst-block hit in the early years 24.8 %, best judge hit 25.3 %; none reaches 30 % in either.
+   - The 200 best by early years: judge 20.1 % wins, -1.4 pts a trade. Shuffled days: 20.2 %, -1.2 pts. The same as luck.
+   - Only 9 % of the finds make money in the judge (shuffled 11 %). Limit entries are worse than entering at once.
+   - No candidate was left, so NQ 2012-2015 and ES were NOT used; they stay clean for a later idea.
+   - Limits: same features and 5-minute marks as section 16, exits fixed at 1:4 or 16:45. It does not cover chart reading by eye.
