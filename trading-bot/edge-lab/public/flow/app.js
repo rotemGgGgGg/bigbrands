@@ -599,7 +599,8 @@ document.getElementById("app").innerHTML = `
 </div>`;
 const cv = $("#cv"), MCTX = cv.getContext("2d", { alpha: false, desynchronized: true }); let ctx = MCTX;
 // layered drawing: everything that does not move with each trade is kept on this offscreen canvas and copied in one step
-const bcv = document.createElement("canvas"), BCTX = bcv.getContext("2d", { alpha: false });   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
+const bcv = document.createElement("canvas"); bcv.setAttribute("aria-hidden", "true"); bcv.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none"; document.body.append(bcv);
+const BCTX = bcv.getContext("2d", { alpha: false, desynchronized: true });   // in the page + same options as the screen canvas = same anti-aliasing   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
 let dirty = true;
 const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
 const LUM = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -679,10 +680,10 @@ function candleAt(G, i) {
 // live one) is drawn on an offscreen canvas only when something besides the live candle changes: the view, the scale, a
 // setting, the mouse, the slow version (4x a second), a new candle, or once a second for safety. On every other trade only
 // the live candle column and the overlays (price line, scales, ladder, panel) are drawn over a copy of the base.
-let baseKey = "", baseAt = 0, baseVer = -1, fullGen = 0, FORCE = null;
-window.__layers = { force: (m) => { FORCE = m; dirty = true; }, stats: () => ({ full: HL.nFull || 0, part: HL.nPart || 0 }),
+let baseKey = "", baseAt = 0, baseVer = -1, fullGen = 0, FORCE = null, DIRECT = false, uiT = 0, uiPend = false, hintTxt = null;
+window.__layers = { direct: (on) => { DIRECT = !!on; baseKey = ""; dirty = true; }, force: (m) => { FORCE = m; dirty = true; }, stats: () => ({ full: HL.nFull || 0, part: HL.nPart || 0 }),
   time: (m, n = 20) => { const f = FORCE; FORCE = m; const t = performance.now(); for (let i = 0; i < n; i++) draw(); const dt = (performance.now() - t) / n; FORCE = f; return dt; } };
-for (const ev of ["pointerdown", "pointerup", "pointermove", "wheel", "keydown", "keyup", "input", "change", "click", "contextmenu"]) addEventListener(ev, () => { fullGen++; }, true);
+for (const ev of ["pointerdown", "pointerup", "wheel", "keydown", "keyup", "input", "change", "click", "contextmenu"]) addEventListener(ev, () => { fullGen++; }, true);
 function drawBase(G, GB, W, H) {
   const { PX0, PY0, PY1, A, y } = G, pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
   ctx.fillStyle = LUM(S.bg) < 0.5 ? "#000" : "#fff"; ctx.fillRect(0, 0, W, H); if (S.orbs && !S.perf && S.orbPower > 0 && LUM(S.bg) < 0.5) drawOrbs(W, H); ctx.fillStyle = rgba(bgOf()); ctx.fillRect(0, 0, W, H);
@@ -699,8 +700,6 @@ function drawBase(G, GB, W, H) {
   if (S.volBars) drawVolume(GB);
   if (S.fp) drawFootprint(GB); else for (let i = GB.d0; i <= GB.d1; i++) candleAt(G, i);
   if (S.bt) drawBigs(GB); else { BIGS = []; BIGS_BASE = []; V.hb = null; }
-  drawExecs(G);
-  if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
   ctx.restore();
 }
 function draw() {
@@ -710,12 +709,15 @@ function draw() {
   const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
   const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
   const N = G.N, live = N - 1, liveT = N ? A[live].t : Infinity, now = performance.now();
-  const key = [PW_, PH_, PX0, PX1, PY0, PY1, G.py(PY0).toFixed(6), G.py(PY1).toFixed(6), V.barW, V.off, N, i0, i1, D.hv, fullGen, T.exV || 0, D.tick, S.tf, S.perf ? 1 : 0, V.sel, DR.length].join("|");
+  const key = [PW_, PH_, PX0, PX1, PY0, PY1, G.py(PY0).toFixed(6), G.py(PY1).toFixed(6), V.barW, V.off, N, i0, i1, D.hv, fullGen, T.exV || 0, D.tick, S.tf, S.perf ? 1 : 0, V.sel, DR.length, S.hideDr ? 1 : 0].join("|");
   const full = FORCE === "full" || (FORCE !== "partial" && (key !== baseKey || now - baseAt > 1000 || changedFrom(baseVer) < liveT || !!D.hist));
   const GB = { ...G, d0: i0, d1: Math.min(i1, live - 1) }, GL = { ...G, d0: Math.max(i0, live), d1: Math.min(i1, live), live: true };
-  if (full) { ctx = BCTX; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); try { drawBase(G, GB, W, H); } finally { ctx = MCTX; } baseKey = key; baseAt = now; baseVer = D.ver; HL.nFull = (HL.nFull || 0) + 1; }
-  else HL.nPart = (HL.nPart || 0) + 1;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bcv, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (DIRECT) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawBase(G, GB, W, H); baseKey = ""; }
+  else {
+    if (full) { ctx = BCTX; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); try { drawBase(G, GB, W, H); } finally { ctx = MCTX; } baseKey = key; baseAt = now; baseVer = D.ver; HL.nFull = (HL.nFull || 0) + 1; }
+    else HL.nPart = (HL.nPart || 0) + 1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bcv, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
   if (GL.d0 <= GL.d1) {                                      // the live candle column, drawn every time
     if (S.vwap) drawVwap(GL);
@@ -724,6 +726,8 @@ function draw() {
     if (S.fp) drawFootprint(GL); else candleAt(G, live);
     if (S.bt) drawBigs(GL);
   } else if (S.bt) BIGS = BIGS_BASE.slice();
+  drawExecs(G);                                              // executions and your drawings stay ABOVE the candles, as before
+  if (!S.hideDr) for (const d of DR) if (d.type !== "vp") drawShape(G, d, d.id === V.sel);
   if (S.liveDot && D.last != null && G.N) { const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
   if (V.ruler) drawShape(G, V.ruler, false);
@@ -758,8 +762,9 @@ function draw() {
   }
   if (S.cvd) drawCvd(G); else drawInds(G, true); if (S.ladder) drawLadder(G); if (S.caption) drawCaption(G);
   ctx.textAlign = "left";
-  $("#hint").textContent = D.hist ? `Loading history… ${D.hist.tot ? Math.min(99, Math.floor(100 * D.hist.n / D.hist.tot)) + "%" : ""}` : busy() && INQ.length > 3 ? "Catching up…" : G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
-  legend(G); panel(); dtb(); clock();
+  const hint = D.hist ? `Loading history… ${D.hist.tot ? Math.min(99, Math.floor(100 * D.hist.n / D.hist.tot)) + "%" : ""}` : busy() && INQ.length > 3 ? "Catching up…" : G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
+  if (hint !== hintTxt) { hintTxt = hint; $("#hint").textContent = hint; }
+  if (full || now - uiT >= 16) { uiT = now; uiPend = false; legend(G); panel(); dtb(); clock(); } else uiPend = true;
   const sb = $("#sym"); if (sb._t !== D.sym) { sb._t = D.sym; sb.title = `${D.sym} - ${D.src || "no data"}`; }
 }
 // ------------------------------------------------------------------ footprint (bid x ask per price inside each bar)
@@ -941,11 +946,11 @@ function timeLabels(G) {
   for (let i = G.i0; i <= G.i1; i++) { const t = G.A[i].t, m = nyMin(t), day = NYD.format(t), nd = lastDay && day !== lastDay; if (m % every === 0 || nd) { const xx = G.x(i); if (!out.length || xx - out[out.length - 1][0] > minPx * 0.8) out.push([xx, nd ? day : hm(t)]); } lastDay = day; }
   return out;
 }
-let BIGS = [], BIGS_BASE = []; window.__bigs = () => BIGS.map(([x, y, r, g]) => [x, y, r, g.ts, g.s, g.p]);
+let BIGS = [], BIGS_BASE = [], PLACED_BASE = []; window.__bigs = () => BIGS.map(([x, y, r, g]) => [x, y, r, g.ts, g.s, g.p]);
 function drawBigs(G) {
   // 22 Dec 2026 fix: a bubble's size depends ONLY on its contracts (square root, from Filter min to "biggest bubble"), never on
   // the zoom or on which other bubbles are on screen - before, both changed the sizes as you zoomed or scrolled.
-  BIGS = G.live ? BIGS_BASE.slice() : []; if (!G.N) return; const t0 = G.tOf(G.d0 ?? G.i0), t1 = G.tOf(G.d1 ?? G.i1) + G.tfms;
+  BIGS = G.live ? BIGS_BASE.slice() : []; if (!G.live) PLACED_BASE = []; if (!G.N) return; const t0 = G.tOf(G.d0 ?? G.i0), t1 = G.tOf(G.d1 ?? G.i1) + G.tfms;
   const Bg = D.bigs; let lo = 0, hi = Bg.length; while (lo < hi) { const m = (lo + hi) >> 1; if (Bg[m].ts < t0) lo = m + 1; else hi = m; }
   let vis = []; for (let j = lo; j < Bg.length && Bg[j].ts < t1; j++) { const g = Bg[j]; if (g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax)) vis.push(g); }
   if (vis.length > 2500) { vis.sort((a, b) => b.s - a.s); vis = vis.slice(0, 2500); }   // zoomed far out: the biggest only
@@ -974,7 +979,7 @@ function drawBigs(G) {
     BIGS.push([xx, yy, r, g]);
   }
   if (labels.length) {                                              // biggest first; a label that would overlap one already drawn is skipped
-    labels.sort((a, b) => b[0] - a[0]); const placed = []; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    labels.sort((a, b) => b[0] - a[0]); const placed = G.live ? PLACED_BASE.slice() : []; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     for (const [, xx, yy, n, col, r] of labels) {
       const fs = col ? 11 : Math.max(8, Math.min(14, r * (n >= 100 ? 0.62 : 0.8))); ctx.font = `700 ${fs}px ${FONTF}`; const w = ctx.measureText(String(n)).width / 2 + 2, h = fs / 2 + 1;
       if (placed.some(([x, y, pw, ph]) => Math.abs(x - xx) < w + pw && Math.abs(y - yy) < h + ph)) continue;
@@ -982,6 +987,7 @@ function drawBigs(G) {
       if (col) { ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillText(String(n), xx + 0.6, yy + 0.8); ctx.fillStyle = rgba(col); ctx.fillText(String(n), xx, yy); }
       else { ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillText(String(n), xx + 0.6, yy + 1.2); ctx.fillStyle = rgba(S.btText); ctx.fillText(String(n), xx, yy + 0.5); }
     }
+    if (!G.live) PLACED_BASE = placed.slice();
   }
   if (!G.live) BIGS_BASE = BIGS.slice();
   ctx.textAlign = "left";
@@ -1020,7 +1026,7 @@ function drawVwap(G) {
 }
 const fresh = () => { D.hv = D.ver; };
 window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => (fresh(), indResults(bars())), avp: () => (fresh(), avpCompute()), ladderVol: () => (fresh(), ladderVol()), fpOf: (b) => fpOf(b), bars: () => bars(),
-  feed: (txt) => INQ.push(txt), busy: () => busy(), vwap: () => vwapSeries(S.tf * 60000), cvd: () => cvdOf(bars()), msgs: (a) => onMsgs(a) };            // hooks for the self-tests            // read-only hook for the self-tests
+  feed: (txt) => INQ.push(txt), busy: () => busy(), vwap: () => vwapSeries(S.tf * 60000), cvd: () => cvdOf(bars()), msgs: (a) => onMsgs(a), setDR: (a) => { DR = a; dirty = true; } };            // hooks for the self-tests            // read-only hook for the self-tests
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
 function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
@@ -1828,6 +1834,7 @@ document.addEventListener("visibilitychange", () => { HL.lastFrame = 0; });     
   if (D.hist && !busy() && now - D.hist.t0 > 600000) D.hist = null;     // a bridge that never sent the end marker
   if (D.hv !== D.ver && now - hvT >= (loading ? 1500 : 250)) { D.hv = D.ver; hvT = now; dirty = true; }
   if (dirty && (!loading || now - drawT > 250)) { dirty = false; drawT = now; draw(); if (!loading) recLat(); }
+  else if (uiPend && now - uiT >= 16) { uiT = now; uiPend = false; legend(geo()); panel(); dtb(); clock(); }
   requestAnimationFrame(loop);
 })();
 connect();
