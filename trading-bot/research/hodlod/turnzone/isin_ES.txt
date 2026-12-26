@@ -1,0 +1,31 @@
+=== ES  AUC old map / new machine: 2016-19 0.841 / 0.841 | 2020-23 0.840 / 0.838 | 2023-26 0.838 / 0.839
+
+  old map says 70%+
+    2016-19 on 97% of day-sides, right 77%, price 0.65 sigma = 10 pts off the end, 10:30 | buy: t.1 win 81% -1.0 (t -10.0), t.2 win 72% -1.0 (t -7.1), close win 43% -0.7 (t -3.0)
+    2020-23 on 97% of day-sides, right 73%, price 0.69 sigma = 25 pts off the end, 10:10 | buy: t.1 win 86% -0.9 (t -3.5), t.2 win 74% -0.8 (t -2.8), close win 46% -0.9 (t -1.1)
+    2023-26 on 97% of day-sides, right 73%, price 0.66 sigma = 28 pts off the end, 10:15 | buy: t.1 win 84% -1.3 (t -4.3), t.2 win 74% -0.8 (t -2.0), close win 46% -0.4 (t -0.7)
+
+  new machine says 70%+
+    2016-19 on 97% of day-sides, right 75%, price 0.63 sigma = 10 pts off the end, 10:10 | buy: t.1 win 80% -1.0 (t -10.6), t.2 win 73% -1.0 (t -7.3), close win 43% -0.7 (t -3.2)
+    2020-23 on 95% of day-sides, right 73%, price 0.68 sigma = 25 pts off the end, 10:00 | buy: t.1 win 86% -0.9 (t -3.5), t.2 win 74% -0.9 (t -2.7), close win 47% -0.9 (t -0.8)
+    2023-26 on 96% of day-sides, right 73%, price 0.64 sigma = 28 pts off the end, 10:10 | buy: t.1 win 85% -0.8 (t -2.5), t.2 win 75% -0.4 (t -0.8), close win 47% -0.0 (t -0.1)
+
+  old map says 80%+
+    2016-19 on 91% of day-sides, right 85%, price 0.74 sigma = 11 pts off the end, 11:05 | buy: t.1 win 79% -0.9 (t -9.3), t.2 win 71% -0.9 (t -6.3), close win 44% -0.7 (t -3.0)
+    2020-23 on 91% of day-sides, right 80%, price 0.76 sigma = 28 pts off the end, 10:40 | buy: t.1 win 85% -1.1 (t -4.2), t.2 win 72% -1.5 (t -4.0), close win 47% -0.8 (t -0.8)
+    2023-26 on 89% of day-sides, right 81%, price 0.74 sigma = 31 pts off the end, 10:50 | buy: t.1 win 86% -0.6 (t -1.9), t.2 win 74% -0.7 (t -1.7), close win 49% -0.1 (t -0.2)
+
+  new machine says 80%+
+    2016-19 on 92% of day-sides, right 84%, price 0.71 sigma = 11 pts off the end, 10:55 | buy: t.1 win 80% -0.9 (t -9.3), t.2 win 72% -0.9 (t -6.7), close win 44% -0.6 (t -2.8)
+    2020-23 on 89% of day-sides, right 82%, price 0.76 sigma = 29 pts off the end, 10:45 | buy: t.1 win 86% -1.0 (t -3.1), t.2 win 74% -0.9 (t -2.3), close win 48% -0.5 (t -0.2)
+    2023-26 on 89% of day-sides, right 81%, price 0.75 sigma = 32 pts off the end, 10:45 | buy: t.1 win 85% -0.7 (t -3.0), t.2 win 75% -0.2 (t -1.2), close win 49% +0.1 (t -0.4)
+
+  old map says 90%+
+    2016-19 on 80% of day-sides, right 93%, price 0.83 sigma = 13 pts off the end, 12:20 | buy: t.1 win 78% -0.9 (t -9.0), t.2 win 69% -0.8 (t -6.2), close win 44% -0.6 (t -3.0)
+    2020-23 on 79% of day-sides, right 89%, price 0.88 sigma = 33 pts off the end, 11:45 | buy: t.1 win 85% -0.7 (t -2.4), t.2 win 73% -0.7 (t -1.4), close win 49% +0.1 (t +0.4)
+    2023-26 on 76% of day-sides, right 90%, price 0.88 sigma = 37 pts off the end, 11:50 | buy: t.1 win 84% -0.9 (t -2.7), t.2 win 72% -0.3 (t -1.2), close win 49% +0.4 (t +0.2)
+
+  new machine says 90%+
+    2016-19 on 77% of day-sides, right 93%, price 0.84 sigma = 13 pts off the end, 12:10 | buy: t.1 win 79% -0.6 (t -7.5), t.2 win 71% -0.3 (t -3.8), close win 45% -0.2 (t -1.9)
+    2020-23 on 77% of day-sides, right 90%, price 0.90 sigma = 33 pts off the end, 11:55 | buy: t.1 win 85% -0.9 (t -2.9), t.2 win 72% -0.9 (t -2.0), close win 49% +0.1 (t +0.3)
+    2023-26 on 76% of day-sides, right 89%, price 0.89 sigma = 36 pts off the end, 11:50 | buy: t.1 win 84% -0.7 (t -2.6), t.2 win 70% -1.0 (t -2.4), close win 49% -0.3 (t -0.5)

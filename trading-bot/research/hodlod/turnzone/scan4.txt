@@ -1,0 +1,119 @@
+stop 10: 349 conditions, 54162 pairs, 39731 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 2 (judge 27%, over 35 % in the judge 0), 28%: 1 (judge 29%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 451 (judge 20%, over 35 % in the judge 0), 28%: 38 (judge 21%, over 35 % in the judge 0), 30%: 4 (judge 19%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   yesterday range < 1.22 + 5 day move > 3.22 + yesterday move -0.87 to -0.27
+        real trades: 16-19 2/m 21% -0.2 | 20-23 3/m 26% +1.8 | JUDGE 3/m 17% -2.7
+   5 day move > 3.22 + bar size 1h < 0.04 + yesterday move -0.27 to 0.27
+        real trades: 16-19 1/m 33% +3.9 | 20-23 3/m 21% -1.2 | JUDGE 4/m 17% -2.7
+   points sigma 67.05 to 116.42 + bar size 1h < 0.04 + ES above its low less NQ > 0.08
+        real trades: 16-19 2/m 29% +3.0 | 20-23 4/m 23% +0.0 | JUDGE 0/m 26% +1.7
+   range so far 0.36 to 0.56 + under yesterday high > 1.56 + yesterday move -0.87 to -0.27
+        real trades: 16-19 2/m 27% +1.9 | 20-23 7/m 27% +1.9 | JUDGE 14/m 16% -3.2
+   from 09:30 = 0 + squeeze 1h/4h < 0.80 + ES above its low less NQ < -0.16
+        real trades: 16-19 5/m 20% -0.5 | 20-23 8/m 24% +0.8 | JUDGE 21/m 22% -0.3
+   other end in 0.19 to 0.34 + under yesterday high > 2.01 + 5 day move -2.09 to -0.68
+        real trades: 16-19 2/m 20% -1.4 | 20-23 8/m 23% -0.1 | JUDGE 10/m 22% -0.7
+   range so far < 0.36 + from yesterday close 0.10 to 0.37 + yesterday move -0.27 to 0.27
+        real trades: 16-19 7/m 24% +0.2 | 20-23 10/m 22% -0.5 | JUDGE 13/m 23% -0.1
+   range so far < 0.36 + 5 day move > 3.22 + weekday = 1
+        real trades: 16-19 1/m 17% -1.0 | 20-23 4/m 24% +0.6 | JUDGE 4/m 21% -1.2
+stop 15: 349 conditions, 54162 pairs, 40845 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 1 (judge 26%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 439 (judge 20%, over 35 % in the judge 1), 28%: 27 (judge 21%, over 35 % in the judge 0), 30%: 3 (judge 16%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   yesterday range < 1.22 + 5 day move > 3.22 + yesterday move -0.87 to -0.27
+        real trades: 16-19 1/m 21% -0.2 | 20-23 2/m 28% +5.7 | JUDGE 2/m 20% -0.9
+   under yesterday high > 2.01 + from 18:00 open -0.35 to -0.09 + weekday = 4
+        real trades: 16-19 2/m 26% +3.2 | 20-23 12/m 24% +1.7 | JUDGE 14/m 18% -2.5
+   5 day move > 3.22 + bar size 1h < 0.04 + yesterday move -0.27 to 0.27
+        real trades: 16-19 1/m 32% +3.2 | 20-23 2/m 23% +1.1 | JUDGE 3/m 20% -1.6
+   other end in 0.19 to 0.34 + under yesterday high > 2.01 + 5 day move -2.09 to -0.68
+        real trades: 16-19 2/m 20% -2.0 | 20-23 5/m 23% +0.6 | JUDGE 6/m 18% -3.1
+   weekday = 0 + VIX change < -0.08 + 5 day move 0.68 to 2.09
+        real trades: 16-19 2/m 27% +5.7 | 20-23 6/m 21% -0.5 | JUDGE 10/m 21% -0.3
+   points sigma 67.05 to 116.42 + range so far 0.36 to 0.56 + yesterday move -0.87 to -0.27
+        real trades: 16-19 3/m 24% +1.2 | 20-23 2/m 23% +0.7 | JUDGE 0/m 17% -4.0
+   range so far < 0.36 + yesterday move -0.27 to 0.27 + 20 day move > 4.92
+        real trades: 16-19 2/m 25% +0.7 | 20-23 4/m 23% +0.8 | JUDGE 3/m 14% -5.9
+   bar size 1h < 0.03 + day of month 12.00 to 18.00 + yesterday move -0.87 to -0.27
+        real trades: 16-19 2/m 29% +3.8 | 20-23 2/m 31% +3.9 | JUDGE 3/m 20% -3.1
+stop 20: 349 conditions, 54162 pairs, 40582 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 1 (judge 25%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 381 (judge 21%, over 35 % in the judge 0), 28%: 29 (judge 22%, over 35 % in the judge 0), 30%: 6 (judge 20%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   over yesterday low < 0.09 + range so far 0.56 to 0.81 + wild > 1.36
+        real trades: 16-19 2/m 27% +2.7 | 20-23 4/m 27% +5.7 | JUDGE 6/m 18% -3.7
+   bar size 1h < 0.04 + VIX change < -0.08 + under yesterday high < 0.09
+        real trades: 16-19 1/m 30% +4.0 | 20-23 2/m 24% +2.5 | JUDGE 2/m 21% +0.5
+   yesterday range < 1.22 + 5 day move > 3.22 + yesterday move -0.87 to -0.27
+        real trades: 16-19 1/m 21% -0.4 | 20-23 1/m 36% +14.9 | JUDGE 1/m 14% -4.4
+   bar size 1h < 0.04 + weekday = 0 + over yesterday low > 1.56
+        real trades: 16-19 2/m 30% +6.9 | 20-23 2/m 18% -3.7 | JUDGE 3/m 23% +2.4
+   weekday = 0 + VIX change < -0.08 + 5 day move 0.68 to 2.09
+        real trades: 16-19 2/m 26% +7.4 | 20-23 4/m 22% +0.7 | JUDGE 6/m 22% +0.9
+   bar size 1h < 0.03 + yesterday move > 0.87 + day of month > 24.00
+        real trades: 16-19 2/m 28% +1.8 | 20-23 2/m 21% +0.2 | JUDGE 2/m 29% +8.2
+   over yesterday low < 0.09 + other end in 0.19 to 0.34 + ES above its low less NQ < -0.07
+        real trades: 16-19 4/m 22% +0.8 | 20-23 6/m 24% +3.0 | JUDGE 11/m 15% -5.8
+   under yesterday high > 2.01 + from 18:00 open -0.35 to -0.09 + weekday = 4
+        real trades: 16-19 2/m 26% +3.6 | 20-23 8/m 23% +1.6 | JUDGE 10/m 16% -4.4
+stop 30: 349 conditions, 54162 pairs, 38447 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 1 (judge 27%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 437 (judge 20%, over 35 % in the judge 1), 28%: 42 (judge 20%, over 35 % in the judge 1), 30%: 18 (judge 22%, over 35 % in the judge 1), 35%: 3 (judge 16%, over 35 % in the judge 0)
+   over yesterday low < 0.09 + range so far 0.56 to 0.81 + wild > 1.36
+        real trades: 16-19 2/m 27% +2.9 | 20-23 2/m 25% +6.9 | JUDGE 4/m 18% -4.9
+   over yesterday low < 0.09 + other end in 0.19 to 0.34 + ES above its low less NQ < -0.07
+        real trades: 16-19 4/m 22% +1.3 | 20-23 5/m 27% +10.3 | JUDGE 8/m 13% -10.4
+   bar size 1h < 0.04 + weekday = 0 + over yesterday low > 1.56
+        real trades: 16-19 2/m 31% +9.0 | 20-23 2/m 23% +2.6 | JUDGE 2/m 20% +5.7
+   range so far 0.36 to 0.56 + VIX change < -0.08 + 20 day move 1.66 to 4.92
+        real trades: 16-19 1/m 31% +10.3 | 20-23 1/m 33% +18.6 | JUDGE 3/m 16% -8.1
+   range so far 0.36 to 0.56 + over round 100 0.19 to 0.39 + weekday = 0
+        real trades: 16-19 3/m 21% -0.6 | 20-23 4/m 30% +13.3 | JUDGE 7/m 25% +7.6
+   bar size 1h < 0.04 + VIX change < -0.08 + under yesterday high < 0.09
+        real trades: 16-19 1/m 32% +6.4 | 20-23 1/m 23% +2.5 | JUDGE 2/m 27% +10.2
+   range so far < 0.36 + over round 100 0.39 to 0.61 + under yesterday high < 0.09
+        real trades: 16-19 2/m 21% -1.1 | 20-23 3/m 24% +4.2 | JUDGE 4/m 27% +7.5
+   from 18:00 open -0.35 to -0.09 + sigma > 0.02 + 5 day move < -2.09
+        real trades: 16-19 3/m 25% +6.7 | 20-23 11/m 25% +7.7 | JUDGE 9/m 18% -4.7
+stop 40: 349 conditions, 54162 pairs, 36799 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 1 (judge 24%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 442 (judge 19%, over 35 % in the judge 1), 28%: 54 (judge 19%, over 35 % in the judge 0), 30%: 21 (judge 16%, over 35 % in the judge 0), 35%: 3 (judge 13%, over 35 % in the judge 0)
+   over yesterday low < 0.09 + range so far 0.56 to 0.81 + wild > 1.36
+        real trades: 16-19 2/m 28% +5.0 | 20-23 2/m 27% +13.8 | JUDGE 3/m 15% -10.1
+   bar size 1h < 0.04 + weekday = 0 + over yesterday low > 1.56
+        real trades: 16-19 2/m 31% +9.0 | 20-23 2/m 24% +2.7 | JUDGE 2/m 22% +13.7
+   over yesterday low < 0.09 + other end in 0.19 to 0.34 + ES above its low less NQ < -0.07
+        real trades: 16-19 4/m 22% +1.3 | 20-23 5/m 24% +9.4 | JUDGE 7/m 12% -14.0
+   range so far 0.36 to 0.56 + over round 100 0.19 to 0.39 + weekday = 0
+        real trades: 16-19 3/m 21% -0.6 | 20-23 4/m 30% +17.7 | JUDGE 6/m 23% +6.5
+   range so far < 0.36 + VIX change < -0.06 + 20 day move > 6.88
+        real trades: 16-19 1/m 33% +4.5 | 20-23 1/m 31% +16.8 | JUDGE 0/m 0% -40.1
+   from 18:00 open -0.35 to -0.09 + sigma > 0.02 + 5 day move < -2.09
+        real trades: 16-19 3/m 25% +7.2 | 20-23 8/m 26% +13.0 | JUDGE 6/m 19% -3.0
+   range so far 0.36 to 0.56 + VIX change < -0.08 + 20 day move 1.66 to 4.92
+        real trades: 16-19 1/m 31% +10.3 | 20-23 1/m 37% +30.1 | JUDGE 2/m 16% -10.1
+   weekday = 0 + VIX change < -0.08 + 5 day move 0.68 to 2.09
+        real trades: 16-19 2/m 26% +7.5 | 20-23 1/m 25% +10.2 | JUDGE 2/m 16% +4.5
+
+OUTCOMES MOVED TO OTHER DAYS
+stop 30 SHUFFLED 1: 349 conditions, 54162 pairs, 43978 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 0 (judge 0%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 459 (judge 21%, over 35 % in the judge 7), 28%: 31 (judge 17%, over 35 % in the judge 1), 30%: 6 (judge 12%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+        best triple, real trades: 16-19 1/m 28% +2.4 | 20-23 4/m 24% +5.0 | JUDGE 4/m 18% -4.4
+stop 30 SHUFFLED 2: 349 conditions, 54162 pairs, 43466 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 0 (judge 0%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 718 (judge 21%, over 35 % in the judge 0), 28%: 111 (judge 21%, over 35 % in the judge 0), 30%: 41 (judge 21%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+        best triple, real trades: 16-19 2/m 27% +2.9 | 20-23 3/m 24% +6.8 | JUDGE 5/m 19% -3.3
+stop 30 SHUFFLED 3: 349 conditions, 54162 pairs, 44939 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 0 (judge 0%, over 35 % in the judge 0), 28%: 0 (judge 0%, over 35 % in the judge 0), 30%: 0 (judge 0%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 443 (judge 19%, over 35 % in the judge 1), 28%: 51 (judge 19%, over 35 % in the judge 0), 30%: 16 (judge 20%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+        best triple, real trades: 16-19 2/m 22% -1.2 | 20-23 1/m 30% +7.7 | JUDGE 2/m 24% +2.9
+
+PLANTED 35 % (plant.py)
+planted on 262 marks a month
+stop 20: 349 conditions, 54162 pairs, 39199 triples with 30+ marks a month
+   pairs: reached 1:4 in both early periods at least 25%: 32 (judge 27%, over 35 % in the judge 0), 28%: 10 (judge 30%, over 35 % in the judge 0), 30%: 5 (judge 31%, over 35 % in the judge 0), 35%: 0 (judge 0%, over 35 % in the judge 0)
+   triples: reached 1:4 in both early periods at least 25%: 8498 (judge 27%, over 35 % in the judge 26), 28%: 2538 (judge 30%, over 35 % in the judge 25), 30%: 1372 (judge 32%, over 35 % in the judge 25), 35%: 14 (judge 32%, over 35 % in the judge 0)
+   above day low < 0.05 + move 60m < -0.12 + volume 30m > 1.37
+        real trades: 16-19 48/m 35% -1.3 | 20-23 66/m 36% +0.1 | JUDGE 77/m 34% -3.4
+   this end in < 0.06 + from midnight < -0.20 + volume 30m > 1.37
+        real trades: 16-19 31/m 35% -1.4 | 20-23 41/m 35% -0.1 | JUDGE 45/m 32% -2.8

@@ -1,0 +1,52 @@
+
+expects 1%+
+  NQ  2012-19 n 260 win 30% +0.3627 pts (+1.4 % sigma, gross +3.9, t +0.5) | 2020-23 n 433 win 26% -2.883 pts (-1.5 % sigma, gross -0.6, t -0.7) | 2023-26 n 459 win 32% +5.566 pts (+4.0 % sigma, gross +4.6, t +1.7) || n 1152 t +1.0
+  ES  2012-19 n 142 win 25% -0.5206 pts (-3.9 % sigma, gross +0.0, t -1.0) | 2020-23 n 345 win 27% -0.7031 pts (-1.8 % sigma, gross +0.4, t -0.8) | 2023-26 n 344 win 27% -1.148 pts (-2.0 % sigma, gross -0.1, t -0.8) || n 831 t -1.5
+  DAX 2012-19 n 470 win 29% +0.7256 pts (+1.1 % sigma, gross +3.1, t +0.5) | 2020-23 n 75 win 24% -5.951 pts (-2.1 % sigma, gross -1.2, t -0.5) | 2023-26 n 423 win 31% +1.057 pts (+0.6 % sigma, gross +1.7, t +0.3) || n 968 t +0.5
+  all three together, t by day +0.1, 2023-26 +0.8
+
+expects 2%+
+  NQ  2012-19 n 188 win 28% -0.5851 pts (-1.5 % sigma, gross +0.8, t -0.4) | 2020-23 n 321 win 25% -4.632 pts (-2.7 % sigma, gross -1.8, t -1.1) | 2023-26 n 287 win 33% +4.771 pts (+4.1 % sigma, gross +4.7, t +1.4) || n 796 t +0.0
+  ES  2012-19 n 93 win 30% +0.4267 pts (-0.7 % sigma, gross +3.1, t -0.1) | 2020-23 n 239 win 31% -0.1296 pts (+0.4 % sigma, gross +2.6, t +0.2) | 2023-26 n 187 win 30% +0.8533 pts (+2.1 % sigma, gross +4.0, t +0.6) || n 519 t +0.4
+  DAX 2012-19 n 355 win 28% -1.078 pts (-0.9 % sigma, gross +1.1, t -0.4) | 2020-23 n 63 win 24% -9.007 pts (-3.7 % sigma, gross -2.8, t -0.7) | 2023-26 n 268 win 32% +6.443 pts (+2.6 % sigma, gross +3.6, t +1.0) || n 686 t +0.1
+  all three together, t by day +0.3, 2023-26 +1.6
+
+expects 3%+
+  NQ  2012-19 n 125 win 34% +3.773 pts (+2.8 % sigma, gross +5.2, t +0.6) | 2020-23 n 241 win 24% -7.935 pts (-4.8 % sigma, gross -3.9, t -1.8) | 2023-26 n 195 win 35% +13.72 pts (+8.0 % sigma, gross +8.6, t +2.1) || n 561 t +0.7
+  ES  2012-19 n 57 win 32% +0.5283 pts (+0.8 % sigma, gross +4.5, t +0.1) | 2020-23 n 145 win 35% +1.919 pts (+4.6 % sigma, gross +6.7, t +1.2) | 2023-26 n 111 win 29% +0.3681 pts (+1.0 % sigma, gross +2.8, t +0.2) || n 313 t +1.0
+  DAX 2012-19 n 253 win 30% +0.774 pts (+0.4 % sigma, gross +2.4, t +0.2) | 2020-23 n 41 win 29% -8.127 pts (-0.5 % sigma, gross +0.3, t -0.1) | 2023-26 n 152 win 32% +2.016 pts (+1.5 % sigma, gross +2.5, t +0.4) || n 446 t +0.3
+  all three together, t by day +1.0, 2023-26 +1.6
+
+expects 4%+
+  NQ  2012-19 n 86 win 34% +5.633 pts (+5.4 % sigma, gross +7.6, t +0.9) | 2020-23 n 160 win 27% -3.036 pts (-2.7 % sigma, gross -1.8, t -0.8) | 2023-26 n 112 win 35% +12.74 pts (+7.4 % sigma, gross +8.1, t +1.4) || n 358 t +0.9
+  ES  2012-19 n 33 win 33% +0.6515 pts (+1.7 % sigma, gross +5.2, t +0.2) | 2020-23 n 74 win 36% +1.697 pts (+4.0 % sigma, gross +5.9, t +0.7) | 2023-26 n 58 win 29% +0.3803 pts (+2.2 % sigma, gross +4.0, t +0.3) || n 165 t +0.8
+  DAX 2012-19 n 149 win 33% +2.522 pts (+2.2 % sigma, gross +4.1, t +0.6) | 2020-23 n 24 win 33% -3.155 pts (+2.2 % sigma, gross +3.0, t +0.3) | 2023-26 n 71 win 28% -1.145 pts (-0.5 % sigma, gross +0.5, t -0.1) || n 244 t +0.5
+  all three together, t by day +1.2, 2023-26 +1.0
+
+main bar 2 %: sides, random entries (same minute, side, stop, quarter), years
+  NQ: avg win 116 loss -47, longest losing run 14
+     buy lows n 451 net -0.1 pts t +0.1; gross +1.6 random +2.1 % sigma, beats 42%
+     sell highs n 345 net -0.5 pts t -0.1; gross +0.6 random +0.5 % sigma, beats 54%
+     2017 -1.6 (33), 2018 +1.6 (77), 2019 -2.3 (78), 2020 -0.5 (109), 2021 -13.7 (77), 2022 +0.3 (92), 2023 -5.8 (82), 2024 +17.2 (84), 2025 +21.3 (77), 2026 -18.9 (87)
+  ES: avg win 28 loss -12, longest losing run 16
+     buy lows n 281 net -0.9 pts t -0.8; gross +0.5 random +1.7 % sigma, beats 30%
+     sell highs n 238 net +1.7 pts t +1.3; gross +6.4 random +0.7 % sigma, beats 98%
+     2017 -2.3 (5), 2018 +1.1 (47), 2019 +0.0 (41), 2020 +1.0 (79), 2021 +0.7 (57), 2022 -0.7 (74), 2023 -0.1 (55), 2024 +0.1 (40), 2025 +1.7 (60), 2026 -0.6 (61)
+  DAX: avg win 100 loss -40, longest losing run 18
+     buy lows n 379 net -0.3 pts t -0.6; gross +0.4 random +0.6 % sigma, beats 45%
+     sell highs n 307 net +2.9 pts t +0.8; gross +3.4 random +1.2 % sigma, beats 82%
+     2017 -2.1 (116), 2018 +1.8 (137), 2019 -3.8 (102), 2020 -9.0 (63), 2023 -13.6 (7), 2024 -3.0 (88), 2025 +29.4 (75), 2026 -1.2 (98)
+
+PLACEBO
+0 NQ n 221 t +0.08 ES n 37 t -0.43 DAX n 63 t +0.27 NQ+ES+DAX n 321 t +0.06
+1 NQ n 225 t -0.38 ES n 31 t -0.02 DAX n 64 t +0.17 NQ+ES+DAX n 320 t -0.25
+2 NQ n 285 t -0.62 ES n 67 t +0.38 DAX n 91 t -1.72 NQ+ES+DAX n 443 t -0.98
+3 NQ n 199 t -0.07 ES n 31 t +0.20 DAX n 77 t +1.09 NQ+ES+DAX n 307 t +0.56
+4 NQ n 459 t +0.22 ES n 114 t +0.49 DAX n 93 t +0.91 NQ+ES+DAX n 666 t +0.75
+5 NQ n 327 t -1.06 ES n 79 t -1.41 DAX n 141 t +1.63 NQ+ES+DAX n 547 t -0.49
+6 NQ n 262 t +0.79 ES n 33 t +1.19 DAX n 67 t +0.65 NQ+ES+DAX n 362 t +1.26
+7 NQ n 343 t +0.38 ES n 85 t -1.78 DAX n 110 t +0.97 NQ+ES+DAX n 538 t +0.14
+8 NQ n 419 t +0.63 ES n 95 t +0.90 DAX n 126 t -0.15 NQ+ES+DAX n 640 t +0.84
+9 NQ n 199 t -0.58 ES n 57 t +1.38 DAX n 75 t +0.57 NQ+ES+DAX n 331 t +0.45
+10 NQ n 292 t +1.11 ES n 50 t -1.08 DAX n 103 t +0.56 NQ+ES+DAX n 445 t +0.85
+11 NQ n 438 t +1.66 ES n 91 t -0.09 DAX n 168 t +1.14 NQ+ES+DAX n 697 t +1.89

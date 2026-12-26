@@ -1,0 +1,116 @@
+C:\Users\User\bigbrands\trading-bot\research\hodlod\turnzone\spike.py:60: RuntimeWarning: divide by zero encountered in divide
+  cen = s - av[bd] * nn; sd = np.sqrt(np.bincount(bd, cen ** 2, minlength=3)); row += [*(np.bincount(bd, s, minlength=3) / sd)]; Z = [np.bincount(bd, (cen - 0 * nn) * q, minlength=3) / sd for q in sg[1:]]; R.append(row); D.append(np.array(Z, np.float32))
+C:\Users\User\bigbrands\trading-bot\research\hodlod\turnzone\spike.py:60: RuntimeWarning: invalid value encountered in divide
+  cen = s - av[bd] * nn; sd = np.sqrt(np.bincount(bd, cen ** 2, minlength=3)); row += [*(np.bincount(bd, s, minlength=3) / sd)]; Z = [np.bincount(bd, (cen - 0 * nn) * q, minlength=3) / sd for q in sg[1:]]; R.append(row); D.append(np.array(Z, np.float32))
+ES: 55360 rules | best early score 1.32; sign-flipped days: nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan | rank agreement early-judge +0.31
+judge t of the 20 best -inf
+best by early years, any count
+  zone 0.745  limit | 18-03 any day with 5 days | stop 20 1:6 | a month 1/2/2 | wins 22%/21%/11% | pts +1.9/+2.4/-2.0 | t 1.3/1.4/-1.6
+  push 30 3 turn | 03-08:30 Tue-Fri over .3 from open | stop 40 1:10 | a month 3/3/2 | wins 7%/8%/3% | pts +2.3/+3.5/-0.8 | t 1.3/1.3/-0.3
+  push 30 3 turn | 03-08:30 Tue-Fri over .3 from open | stop 40 1:99 | a month 3/3/2 | wins 22%/19%/17% | pts +2.9/+3.3/-1.3 | t 1.5/1.2/-0.6
+  push 30 3 turn | 03-08:30 Tue-Fri over .3 from open | stop 40 1:15 | a month 3/3/2 | wins 2%/1%/0% | pts +2.9/+3.3/-1.3 | t 1.5/1.2/-0.6
+  push 30 2 limit | 03-08:30 Sunday night / Monday after day our way | stop 20 1:6 | a month 2/3/3 | wins 14%/20%/14% | pts +1.3/+1.7/-0.6 | t 1.2/1.4/-0.5
+  push 30 2 limit | 03-08:30 Sunday night / Monday after day our way | stop 40 1:4 | a month 2/3/3 | wins 25%/28%/23% | pts +1.2/+2.5/+1.1 | t 1.2/1.5/0.6
+  push 30 2 turn | 18-20 Tue-Fri over .3 from open | stop 40 1:6 | a month 1/1/2 | wins 23%/18%/6% | pts +2.0/+4.6/-5.5 | t 1.2/1.2/-2.9
+  push 30 2 turn | 08:30-09:30 Tue-Fri over .3 from open | stop 30 1:10 | a month 2/4/5 | wins 3%/7%/4% | pts +2.0/+2.6/-1.4 | t 1.2/1.3/-1.2
+  push 30 2 turn | 08:30-09:30 any day over .3 from open | stop 30 1:10 | a month 2/4/5 | wins 3%/7%/4% | pts +1.8/+2.3/-1.0 | t 1.2/1.2/-0.8
+  push 15 2 limit | 18-20 Tue-Fri over .3 from open | stop 40 1:99 | a month 1/1/2 | wins 27%/20%/4% | pts +2.4/+8.9/-8.1 | t 1.3/1.2/-5.8
+  push 5 3 turn | 18-20 Tue-Fri over .3 from open | stop 12 1:10 | a month 1/1/1 | wins 14%/18%/6% | pts +1.8/+2.1/-2.0 | t 1.3/1.1/-2.0
+  push 30 2 limit | 03-08:30 Sunday night / Monday after day our way | stop 30 1:4 | a month 2/3/3 | wins 25%/28%/23% | pts +1.1/+2.2/+0.6 | t 1.1/1.5/0.4
+  push 5 4 turn | 08:30-09:30 Tue-Fri over .3 from open | stop 12 1:99 | a month 1/2/2 | wins 21%/12%/5% | pts +2.8/+5.3/-1.0 | t 1.1/1.5/-0.7
+  zone 0.745  limit | 18-03 any day with 5 days | stop 20 1:10 | a month 1/2/2 | wins 8%/12%/5% | pts +2.2/+2.4/-3.0 | t 1.2/1.1/-2.2
+  push 5 4 turn | 08:30-09:30 any day over .3 from open | stop 12 1:99 | a month 1/2/2 | wins 21%/11%/7% | pts +2.6/+4.8/+0.4 | t 1.1/1.4/0.2
+15+ a month
+  push 5 4 limit | all any day over .3 from open | stop 40 1:10 | a month 17/19/18 | wins 4%/5%/2% | pts +0.4/+0.8/-2.7 | t 0.8/0.8/-3.4
+  push 5 2 turn | 18-03 Tue-Fri over .3 from open | stop 40 1:15 | a month 16/21/15 | wins 1%/1%/1% | pts +0.7/+0.8/-1.8 | t 0.6/0.7/-1.2
+  push 5 4 limit | all any day over .3 from open | stop 40 1:15 | a month 17/19/18 | wins 1%/1%/0% | pts +0.6/+0.5/-2.7 | t 1.1/0.5/-3.2
+  push 5 2 turn | 20-03 any day over .3 from open | stop 40 1:15 | a month 19/27/18 | wins 1%/1%/2% | pts +0.3/+0.6/-0.0 | t 0.4/0.5/-0.0
+  push 5 4 limit | all any day over .3 from open | stop 40 1:99 | a month 17/19/18 | wins 22%/17%/14% | pts +0.8/+0.3/-1.8 | t 1.1/0.3/-1.5
+  push 5 2 turn | 18-03 Tue-Fri over .3 from open | stop 40 1:99 | a month 16/21/15 | wins 18%/19%/13% | pts +1.1/+0.3/-0.8 | t 0.9/0.3/-0.4
+  push 5 4 limit | all any day over .3 from open | stop 30 1:15 | a month 17/19/18 | wins 2%/2%/2% | pts +0.5/+0.2/-1.9 | t 1.0/0.3/-2.3
+  push 15 3 limit | all Tue-Fri over .3 from open | stop 40 1:99 | a month 20/22/21 | wins 20%/18%/14% | pts +0.2/+0.2/-1.0 | t 0.4/0.2/-0.6
+  push 5 4 turn | all any day over .3 from open | stop 40 1:10 | a month 18/19/18 | wins 4%/5%/3% | pts +0.1/+0.5/-2.2 | t 0.2/0.5/-2.7
+  push 5 2 turn | 18-03 Tue-Fri over .3 from open | stop 30 1:15 | a month 16/21/15 | wins 2%/2%/2% | pts +0.1/+0.5/-1.8 | t 0.2/0.5/-1.5
+  push 15 3 limit | all Tue-Fri over .3 from open | stop 30 1:99 | a month 20/22/21 | wins 20%/17%/13% | pts +0.1/+0.1/-0.8 | t 0.2/0.1/-0.5
+  push 5 2 turn | 18-03 Tue-Fri over .3 from open | stop 40 1:10 | a month 16/21/15 | wins 5%/5%/4% | pts +0.1/+1.2/-1.7 | t 0.1/1.1/-1.2
+1:4, best early win rate, 8+ a month
+  push 30 2 turn | 18-03 Tue-Fri over .3 from open | stop 12 1:4 | a month 10/12/9 | wins 22%/22%/19% | pts -0.6/-0.6/-1.1 | t -1.8/-1.9/-3.3
+  push 30 2 turn | 18-03 Tue-Fri over .3 from open | stop 40 1:4 | a month 10/12/9 | wins 22%/24%/16% | pts +0.0/+0.9/-2.3 | t 0.0/1.0/-2.4
+  push 15 2 turn | 18-03 Tue-Fri over .3 from open | stop 12 1:4 | a month 11/15/11 | wins 22%/21%/18% | pts -0.6/-0.7/-1.2 | t -2.3/-2.5/-4.3
+  push 30 2 turn | 18-03 any day over .3 from open | stop 20 1:4 | a month 13/16/13 | wins 21%/22%/18% | pts -0.4/-0.3/-1.3 | t -1.1/-0.6/-2.9
+  push 30 2 limit | 03-08:30 any day after day our way | stop 40 1:4 | a month 11/15/11 | wins 21%/21%/19% | pts -0.3/-0.1/-0.9 | t -0.7/-0.1/-1.1
+  push 15 2 turn | 18-20 any day  | stop 20 1:4 | a month 12/17/15 | wins 21%/22%/19% | pts -0.5/-0.3/-1.1 | t -1.8/-0.9/-2.8
+  push 15 2 limit | 18-03 Tue-Fri over .3 from open | stop 40 1:4 | a month 11/14/11 | wins 21%/22%/17% | pts -0.4/+0.4/-2.1 | t -0.8/0.5/-2.1
+  push 30 2 turn | 18-03 any day over .3 from open | stop 12 1:4 | a month 13/16/13 | wins 22%/21%/19% | pts -0.5/-0.7/-1.0 | t -2.1/-2.7/-3.6
+  push 5 3 turn | 18-03 any day over .3 from open | stop 40 1:4 | a month 11/14/9 | wins 21%/23%/20% | pts -0.2/+0.3/-0.4 | t -0.5/0.3/-0.3
+  push 30 2 turn | 18-03 Tue-Fri over .3 from open | stop 20 1:4 | a month 10/12/9 | wins 21%/24%/16% | pts -0.4/+0.3/-1.8 | t -1.0/0.5/-3.7
+zone plain, 1:4 and 1:15 with stop 20
+  zone 0.56  limit | all any day  | stop 20 1:4 | a month 22/23/22 | wins 15%/17%/16% | pts -0.9/-1.2/-1.8 | t -4.4/-4.1/-5.9
+  zone 0.56  limit | all any day  | stop 20 1:15 | a month 22/23/22 | wins 1%/3%/2% | pts -0.9/-0.4/-1.8 | t -3.5/-0.7/-3.8
+  zone 0.56  turn | all any day  | stop 20 1:4 | a month 21/23/22 | wins 15%/19%/17% | pts -0.9/-1.0/-1.4 | t -4.3/-3.2/-4.2
+  zone 0.56  turn | all any day  | stop 20 1:15 | a month 21/23/22 | wins 0%/2%/3% | pts -0.9/-0.5/-1.0 | t -3.6/-1.1/-1.9
+  zone 0.645  limit | all any day  | stop 20 1:4 | a month 19/20/20 | wins 13%/18%/16% | pts -1.2/-1.0/-1.7 | t -5.4/-3.1/-5.5
+  zone 0.645  limit | all any day  | stop 20 1:15 | a month 19/20/20 | wins 1%/1%/3% | pts -0.9/-1.3/-1.7 | t -3.1/-2.9/-3.4
+  zone 0.645  turn | all any day  | stop 20 1:4 | a month 19/20/20 | wins 15%/18%/17% | pts -0.9/-1.0/-1.5 | t -4.1/-3.1/-4.6
+  zone 0.645  turn | all any day  | stop 20 1:15 | a month 19/20/20 | wins 1%/2%/2% | pts -0.6/-0.8/-1.2 | t -1.8/-1.7/-2.2
+  zone 0.745  limit | all any day  | stop 20 1:4 | a month 16/18/18 | wins 16%/20%/17% | pts -1.0/-0.6/-1.5 | t -4.2/-1.7/-4.3
+  zone 0.745  limit | all any day  | stop 20 1:15 | a month 16/18/18 | wins 0%/3%/2% | pts -0.8/-0.3/-1.8 | t -2.7/-0.6/-3.4
+  zone 0.745  turn | all any day  | stop 20 1:4 | a month 16/18/18 | wins 15%/19%/18% | pts -1.1/-0.8/-1.0 | t -4.6/-2.3/-2.7
+  zone 0.745  turn | all any day  | stop 20 1:15 | a month 16/18/18 | wins 0%/2%/2% | pts -1.0/-0.7/-1.2 | t -3.2/-1.3/-2.1
+  zone 0.855  limit | all any day  | stop 20 1:4 | a month 14/15/15 | wins 15%/18%/19% | pts -1.0/-1.2/-0.9 | t -4.0/-3.3/-2.2
+  zone 0.855  limit | all any day  | stop 20 1:15 | a month 14/15/15 | wins 0%/2%/2% | pts -1.1/-1.0/-1.5 | t -3.6/-1.8/-2.5
+  zone 0.855  turn | all any day  | stop 20 1:4 | a month 14/15/15 | wins 16%/19%/19% | pts -0.9/-1.0/-0.8 | t -3.6/-2.6/-2.0
+  zone 0.855  turn | all any day  | stop 20 1:15 | a month 14/15/15 | wins 0%/2%/2% | pts -0.9/-1.1/-1.1 | t -2.8/-1.9/-1.8
+  zone 0.915  limit | all any day  | stop 20 1:4 | a month 12/14/14 | wins 13%/19%/17% | pts -1.5/-0.8/-1.2 | t -6.1/-2.1/-2.8
+  zone 0.915  limit | all any day  | stop 20 1:15 | a month 12/14/14 | wins 1%/2%/2% | pts -1.5/-0.3/-1.3 | t -4.9/-0.4/-2.1
+  zone 0.915  turn | all any day  | stop 20 1:4 | a month 12/14/14 | wins 13%/21%/17% | pts -1.7/-0.6/-1.2 | t -6.9/-1.5/-3.1
+  zone 0.915  turn | all any day  | stop 20 1:15 | a month 12/14/14 | wins 0%/3%/1% | pts -1.7/-0.2/-1.6 | t -6.0/-0.2/-2.9
+  zone 1.28  limit | all any day  | stop 20 1:4 | a month 7/7/8 | wins 13%/11%/17% | pts -1.5/-2.7/-0.9 | t -4.5/-5.8/-1.7
+  zone 1.28  limit | all any day  | stop 20 1:15 | a month 7/7/8 | wins 0%/2%/3% | pts -1.2/-2.6/-1.0 | t -2.6/-3.6/-1.2
+  zone 1.28  turn | all any day  | stop 20 1:4 | a month 7/7/8 | wins 14%/13%/18% | pts -1.5/-2.3/-0.8 | t -4.5/-4.8/-1.6
+  zone 1.28  turn | all any day  | stop 20 1:15 | a month 7/7/8 | wins 0%/2%/3% | pts -1.3/-1.9/-0.5 | t -2.9/-2.4/-0.6
+  zone 1.35  limit | all any day  | stop 20 1:4 | a month 6/7/7 | wins 14%/12%/15% | pts -1.1/-2.4/-1.6 | t -2.8/-4.4/-3.0
+  zone 1.35  limit | all any day  | stop 20 1:15 | a month 6/7/7 | wins 0%/1%/2% | pts -0.5/-3.0/-1.1 | t -0.9/-4.0/-1.2
+  zone 1.35  turn | all any day  | stop 20 1:4 | a month 6/7/7 | wins 15%/14%/16% | pts -1.1/-1.8/-1.5 | t -2.9/-3.4/-2.8
+  zone 1.35  turn | all any day  | stop 20 1:15 | a month 6/7/7 | wins 0%/3%/2% | pts -0.9/-0.7/-1.6 | t -1.6/-0.7/-1.9
+  zone 1.555  limit | all any day  | stop 20 1:4 | a month 4/5/5 | wins 14%/16%/19% | pts -0.9/-1.4/-0.8 | t -1.9/-2.1/-1.1
+  zone 1.555  limit | all any day  | stop 20 1:15 | a month 4/5/5 | wins 1%/3%/2% | pts -0.8/-0.5/-1.1 | t -1.3/-0.4/-1.0
+  zone 1.555  turn | all any day  | stop 20 1:4 | a month 4/5/5 | wins 13%/14%/19% | pts -1.0/-1.7/-0.6 | t -2.2/-2.6/-0.9
+  zone 1.555  turn | all any day  | stop 20 1:15 | a month 4/5/5 | wins 1%/1%/2% | pts -1.0/-0.8/-1.3 | t -1.6/-0.8/-1.3
+push plain, 1:4 and 1:15 with stop 20
+  push 5 2 limit | all any day  | stop 20 1:4 | a month 282/360/309 | wins 15%/18%/17% | pts -1.1/-1.1/-1.3 | t -19.4/-16.7/-17.2
+  push 5 2 limit | all any day  | stop 20 1:15 | a month 282/360/309 | wins 1%/2%/2% | pts -1.0/-1.0/-1.3 | t -9.6/-7.0/-8.4
+  push 5 2 turn | all any day  | stop 20 1:4 | a month 279/357/307 | wins 16%/18%/18% | pts -1.0/-1.0/-1.2 | t -18.2/-14.4/-15.1
+  push 5 2 turn | all any day  | stop 20 1:15 | a month 279/357/307 | wins 1%/2%/2% | pts -1.0/-0.9/-1.1 | t -9.0/-5.9/-7.1
+  push 5 3 limit | all any day  | stop 20 1:4 | a month 92/117/101 | wins 16%/19%/18% | pts -1.1/-1.0/-1.3 | t -11.2/-7.6/-9.4
+  push 5 3 limit | all any day  | stop 20 1:15 | a month 92/117/101 | wins 1%/3%/3% | pts -1.0/-0.9/-1.0 | t -6.3/-3.9/-3.9
+  push 5 3 turn | all any day  | stop 20 1:4 | a month 91/117/100 | wins 16%/18%/18% | pts -0.9/-1.1/-1.2 | t -9.6/-8.3/-8.7
+  push 5 3 turn | all any day  | stop 20 1:15 | a month 91/117/100 | wins 1%/3%/3% | pts -0.9/-0.9/-0.9 | t -5.4/-3.7/-3.7
+  push 5 4 limit | all any day  | stop 20 1:4 | a month 36/43/39 | wins 18%/17%/16% | pts -0.7/-1.3/-1.6 | t -4.5/-5.9/-7.6
+  push 5 4 limit | all any day  | stop 20 1:15 | a month 36/43/39 | wins 2%/3%/2% | pts -0.6/-0.9/-1.8 | t -2.2/-2.2/-4.8
+  push 5 4 turn | all any day  | stop 20 1:4 | a month 36/43/39 | wins 18%/18%/18% | pts -0.8/-1.3/-1.3 | t -4.9/-5.9/-5.8
+  push 5 4 turn | all any day  | stop 20 1:15 | a month 36/43/39 | wins 1%/3%/3% | pts -0.9/-1.1/-1.4 | t -3.5/-2.7/-3.6
+  push 15 2 limit | all any day  | stop 20 1:4 | a month 162/204/175 | wins 15%/18%/18% | pts -1.1/-1.0/-1.2 | t -17.9/-10.7/-11.7
+  push 15 2 limit | all any day  | stop 20 1:15 | a month 162/204/175 | wins 1%/3%/2% | pts -1.1/-0.8/-1.2 | t -10.0/-4.3/-6.2
+  push 15 2 turn | all any day  | stop 20 1:4 | a month 160/202/174 | wins 15%/18%/18% | pts -1.0/-1.1/-1.2 | t -16.1/-12.2/-11.8
+  push 15 2 turn | all any day  | stop 20 1:15 | a month 160/202/174 | wins 1%/2%/3% | pts -1.1/-0.9/-1.1 | t -10.0/-5.3/-6.0
+  push 15 3 limit | all any day  | stop 20 1:4 | a month 48/59/53 | wins 17%/19%/18% | pts -0.9/-1.0/-1.3 | t -6.1/-5.2/-6.3
+  push 15 3 limit | all any day  | stop 20 1:15 | a month 48/59/53 | wins 1%/2%/2% | pts -0.9/-1.1/-1.5 | t -4.0/-3.6/-4.7
+  push 15 3 turn | all any day  | stop 20 1:4 | a month 48/59/53 | wins 18%/18%/20% | pts -0.8/-1.2/-0.7 | t -5.7/-6.5/-3.6
+  push 15 3 turn | all any day  | stop 20 1:15 | a month 48/59/53 | wins 1%/3%/3% | pts -0.9/-1.0/-0.8 | t -4.1/-3.2/-2.7
+  push 15 4 limit | all any day  | stop 20 1:4 | a month 18/20/19 | wins 16%/18%/20% | pts -1.1/-1.3/-0.8 | t -4.6/-4.2/-2.1
+  push 15 4 limit | all any day  | stop 20 1:15 | a month 18/20/19 | wins 2%/3%/3% | pts -0.7/-1.2/-0.8 | t -1.9/-2.4/-1.5
+  push 15 4 turn | all any day  | stop 20 1:4 | a month 18/20/19 | wins 17%/17%/20% | pts -1.1/-1.4/-0.6 | t -5.3/-4.5/-1.7
+  push 15 4 turn | all any day  | stop 20 1:15 | a month 18/20/19 | wins 2%/3%/3% | pts -1.0/-1.3/-0.7 | t -3.1/-2.5/-1.3
+  push 30 2 limit | all any day  | stop 20 1:4 | a month 106/133/116 | wins 16%/18%/18% | pts -1.0/-1.2/-1.0 | t -12.0/-10.8/-7.7
+  push 30 2 limit | all any day  | stop 20 1:15 | a month 106/133/116 | wins 1%/2%/2% | pts -1.0/-1.1/-1.2 | t -7.4/-5.5/-5.6
+  push 30 2 turn | all any day  | stop 20 1:4 | a month 105/132/116 | wins 16%/18%/18% | pts -0.9/-1.1/-1.1 | t -10.7/-10.0/-8.2
+  push 30 2 turn | all any day  | stop 20 1:15 | a month 105/132/116 | wins 1%/2%/3% | pts -0.9/-1.1/-1.0 | t -7.4/-5.4/-5.0
+  push 30 3 limit | all any day  | stop 20 1:4 | a month 30/35/33 | wins 18%/16%/18% | pts -0.8/-1.6/-1.1 | t -4.8/-6.8/-4.2
+  push 30 3 limit | all any day  | stop 20 1:15 | a month 30/35/33 | wins 2%/2%/3% | pts -0.3/-1.7/-0.8 | t -1.2/-4.6/-1.9
+  push 30 3 turn | all any day  | stop 20 1:4 | a month 29/35/33 | wins 17%/18%/20% | pts -1.0/-1.2/-0.9 | t -5.8/-4.7/-3.4
+  push 30 3 turn | all any day  | stop 20 1:15 | a month 29/35/33 | wins 1%/2%/3% | pts -0.7/-1.4/-0.5 | t -2.5/-4.0/-1.2
+  push 30 4 limit | all any day  | stop 20 1:4 | a month 11/13/13 | wins 16%/18%/18% | pts -1.4/-1.2/-1.2 | t -5.4/-2.8/-2.8
+  push 30 4 limit | all any day  | stop 20 1:15 | a month 11/13/13 | wins 2%/3%/4% | pts -1.0/-1.3/-0.1 | t -2.4/-2.0/-0.1
+  push 30 4 turn | all any day  | stop 20 1:4 | a month 11/12/13 | wins 17%/15%/18% | pts -1.4/-1.9/-1.2 | t -4.8/-4.8/-2.7
+  push 30 4 turn | all any day  | stop 20 1:15 | a month 11/12/13 | wins 2%/3%/3% | pts -0.8/-1.9/-0.7 | t -1.6/-3.0/-0.9

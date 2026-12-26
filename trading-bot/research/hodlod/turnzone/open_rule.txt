@@ -1,0 +1,65 @@
+432 rules: net positive 2020-23 60%, gross positive 2012-19 66%, net positive JUDGE 38%; rank agreement 2020-23 - judge -0.21, 2012-19 - judge +0.40
+
+by setting, median t: 2020-23 / 2012-19 gross / judge
+  off the low   0.1: +0.5 / +0.3 / -0.6 | 0.15: +0.5 / +0.4 / -0.2 | 0.2: +0.2 / +0.7 / +0.0
+  depth         0.15: +0.8 / +0.8 / -0.1 | 0.3: +0.2 / +0.5 / +0.0 | 9: +0.0 / -0.2 / -0.7
+  over night low-9: -0.1 / +0.3 / -0.0 | 0.1: +0.7 / +0.6 / -0.5
+  trend         4h: +0.6 / -0.4 / -0.4 | 5 days: +0.2 / +1.1 / -0.2 | both: +0.2 / +0.7 / +0.1 | none: +0.5 / -0.0 / -0.6
+  yesterday     False: -0.1 / +0.6 / +0.1 | True: +0.7 / +0.4 / -0.5
+  exit          2: -0.6 / +0.4 / -0.4 | 4: +0.7 / +0.5 / -0.3 | 99: +0.8 / +0.5 / -0.0
+
+first five by the rule (first = PICK)
+  price 0.1+ off, low within 9 of the open, above the night low by .1+, trend 5 days, yesterday against, close
+     NQ 2012-19 n 326 win 28% +0.9099 pts (+0.5 % sigma, gross +4.7, t +0.2) | 2020-23 n 174 win 26% +10.06 pts (+4.0 % sigma, gross +4.9, t +0.9) | 2023-26 n 149 win 18% -16.92 pts (-6.3 % sigma, gross -5.6, t -1.9)
+     ES 2012-19 n 364 win 20% -1.161 pts (-8.7 % sigma, gross -2.1, t -3.8) | 2020-23 n 198 win 29% +2.833 pts (+6.4 % sigma, gross +8.8, t +1.6) | 2023-26 n 169 win 24% -1.125 pts (-2.3 % sigma, gross -0.2, t -0.6)
+  price 0.1+ off, low within 0.15 of the open, above the night low by .1+, trend 5 days, yesterday against, close
+     NQ 2012-19 n 169 win 34% +3.306 pts (+4.5 % sigma, gross +8.5, t +1.0) | 2020-23 n 101 win 28% +9.877 pts (+3.5 % sigma, gross +4.4, t +0.6) | 2023-26 n 78 win 22% -8.551 pts (-3.9 % sigma, gross -3.2, t -0.8)
+     ES 2012-19 n 203 win 24% -1.09 pts (-6.5 % sigma, gross +0.1, t -2.0) | 2020-23 n 110 win 35% +4.896 pts (+10.2 % sigma, gross +12.7, t +1.8) | 2023-26 n 105 win 21% -2.273 pts (-5.3 % sigma, gross -3.2, t -1.0)
+  price 0.15+ off, low within 0.15 of the open, above the night low by .1+, trend 5 days, yesterday against, close
+     NQ 2012-19 n 157 win 35% +3.489 pts (+4.4 % sigma, gross +8.5, t +0.9) | 2020-23 n 94 win 30% +10.6 pts (+3.9 % sigma, gross +4.8, t +0.6) | 2023-26 n 72 win 24% -11.63 pts (-4.4 % sigma, gross -3.7, t -0.8)
+     ES 2012-19 n 176 win 27% -1.053 pts (-6.2 % sigma, gross +0.2, t -1.7) | 2020-23 n 103 win 37% +4.359 pts (+9.1 % sigma, gross +11.6, t +1.6) | 2023-26 n 96 win 23% -2.431 pts (-5.5 % sigma, gross -3.4, t -1.0)
+  price 0.15+ off, low within 0.15 of the open, above the night low by .1+, trend 4h, yesterday against, close
+     NQ 2012-19 n 382 win 29% -0.7205 pts (-1.3 % sigma, gross +2.8, t -0.5) | 2020-23 n 206 win 32% +10.27 pts (+5.2 % sigma, gross +6.1, t +1.3) | 2023-26 n 184 win 28% +9.186 pts (+1.1 % sigma, gross +1.8, t +0.3)
+     ES 2012-19 n 491 win 26% -1.262 pts (-7.2 % sigma, gross -0.9, t -3.4) | 2020-23 n 226 win 31% +1.479 pts (+3.5 % sigma, gross +6.0, t +0.9) | 2023-26 n 207 win 25% -0.02823 pts (-2.6 % sigma, gross -0.5, t -0.7)
+  price 0.1+ off, low within 0.3 of the open, above the night low by .1+, trend 5 days, yesterday against, close
+     NQ 2012-19 n 264 win 28% +1.789 pts (+1.8 % sigma, gross +5.9, t +0.5) | 2020-23 n 147 win 26% +6.052 pts (+2.2 % sigma, gross +3.1, t +0.5) | 2023-26 n 118 win 20% -12.15 pts (-4.3 % sigma, gross -3.6, t -1.0)
+     ES 2012-19 n 301 win 22% -0.9965 pts (-7.3 % sigma, gross -0.7, t -2.8) | 2020-23 n 168 win 31% +3.312 pts (+7.1 % sigma, gross +9.5, t +1.7) | 2023-26 n 144 win 25% -0.302 pts (-0.5 % sigma, gross +1.7, t -0.1)
+
+PICK against random entries (same minute, side, stop, other days of the quarter)
+  NQ 2020-23: real +4.9 random +2.9 % sigma, beats 66%
+  NQ 2023-26: real -5.6 random +2.3 % sigma, beats 3%
+  ES 2020-23: real +8.8 random +2.9 % sigma, beats 96%
+  ES 2023-26: real -0.2 random +1.8 % sigma, beats 32%
+
+PICK on markets not used here
+  DAX    2012-19 n 167 win 23% -4.447 pts (-4.6 % sigma, gross -2.5, t -1.4) | 2020-23 n 21 win 5% -32.1 pts (-14.4 % sigma, gross -13.2, t -2.3) | 2023-26 n 130 win 22% -10.12 pts (-6.4 % sigma, gross -5.3, t -2.1)
+          all n 318 gross t -2.0, random +1.1, beats 0%
+          all 432 rules: gross positive 40%, median t -0.1, best +1.9
+  XAG    2012-19 n 507 win 23% -0.02345 pts (-9.7 % sigma, gross -1.6, t -6.2) | 2020-23 n 199 win 25% -0.03412 pts (-7.3 % sigma, gross -2.8, t -3.1) | 2023-26 n 217 win 35% +0.07965 pts (+3.9 % sigma, gross +6.7, t +1.2)
+          all n 923 gross t +0.1, random +0.8, beats 26%
+          all 432 rules: gross positive 74%, median t +0.5, best +2.0
+  GBPUSD 2012-19 n 498 win 28% -0.0001458 pts (-1.9 % sigma, gross -0.2, t -1.3) | 2020-23 n 206 win 30% +6.337e-05 pts (+1.5 % sigma, gross +3.2, t +0.6) | 2023-26 n 216 win 24% -0.0002161 pts (-3.6 % sigma, gross -1.5, t -1.5)
+          all n 920 gross t +0.2, random +0.5, beats 45%
+          all 432 rules: gross positive 70%, median t +0.4, best +1.8
+  USDJPY 2012-19 n 448 win 29% -0.003092 pts (-1.3 % sigma, gross +1.1, t -0.7) | 2020-23 n 183 win 23% -0.02867 pts (-6.3 % sigma, gross -3.8, t -3.0) | 2023-26 n 130 win 38% +0.04215 pts (+4.7 % sigma, gross +6.1, t +1.4)
+          all n 761 gross t +0.6, random +1.3, beats 34%
+          all 432 rules: gross positive 48%, median t -0.1, best +2.7
+
+learn from 2012 on, net
+  NQ n 226 win 31% +0.64 pts t +0.3 | by year 2017 +8.4 (21), 2018 +13.1 (26), 2019 -7.0 (21), 2020 +1.0 (25), 2021 -3.9 (22), 2022 +21.7 (28), 2023 -15.2 (23), 2024 +3.6 (18), 2025 +2.6 (25), 2026 -32.7 (17)
+  ES n 255 win 28% -0.08 pts t -0.7 | by year 2017 -2.1 (28), 2018 -2.7 (23), 2019 -1.9 (22), 2020 +11.1 (27), 2021 -0.3 (26), 2022 +8.6 (22), 2023 -2.6 (26), 2024 -5.5 (26), 2025 -6.7 (29), 2026 +2.6 (26)
+  last pick: price 0.2+ off, low within 0.15 of the open, above the night low by .1+, trend 5 days, yesterday against, close | different picks 4
+
+learn from 2012 on, gross
+  NQ n 917 win 31% +1.46 pts t +0.1 | by year 2017 -1.5 (52), 2018 +5.8 (50), 2019 -5.6 (54), 2020 -3.2 (131), 2021 -15.8 (55), 2022 -0.3 (134), 2023 -13.1 (24), 2024 +3.9 (148), 2025 +13.4 (149), 2026 +4.2 (120)
+  ES n 1056 win 28% -1.03 pts t -2.3 | by year 2017 -1.6 (51), 2018 -2.1 (60), 2019 -0.7 (54), 2020 -1.7 (153), 2021 +0.4 (49), 2022 +1.0 (151), 2023 -2.1 (27), 2024 -2.7 (176), 2025 +0.9 (174), 2026 -2.3 (161)
+  last pick: price 0.2+ off, low within 0.15 of the open, any night low, trend none, any yesterday, 4R | different picks 5
+
+learn on the last 5 years, net
+  NQ n 414 win 31% +5.56 pts t +0.3 | by year 2017 +8.4 (21), 2018 +1.9 (46), 2019 -6.3 (27), 2020 +1.0 (25), 2021 -3.9 (22), 2022 +11.1 (28), 2023 -13.1 (24), 2024 -7.7 (39), 2025 +25.9 (82), 2026 +4.5 (100)
+  ES n 489 win 28% +0.00 pts t -1.0 | by year 2017 -2.1 (28), 2018 -4.3 (47), 2019 -0.5 (28), 2020 +11.1 (27), 2021 -0.3 (26), 2022 +6.0 (22), 2023 -2.1 (27), 2024 -5.4 (45), 2025 +2.2 (94), 2026 -0.4 (145)
+  last pick: price 0.15+ off, low within 0.15 of the open, any night low, trend 4h, any yesterday, close | different picks 8
+
+real	0m6.790s
+user	0m0.015s
+sys	0m0.000s
