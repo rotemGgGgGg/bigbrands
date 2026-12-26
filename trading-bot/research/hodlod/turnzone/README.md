@@ -75,3 +75,9 @@ NQ, ES, gold; 2012 - Dec 2026. Python only. u = the day's sigma (NQ about 210 po
    - Only 9 % of the finds make money in the judge (shuffled 11 %). Limit entries are worse than entering at once.
    - No candidate was left, so NQ 2012-2015 and ES were NOT used; they stay clean for a later idea.
    - Limits: same features and 5-minute marks as section 16, exits fixed at 1:4 or 16:45. It does not cover chart reading by eye.
+18. **Rotem's screenshots, 26 Dec 2026 (`dates5.py`, `desc5.py`, `spike.py`, `spike2.py`, `spikeml.py`, `spikeseq.py`, `spikebag.py`, `spikewho.py`, `evening.py`).** Five winning trades and the zone map of the seller's indicator (already decoded in `../README.md`).
+   - Dated from prices: long 12 Apr 2026 19:48, long 12 Nov 08:16, short 15 Nov 21:23, short 25 Oct 18:45, short 25 Oct 21:56 (New York). Four of five on a Sunday evening. All against a push of .13-.4 sigma in 5-30 minutes, stop 12-25 pts, target about 1:20. Only one was at the day's extreme so far. No losers were shown, so they say nothing about the win rate.
+   - Fading his zones or a sharp push, limit or after a 1-minute turn, stops 12-40, targets 1:4 to the close: 15-21 % reach 1:4, a loss of about the cost. With the map, the other index, day state: best early score 1.87, sign-flipped days reach 3.0. ES the same.
+   - A machine with volume, levels, clock and map looked good (+12 pts, t 2.5) only because the best entry of each half hour was picked afterwards. In real order it is gone; what is left (stop 40, 1:10, top 5 %: +8.6 pts, t 1.9 in the judge) is all on longs (+10.8, shorts -1.0) and 2 of 8 shuffled runs come close.
+   - Plain evening longs after a weak day: 98 % of luck runs do as well. It is the market's rise.
+   - `night5.py`: second long search on minute entries, both directions, volume climaxes and exits that cut slow trades. Finds a planted edge. Running.

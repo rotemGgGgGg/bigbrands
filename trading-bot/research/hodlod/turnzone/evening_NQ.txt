@@ -1,0 +1,85 @@
+NQ: 47140 rules | best early 1.95 | luck median 2.41, share of 100 runs at or above 98% | rank agreement +0.22
+best by early
+  19:30 long  any | Sunday | stop 30 1:6 | a month 4/4/4 | wins 14%/19%/16% | pts +4.8/+13.9/+4.5 | t 2.0/2.3/0.8
+  19:30 long  any | Sunday | stop 40 1:6 | a month 4/4/4 | wins 14%/19%/14% | pts +4.8/+18.7/+6.9 | t 2.0/2.6/1.0
+  19:30 long  any | Sunday | stop 30 1:10 | a month 4/4/4 | wins 3%/5%/8% | pts +5.1/+16.0/+10.1 | t 1.9/2.2/1.3
+  19:30 long  any | Sunday | stop 40 1:10 | a month 4/4/4 | wins 3%/6%/4% | pts +5.1/+23.7/+13.1 | t 1.9/2.7/1.5
+  19:30 long  any | Sunday | stop 30 1:15 | a month 4/4/4 | wins 0%/2%/2% | pts +5.1/+19.7/+11.9 | t 1.9/2.4/1.4
+  19:30 long  any | Sunday | stop 30 1:99 | a month 4/4/4 | wins 26%/22%/17% | pts +5.1/+19.0/+14.9 | t 1.9/2.3/1.6
+  19:30 long  any | Sunday | stop 40 1:15 | a month 4/4/4 | wins 0%/1%/2% | pts +5.1/+26.4/+17.5 | t 1.9/2.7/1.7
+  19:30 long  any | Sunday | stop 40 1:99 | a month 4/4/4 | wins 26%/25%/20% | pts +5.1/+25.2/+17.6 | t 1.9/2.7/1.7
+  18:05 long  any | Sunday | stop 40 1:99 | a month 4/4/4 | wins 25%/22%/18% | pts +5.4/+24.9/+8.7 | t 1.9/2.6/0.9
+  18:05 long  any | Sunday | stop 40 1:15 | a month 4/4/4 | wins 1%/1%/1% | pts +5.4/+26.0/+7.2 | t 1.9/2.6/0.8
+  20:00 long  NY session against | down since 18:00 | stop 20 1:4 | a month 3/3/4 | wins 29%/29%/22% | pts +4.2/+7.7/+0.5 | t 1.9/2.0/0.2
+  18:05 long  any | Sunday | stop 30 1:15 | a month 4/4/4 | wins 1%/2%/2% | pts +5.4/+15.6/+1.8 | t 1.9/1.9/0.2
+  18:05 long  any | Sunday | stop 30 1:99 | a month 4/4/4 | wins 25%/19%/13% | pts +5.5/+15.6/+3.6 | t 1.9/1.9/0.4
+  18:05 long  yesterday with | Sunday | stop 40 1:99 | a month 2/2/2 | wins 25%/24%/20% | pts +6.5/+34.5/+16.2 | t 1.9/2.4/1.1
+  18:05 long  yesterday with | Sunday | stop 40 1:15 | a month 2/2/2 | wins 1%/1%/2% | pts +6.5/+33.8/+13.5 | t 1.9/2.4/1.0
+long only best
+  19:30 long  any | Sunday | stop 30 1:6 | a month 4/4/4 | wins 14%/19%/16% | pts +4.8/+13.9/+4.5 | t 2.0/2.3/0.8
+  19:30 long  any | Sunday | stop 40 1:6 | a month 4/4/4 | wins 14%/19%/14% | pts +4.8/+18.7/+6.9 | t 2.0/2.6/1.0
+  19:30 long  any | Sunday | stop 30 1:10 | a month 4/4/4 | wins 3%/5%/8% | pts +5.1/+16.0/+10.1 | t 1.9/2.2/1.3
+  19:30 long  any | Sunday | stop 40 1:10 | a month 4/4/4 | wins 3%/6%/4% | pts +5.1/+23.7/+13.1 | t 1.9/2.7/1.5
+  19:30 long  any | Sunday | stop 30 1:15 | a month 4/4/4 | wins 0%/2%/2% | pts +5.1/+19.7/+11.9 | t 1.9/2.4/1.4
+  19:30 long  any | Sunday | stop 30 1:99 | a month 4/4/4 | wins 26%/22%/17% | pts +5.1/+19.0/+14.9 | t 1.9/2.3/1.6
+short only best
+  06:00 short 5 days against | down since 18:00 | stop 12 1:15 | a month 7/6/6 | wins 2%/8%/5% | pts +2.9/+5.6/-1.6 | t 1.6/1.7/-0.5
+  20:00 short 20 days with + yesterday against | wild times | stop 20 1:10 | a month 2/3/3 | wins 9%/16%/11% | pts +8.2/+13.2/+3.2 | t 1.5/1.7/0.5
+  20:00 short 20 days with + yesterday against | - | stop 20 1:10 | a month 3/4/4 | wins 8%/14%/11% | pts +6.2/+9.8/+2.0 | t 1.5/1.6/0.4
+  20:00 short 20 days with + yesterday against | wild times | stop 12 1:10 | a month 2/3/3 | wins 8%/18%/15% | pts +5.4/+9.8/+5.9 | t 1.4/2.0/1.4
+  18:05 short 20 days with + yesterday against | wild times | stop 40 1:6 | a month 2/3/3 | wins 18%/20%/12% | pts +6.7/+14.7/-8.1 | t 1.5/1.4/-0.9
+  20:00 short 20 days with + yesterday against | - | stop 12 1:10 | a month 3/4/4 | wins 8%/14%/13% | pts +4.1/+5.2/+3.3 | t 1.3/1.4/0.9
+plain long by clock, stop 40 hold
+  18:05 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/17%/16% | pts +1.1/+7.2/+7.8 | t 1.1/2.0/1.8
+  18:30 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 19%/16%/16% | pts +0.7/+4.7/+6.5 | t 0.7/1.4/1.6
+  19:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 19%/17%/16% | pts +0.4/+6.2/+8.5 | t 0.4/1.8/2.1
+  19:30 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/17%/15% | pts +1.1/+3.7/+6.5 | t 1.0/1.2/1.6
+  20:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 21%/16%/15% | pts +1.4/+3.2/+4.0 | t 1.3/1.0/1.0
+  21:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/18%/14% | pts +0.8/+6.7/+1.1 | t 0.8/2.0/0.3
+  22:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 21%/17%/13% | pts +1.0/+2.3/-1.3 | t 0.9/0.8/-0.4
+  23:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 19%/18%/14% | pts -0.5/+3.8/-1.5 | t -0.6/1.2/-0.4
+  00:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 19%/17%/15% | pts -0.0/+3.4/+3.5 | t -0.0/1.1/0.9
+  01:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 19%/17%/15% | pts +0.1/+1.8/+2.7 | t 0.1/0.6/0.7
+  02:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/18%/16% | pts +0.2/+3.5/+4.9 | t 0.2/1.2/1.1
+  03:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 19%/16%/14% | pts -0.2/-1.1/-0.3 | t -0.2/-0.4/-0.1
+  04:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/17%/15% | pts -0.8/+1.6/+1.7 | t -0.8/0.6/0.5
+  05:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/17%/17% | pts +0.2/-0.8/+5.1 | t 0.2/-0.3/1.3
+  06:00 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/16%/17% | pts -0.4/-4.0/+5.8 | t -0.4/-1.5/1.5
+  07:30 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 21%/15%/18% | pts +0.3/-4.3/+7.3 | t 0.3/-1.6/1.9
+  08:30 long  any | - | stop 40 1:99 | a month 21/21/21 | wins 20%/18%/17% | pts -0.6/+2.0/+2.1 | t -0.6/0.6/0.6
+long after a hard-against day, stop 40 hold
+  18:05 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 16%/17%/13% | pts -1.7/+10.8/+0.0 | t -0.7/1.5/0.0
+  18:30 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 14%/16%/15% | pts -2.9/+8.5/+2.5 | t -1.1/1.1/0.3
+  19:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 17%/16%/17% | pts -1.5/+8.9/+12.0 | t -0.6/1.2/1.5
+  19:30 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 19%/15%/18% | pts +0.6/+4.0/+12.3 | t 0.2/0.6/1.5
+  20:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 20%/16%/16% | pts +1.8/+3.4/+3.8 | t 0.6/0.5/0.5
+  21:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 18%/16%/14% | pts -0.1/+7.8/+0.1 | t -0.0/1.2/0.0
+  22:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 19%/13%/13% | pts +0.6/-8.0/+1.1 | t 0.2/-1.6/0.1
+  23:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 19%/16%/14% | pts -0.9/-0.4/-0.4 | t -0.4/-0.1/-0.0
+  00:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 19%/15%/14% | pts +1.4/-0.4/+4.5 | t 0.4/-0.1/0.5
+  01:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 19%/16%/14% | pts +1.0/-0.8/+0.3 | t 0.3/-0.1/0.0
+  02:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 17%/17%/17% | pts +0.2/+0.1/+19.9 | t 0.1/0.0/1.5
+  03:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 18%/16%/12% | pts +0.7/+0.7/-4.9 | t 0.2/0.1/-0.7
+  04:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 21%/16%/13% | pts +0.1/-0.8/+1.1 | t 0.0/-0.1/0.1
+  05:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 23%/17%/14% | pts +2.2/-0.2/+0.1 | t 0.8/-0.0/0.0
+  06:00 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 22%/16%/14% | pts +1.1/-4.5/-0.6 | t 0.4/-0.9/-0.1
+  07:30 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 22%/16%/16% | pts +1.2/-4.7/+0.8 | t 0.4/-0.9/0.1
+  08:30 long  yesterday hard against | - | stop 40 1:99 | a month 5/6/6 | wins 19%/17%/14% | pts -1.6/+5.7/-5.9 | t -0.6/0.8/-0.9
+short, the same
+  18:05 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 11%/11%/12% | pts -4.8/-3.4/+1.8 | t -3.3/-0.6/0.2
+  18:30 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 12%/14%/11% | pts -3.4/+0.7/-6.9 | t -2.1/0.1/-0.8
+  19:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 14%/13%/12% | pts -3.1/-1.4/-8.7 | t -2.0/-0.3/-1.3
+  19:30 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 12%/14%/12% | pts -3.9/-0.2/-6.8 | t -2.7/-0.0/-0.8
+  20:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 14%/15%/12% | pts -2.1/+6.2/-4.2 | t -1.3/1.0/-0.5
+  21:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 11%/14%/11% | pts -4.6/+0.4/-11.3 | t -3.5/0.1/-2.3
+  22:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 13%/14%/13% | pts -3.9/+4.4/-11.3 | t -2.7/0.7/-2.4
+  23:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 14%/14%/13% | pts -5.2/+4.5/-8.4 | t -4.6/0.7/-1.6
+  00:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 14%/15%/12% | pts -4.7/+9.4/-11.2 | t -3.8/1.4/-2.3
+  01:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 14%/14%/11% | pts -4.9/+5.3/-12.3 | t -3.7/0.9/-2.4
+  02:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 17%/17%/14% | pts -3.7/+9.8/-2.6 | t -2.7/1.5/-0.4
+  03:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 18%/18%/12% | pts -2.5/+9.0/-8.0 | t -1.6/1.5/-1.5
+  04:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 16%/15%/16% | pts -2.1/-0.5/-2.5 | t -1.4/-0.1/-0.4
+  05:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 17%/18%/13% | pts -2.0/+3.9/-0.8 | t -1.2/0.7/-0.1
+  06:00 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 18%/20%/13% | pts -1.6/+11.9/-7.0 | t -1.0/1.9/-0.9
+  07:30 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 20%/19%/17% | pts -1.3/+8.6/+4.1 | t -0.8/1.5/0.5
+  08:30 short yesterday hard against | - | stop 40 1:99 | a month 8/8/7 | wins 21%/19%/17% | pts -0.6/+9.1/+4.9 | t -0.4/1.5/0.6
