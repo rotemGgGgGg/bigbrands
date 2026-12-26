@@ -1,0 +1,26 @@
+{
+  "name": "flow-desktop",
+  "productName": "Flow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flow order-flow terminal as a Windows desktop app (same Flow, own window, no browser, no server window).",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.flow.desktop",
+    "productName": "Flow",
+    "files": ["main.js", "package.json"],
+    "extraResources": [{ "from": "../edge-lab/public/flow", "to": "public/flow" }, { "from": "../edge-lab/public/img", "to": "public/img" }],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": true, "createDesktopShortcut": true, "shortcutName": "Flow" },
+    "portable": { "artifactName": "Flow-portable.exe" },
+    "directories": { "output": "dist" }
+  }
+}

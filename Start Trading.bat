@@ -17,10 +17,14 @@ if defined WAITRT ( echo Waiting 25 s for R^|Trader Pro to log in... & timeout /
 rem 2) NinjaTrader (reopens the last saved workspace; the connection connects by itself if "Connect on startup" is on)
 tasklist | find /i "NinjaTrader.exe" >nul || start "" "C:\Program Files\NinjaTrader 8\bin\NinjaTrader.exe"
 
-rem 3) Edge Lab server in its own minimized window, then Flow in the browser
-netstat -ano | find ":3007" | find "LISTENING" >nul || start "Edge Lab" /min cmd /c "cd /d trading-bot\edge-lab && npm start"
-timeout /t 6 >nul
-start "" "http://localhost:3007/flow/index.html"
+rem 3) Flow: the desktop app (Flow.exe) if it is built/installed, otherwise the old way (Edge Lab server + browser)
+set "FLOWEXE=%LOCALAPPDATA%\Programs\Flow\Flow.exe"
+if not exist "%FLOWEXE%" set "FLOWEXE=%~dp0trading-bot\flow-desktop\dist\win-unpacked\Flow.exe"
+if exist "%FLOWEXE%" ( start "" "%FLOWEXE%" ) else (
+  netstat -ano | find ":3007" | find "LISTENING" >nul || start "Edge Lab" /min cmd /c "cd /d trading-bot\edge-lab && npm start"
+  timeout /t 6 >nul
+  start "" "http://localhost:3007/flow/index.html"
+)
 echo.
 echo All started. Log in to R^|Trader Pro if it asks, then wait for NinjaTrader to go green.
 timeout /t 10 >nul
