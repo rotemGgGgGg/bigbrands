@@ -685,7 +685,8 @@ function candleAt(G, i) {
 let baseKey = "", baseAt = 0, baseVer = -1, fullGen = 0, FORCE = null, DIRECT = false, orbT = 0, stripVer = -1, stripAt = -1, STRIPBIGS = [], SR = null, uiT = 0, uiPend = false, hintTxt = null;
 window.__layers = { direct: (on) => { DIRECT = !!on; baseKey = ""; dirty = true; }, force: (m) => { FORCE = m; dirty = true; }, stats: () => ({ full: HL.nFull || 0, part: HL.nPart || 0, reuse: HL.nReuse || 0 }),
   time: (m, n = 20) => { const f = FORCE; FORCE = m; const t = performance.now(); for (let i = 0; i < n; i++) draw(); const dt = (performance.now() - t) / n; FORCE = f; return dt; } };
-addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, n = EXH.some(([x, y]) => Math.hypot(mx - x, my - y) < 16); if (n || exNear) fullGen++; exNear = n; }, true);   // the trade-arrow tooltip lives in the base
+addEventListener("pointermove", (e) => { if (V.drag && V.drag.kind === "edit") fullGen++;   // a drawing being dragged lives in the base: rebuild it on every move
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, n = EXH.some(([x, y]) => Math.hypot(mx - x, my - y) < 16); if (n || exNear) fullGen++; exNear = n; }, true);   // the trade-arrow tooltip lives in the base
 for (const ev of ["pointerdown", "pointerup", "wheel", "keydown", "keyup", "input", "change", "click", "contextmenu"]) addEventListener(ev, () => { fullGen++; }, true);
 function liveDotAt(G) { const { x, y, A, PX0, PX1 } = G;  const X = x(G.N - 1), Y = y(D.last); if (X > PX0 && X < PX1) { const up = A[G.N - 1].c >= A[G.N - 1].o, col = up ? S.upLabel : S.dnLabel; ctx.fillStyle = rgba(withA(col, 0.18)); ctx.beginPath(); ctx.arc(X, Y, 7, 0, 7); ctx.fill(); ctx.fillStyle = rgba(col); ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 7); ctx.fill(); } }
 function drawStack(G, GS, W, H, orbT) {                    // the chart in the ORIGINAL order (same as before layering)
@@ -729,8 +730,10 @@ function draw() {
         const rMax = Math.max(S.btMaxR || 24, 8), xl = x(live) - V.barW / 2, rNear = S.bt ? nearR(xl - 2 * rMax - 40, A[live].t) : 0;
         const stripW = Math.max(2 * rNear + 40, 2 * V.barW), kc = Math.ceil((stripW + 2 * rMax + 40) / Math.max(V.barW, 0.5)) + 1;
         const sn = (v, up) => (up ? Math.ceil(v * dpr) : Math.floor(v * dpr)) / dpr;   // strip edges on whole device pixels: no blended seam
-        const x0 = Math.max(sn(PX0, true), sn(xl - stripW, false)), y0 = sn(PY0, false), y1 = sn(PY1, true), x1 = sn(PX1, true);
-        const d0 = Math.max(i0, live - kc), GR = { ...G, d0, d1: i1 }, tR = G.tOf(d0);
+        let xs = xl - stripW;
+        if (!S.hideDr) for (const d of DR) if (d.type === "pos") { const ax = x(G.iOf(d.t1)), bx = x(G.iOf(d.t2)); if (Math.max(ax, bx) >= xs) xs = Math.min(xs, Math.min(ax, bx) - 4); }   // a position box follows the live price
+        const x0 = Math.max(sn(PX0, true), sn(xs, false)), y0 = sn(PY0, false), y1 = sn(PY1, true), x1 = sn(PX1, true);
+        const d0 = Math.max(i0, live - Math.max(kc, Math.ceil((xl - x0 + 2 * rMax + 40) / Math.max(V.barW, 0.5)) + 1)), GR = { ...G, d0, d1: i1 }, tR = G.tOf(d0);
         ctx = FCTX; try { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip(); drawStack(G, GR, W, H, orbT); ctx.restore(); } finally { ctx = MCTX; }
         SR = [Math.round(x0 * dpr), Math.round(y0 * dpr), Math.round((x1 - x0) * dpr), Math.round((y1 - y0) * dpr)];
         if (S.bt) STRIPBIGS = BIGS_BASE.filter((b) => b[3].ts < tR).concat(BIGS);
@@ -1032,12 +1035,12 @@ function drawVwap(G) {
   if (S.vwapBands) {                                               // volume-weighted standard deviation bands, same session reset
     const bd = VW.bd;
     for (const n of [1, 2]) for (const sg of [1, -1]) { ctx.strokeStyle = rgba(withA(S.vwapColor, n === 1 ? 0.55 : 0.35)); ctx.beginPath(); let pr = null;
-      for (let i = Math.max(G.i0, (G.d0 ?? G.i0) - 1); i <= (G.d1 ?? G.i1); i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
+      for (let i = G.i0; i <= (G.d1 ?? G.i1); i++) { const e = bd.get(G.A[i].t); if (!e) { pr = null; continue; } const xx = G.x(i), yy = G.y(e[0] + sg * n * e[1]); if (pr === e[2]) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); pr = e[2]; } ctx.stroke(); }
   }
 }
 const fresh = () => { D.hv = D.ver; };
 window.__flow = { D, S, geo: () => geo(), profileOf: (...a) => profileOf(...a), inds: () => (fresh(), indResults(bars())), avp: () => (fresh(), avpCompute()), ladderVol: () => (fresh(), ladderVol()), fpOf: (b) => fpOf(b), bars: () => bars(),
-  feed: (txt) => INQ.push(txt), busy: () => busy(), vwap: () => vwapSeries(S.tf * 60000), cvd: () => cvdOf(bars()), msgs: (a) => onMsgs(a), setDR: (a) => { DR = a; dirty = true; } };            // hooks for the self-tests            // read-only hook for the self-tests
+  feed: (txt) => INQ.push(txt), busy: () => busy(), vwap: () => vwapSeries(S.tf * 60000), cvd: () => cvdOf(bars()), msgs: (a) => onMsgs(a), setDR: (a) => { DR = a; dirty = true; } }; window.__dr = () => DR;            // hooks for the self-tests            // read-only hook for the self-tests
 // profile drawing: rows grouped so each row is >= ~2.5 px; edges of the range always visible (brackets), handles when selected
 function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r, daily, selected, creating); }
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
