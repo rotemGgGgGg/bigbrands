@@ -459,7 +459,7 @@ function drawInds(G, pane) {
   ctx.font = `10.5px ${MONOF}`; ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillStyle = rgba(S.uiText2); ctx.fillText(P.map((x) => x.r.name).join(" · ").toUpperCase(), G.PX0 + 8, top + 12);
   for (const { r } of P) for (const pl of r.plots) { const v = pl.s[G.N - 1]; if (!Number.isFinite(v)) continue; const ly = Math.max(top + 10, Math.min(bot, yy(v))); ctx.fillStyle = pl.color; rr(G.PX1 + 1, ly - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = onColor(h8(pl.color)); ctx.fillText(v.toFixed(2), G.PX1 + 8, ly); }
 }
-function polyline(G, pl, Y) { ctx.strokeStyle = pl.color; ctx.lineWidth = pl.width; ctx.beginPath(); let pen = false; for (let i = Math.max(0, (G.d0 ?? G.i0) - 1); i <= Math.min(G.N - 1, G.d1 != null ? G.d1 : G.i1 + 1); i++) { const v = pl.s[i]; if (!Number.isFinite(v)) { pen = false; continue; } const X = G.x(i), YY = Y(v); if (pen) ctx.lineTo(X, YY); else { ctx.moveTo(X, YY); pen = true; } } ctx.stroke(); ctx.lineWidth = 1; }
+function polyline(G, pl, Y) { ctx.strokeStyle = pl.color; ctx.lineWidth = pl.width; ctx.beginPath(); let pen = false; for (let i = Math.max(0, G.i0 - 1); i <= Math.min(G.N - 1, G.d1 != null ? G.d1 : G.i1 + 1); i++) { const v = pl.s[i]; if (!Number.isFinite(v)) { pen = false; continue; } const X = G.x(i), YY = Y(v); if (pen) ctx.lineTo(X, YY); else { ctx.moveTo(X, YY); pen = true; } } ctx.stroke(); ctx.lineWidth = 1; }
 function openIndicators() {
   S.inds = S.inds || []; closeMenus(); document.querySelector(".ov.indov")?.remove();
   const ov = document.createElement("div"); ov.className = "ov indov"; document.body.append(ov);
@@ -600,7 +600,9 @@ document.getElementById("app").innerHTML = `
 const cv = $("#cv"), MCTX = cv.getContext("2d", { alpha: false, desynchronized: true }); let ctx = MCTX;
 // layered drawing: everything that does not move with each trade is kept on this offscreen canvas and copied in one step
 const bcv = document.createElement("canvas"); bcv.setAttribute("aria-hidden", "true"); bcv.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none"; document.body.append(bcv);
-const BCTX = bcv.getContext("2d", { alpha: false, desynchronized: true });   // in the page + same options as the screen canvas = same anti-aliasing   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
+const BCTX = bcv.getContext("2d", { alpha: false, desynchronized: true });
+const fcv = document.createElement("canvas"); fcv.setAttribute("aria-hidden", "true"); fcv.style.cssText = bcv.style.cssText; document.body.append(fcv);
+const FCTX = fcv.getContext("2d", { alpha: false, desynchronized: true });   // the live strip, reused while only the mouse moves   // in the page + same options as the screen canvas = same anti-aliasing   // opaque + low-latency canvas: frames reach the screen without waiting for the page compositor
 let dirty = true;
 const mix = (h, t, w) => { const a = h8(h), b = h8(t), f = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - w) + parseInt(b.slice(i, i + 2), 16) * w).toString(16).padStart(2, "0"); return "#" + f(1) + f(3) + f(5) + a.slice(7, 9); };
 const LUM = (h) => { const x = h8(h); const c = [1, 3, 5].map((i) => { const v = parseInt(x.slice(i, i + 2), 16) / 255; return v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -680,8 +682,8 @@ function candleAt(G, i) {
 // live one) is drawn on an offscreen canvas only when something besides the live candle changes: the view, the scale, a
 // setting, the mouse, the slow version (4x a second), a new candle, or once a second for safety. On every other trade only
 // the live candle column and the overlays (price line, scales, ladder, panel) are drawn over a copy of the base.
-let baseKey = "", baseAt = 0, baseVer = -1, fullGen = 0, FORCE = null, DIRECT = false, orbT = 0, uiT = 0, uiPend = false, hintTxt = null;
-window.__layers = { direct: (on) => { DIRECT = !!on; baseKey = ""; dirty = true; }, force: (m) => { FORCE = m; dirty = true; }, stats: () => ({ full: HL.nFull || 0, part: HL.nPart || 0 }),
+let baseKey = "", baseAt = 0, baseVer = -1, fullGen = 0, FORCE = null, DIRECT = false, orbT = 0, stripVer = -1, stripAt = -1, STRIPBIGS = [], SR = null, uiT = 0, uiPend = false, hintTxt = null;
+window.__layers = { direct: (on) => { DIRECT = !!on; baseKey = ""; dirty = true; }, force: (m) => { FORCE = m; dirty = true; }, stats: () => ({ full: HL.nFull || 0, part: HL.nPart || 0, reuse: HL.nReuse || 0 }),
   time: (m, n = 20) => { const f = FORCE; FORCE = m; const t = performance.now(); for (let i = 0; i < n; i++) draw(); const dt = (performance.now() - t) / n; FORCE = f; return dt; } };
 addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, n = EXH.some(([x, y]) => Math.hypot(mx - x, my - y) < 16); if (n || exNear) fullGen++; exNear = n; }, true);   // the trade-arrow tooltip lives in the base
 for (const ev of ["pointerdown", "pointerup", "wheel", "keydown", "keyup", "input", "change", "click", "contextmenu"]) addEventListener(ev, () => { fullGen++; }, true);
@@ -710,24 +712,34 @@ function drawStack(G, GS, W, H, orbT) {                    // the chart in the O
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight, PW_ = Math.round(W * dpr), PH_ = Math.round(H * dpr);
   if (cv.width !== PW_ || cv.height !== PH_) { cv.width = PW_; cv.height = PH_; }
-  if (bcv.width !== PW_ || bcv.height !== PH_) { bcv.width = PW_; bcv.height = PH_; baseKey = ""; }
+  if (bcv.width !== PW_ || bcv.height !== PH_) { bcv.width = fcv.width = PW_; bcv.height = fcv.height = PH_; baseKey = ""; }
   const G = geo(), { PX0, PX1, PY0, PY1, A, x, y, i0, i1 } = G;
   const pstep = niceStep((G.py(PY0) - G.py(PY1)) / Math.max(3, G.PH / 56)), tl = timeLabels(G);
   const N = G.N, live = N - 1, liveT = N ? A[live].t : Infinity, now = performance.now();
   const key = [PW_, PH_, PX0, PX1, PY0, PY1, G.py(PY0).toFixed(6), G.py(PY1).toFixed(6), V.barW, V.off, N, i0, i1, D.hv, fullGen, T.exV || 0, D.tick, S.tf, S.perf ? 1 : 0, V.sel, DR.length, S.hideDr ? 1 : 0].join("|");
+  if (FORCE === "partial") stripVer = -1;
   const full = FORCE === "full" || (FORCE !== "partial" && (key !== baseKey || now - baseAt > 1000 || changedFrom(baseVer) < liveT || !!D.hist));
   const GA = { ...G, d0: i0, d1: i1 };
   if (DIRECT) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawStack(G, GA, W, H, Date.now()); baseKey = ""; }
   else {
     if (full) { orbT = Date.now(); ctx = BCTX; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); try { drawStack(G, GA, W, H, orbT); } finally { ctx = MCTX; } BIGS_BASE = BIGS.slice(); baseKey = key; baseAt = now; baseVer = D.ver; HL.nFull = (HL.nFull || 0) + 1; }
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bcv, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!full && N && live >= i0 && live <= i1) {             // only a strip around the live candle is drawn again, every layer in the original order
-      const reach = 2 * Math.max(S.btMaxR || 24, 8) + 60, k = Math.ceil(reach / Math.max(V.barW, 0.5)) + 1, x0 = Math.max(PX0, Math.floor((x(live - k) - V.barW / 2) * dpr) / dpr);   // whole device pixels: no blended seam at the strip edge
-      const GR = { ...G, d0: Math.max(i0, live - 2 * k), d1: i1 }, tR = G.tOf(Math.max(i0, live - 2 * k));
-      ctx.save(); ctx.beginPath(); ctx.rect(x0, PY0, PX1 - x0, G.PH); ctx.clip(); drawStack(G, GR, W, H, orbT); ctx.restore();
-      if (S.bt) BIGS = BIGS_BASE.filter((b) => b[3].ts < tR).concat(BIGS);
-      HL.nPart = (HL.nPart || 0) + 1;
-    } else if (!full && S.bt) BIGS = BIGS_BASE.slice();
+    if (full || stripVer !== D.ver || stripAt !== baseAt) {    // redraw the live strip once per data change (onto its own canvas)
+      SR = null;
+      if (!full && N && live >= i0 && live <= i1) {             // only a strip around the live candle is drawn again, every layer in the original order
+        const rMax = Math.max(S.btMaxR || 24, 8), xl = x(live) - V.barW / 2, rNear = S.bt ? nearR(xl - 2 * rMax - 40, A[live].t) : 0;
+        const stripW = Math.max(2 * rNear + 40, 2 * V.barW), kc = Math.ceil((stripW + 2 * rMax + 40) / Math.max(V.barW, 0.5)) + 1;
+        const sn = (v, up) => (up ? Math.ceil(v * dpr) : Math.floor(v * dpr)) / dpr;   // strip edges on whole device pixels: no blended seam
+        const x0 = Math.max(sn(PX0, true), sn(xl - stripW, false)), y0 = sn(PY0, false), y1 = sn(PY1, true), x1 = sn(PX1, true);
+        const d0 = Math.max(i0, live - kc), GR = { ...G, d0, d1: i1 }, tR = G.tOf(d0);
+        ctx = FCTX; try { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip(); drawStack(G, GR, W, H, orbT); ctx.restore(); } finally { ctx = MCTX; }
+        SR = [Math.round(x0 * dpr), Math.round(y0 * dpr), Math.round((x1 - x0) * dpr), Math.round((y1 - y0) * dpr)];
+        if (S.bt) STRIPBIGS = BIGS_BASE.filter((b) => b[3].ts < tR).concat(BIGS);
+        HL.nPart = (HL.nPart || 0) + 1;
+      } else STRIPBIGS = BIGS_BASE.slice();
+      stripVer = D.ver; stripAt = baseAt;
+    } else HL.nReuse = (HL.nReuse || 0) + 1;
+    if (S.bt) BIGS = STRIPBIGS;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bcv, 0, 0); if (SR && SR[2] > 0 && SR[3] > 0) ctx.drawImage(fcv, SR[0], SR[1], SR[2], SR[3], SR[0], SR[1], SR[2], SR[3]); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0, G.PW, G.PH); ctx.clip(); ctx.lineWidth = 1;
   if (V.create) { if (V.create.d.type === "vp") drawProfile(G, { t1: Math.min(V.create.d.t1, V.create.d.t2), t2: Math.max(V.create.d.t1, V.create.d.t2) }, false, true, true); else drawShape(G, V.create.d, true, true); }
@@ -1270,6 +1282,12 @@ function execTrips() {
     while (q > 0 && Q.length && Q[0].side !== f.side) { const lot = Q[0], m = Math.min(q, lot.q); trips.push({ e: lot.f, x: f, q: m, pnl: (f.px - lot.f.px) * lot.side * m * pv }); lot.q -= m; q -= m; if (!lot.q) Q.shift(); }
     if (q > 0) Q.push({ f, side: f.side, q }); }
   exC = { v: T.exV, acct: S.tacct, trips, fills }; return exC;
+}
+function bubR(g) { const cap = Math.max(S.filterMin + 1, S.btCap || 300), rMin = S.btMinR || 5, rMax = Math.max(rMin, S.btMaxR || 24); return rMin + (rMax - rMin) * Math.sqrt(Math.max(0, Math.min(1, (g.s - S.filterMin) / (cap - S.filterMin)))); }
+function nearR(xFrom, tLive) {
+  let r = 0; for (const b of BIGS_BASE) if (b[0] + b[2] >= xFrom) r = Math.max(r, b[2]);
+  const Bg = D.bigs; for (let j = Bg.length - 1; j >= 0 && Bg[j].ts >= tLive; j--) { const g = Bg[j]; if (g.s >= S.filterMin && (!S.filterMax || g.s <= S.filterMax)) r = Math.max(r, bubR(g)); }
+  return r;
 }
 let EXH = [], exNear = false;
 function drawExecs(G) {
@@ -1816,13 +1834,13 @@ setInterval(() => { if (D.agg && (D.lastTs ?? 0) - D.agg.ts > 1000) flushAgg(); 
 let hvT = 0, drawT = 0;
 // Fast path: when a live message arrives, handle it and draw right away (the canvas is low-latency, so the frame shows
 // without waiting for the next screen refresh). At most one draw per 4 ms (240 Hz); the frame loop below catches the rest.
-let fastQ = false, fastT = 0; const fastCh = new MessageChannel();
+let fastQ = false, fastDrawT = 0; const fastCh = new MessageChannel();
 function recLat() { if (HL.pend && !busy()) { HL.ins[HL.ii++ % 200] = performance.now() - HL.pend; HL.pend = 0; } }
 fastCh.port1.onmessage = () => {
   fastQ = false; if (D.hist || INQ.length > 2 || document.hidden) return;
-  const now = performance.now(); if (now - drawT < 4) { if (!fastT) fastT = setTimeout(() => { fastT = 0; fastCh.port2.postMessage(0); }, Math.max(0, 4 - (now - drawT))); return; }   // 4 ms = up to 240 draws a second
+  const now = performance.now(); if (now - fastDrawT < 4) return;   // max one trade draw per 4 ms (240 Hz); a mouse or frame draw never makes a trade wait; rAF catches the rest
   pump(6); if (D.hv !== D.ver && now - hvT >= 250) { D.hv = D.ver; hvT = now; dirty = true; }
-  if (dirty) { dirty = false; drawT = now; draw(); recLat(); }
+  if (dirty) { dirty = false; drawT = fastDrawT = now; draw(); recLat(); }
 };
 setInterval(() => { if (busy()) pump(8); }, 100);
 document.addEventListener("visibilitychange", () => { HL.lastFrame = 0; });         // keeps handling data even when the window is covered (no frames)
