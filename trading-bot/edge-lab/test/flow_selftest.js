@@ -32,7 +32,7 @@ const OUT = process.argv[2]; const res = []; const ok = (name, pass, info = '') 
   const lad = await p.evaluate(() => { const { D } = window.__flow; const M = window.__flow.ladderVol(); let a = 0, b2 = 0; for (const [, [bi, as]] of M) { a += bi + as; } const last = D.keys[D.keys.length - 1]; const ss = last - ((((new Date(last)).getTime()) % 1) ); for (const k of D.keys) { const b = D.bars.get(k); if (k >= last - 86400000) {} } let tot = 0; for (const k of D.keys) tot += D.bars.get(k).v; return [a, tot]; });
   ok('ladder session volume <= all volume and > 0', lad[0] > 0 && lad[0] <= lad[1] + 1e-6, `${Math.round(lad[0])} of ${Math.round(lad[1])}`);
   // 6 trading panel sizing
-  const sz = async (risk, stop, exec) => { await p.fill('input[data-k="risk"]', String(risk)); await p.fill('input[data-k="stopPts"]', String(stop)); await p.click(`[data-seg="exec"] button[data-v="${exec}"]`); await p.waitForTimeout(150); return (await p.textContent('.tpsize b')).trim(); };
+  const sz = async (risk, stop, exec) => { await p.fill('input[data-k="risk"]', String(risk)); await p.fill('input[data-k="stopPts"]', String(stop)); await p.click(`[data-seg="exec"] button[data-v="${exec}"]`); await p.waitForTimeout(150); return (await p.textContent('#tp .tsh b')).trim(); };
   const cases = [[300, 10, 'AUTO', '1 NQ + 5 MNQ'], [300, 10, 'MNQ', '15 MNQ'], [300, 10, 'NQ', '1 NQ'], [100, 12.5, 'MNQ', '4 MNQ'], [50, 30, 'MNQ', '0 MNQ'], [1000, 5, 'AUTO', '10 NQ']];
   for (const [r, s, e, want] of cases) { const got = await sz(r, s, e); ok(`size: risk $${r}, stop ${s} pts, ${e}`, got === want, `got "${got}", want "${want}"`); }
   // 7 every theme and every layer draws without errors

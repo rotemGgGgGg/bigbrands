@@ -58,8 +58,8 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   const s2 = await p.evaluate(() => window.__sent.slice()); ok('Auto $300 / 10 pts = 1 NQ + 5 MNQ: two short brackets', s2.length === 2 && s2.some((x) => x.sym === 'NQ' && x.qty === 1 && x.side === -1) && s2.some((x) => x.sym === 'MNQ' && x.qty === 5 && x.side === -1), JSON.stringify(s2.map((x) => [x.sym, x.qty, x.side])));
   await p.evaluate(() => { window.__sent.length = 0; const S = window.__flow.S; S.exec = 'MNQ'; S.risk = 1000; S.stopPts = 5; }); await p.waitForTimeout(300);
   await p.click('#tp [data-act="long"]'); await p.waitForTimeout(150); ok('100 MNQ over the bridge limit (10): nothing sent, told why', (await p.evaluate(() => window.__sent.length)) === 0 && /over the bridge limit/.test(await p.textContent('#tp')));
-  // @ click armed = limit
-  await p.evaluate(() => { window.__sent.length = 0; const S = window.__flow.S; S.risk = 30; S.stopPts = 10; }); await p.click('#tp [data-act="longc"]'); await p.mouse.click(700, 600); await p.waitForTimeout(150);
+  // @ click armed = limit ("Buy @ click" left the panel on 28 Dec; the action still exists, so the test calls it directly)
+  await p.evaluate(() => { window.__sent.length = 0; const S = window.__flow.S; S.risk = 30; S.stopPts = 10; }); await p.evaluate(() => { const b = document.createElement('button'); b.dataset.act = 'longc'; document.querySelector('#tp').append(b); b.click(); }); await p.mouse.click(700, 600); await p.waitForTimeout(150);
   const s3 = await p.evaluate(() => window.__sent.slice()); ok('Buy @ click while armed: one LIMIT bracket at the clicked price', s3.length === 1 && s3[0].type === 'LMT' && s3[0].px > 0 && s3[0].px % 0.25 === 0, JSON.stringify(s3[0]));
   // trade management: BE, Trail on/off, half out (needs 2+), auto BE flag, daily loss lock
   await p.evaluate(() => { window.__sent.length = 0; const S = window.__flow.S; S.exec = 'MNQ'; S.risk = 60; S.stopPts = 10; S.autoBE = true; }); await p.waitForTimeout(300);
@@ -78,7 +78,7 @@ const OUT = process.argv[2] || '.'; const res = []; const ok = (n, pass, info = 
   await feed([{ k: 'pnl', acct: 'Sim101', r: -180, u: -40, lim: 300, lock: false }]); await p.waitForTimeout(300);
   ok('Today P&L shown (-$220 of $300)', /[-−]\$220/.test(await p.textContent('#tp')));
   await feed([{ k: 'pnl', acct: 'Sim101', r: -310, u: 0, lim: 300, lock: true }]); await p.waitForTimeout(300);
-  ok('loss limit hit: disarmed, ARM shows LOCKED and is disabled', !(await p.evaluate(() => window.__orders.armed())) && await p.evaluate(() => { const b = document.querySelector('#tp [data-act="arm"]'); return b.disabled && /LOCKED/.test(b.textContent); }));
+  ok('loss limit hit: disarmed, ARM shows LOCKED and is disabled', !(await p.evaluate(() => window.__orders.armed())) && await p.evaluate(() => { const b = document.querySelector('#tp [data-act="arm"]'); return b.disabled && /locked/i.test(b.textContent); }));
   await p.evaluate(() => { window.__sent.length = 0; }); await p.click('#tp [data-act="long"]'); await p.waitForTimeout(100);
   ok('locked: BUY sends nothing', (await p.evaluate(() => window.__sent.filter((x) => x.cmd === 'br').length)) === 0);
   await feed([{ k: 'pnl', acct: 'Sim101', r: 0, u: 0, lim: 300, lock: false }]); await p.waitForTimeout(300);

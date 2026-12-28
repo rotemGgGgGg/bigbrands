@@ -216,10 +216,12 @@ function tradeSplit(n) {                                       // the size you w
   const F = family(); if (S.exec !== "AUTO") return n > 0 ? [[PV[S.exec] ? S.exec : F.micro, n]] : [];
   const big = Math.floor(n / 10), sm = n % 10; return [big && [F.mini, big], sm && [F.micro, sm]].filter(Boolean);
 }
+const fullN = () => (S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * execPv())) : 0);
+const sizeN = () => { const n = fullN(), p = S.sizePct || 100; return n ? Math.max(1, Math.floor(n * p / 100)) : 0; };   // the % chosen under Buy / Sell
 function sendBracket(side, lmtPx) {
   if (!ARMED) { tmsg("Press ARM first", true); return; }
   if (tLocked()) { ARMED = false; tmsg("Daily loss limit hit - locked until 18:00 New York", true); return; }
-  const n = S.stopPts > 0 ? Math.floor(S.risk / (S.stopPts * execPv())) : 0, parts = tradeSplit(n);
+  const n = sizeN(), parts = tradeSplit(n);
   if (!parts.length) { tmsg(`Stop too wide for $${S.risk} - nothing sent`, true); return; }
   for (const [sym, q] of parts) if (q > T.max) { tmsg(`${q} ${sym} is over the bridge limit (${T.max}) - nothing sent`, true); return; }
   for (const [sym, q] of parts) tsend({ cmd: "br", id: uid() + uid(), acct: S.tacct, sym, side, qty: q, type: lmtPx ? "LMT" : "MKT", px: lmtPx ? snapP(lmtPx) : 0, sl: S.stopPts, tp: +(S.stopPts * S.rr).toFixed(2), abe: S.autoBE ? 1 : 0 });
@@ -628,7 +630,7 @@ function applyUi() {
 const V = { barW: 11, off: 0, auto: true, yLo: 0, yHi: 1, mouse: null, drag: null, tool: "cross", sel: null, create: null, ruler: null, tfType: "", shift: false };
 const PS = 86, TS = 26, L0 = 40, T0 = 40, B0 = 34, LW = 168, CH = 96;   // LW ladder width, CH cvd pane height
 function geo() {
-  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP - (S.ladder ? LW : 0), PY0 = T0, PY1 = H - B0 - TS - (paneOn() ? CH : 0), PW = PX1 - PX0;
+  const W = cv.clientWidth, H = cv.clientHeight, RP = S.panel ? 244 : 0, PX0 = L0, PX1 = W - PS - RP - (S.ladder && !S.panel ? LW : 0), PY0 = T0, PY1 = H - B0 - TS - (paneOn() ? CH : 0), PW = PX1 - PX0;
   const A = bars(), N = A.length, tfms = S.tf * 60000, right = N - 1 + S.mRight - V.off;
   const x = (i) => PX1 - (right - i) * V.barW - V.barW / 2, ix = (px) => right - (PX1 - px - V.barW / 2) / V.barW;
   const i0 = Math.max(0, Math.floor(ix(PX0))), i1 = Math.min(N - 1, Math.ceil(ix(PX1)));
@@ -776,7 +778,7 @@ function draw() {
     if (my >= PY0 && my <= PY1 && mx >= PX0) { ctx.fillStyle = rgba(S.crossLabel); rr(PX1 + 1, my - 9, PS - 3, 18, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "left"; ctx.fillText(fmtP(G.py(my)), PX1 + 8, my); }
     if (mx >= PX0 && mx <= PX1 && my >= PY0 && G.N) { const ci = Math.round(G.ix(mx)), cx = x(ci), t = G.tOf(ci), lab = `${NYD.format(t)}  ${hm(t)}`, w = ctx.measureText(lab).width + 16; ctx.fillStyle = rgba(S.crossLabel); rr(cx - w / 2, PY1 + 3, w, TS - 6, 3); ctx.fill(); ctx.fillStyle = rgba(S.crossLabelText); ctx.textAlign = "center"; ctx.fillText(lab, cx, PY1 + TS / 2); }
   }
-  if (S.cvd) drawCvd(G); else drawInds(G, true); if (S.ladder) drawLadder(G); if (S.caption) drawCaption(G);
+  if (S.cvd) drawCvd(G); else drawInds(G, true); if (S.ladder && !S.panel) drawLadder(G); if (S.ladder && S.panel) drawPanelLadder(); if (S.caption) drawCaption(G);
   ctx.textAlign = "left";
   const hint = D.hist ? `Loading history… ${D.hist.tot ? Math.min(99, Math.floor(100 * D.hist.n / D.hist.tot)) + "%" : ""}` : busy() && INQ.length > 3 ? "Catching up…" : G.N ? "" : status === "on" ? "Connected - waiting for trades (press Play in NinjaTrader Playback)." : "Waiting for NinjaTrader FlowBridge on " + S.url + " …";
   if (hint !== hintTxt) { hintTxt = hint; $("#hint").textContent = hint; }
@@ -898,6 +900,37 @@ function ladderVol() {                                       // one merged map (
   const out = new Map(P[0]); for (const [t, [bi, as]] of P[1]) { const L = out.get(t); out.set(t, L ? [L[0] + bi, L[1] + as] : [bi, as]); }
   return out;
 }
+// the ladder inside the trading panel (28 Dec 2026): one row per tick around the last price, sold at bid grows left, bought at
+// ask grows right (this session), resting book on the outer edges when the bridge sends depth, price in the middle.
+function drawPanelLadder() {
+  const c = document.getElementById("tplad"); if (!c || !D.tick || D.last == null) return;
+  const dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight; if (W < 40 || H < 40) return;
+  if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const rowH = 17, n = Math.max(3, Math.floor(H / rowH)), mid = Math.floor(n / 2), lastT = Math.round(D.last / D.tick), y0 = Math.round((H - n * rowH) / 2);
+  const rows = new Map(); for (const vol of ladderParts()) for (const [t, [bi, as]] of vol) { const L = rows.get(t) || [0, 0, 0, 0]; L[0] += bi; L[1] += as; rows.set(t, L); }
+  for (const [side, k] of [["b", 2], ["a", 3]]) for (const [, [p, sz]] of D.book[side]) { const t = Math.round(p / D.tick), L = rows.get(t) || [0, 0, 0, 0]; L[k] += sz; rows.set(t, L); }
+  let mx = 1, mb = 1, poc = null, pv = -1; for (let r = 0; r < n; r++) { const L = rows.get(lastT + mid - r); if (!L) continue; mx = Math.max(mx, L[0], L[1]); mb = Math.max(mb, L[2], L[3]); if (L[0] + L[1] > pv) { pv = L[0] + L[1]; poc = lastT + mid - r; } }
+  const depth = D.book.a.size + D.book.b.size > 0, dW = depth ? 34 : 0, pw = 62, cx = W / 2, half = cx - pw / 2 - dW - 2;
+  g.textBaseline = "middle"; const F = (w, s) => `${w} ${s}px Inter, system-ui, sans-serif`;
+  for (let r = 0; r < n; r++) {
+    const t = lastT + mid - r, L = rows.get(t), y = y0 + r * rowH, yc = y + rowH / 2, last = t === lastT;
+    if (last) { g.fillStyle = rgba(withA(S.accent, 0.18)); rr2(g, 1, y + 1, W - 2, rowH - 2, 5); g.fill(); }
+    else if (r % 2) { g.fillStyle = "rgba(255,255,255,.022)"; g.fillRect(0, y, W, rowH); }
+    if (L) {
+      const wb = half * L[0] / mx, wa = half * L[1] / mx;
+      g.fillStyle = rgba(withA(S.bidColor, 0.42)); g.fillRect(cx - pw / 2 - 2 - wb, y + 2, wb, rowH - 4);
+      g.fillStyle = rgba(withA(S.askColor, 0.42)); g.fillRect(cx + pw / 2 + 2, y + 2, wa, rowH - 4);
+      g.font = F(500, 10.5); g.fillStyle = "rgba(255,255,255,.78)";
+      if (L[0]) { g.textAlign = "right"; g.fillText(kfmt(L[0]), cx - pw / 2 - 5, yc); } if (L[1]) { g.textAlign = "left"; g.fillText(kfmt(L[1]), cx + pw / 2 + 5, yc); }
+      if (depth) { if (L[2]) { g.fillStyle = rgba(withA(S.bidColor, 0.2 + 0.55 * L[2] / mb)); g.fillRect(1, y + 2, dW - 4, rowH - 4); g.fillStyle = "rgba(255,255,255,.85)"; g.textAlign = "left"; g.fillText(kfmt(L[2]), 4, yc); }
+        if (L[3]) { g.fillStyle = rgba(withA(S.askColor, 0.2 + 0.55 * L[3] / mb)); g.fillRect(W - dW + 3, y + 2, dW - 4, rowH - 4); g.fillStyle = "rgba(255,255,255,.85)"; g.textAlign = "right"; g.fillText(kfmt(L[3]), W - 4, yc); } }
+      if (t === poc) { g.strokeStyle = rgba(withA(S.accent, 0.9)); g.lineWidth = 1; rr2(g, cx - pw / 2 + 0.5, y + 1.5, pw - 1, rowH - 3, 4); g.stroke(); }
+    }
+    g.font = F(last ? 700 : 500, 11); g.textAlign = "center"; g.fillStyle = last ? "#fff" : "rgba(255,255,255,.55)"; g.fillText(fmtP(t * D.tick), cx, yc + 0.5);
+  }
+}
+function rr2(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function drawLadder(G) {
   const X0 = G.PX1 + PS, X1 = X0 + LW, top = G.PY0, bot = G.PY1, tickH = Math.abs(G.y(0) - G.y(D.tick)), grp = Math.max(1, Math.ceil(12 / Math.max(tickH, 0.01))), rowH = tickH * grp;
   ctx.save(); ctx.fillStyle = rgba(withA(S.uiGlass, 1)); ctx.fillRect(X0, top - 1, LW, bot - top + 1); ctx.strokeStyle = rgba(S.scaleLine); line(X0 + 0.5, top, X0 + 0.5, bot);
@@ -1200,10 +1233,17 @@ function legend(G) {
       + (S.inds || []).map((d2, j) => `<div class="ind${d2.on === false ? " off" : ""}">${d2.name}${Object.keys(d2.params || {}).length ? ` <span style="opacity:.6">${Object.values(d2.params).join(" ")}</span>` : ""}<button data-ieye="${j}" title="Show / hide">${ico(d2.on === false ? "eyeoff" : "eye", 14)}</button><button data-ied="${j}" title="Edit script">${ico("code", 14)}</button></div>`).join("") : "") + "</div>";
   if (html !== el._h) { el._h = html; el.innerHTML = html; }
   const sm = $("#srcmark"), st = `Flow · ${D.src || "—"}`; if (sm._t !== st) { sm._t = st; sm.innerHTML = `${D.src === "NinjaTrader" ? '<img src="/img/brands/ninjatrader.png" alt="">' : ""}${st}`; }
-  $("#golive").style.right = (S.panel ? 244 : 0) + (S.ladder ? LW : 0) + PS + 6 + "px"; $("#golive").style.bottom = (paneOn() ? CH : 0) + 62 + "px"; $("#srcmark").style.bottom = (paneOn() ? CH : 0) + 62 + (S.fp && S.fpDelta ? 34 : 0) + "px"; $("#golive").hidden = V.off === 0 && V.auto;
+  $("#golive").style.right = (S.panel ? 244 : 0) + (S.ladder && !S.panel ? LW : 0) + PS + 6 + "px"; $("#golive").style.bottom = (paneOn() ? CH : 0) + 62 + "px"; $("#srcmark").style.bottom = (paneOn() ? CH : 0) + 62 + (S.fp && S.fpDelta ? 34 : 0) + "px"; $("#golive").hidden = V.off === 0 && V.auto;
 }
 function selPos() { return DR.find((d) => d.id === V.sel && d.type === "pos") || [...DR].reverse().find((d) => d.type === "pos"); }
 let panelKey = "";
+const ICO = {
+  acct: '<svg viewBox="0 0 24 24"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2H16"/><path d="M15.5 13.5h2.5"/></svg>',
+  risk: '<svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.8v5.2c0 4.6-3 7.9-7 9.6-4-1.7-7-5-7-9.6V6z"/><path d="M12 8v4.5"/><circle cx="12" cy="15.6" r=".6"/></svg>',
+  stop: '<svg viewBox="0 0 24 24"><path d="M8.3 3.5h7.4l5.2 5.2v7.4l-5.2 5.2H8.3l-5.2-5.2V8.7z"/><path d="M8 12h8"/></svg>',
+  loss: '<svg viewBox="0 0 24 24"><path d="M3.5 7l6 6 4-4 7 7"/><path d="M15 16h5.5v-5.5"/></svg>',
+  flat: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+  lad: '<svg viewBox="0 0 24 24"><path d="M5 5h14M5 9.7h10M5 14.3h14M5 19h8"/></svg>' };
 function panel() {
   const tp = $("#tp"); tp.hidden = !S.panel; $("#tpsw").classList.toggle("on", S.panel); if (!S.panel) return;
   const d = selPos(), c = d ? posCalc(d) : null, F = family(), LB = liveBrs(), key = JSON.stringify([D.sym, S.tf, S.risk, S.exec, S.stopPts, S.rr, S.sym, d && [d.e, d.sl, d.tp, d.side], T.on, ARMED, S.tacct, T.accts, T.msg, Math.floor((performance.now() - T.msgT) / 15000), status, LB.map((b) => [b.id, b.st, b.e, b.sl, b.tp, b.qty, b.lmt]), [...T.pos.values()].map((p) => [p.sym, p.q, p.avg]), S.dayLoss, S.autoBE, LB.map((b) => [b.tr, b.be, b.rz]), (() => { const q = T.pnl.get(S.tacct); return q && [Math.round(q.r), q.lim, q.lock]; })()]);
@@ -1213,30 +1253,36 @@ function panel() {
   const ex = [["AUTO", "Auto"], [F.micro, F.micro], [F.mini, F.mini]];
   // 23 Dec 2026 clean panel: today's P&L big on top, then the account + ARM, risk / stop -> size, BUY / SELL, the open
   // trades, and one quiet row of extras. Planning text lives on the chart (the Long / Short tool, on hover).
-  tp.innerHTML = `${heroHtml()}${ordersHtml()}
-    <div class="tpin"><label><span>Risk</span><i>$</i><input data-k="risk" type="number" min="1" step="10" value="${S.risk}"></label><label><span>Stop</span><input data-k="stopPts" type="number" min="0.25" step="0.25" value="${S.stopPts}"><i>pts</i></label></div>
-    <div class="tpsize${nNow ? "" : " zero"}"><b>${sizeTxt(nNow)}</b><span>${nNow ? `$${Math.round(real)} risk · target $${Math.round(real * S.rr)}` : `stop too wide for $${S.risk}`}</span></div>
+  // 28 Dec 2026 panel: one style for every card (the P&L card's): today's P&L alone, max loss in its own card, account + ARM,
+  // risk / stop with icons, Buy / Sell, how much of the size to use, the open trades, and the ladder in the space below.
+  const pct = S.sizePct || 100, nUse = sizeN();
+  tp.innerHTML = `${heroHtml()}${lossHtml()}${ordersHtml()}
+    <div class="tpin"><label class="tf">${ICO.risk}<span>Risk</span><input data-k="risk" type="number" min="1" step="10" value="${S.risk}"><em>USD</em></label><label class="tf">${ICO.stop}<span>Stop</span><input data-k="stopPts" type="number" min="0.25" step="0.25" value="${S.stopPts}"><em>pts</em></label></div>
     <div class="tprow"><div class="tpseg" data-seg="exec">${ex.map(([v, t]) => `<button data-v="${v}" class="${S.exec === v ? "on" : ""}">${t}</button>`).join("")}</div>
-      <div class="tpseg sm" data-seg="rr">${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}" title="Reward : risk">${v}R</button>`).join("")}</div></div>
-    <div class="tpbig${ARMED ? " armed" : ""}"><button class="bt g" data-act="long"><b>Buy</b><small>${ARMED ? "live" : T.on ? "plan · press ARM" : "plan"}</small></button><button class="bt p" data-act="short"><b>Sell</b><small>${ARMED ? "live" : T.on ? "plan · press ARM" : "plan"}</small></button></div>
+      <div class="tpseg sm" data-seg="rr">${[1, 1.5, 2, 3].map((v) => `<button data-v="${v}" class="${S.rr === v ? "on" : ""}" title="Target, in times the stop">${v}R</button>`).join("")}</div></div>
+    <div class="tpbig${ARMED ? " armed" : ""}${nUse ? "" : " zero"}"><button class="bt g" data-act="long" title="${nUse ? sizeTxt(nUse) : "Stop too wide for the risk"}">Buy</button><button class="bt p" data-act="short" title="${nUse ? sizeTxt(nUse) : "Stop too wide for the risk"}">Sell</button></div>
+    <div class="tcard tsize${nUse ? "" : " zero"}"><div class="tsh"><span>${nUse ? "Size" : "Stop too wide for the risk"}</span><b>${sizeTxt(nUse)}</b></div><div class="tpseg pct" data-seg="sizePct">${[25, 50, 75, 100].map((v) => `<button data-v="${v}" class="${pct === v ? "on" : ""}">${v}%</button>`).join("")}</div></div>
     ${liveHtml(LB)}
-    <div class="tpx"><button data-act="longc" title="${ARMED ? "Next chart click = buy limit there" : "Draw a long where you click"}">Buy @ click</button><button data-act="shortc" title="${ARMED ? "Next chart click = sell limit there" : "Draw a short where you click"}">Sell @ click</button>${T.on ? `<button data-act="abe" class="${S.autoBE ? "on" : ""}" title="Stop to entry once the trade is +1R">Auto BE${S.autoBE ? " on" : ""}</button>` : ""}<button data-act="clear" title="Remove the drawn plans">Clear</button></div>`;
+    ${S.ladder ? `<div class="tlad"><div class="tlh">${ICO.lad}<span>Ladder</span><em>sold · price · bought</em></div><canvas id="tplad"></canvas></div>` : ""}`;
   livePnl();
   if (focus) { const f = tp.querySelector(`[data-k="${focus}"]`); if (f) { f.focus(); const v = f.value; f.value = ""; f.value = v; } }
 }
 function ordersHtml() {
   if (!T.on) return status === "on" ? `<div class="tord off">Orders off · NinjaTrader → FlowBridge settings → Orders → Trading enabled</div>` : "";
   const msg = T.msg && performance.now() - T.msgT < 15000 ? `<div class="tmsg${T.bad ? " bad" : ""}">${T.msg}</div>` : "";
-  return `<div class="tord${ARMED ? " live" : ""}"><select data-tacct>${T.accts.map((a) => `<option${a === S.tacct ? " selected" : ""}>${a}</option>`).join("")}</select>
-    <button class="arm${ARMED ? " on" : ""}" data-act="arm"${tLocked() ? " disabled" : ""}>${tLocked() ? "LOCKED" : ARMED ? "ARMED" : "ARM"}</button><button class="flat" data-act="flat" title="Close everything on this account">Flatten</button></div>
+  return `<div class="tord${ARMED ? " live" : ""}"><label class="tsel">${ICO.acct}<select data-tacct>${T.accts.map((a) => `<option${a === S.tacct ? " selected" : ""}>${a}</option>`).join("")}</select></label>
+    <button class="arm${ARMED ? " on" : ""}" data-act="arm"${tLocked() ? " disabled" : ""}><i></i>${tLocked() ? "Locked" : ARMED ? "Armed" : "Arm"}</button><button class="flat" data-act="flat" title="Close everything on this account">${ICO.flat}Flatten</button></div>
     ${msg}`;
 }
 function heroHtml() {
-  const q = T.pnl.get(S.tacct), lim = q?.lim || 0, tot = q ? q.r + q.u : null, used = lim && tot != null ? Math.min(1, Math.max(0, -tot / lim)) : 0;
+  const q = T.pnl.get(S.tacct), tot = q ? q.r + q.u : null;
   const big = tot == null ? "—" : `${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-  return `<div class="hero${tot == null ? "" : tot >= 0 ? " up" : " dn"}${q?.lock ? " lock" : ""}"><div class="hl"><span>Today</span><span>${T.on ? S.tacct.split(" ")[0].slice(0, 16) : D.sym}</span></div>
-    <b data-day>${big}</b>${T.on ? `<div class="tbar"><i data-daybar style="width:${(used * 100).toFixed(1)}%"></i></div>
-    <div class="hs">${q?.lock ? "Locked until 18:00 New York" : `<label>Max loss $<input data-k="dayLoss" type="number" min="0" step="50" value="${S.dayLoss}"></label>`}<span>${lim ? (tot != null && tot < 0 ? `$${Math.max(0, lim + tot).toFixed(0)} left` : `limit $${lim}`) : "no limit"}</span></div>` : ""}</div>`;
+  return `<div class="hero${tot == null ? "" : tot >= 0 ? " up" : " dn"}${q?.lock ? " lock" : ""}"><div class="hl"><span>Today</span><span>${T.on ? S.tacct.split(" ")[0].slice(0, 18) : D.sym}</span></div><b data-day>${big}</b></div>`;
+}
+function lossHtml() {                                         // max loss: its own card under the P&L
+  if (!T.on) return ""; const q = T.pnl.get(S.tacct), lim = q?.lim || 0, tot = q ? q.r + q.u : null, used = lim && tot != null ? Math.min(1, Math.max(0, -tot / lim)) : 0;
+  return `<div class="tcard tloss${q?.lock ? " lock" : ""}"><div class="tlr">${ICO.loss}<span>Max loss</span>${q?.lock ? `<b class="lk">Locked until 18:00 NY</b>` : `<input data-k="dayLoss" type="number" min="0" step="50" value="${S.dayLoss}"><em>USD</em>`}</div>
+    <div class="tbar"><i data-daybar style="width:${(used * 100).toFixed(1)}%"></i></div><div class="tls"><span>${lim ? `limit $${lim}` : "no limit"}</span><span data-left>${lim && tot != null ? `$${Math.max(0, lim + Math.min(0, tot)).toFixed(0)} left` : ""}</span></div></div>`;
 }
 function dayHtml() {
   const q = T.pnl.get(S.tacct), lim = q?.lim || 0, tot = q ? q.r + q.u : null, used = lim && tot != null ? Math.min(1, Math.max(0, -tot / lim)) : 0;
@@ -1252,7 +1298,7 @@ function liveHtml(LB) {
 }
 const brPnl = (b) => (b.st === "open" && D.last != null ? (D.last - b.e) * b.side * b.qty * (PV[b.sym] || 1) : null);
 function livePnl() {
-  const q = T.pnl.get(S.tacct), dEl = document.querySelector("[data-day]"); if (q && dEl) { const tot = q.r + q.u; dEl.textContent = `${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toLocaleString("en-US", { maximumFractionDigits: 0 })}`; const hb = dEl.closest(".hero"); if (hb) { hb.classList.toggle("up", tot >= 0); hb.classList.toggle("dn", tot < 0); } const bar = document.querySelector("[data-daybar]"); if (bar && q.lim) bar.style.width = (Math.min(1, Math.max(0, -tot / q.lim)) * 100).toFixed(1) + "%"; }
+  const q = T.pnl.get(S.tacct), dEl = document.querySelector("[data-day]"); if (q && dEl) { const tot = q.r + q.u; dEl.textContent = `${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toLocaleString("en-US", { maximumFractionDigits: 0 })}`; const hb = dEl.closest(".hero"); if (hb) { hb.classList.toggle("up", tot >= 0); hb.classList.toggle("dn", tot < 0); } const bar = document.querySelector("[data-daybar]"); if (bar && q.lim) bar.style.width = (Math.min(1, Math.max(0, -tot / q.lim)) * 100).toFixed(1) + "%"; const lf = document.querySelector("[data-left]"); if (lf && q.lim) lf.textContent = `$${Math.max(0, q.lim + Math.min(0, tot)).toFixed(0)} left`; }
   for (const el of document.querySelectorAll("[data-pnl]")) { const b = T.brs.get(el.dataset.pnl), v = b && brPnl(b); el.textContent = v == null ? "" : `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; el.className = v == null ? "" : v >= 0 ? "up" : "dn"; }
   for (const el of document.querySelectorAll("[data-ppnl]")) { const p = T.pos.get(S.tacct + "|" + el.dataset.ppnl), v = p && D.last != null ? (D.last - p.avg) * p.q * (PV[p.sym] || 1) : null; el.textContent = v == null ? "" : `${v >= 0 ? "+" : "-"}$${Math.abs(v).toFixed(0)}`; el.className = v == null ? "" : v >= 0 ? "up" : "dn"; }
 }
@@ -1279,12 +1325,15 @@ function liveLines() {
 // round trip gets a thin dashed line entry -> exit (green win, red loss) and its $ result beside the exit. Hover = details.
 let exC = { v: -1, acct: "", trips: [], fills: [] };
 function execTrips() {
-  if (exC.v === T.exV && exC.acct === S.tacct) return exC; const fam = family(), M = T.ex.get(S.tacct), fills = M ? [...M.values()].filter((x) => x.sym === fam.mini || x.sym === fam.micro).sort((a, b) => a.ts - b.ts) : [];
+  if (exC.v === T.exV && exC.acct === S.tacct && exC.sym === S.sym) return exC; const fam = family(), M = T.ex.get(S.tacct) || [...T.ex].find(([k]) => k.trim().toLowerCase() === String(S.tacct).split(" ")[0].trim().toLowerCase())?.[1], fills = M ? [...M.values()].filter((x) => x.sym === fam.mini || x.sym === fam.micro).sort((a, b) => a.ts - b.ts) : [];
   const trips = [], open = {};
   for (const f of fills) { const Q = open[f.sym] || (open[f.sym] = []); let q = f.q; const pv = PV[f.sym] || 1;
     while (q > 0 && Q.length && Q[0].side !== f.side) { const lot = Q[0], m = Math.min(q, lot.q); trips.push({ e: lot.f, x: f, q: m, pnl: (f.px - lot.f.px) * lot.side * m * pv }); lot.q -= m; q -= m; if (!lot.q) Q.shift(); }
     if (q > 0) Q.push({ f, side: f.side, q }); }
-  exC = { v: T.exV, acct: S.tacct, trips, fills }; return exC;
+  exC = { v: T.exV, acct: S.tacct, sym: S.sym, trips, fills }; return exC;
+}
+window.__execs = () => ({ acct: S.tacct, accounts: [...T.ex.keys()], fills: [...T.ex.values()].reduce((s, m) => s + m.size, 0), onChart: execTrips().fills.length, show: !!S.execs });
+function __noop() {
 }
 function bubR(g) { const cap = Math.max(S.filterMin + 1, S.btCap || 300), rMin = S.btMinR || 5, rMax = Math.max(rMin, S.btMaxR || 24); return rMin + (rMax - rMin) * Math.sqrt(Math.max(0, Math.min(1, (g.s - S.filterMin) / (cap - S.filterMin)))); }
 function nearR(xFrom, tLive) {
@@ -1734,7 +1783,7 @@ $("#legend").addEventListener("click", (e) => { const eye = e.target.closest("[d
 $("#tp").addEventListener("change", (e) => { if (e.target.matches("[data-tacct]")) { S.tacct = e.target.value; ARMED = false; sv(SKEY, S); panelKey = ""; dirty = true; } });
 $("#tp").addEventListener("input", (e) => { const k = e.target.dataset.k; if (!k) return; S[k] = e.target.tagName === "SELECT" ? e.target.value : +e.target.value; sv(SKEY, S); const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } if (k === "dayLoss" && T.on && ws?.readyState === 1) tsend({ cmd: "lim", acct: S.tacct, usd: +S.dayLoss || 0 }); panel(); dirty = true; });   // size line updates at once, not on the next frame
 $("#tp").addEventListener("click", (e) => {
-  const sg = e.target.closest("[data-seg] button"); if (sg) { const k = sg.closest("[data-seg]").dataset.seg; S[k] = k === "rr" ? +sg.dataset.v : sg.dataset.v; sv(SKEY, S);
+  const sg = e.target.closest("[data-seg] button"); if (sg) { const k = sg.closest("[data-seg]").dataset.seg; S[k] = k === "rr" || k === "sizePct" ? +sg.dataset.v : sg.dataset.v; sv(SKEY, S);
     const d = selPos(); if (d && k === "rr") { d.tp = snapP(d.e + d.side * S.rr * Math.abs(d.e - d.sl)); commit(); } panelKey = ""; panel(); dirty = true; return; }
   const cl = e.target.closest("[data-close]"); if (cl) { tsend({ cmd: "close", id: cl.dataset.close }); return; }
   const ta = e.target.closest("[data-tact]"); if (ta) { const b = T.brs.get(ta.dataset.id), k = ta.dataset.tact; if (!b) return;
