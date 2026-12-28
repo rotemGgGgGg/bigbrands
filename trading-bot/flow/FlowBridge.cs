@@ -290,7 +290,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                 else if (cmd == "mvo") MoveOrder(v.ContainsKey("acct") ? v["acct"] : "", v.ContainsKey("oid") ? v["oid"] : "", num("px"));
                 else if (cmd == "cxo") CancelOrder(v.ContainsKey("acct") ? v["acct"] : "", v.ContainsKey("oid") ? v["oid"] : "");
                 else if (cmd == "flatsym") { string an, sy; v.TryGetValue("acct", out an); v.TryGetValue("sym", out sy); var a = AllowedAccts().FirstOrDefault(x => x.Name.Equals(an ?? "", StringComparison.OrdinalIgnoreCase)); var i = ResolveSym(sy ?? ""); if (a == null || i == null) FailMsg("", "cannot close " + sy); else a.Flatten(new[] { i }); }
-                else if (cmd == "lim") { string an; v.TryGetValue("acct", out an); double u = num("usd"); lock (lockDay) flowLim[an ?? ""] = u > 0 ? u : 0; PushPnl(true); }
+                else if (cmd == "lim") { string an; v.TryGetValue("acct", out an); double u = num("usd"); lock (lockDay) { flowLim[an ?? ""] = u > 0 ? u : 0; lockDay.Remove(an ?? ""); } PushPnl(true); }   // a new limit re-checks the lock: still past it = locked again at once
             }
             catch (Exception ex) { FailMsg(id, ex.Message); }
         }

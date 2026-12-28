@@ -412,7 +412,7 @@ body.perf *, body.perf *::before, body.perf *::after { backdrop-filter: none !im
 #tp .tlr span { flex: 1; } #tp .tlr input { width: 64px; text-align: right; background: none; border: 0; outline: 0; color: var(--text); font: 600 18px var(--pf); font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
 #tp .tlr input::-webkit-inner-spin-button, #tp .tlr input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 #tp .tlr em, #tp .tpin em { font: 500 11px var(--pf); font-style: normal; color: var(--text-3); }
-#tp .tlr .lk { color: #ff5c5c; font: 600 12px var(--pf); }
+#tp .tloss .lk { color: #ff5c5c; font: 600 11.5px var(--pf); }
 #tp .tloss .tbar { height: 4px; } #tp .tls { display: flex; justify-content: space-between; font: 500 11.5px var(--pf); color: var(--text-3); }
 #tp .tloss.lock { border-color: rgba(255,92,92,.6); }
 /* account + arm + flatten */

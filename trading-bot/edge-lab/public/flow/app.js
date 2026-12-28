@@ -1281,7 +1281,7 @@ function heroHtml() {
 }
 function lossHtml() {                                         // max loss: its own card under the P&L
   if (!T.on) return ""; const q = T.pnl.get(S.tacct), lim = q?.lim || 0, tot = q ? q.r + q.u : null, used = lim && tot != null ? Math.min(1, Math.max(0, -tot / lim)) : 0;
-  return `<div class="tcard tloss${q?.lock ? " lock" : ""}"><div class="tlr">${ICO.loss}<span>Max loss</span>${q?.lock ? `<b class="lk">Locked until 18:00 NY</b>` : `<input data-k="dayLoss" type="number" min="0" step="50" value="${S.dayLoss}"><em>USD</em>`}</div>
+  return `<div class="tcard tloss${q?.lock ? " lock" : ""}"><div class="tlr">${ICO.loss}<span>Max loss</span><input data-k="dayLoss" type="number" min="0" step="50" value="${S.dayLoss}"><em>USD</em></div>${q?.lock ? `<b class="lk">Locked until 18:00 NY · raise the limit above today's loss to unlock</b>` : ""}
     <div class="tbar"><i data-daybar style="width:${(used * 100).toFixed(1)}%"></i></div><div class="tls"><span>${lim ? `limit $${lim}` : "no limit"}</span><span data-left>${lim && tot != null ? `$${Math.max(0, lim + Math.min(0, tot)).toFixed(0)} left` : ""}</span></div></div>`;
 }
 function dayHtml() {
