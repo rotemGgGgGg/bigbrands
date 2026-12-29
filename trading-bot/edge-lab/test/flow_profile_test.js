@@ -28,9 +28,9 @@ const { chromium } = require('playwright'); const res = []; const ok = (n, pass,
   await feed([{ k: 'p', t: at(130), l: [base, 9, 9] }, { k: 'p', t: at(60), l: [] }, { k: 'p', t: at(900), l: [base, 1, 1] }]);
   ok('a late, empty or unknown p changes nothing', (await prof(130, 130)).all === 20 && (await prof(60, 119)).all === 6000);
   // the warning text of a drawn profile
-  const warn = async (a, z) => { await p.evaluate(([x, y]) => localStorage.setItem('flow.v3.drawings', JSON.stringify([{ id: 'v', type: 'vp', t1: x, t2: y, p1: 0, p2: 0, s: {}, c: 1 }])), [at(a), at(z)]); await p.reload(); await p.waitForTimeout(400); await feed([info]); await feed(C); await feed(P); await feed(T); await feed([{ k: 'e' }]); await p.waitForTimeout(700); return p.evaluate(() => [...new Set(window.__vpWarn || [])].pop() || ''); };
+  const warn = async (a, z, tf = 5) => { await p.evaluate(([x, y]) => localStorage.setItem('flow.v3.drawings', JSON.stringify([{ id: 'v', type: 'vp', t1: x, t2: y, p1: 0, p2: 0, s: {}, c: 1 }])), [at(a), at(z)]); await p.reload(); await p.waitForTimeout(400); await p.evaluate((x) => { window.__flow.S.tf = x; }, tf); await feed([info]); await feed(C); await feed(P); await feed(T); await feed([{ k: 'e' }]); await p.waitForTimeout(700); return p.evaluate(() => [...new Set(window.__vpWarn || [])].pop() || ''); };
   const w1 = await warn(0, 100), w2 = await warn(0, 40), w3 = await warn(150, 200), w4 = await warn(60, 119);
-  ok('warning: partly covered', /^Volume only from Dec 28 04:00$/.test(w1), w1); ok('warning: no data', w2 === 'No volume data for this range', w2); ok('warning: hole', w3 === 'Volume missing for 1 min of this range', w3); ok('no warning when all is there', w4 === '', w4);
+  ok('warning: partly covered', /^Volume only from Dec 28 04:00$/.test(w1), w1); ok('warning: no data', w2 === 'No volume data for this range', w2); ok('warning: hole', w3 === 'Volume missing for 1 min of this range', w3); ok('no warning when all is there', w4 === '', w4); const w5 = await warn(0, 40, 1); ok('no warning for a range off the screen', w5 === '', w5);
   // load time: 1.2M trades, 5 days of candles, with and without 3 days of p
   await p.evaluate(() => localStorage.clear());
   const load = async (withP) => { await p.reload(); await p.waitForTimeout(500); return p.evaluate(async (wp) => {

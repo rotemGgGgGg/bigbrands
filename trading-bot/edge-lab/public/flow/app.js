@@ -1089,10 +1089,10 @@ function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
 // start candle, delta to the left of it, POC / VAH / VAL / VWAP lines to the end of the range, a thin box from the
 // range's low to its high with corner + edge handles when selected or while drawing. No shading over the range.
-function vpWarn(G, txt, x, y) {                          // part of a drawn range has no volume per price: say so next to it
-  if (D.hist || !D.keys.length) return;                                            // history still loading
+function vpWarn(G, txt, x, y, xr) {                          // part of a drawn range has no volume per price: say so next to it
+  if (D.hist || !D.keys.length || xr < G.PX0 || x > G.PX1) return;                                            // history still loading, or the range is off the screen
   ctx.font = `600 11px ${FONTF}`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; const w = ctx.measureText(txt).width + 12;
-  const X = Math.max(G.PX0 + 4, Math.min(x, G.PX1 - w - 4)), Y = Math.max(G.PY0 + 12, Math.min(y, G.PY1 - 12));
+  const X = Math.max(G.PX0 + 4, Math.min(x, G.PX1 - w - 4)), Y = Math.max(G.PY0 + 52, Math.min(y, G.PY1 - 12));
   ctx.fillStyle = "rgba(245,158,11,.92)"; rr(X, Y - 8, w, 16, 4); ctx.fill(); ctx.fillStyle = "#111"; ctx.fillText(txt, X + 6, Y); (window.__vpWarn ||= []).push(txt); if (window.__vpWarn.length > 20) window.__vpWarn.shift();
 }
 function drawProfile2(G, r, daily, selected, creating) {
@@ -1100,10 +1100,10 @@ function drawProfile2(G, r, daily, selected, creating) {
   const P = profileMemo(r.t1, daily ? r.t2 - 1 : r.t2 + G.tfms - 1, daily && S.dvpSess === "RTH", 1);    // drawn range: first..last candle, both whole
   const xa = daily ? G.x(G.N - 1) + V.barW * 1.5 : G.x(G.iOf(r.t1)), xb = daily ? G.PX1 - 4 : G.x(G.iOf(r.t2));       // edges on the candle centres (wicks)
   const L = Math.min(xa, xb), R = Math.max(xa, xb);
-  if (!P) { if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); vpWarn(G, "No volume data for this range", L, G.PY0 + 40); } return; }
+  if (!P) { if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); vpWarn(G, "No volume data for this range", L, G.PY0 + 52, R); } return; }
   const pAt = (i) => (P.lo + i) * T, top = G.y(pAt(P.tot.length - 1) + T / 2), bot = G.y(pAt(0) - T / 2);
   if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.lineWidth = 1; ctx.strokeRect(Math.round(L) + 0.5, Math.round(top) + 0.5, Math.round(R - L), Math.round(bot - top)); }
-  if (!daily && P.miss) vpWarn(G, P.late ? `Volume missing for ${P.miss} min of this range` : `Volume only from ${nyDay(P.from)} ${NYF.format(P.from)}`, L, top - 12);
+  if (!daily && P.miss) vpWarn(G, P.late ? `Volume missing for ${P.miss} min of this range` : `Volume only from ${nyDay(P.from)} ${NYF.format(P.from)}`, L, top - 12, R);
   const width = daily ? R - L : (R - L) * S.vpWidth / 100, dw = Math.min(70, Math.max(16, width * 0.45)), hRow = Math.max(1, tickPx);
   for (let i = 0; i < P.tot.length; i++) {
     const yT = G.y(pAt(i) + T / 2), inVA = i >= P.val && i <= P.vah;
