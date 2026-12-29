@@ -7,6 +7,8 @@
 // Protocol (JSON text frames, one array per send; sent the moment data arrives, or batched over FlushMs if > 0):
 //   [<unix ms>,<price>,<size>,1|-1|0]                                      trade (last = aggressor: 1 buy at ask, -1 sell at bid)
 //   {"k":"b","t":<minute start ms>,"o":..,"h":..,"l":..,"c":..,"v":..}    1-minute candle (history only, before the trades)
+//   {"k":"p","t":<minute start ms>,"l":[<tick>,<bid>,<ask>,<tick step>,<bid>,<ask>,..]}  volume per price of an older minute
+//                 (after the candles; "Profile history (days)" trading days before the trades; tick = price / tick size)
 //   {"k":"e"}                                                              end of history for this client
 //   {"k":"d","sd":"a"|"b","op":0|1|2,"i":<level>,"p":<price>,"s":<size>}  order book (op 0 add, 1 update, 2 remove)
 //   {"k":"i","sym":"NQ 12-26","tick":0.25,"pv":20,"nb":<candles>,"nt":<trades>}  instrument + history size, sent on connect
@@ -56,6 +58,10 @@ namespace NinjaTrader.NinjaScript.Indicators
         private readonly ConcurrentQueue<KeyValuePair<long, string>> queue = new ConcurrentQueue<KeyValuePair<long, string>>();  // key = trade seq (0 = book)
         private readonly List<Tk> backlog = new List<Tk>();                  // trades of the last TickHours (sent to new clients)
         private readonly List<string> candles = new List<string>();          // closed 1-minute candles (sent to new clients first)
+        private struct Pm { public long T; public string Msg; }
+        private readonly List<Pm> profMins = new List<Pm>();                 // closed minutes: volume per price, one short message each
+        private readonly SortedDictionary<int, double[]> profCur = new SortedDictionary<int, double[]>();   // the minute being built: tick -> bid, ask
+        private long profT = -1;
         private readonly object backlogLock = new object();
         private long seq;
         private volatile bool running;
@@ -77,6 +83,9 @@ namespace NinjaTrader.NinjaScript.Indicators
 
         [NinjaScriptProperty, Range(0, 365), Display(Name = "Candle history (days)", Order = 6, GroupName = "FlowBridge", Description = "1-minute candles sent for older days (needs a 1-minute chart). 0 = off.")]
         public int CandleDays { get; set; }
+
+        [Range(0, 20), Display(Name = "Profile history (days)", Order = 7, GroupName = "FlowBridge", Description = "Trading days before the tick history that also get volume per price (for drawn volume profiles). Needs Tick Replay and enough days loaded on the chart. 0 = off.")]
+        public int ProfileDays { get; set; }
 
         [NinjaScriptProperty, Display(Name = "Trading enabled", Order = 10, GroupName = "Orders", Description = "Off = Flow can only look. On = Flow can send brackets to the allowed accounts.")]
         public bool TradingEnabled { get; set; }
@@ -102,7 +111,7 @@ namespace NinjaTrader.NinjaScript.Indicators
                 Calculate = Calculate.OnEachTick;
                 IsOverlay = true;
                 IsSuspendedWhileInactive = false;
-                Port = 8765; FlushMs = 0; MaxBacklog = 3000000; TimeZoneId = "Eastern Standard Time"; TickHours = 24; CandleDays = 20;
+                Port = 8765; FlushMs = 0; MaxBacklog = 3000000; TimeZoneId = "Eastern Standard Time"; TickHours = 24; CandleDays = 20; ProfileDays = 3;
                 TradingEnabled = false; AllowedAccounts = "Sim101"; MaxContracts = 10; DailyLossLimit = 300;
             }
             else if (State == State.DataLoaded)
@@ -136,6 +145,31 @@ namespace NinjaTrader.NinjaScript.Indicators
             }
         }
 
+        // sums the trades of each minute per price (called under backlogLock, trades come in time order)
+        private void AddProfile(long ts, double price, double vol, int a)
+        {
+            long t = ts - ts % 60000L;
+            if (t != profT)
+            {
+                if (profT >= 0 && t > profT && profCur.Count > 0)
+                {
+                    var sb = new StringBuilder("{\"k\":\"p\",\"t\":").Append(profT).Append(",\"l\":["); int last = 0; bool first = true;
+                    foreach (var kv in profCur)
+                    {
+                        if (!first) sb.Append(','); first = false;
+                        sb.Append(kv.Key - last).Append(',').Append(kv.Value[0].ToString(IC)).Append(',').Append(kv.Value[1].ToString(IC)); last = kv.Key;
+                    }
+                    profMins.Add(new Pm { T = profT, Msg = sb.Append("]}").ToString() });
+                    int cap = ProfileDays * 1380 + TickHours * 60;           // 1380 = minutes in one trading day
+                    if (profMins.Count > cap + 600) profMins.RemoveRange(0, profMins.Count - cap);
+                }
+                profCur.Clear(); profT = t;
+            }
+            int k = (int)Math.Round(price / TickSize); double[] v;
+            if (!profCur.TryGetValue(k, out v)) profCur[k] = v = new double[2];
+            if (a < 0) v[0] += vol; else if (a > 0) v[1] += vol; else { v[0] += vol / 2; v[1] += vol / 2; }
+        }
+
         private int FirstAtOrAfter(long t)       // backlog is in time order: binary search
         {
             int lo = 0, hi = backlog.Count;
@@ -164,6 +198,7 @@ namespace NinjaTrader.NinjaScript.Indicators
             lock (backlogLock)
             {
                 long s = ++seq;
+                if (ProfileDays > 0) AddProfile(ts, e.Price, e.Volume, a);
                 backlog.Add(new Tk { Ts = ts, Seq = s, Msg = msg });
                 // keep only the last TickHours. Trimmed in one big step (30 min over), not one item per trade: RemoveRange
                 // shifts the whole list, and doing that on every trade would stall NinjaTrader's data thread
@@ -570,19 +605,22 @@ namespace NinjaTrader.NinjaScript.Indicators
                     if (!Handshake(ns)) { tc.Close(); continue; }
                     // snapshot + register in one step: live messages after the snapshot are held for this client (Pend) and
                     // sent right after the history, so nothing is missed and nothing is sent twice
-                    c = new Client { Ns = ns }; string[] cs, ts;
+                    c = new Client { Ns = ns }; string[] cs, ts, ps;
                     lock (backlogLock)
                     {
+                        long t0 = backlog.Count > 0 ? backlog[0].Ts - backlog[0].Ts % 60000L : long.MaxValue;       // minutes with trades do not need it
+                        ps = profMins.Where(x => x.T < t0).Select(x => x.Msg).ToArray();
                         cs = candles.ToArray(); ts = new string[backlog.Count];
                         for (int i = 0; i < ts.Length; i++) ts[i] = backlog[i].Msg;
                         c.SnapSeq = seq;
                         lock (clientLock) clients.Add(c);
                     }
                     string info = string.Format(IC, "{{\"k\":\"i\",\"sym\":\"{0}\",\"tick\":{1},\"pv\":{2},\"nb\":{3},\"nt\":{4},\"trade\":{5},\"accts\":[{6}],\"max\":{7}}}",
-                        Instrument.FullName, Instrument.MasterInstrument.TickSize, Instrument.MasterInstrument.PointValue, cs.Length, ts.Length,
+                        Instrument.FullName, Instrument.MasterInstrument.TickSize, Instrument.MasterInstrument.PointValue, cs.Length + ps.Length, ts.Length,
                         TradingEnabled ? "true" : "false", string.Join(",", AllowedAccts().Select(a => "\"" + Esc(a.Name) + "\"")), MaxContracts);
                     Send(ns, "[" + info + "]");
                     for (int i = 0; i < cs.Length; i += 20000) Send(ns, "[" + string.Join(",", cs, i, Math.Min(20000, cs.Length - i)) + "]");
+                    for (int i = 0; i < ps.Length; i += 1000) Send(ns, "[" + string.Join(",", ps, i, Math.Min(1000, ps.Length - i)) + "]");
                     for (int i = 0; i < ts.Length; i += 50000) Send(ns, "[" + string.Join(",", ts, i, Math.Min(50000, ts.Length - i)) + "]");
                     Send(ns, "[{\"k\":\"e\"}]");
                     var rt = new Thread(() => ReadLoop(c)) { IsBackground = true, Name = "FlowBridgeRead" }; rt.Start();

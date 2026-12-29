@@ -188,6 +188,14 @@ function candle(m) {
   b.cb = 1; b.o = m.o; b.h = m.h; b.l = m.l; b.c = m.c; b.v = m.v || 0; b.pv = ((m.h + m.l + m.c) / 3) * b.v; b.lv = new Map();
   D.ver++; touch(b.t);
 }
+// volume per price of an older minute, summed by FlowBridge: [first tick, bid, ask, step to the next tick, bid, ask, ...].
+// Only fills a plain candle; a minute that has real trades keeps them.
+function levels(m) {
+  const b = D.bars.get(m.t), l = m.l; if (!b || !b.cb || b.o == null || !Array.isArray(l) || l.length < 3) return;
+  const lv = new Map(); let t = 0, q = 0, pq = 0;
+  for (let i = 0; i + 2 < l.length; i += 3) { t += l[i]; const x = l[i + 1], y = l[i + 2]; lv.set(t, [x, y]); q += x + y; pq += (x + y) * t * D.tick; }
+  if (!(q > 0)) return; b.lv = lv; b.pv = (pq / q) * b.v; D.ver++; touch(b.t);
+}
 function print(ts, p, s, a) {
   if (!(p > 0) || !(s > 0)) return;
   if (D.last != null && Math.abs(p / D.last - 1) > 0.0025) { if (++D.odd < 50) return; }
@@ -233,6 +241,7 @@ function onMsg(m) {
   if (m.k === "t") { print(m.ts, m.p, m.s, m.a); if (D.hist) D.hist.n++; }
   else if (m.k === "d") { const bk = D.book[m.sd]; if (m.op === 2) bk.delete(m.i); else bk.set(m.i, [m.p, m.s]); }
   else if (m.k === "b") { candle(m); if (D.hist) D.hist.n++; }
+  else if (m.k === "p") { levels(m); if (D.hist) D.hist.n++; }
   else if (m.k === "e") { D.hist = null; D.hv = D.ver; }
   else if (m.k === "br") { T.brs.set(m.id, m); delete T.mv[m.id + "sl"]; delete T.mv[m.id + "tp"]; delete T.mv[m.id + "e"];
     if (m.st === "rejected") tmsg(`Order rejected: ${m.err || "by the broker"}`, true); else if (m.err) tmsg(m.err, true);
@@ -282,10 +291,11 @@ const inRth = (t) => { const m = nyMin(t); return m >= 570 && m < 960; };
 // volume profile of 1-min data between a and b. grp = ticks per row. Valleys: smoothed over ~3 % of the rows, at least
 // 'sens' % below the lower of the two peaks around them, at least ~8 % of the rows apart, the deepest maxValleys only.
 function profileOf(a, b, rth, grp) {
-  const rows = new Map(); let pv = 0, v = 0; const K = D.keys;
+  const rows = new Map(); let pv = 0, v = 0, miss = 0, from = null, late = false; const K = D.keys;   // miss = minutes without volume per price
   for (let j = lowerBound(K, a); j < K.length && K[j] <= b; j++) {
     const k = K[j]; if (rth && !inRth(k)) continue;
-    const bb = D.bars.get(k); for (const [t, [x, y]] of bb.lv) { const g = Math.floor(t / grp), r = rows.get(g) || [0, 0]; r[0] += x; r[1] += y; rows.set(g, r); } pv += bb.pv; v += bb.v;
+    const bb = D.bars.get(k); if (!bb.lv.size) { if (bb.v > 0) { miss++; if (from != null) late = true; } continue; } if (from == null) from = k;
+    for (const [t, [x, y]] of bb.lv) { const g = Math.floor(t / grp), r = rows.get(g) || [0, 0]; r[0] += x; r[1] += y; rows.set(g, r); } pv += bb.pv; v += bb.v;
   }
   if (!rows.size) return null;
   const ks = [...rows.keys()].sort((x, y) => x - y), lo = ks[0], hi = ks[ks.length - 1], tot = [], del = [];
@@ -303,7 +313,7 @@ function profileOf(a, b, rth, grp) {
   }
   cand.sort((x, y) => y[0] - x[0]); const valleys = [];
   for (const [, i] of cand) { if (valleys.every((j) => Math.abs(j - i) >= gap)) valleys.push(i); if (valleys.length >= S.maxValleys) break; }
-  return { lo, grp, tot, del, poc, vah: i1, val: i0, max: Math.max(...tot), dmax: Math.max(1, ...del.map(Math.abs)), vwap: v ? pv / v : null, valleys, all };
+  return { lo, grp, tot, del, poc, vah: i1, val: i0, max: Math.max(...tot), dmax: Math.max(1, ...del.map(Math.abs)), vwap: v ? pv / v : null, valleys, all, miss, from, late };
 }
 
 const profMemo = { hv: -1, M: new Map() };
@@ -1079,14 +1089,21 @@ function drawProfile(G, r, daily, selected, creating) { return drawProfile2(G, r
 // Deepcharts-style profile: exact 1-tick rows (VA / POC never depend on zoom), solid colours, volume to the right of the
 // start candle, delta to the left of it, POC / VAH / VAL / VWAP lines to the end of the range, a thin box from the
 // range's low to its high with corner + edge handles when selected or while drawing. No shading over the range.
+function vpWarn(G, txt, x, y) {                          // part of a drawn range has no volume per price: say so next to it
+  if (D.hist || !D.keys.length) return;                                            // history still loading
+  ctx.font = `600 11px ${FONTF}`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; const w = ctx.measureText(txt).width + 12;
+  const X = Math.max(G.PX0 + 4, Math.min(x, G.PX1 - w - 4)), Y = Math.max(G.PY0 + 12, Math.min(y, G.PY1 - 12));
+  ctx.fillStyle = "rgba(245,158,11,.92)"; rr(X, Y - 8, w, 16, 4); ctx.fill(); ctx.fillStyle = "#111"; ctx.fillText(txt, X + 6, Y); (window.__vpWarn ||= []).push(txt); if (window.__vpWarn.length > 20) window.__vpWarn.shift();
+}
 function drawProfile2(G, r, daily, selected, creating) {
   const T = D.tick, tickPx = Math.abs(G.y(0) - G.y(T));
   const P = profileMemo(r.t1, daily ? r.t2 - 1 : r.t2 + G.tfms - 1, daily && S.dvpSess === "RTH", 1);    // drawn range: first..last candle, both whole
   const xa = daily ? G.x(G.N - 1) + V.barW * 1.5 : G.x(G.iOf(r.t1)), xb = daily ? G.PX1 - 4 : G.x(G.iOf(r.t2));       // edges on the candle centres (wicks)
   const L = Math.min(xa, xb), R = Math.max(xa, xb);
-  if (!P) { if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); } return; }
+  if (!P) { if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.setLineDash([3, 3]); line(Math.round(L) + 0.5, G.PY0, Math.round(L) + 0.5, G.PY1); line(Math.round(R) + 0.5, G.PY0, Math.round(R) + 0.5, G.PY1); ctx.setLineDash([]); vpWarn(G, "No volume data for this range", L, G.PY0 + 40); } return; }
   const pAt = (i) => (P.lo + i) * T, top = G.y(pAt(P.tot.length - 1) + T / 2), bot = G.y(pAt(0) - T / 2);
   if (!daily) { ctx.strokeStyle = rgba(S.vpBox); ctx.lineWidth = 1; ctx.strokeRect(Math.round(L) + 0.5, Math.round(top) + 0.5, Math.round(R - L), Math.round(bot - top)); }
+  if (!daily && P.miss) vpWarn(G, P.late ? `Volume missing for ${P.miss} min of this range` : `Volume only from ${nyDay(P.from)} ${NYF.format(P.from)}`, L, top - 12);
   const width = daily ? R - L : (R - L) * S.vpWidth / 100, dw = Math.min(70, Math.max(16, width * 0.45)), hRow = Math.max(1, tickPx);
   for (let i = 0; i < P.tot.length; i++) {
     const yT = G.y(pAt(i) + T / 2), inVA = i >= P.val && i <= P.vah;
