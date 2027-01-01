@@ -1,0 +1,77 @@
+2707 sessions 2015-01-02 .. 2026-11-13
+LEGS (R after cost: n, win, avg, t | avg 2015-20 | avg 2021-26)
+  NB20      2090 |  32% | +0.193 | t +3.61 | +0.176 | +0.211
+  NB30      2090 |  36% | +0.157 | t +4.02 | +0.158 | +0.157
+  NB40      2090 |  38% | +0.129 | t +4.20 | +0.132 | +0.125
+  RDM50     1273 |  41% | +0.118 | t +2.80 | +0.114 | +0.123
+  RDM100    1273 |  50% | +0.096 | t +3.72 | +0.072 | +0.123
+  RDM10     1273 |  29% | +0.204 | t +3.15 | +0.181 | +0.231
+  R31_50     385 |  38% | +0.059 | t +0.74 | +0.005 | +0.121
+  R31_100    385 |  48% | +0.059 | t +1.27 | +0.032 | +0.090
+  LATE      2571 |  45% | -0.037 | t -2.59 | -0.008 | -0.070
+
+===== FTMO 2-Step: 4620 settings, chosen on starts 2015-19 =====
+
+#1 NB20+RDM50 | test risk 2% funded 0.75% day stop 2.0
+   2015-20 win 100% | median +29,385 | mean +29,481 | p10  +7,912 p90 +51,695 | tests  4.0 | payouts 10.7 | money in: median 1,252 p90 3,130
+   2021-26 win 100% | median +31,371 | mean +29,234 | p10  +8,029 p90 +49,897 | tests  4.8 | payouts  8.9 | money in: median 1,252 p90 3,756
+   double cost win  88% | median +12,098 | mean +18,892 | p10    -482 p90 +43,515 | tests  6.4 | payouts  6.8 | money in: median 1,878 p90 3,756
+   one minute late win  82% | median  +8,470 | mean +11,361 | p10  -2,629 p90 +29,482 | tests  7.9 | payouts  5.2 | money in: median 1,878 p90 5,634
+   refused 10%: win  93% | median +19,735 | mean +21,160 | p10  +2,013 p90 +42,093 | tests  6.9 | payouts  6.9 | money in: median 1,878 p90 4,382
+   refused 25%: win  78% | median  +8,655 | mean +11,971 | p10  -5,548 p90 +32,976 | tests  9.3 | payouts  4.7 | money in: median 2,504 p90 6,260
+   refused 50%: win  48% | median    -494 | mean  +1,972 | p10  -7,768 p90 +16,699 | tests 11.7 | payouts  2.4 | money in: median 4,382 p90 8,138
+   coin twins: mean +10,192 | 95th +20,136 | tests 8.6
+   by start year: 2021 100% +40,056 | 2022 100% +42,511 | 2023 100% +7,373 | 2024 100% +32,172 | 2025 100% +13,370
+   first payout: 100% get one, median after 52 trading days
+   GATE {'F1': np.True_, 'F2': np.True_, 'F3': np.True_, 'F4': np.True_} -> PASS
+
+#2 NB20+RDM10+R31_50 | test risk 1% funded 0.75% day stop 99.0
+   2015-20 win 100% | median +27,328 | mean +29,785 | p10  +5,423 p90 +54,142 | tests  3.9 | payouts  8.5 | money in: median 1,252 p90 2,504
+   2021-26 win 100% | median +38,205 | mean +36,545 | p10 +14,012 p90 +54,087 | tests  4.2 | payouts  9.7 | money in: median 1,252 p90 2,504
+
+#3 NB30+RDM50 | test risk 2% funded 0.75% day stop 2.0
+   2015-20 win 100% | median +26,221 | mean +26,174 | p10  +5,077 p90 +46,078 | tests  2.8 | payouts  9.3 | money in: median 1,252 p90 2,504
+   2021-26 win 100% | median +21,758 | mean +22,100 | p10  +8,712 p90 +38,276 | tests  4.2 | payouts  8.9 | money in: median 1,252 p90 3,130
+
+#4 NB20+RDM50+LATE | test risk 1.5% funded 0.75% day stop 2.0
+   2015-20 win 100% | median +25,704 | mean +26,421 | p10  +8,300 p90 +47,496 | tests  4.0 | payouts  8.7 | money in: median 1,252 p90 3,130
+   2021-26 win  94% | median +16,397 | mean +18,590 | p10  +1,889 p90 +36,131 | tests  7.1 | payouts  6.3 | money in: median 1,878 p90 5,008
+
+#5 NB20+RDM50+LATE | test risk 1.5% funded 0.75% day stop 99.0
+   2015-20 win 100% | median +25,267 | mean +27,199 | p10  +7,736 p90 +48,722 | tests  4.0 | payouts  8.8 | money in: median 1,252 p90 3,130
+   2021-26 win  99% | median +27,025 | mean +24,665 | p10  +3,609 p90 +41,463 | tests  6.6 | payouts  7.7 | money in: median 1,878 p90 3,756
+
+neighbours: the best 200 settings of 2015-20, judged 2021-26: median win 100%, median of medians +19,412, share with median > 0 100%
+
+===== FTMO 1-Step: 4620 settings, chosen on starts 2015-19 =====
+
+#1 NB30+RDM50+R31_50 | test risk 1% funded 2% day stop 2.0
+   2015-20 win  84% | median +15,727 | mean +25,341 | p10  -1,737 p90 +64,399 | tests  3.6 | payouts  1.4 | money in: median 1,158 p90 1,737
+   2021-26 win  21% | median  -2,316 | mean  +3,351 | p10  -3,474 p90 +20,547 | tests  4.6 | payouts  0.2 | money in: median 2,316 p90 3,474
+   double cost win   2% | median  -3,474 | mean  -3,275 | p10  -5,211 p90  -2,895 | tests  6.7 | payouts  0.0 | money in: median 3,474 p90 5,211
+   one minute late win   9% | median  -3,474 | mean    -739 | p10  -4,053 p90    -868 | tests  5.7 | payouts  0.1 | money in: median 3,474 p90 4,053
+   refused 10%: win  19% | median  -2,316 | mean  +2,536 | p10  -3,474 p90 +19,968 | tests  4.6 | payouts  0.2 | money in: median 2,316 p90 3,474
+   refused 25%: win  16% | median  -2,316 | mean  +1,764 | p10  -4,053 p90 +19,968 | tests  4.6 | payouts  0.2 | money in: median 2,316 p90 4,053
+   refused 50%: win  11% | median  -2,316 | mean    +127 | p10  -4,053 p90 +14,436 | tests  4.6 | payouts  0.1 | money in: median 2,316 p90 4,053
+   coin twins: mean +4,554 | 95th +18,051 | tests 6.1
+   by start year: 2021 24% -3,474 | 2022 23% -2,316 | 2023 14% -1,737 | 2024 38% -2,316 | 2025 0% -1,737
+   first payout: 21% get one, median after 94 trading days
+   GATE {'F1': np.False_, 'F2': np.False_, 'F3': np.False_, 'F4': np.True_} -> FAIL
+
+#2 NB40+RDM50 | test risk 2% funded 0.75% day stop 99.0
+   2015-20 win  83% | median +12,719 | mean +16,885 | p10    -579 p90 +33,381 | tests  2.1 | payouts  1.6 | money in: median 1,158 p90 2,316
+   2021-26 win  71% | median  +5,990 | mean  +9,407 | p10  -1,158 p90 +23,699 | tests  4.1 | payouts  1.1 | money in: median 1,737 p90 3,474
+
+#3 NB40+RDM50 | test risk 2% funded 0.5% day stop 99.0
+   2015-20 win  83% | median  +8,840 | mean +11,161 | p10    -579 p90 +21,981 | tests  1.9 | payouts  1.6 | money in: median 1,158 p90 1,737
+   2021-26 win  73% | median  +4,471 | mean  +6,327 | p10  -1,158 p90 +15,445 | tests  3.1 | payouts  1.1 | money in: median 1,737 p90 2,895
+
+#4 NB40+RDM50 | test risk 2% funded 0.5% day stop 2.0
+   2015-20 win  83% | median  +8,630 | mean +11,118 | p10    -579 p90 +21,482 | tests  1.8 | payouts  1.6 | money in: median   579 p90 1,737
+   2021-26 win  72% | median  +4,486 | mean  +6,447 | p10  -1,158 p90 +15,445 | tests  3.3 | payouts  1.1 | money in: median 1,158 p90 3,474
+
+#5 NB40+RDM50 | test risk 2% funded 0.25% day stop 2.0
+   2015-20 win  83% | median  +4,423 | mean  +5,083 | p10    -579 p90 +10,350 | tests  1.8 | payouts  1.5 | money in: median   579 p90 1,737
+   2021-26 win  66% | median  +1,772 | mean  +2,770 | p10  -1,158 p90  +7,722 | tests  2.5 | payouts  1.0 | money in: median 1,158 p90 2,316
+
+neighbours: the best 200 settings of 2015-20, judged 2021-26: median win 61%, median of medians +4,370, share with median > 0 76%

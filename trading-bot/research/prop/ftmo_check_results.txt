@@ -1,0 +1,12 @@
+minute replay, real years 2021-26 : win 100% | median +29,427 | mean +29,945 | p10  +9,075 p90 +49,176 | tests  4.6 | payouts  9.1 | money in: median 1,252 p90 3,130
+   double cost                     : win  93% | median +12,699 | mean +19,325 | p10    +359 p90 +39,308 | tests  6.0 | payouts  6.9 | money in: median 1,878 p90 3,756
+one run Jan 2021 - Nov 2026: (np.float64(163903.67733867565), 626, 11, 53)
+   2021 lost 2 payouts 12 paid $ 30815
+   2022 lost 4 payouts 13 paid $ 54898
+   2023 lost 0 payouts 8 paid $ 26861
+   2024 lost 2 payouts 5 paid $ 8484
+   2025 lost 1 payouts 6 paid $ 39204
+   2026 lost 1 payouts 9 paid $ 10531
+shuffled years (10-day blocks) test 2.0% funded 0.75%: win  96% | median +25,807 | mean +28,042 | p10  +5,607 p90 +53,620 | tests  5.8 | payouts  8.7 | money in: median 1,252 p90 5,008 | p25-p75 [13296. 40307.] | total tests bought $ mean 3600 p90 6260.0 | no payout 0.004
+shuffled years (10-day blocks) test 2.0% funded 0.75%: win  96% | median +27,992 | mean +29,628 | p10  +4,926 p90 +55,590 | tests  5.7 | payouts  9.1 | money in: median 1,878 p90 4,382 | p25-p75 [15518. 40680.] | total tests bought $ mean 3581 p90 5634.0 | no payout 0.004
+shuffled years (10-day blocks) test 1.0% funded 0.5%: win  94% | median +15,857 | mean +17,888 | p10  +2,375 p90 +35,537 | tests  2.6 | payouts  8.1 | money in: median 1,252 p90 2,504 | p25-p75 [ 8271. 26206.] | total tests bought $ mean 1614 p90 2566.600000000014 | no payout 0.038

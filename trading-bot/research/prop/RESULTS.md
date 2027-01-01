@@ -725,3 +725,26 @@ loss is mostly Gotobi and the Noise Band. 2026 is negative (-$242). R58 is negat
 Account: Sharpe 2012-22 | 2023-26 | 23-26 %/yr | max DD. $10k 1.01 | 0.34 | 4.3 | -15.9 ; $25k 1.64 | 0.92 | 10.7 | -10.4 ;
 $50k 1.94 | 1.28 | 14.9 | -9.1 ; $75k 2.13 | 1.43 | 16.6 | -8.6 ; $100k 2.26 | 1.58 | 18.3 | -8.0 ; $150k 2.35 | 1.68 | 19.5 | -8.0 ;
 $300k 2.42 | 1.73 | 20.1 | -8.0. Research (any size, 1 pt): 2.62 | 1.93 | 22.4 | -7.7. About $100k keeps 82 % of the 2023-26 return.
+
+## Round 76 - ftmo_lab.py: our own intraday legs under the FTMO 2-Step rules (user, 2027-01-01) - written before the run
+Data: HistData NSXUSD 1-minute (Nasdaq CFD-like index, New York clock) 2015-01 .. 2026-11, no volume (VWAP = plain average).
+Legs, rules untouched: NB (noise band final), RDM, RDM10 (stop 0.15 ATR, 10R), R31 (overnight fade to 12:00), LATE (Gao 15:30).
+Each leg gets a stop (fraction of price) so the risk per trade is fixed. FOMC days are skipped (funded news rule).
+Rules: $626, +10 % then +5 %, 4 trading days each, 5 % daily, 10 % static, payout every 10 trading days, 80 %, fee refunded with the
+first payout, balance back to start. One account at a time; a dead one is replaced the next day. Year = 252 days.
+Policy grid: risk per trade 0.5-2 % in the test and 0.25-2 % when funded, fixed (no doubling), day stop after -2 % / none.
+CHOICE on starts 2015-19 (years ending by 2020): highest share of winning years among settings that buy <= 4 tests a year on average
+(more = "account rolling"); tie -> median. JUDGE on starts 2021 .. 2025-11. Cost 1.0 bp a round trip + 0.5 bp on stops.
+PASS: F1 net mean above the 95th pct of 40 coin twins (same minutes, random side) | F2 >= 60 % winning years |
+F3 median > 0 at double cost | F4 mean still > 0 when 1 payout in 4 is refused and the account closed.
+LIMITS: the legs were found on data that overlaps the judge years (futures, to 2026), so this is not fully unseen.
+### Round 76 result (2027-01-01, cloud run) -> PASS on FTMO 2-Step (4 of 4); FAIL on FTMO 1-Step
+Two bugs fixed before the verdict, the gate untouched: accounts near the floor never died (risk shrank for ever), and with two
+trades open the day stop knew the first one's result early. Chosen on 2015-19: NB (stop 0.20 %) + RDM (stop 0.50 %), risk 2 % in
+the test, 0.75 % funded, day stop after -2 %. Judge 2021-26, one $100k account at a time, a year: median +$31.4k, mean +$29.2k
+(coin 95th +$20.1k, mean +$10.2k), 4.8 tests, most money in: median $1,252, p90 $3,756. First payout after a median 52 days.
+Double cost median +$12.1k (88 % up) | one minute late +$8.5k (82 %) | 1 payout in 4 refused +$8.7k (78 %) | half refused -$0.5k (48 %).
+ftmo_check.py, a second simulator minute by minute with floating loss: median +$29.4k. Shuffled 10-day blocks: 94-96 % of years up,
+p10 about +$5k. Calmer 1 % / 0.5 %, not the chosen one: median +$15.9k, 2.6 tests.
+LIMITS: both legs were found on data that overlaps 2021-26; index data, not FTMO quotes; ~5 tests a year may count as account
+rolling; the $626 fee comes from the Coin Flip Lab file. Next: free trial / demo on FTMO's own feed before any fee.
