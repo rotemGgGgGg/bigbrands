@@ -710,4 +710,13 @@ trip; Gotobi in spot FX with a $2 minimum per order. Legs, rules and weights as 
 CHOICE on 2012-22 at $10,000: keep a leg if costs eat at most half of its gross profit. JUDGE the kept legs on 2023-26:
 N1 Sharpe >= 1.0 | N2 max DD 2012-26 no deeper than -15 % | N3 Sharpe >= 0.7 at 2 pt slippage | N4 3 of 4 years up.
 Limits: the legs were defined on 2012-26; opposite orders are not netted; the fees are second-hand (Aug 2026).
-Result: waiting for the PC run.
+
+### Round 75 result (2027-01-01, PC run) -> FAIL on N1 only (Sharpe 2023-26 0.89 < 1.0); 3 of 4
+$10,000, 10 % vol. Kept: RDM, ASIA-VXN, R31, R40, R54, R58. Dropped: Noise Band (costs eat 50 %, on the line; net +303 /
++366 $ a year) and Gotobi 3 pairs (176 %: +644 gross -> -492 net, the $2 minimum). USDJPY alone had no row in the output.
+Sharpe 2012-22 | 2023-26 | %/yr | 23-26 %/yr | max DD:
+  any size, 1 pt (the research)  2.62 | 1.93 | 27.9 | 22.4 |  -7.7
+  all 8 legs, real costs         1.01 | 0.34 | 10.0 |  4.3 | -15.9
+  kept legs, real costs          1.31 | 0.89 | 14.0 | 10.1 |  -9.5   (2 pt slippage: 2023-26 0.82)
+Kept legs by account: $15k 1.05, $25k 1.00, $50k 1.06, $100k 1.19 - size alone does not bring the research book back; the
+loss is mostly Gotobi and the Noise Band. 2026 is negative (-$242). R58 is negative in 2023-26 (-$128 a year net).
