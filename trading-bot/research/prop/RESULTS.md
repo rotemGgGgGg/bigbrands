@@ -720,3 +720,8 @@ Sharpe 2012-22 | 2023-26 | %/yr | 23-26 %/yr | max DD:
   kept legs, real costs          1.31 | 0.89 | 14.0 | 10.1 |  -9.5   (2 pt slippage: 2023-26 0.82)
 Kept legs by account: $15k 1.05, $25k 1.00, $50k 1.06, $100k 1.19 - size alone does not bring the research book back; the
 loss is mostly Gotobi and the Noise Band. 2026 is negative (-$242). R58 is negative in 2023-26 (-$128 a year net).
+
+### Round 75 addendum (2027-01-01, reported, not judged) - all 8 legs, real costs, by account size
+Account: Sharpe 2012-22 | 2023-26 | 23-26 %/yr | max DD. $10k 1.01 | 0.34 | 4.3 | -15.9 ; $25k 1.64 | 0.92 | 10.7 | -10.4 ;
+$50k 1.94 | 1.28 | 14.9 | -9.1 ; $75k 2.13 | 1.43 | 16.6 | -8.6 ; $100k 2.26 | 1.58 | 18.3 | -8.0 ; $150k 2.35 | 1.68 | 19.5 | -8.0 ;
+$300k 2.42 | 1.73 | 20.1 | -8.0. Research (any size, 1 pt): 2.62 | 1.93 | 22.4 | -7.7. About $100k keeps 82 % of the 2023-26 return.
