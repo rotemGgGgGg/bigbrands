@@ -703,3 +703,11 @@ SYNTHESIS of rounds 72-74: three different tests (NQ 2023-26 unseen by the choic
 with no hindsight in the choice) give the same answer - better Sharpe and a smaller drawdown at 1 pt, a tie or slightly
 worse at 2 pts. The upgrade is real if live execution costs stay near 1 pt per NQ round trip; that is now the only
 open question, and only live (demo -> small real size) fills can answer it.
+
+## Round 75 - algo_nano.py: The Algo v2 on a real $10,000 account (user, 2027-01-01) - written before the run
+Whole E-nano Nasdaq contracts (NNQ, $0.20 a point; 10 NNQ = 1 MNQ) at today's price, $1.22 fee + 1 pt slippage a round
+trip; Gotobi in spot FX with a $2 minimum per order. Legs, rules and weights as round 72 (rolls fixed 19 Dec 2026).
+CHOICE on 2012-22 at $10,000: keep a leg if costs eat at most half of its gross profit. JUDGE the kept legs on 2023-26:
+N1 Sharpe >= 1.0 | N2 max DD 2012-26 no deeper than -15 % | N3 Sharpe >= 0.7 at 2 pt slippage | N4 3 of 4 years up.
+Limits: the legs were defined on 2012-26; opposite orders are not netted; the fees are second-hand (Aug 2026).
+Result: waiting for the PC run.
