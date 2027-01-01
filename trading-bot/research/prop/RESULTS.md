@@ -748,3 +748,22 @@ ftmo_check.py, a second simulator minute by minute with floating loss: median +$
 p10 about +$5k. Calmer 1 % / 0.5 %, not the chosen one: median +$15.9k, 2.6 tests.
 LIMITS: both legs were found on data that overlaps 2021-26; index data, not FTMO quotes; ~5 tests a year may count as account
 rolling; the $626 fee comes from the Coin Flip Lab file. Next: free trial / demo on FTMO's own feed before any fee.
+
+## Round 77 - ftmo_verify.py: try to kill round 76 (user, 2027-01-01) - written before the run
+The setting is frozen (NB stop 0.20 % + RDM stop 0.50 %, 2 % test / 0.75 % funded, day stop 2 %). Nothing may be re-tuned here.
+V1 look-ahead: change every price after an entry -> entry and side must not change (0 differences).
+V2 fake market: same candles, random up / down -> average R per trade of each leg must be <= +0.02 (the engine invents nothing).
+V3 S&P 500 2015-26, same setting: mean above its own coin 95th. V3b DAX (09:00 Berlin = the open): same, reported.
+V4 Nasdaq 2011-14, never used in round 76: mean above its own coin 95th.
+V5 neighbours (stops, risks, day stop, whole clock -2..+2 minutes): >= 80 % with a median year > 0 on 2021-26.
+V6 without the 10 best days of 2021-26: median > 0. V7 choose on 2021-26, judge on 2015-20 (the other way round): median > 0.
+V8 reported: rank of the setting among all 4,620 in 2021-26 (the best of them after the fact = overfit, not a promise).
+Realistic case, reported: half the entries one minute late, cost 1.5 bp, 1 payout in 10 refused.
+### Round 77 result (2027-01-01) -> every gate passes (V1-V7); the DAX (reported) fails
+V1 0 differences in 252 entries | V2 fake market NB -0.046 R, RDM -0.033 R | V3 S&P median +$17.5k, mean +$19.4k vs coin 95th +$9.1k |
+V3b DAX mean +$6.3k vs +$8.1k: no edge there | V4 Nasdaq 2011-14 median +$27.2k, mean +$25.1k vs +$9.0k | V5 99 % of 72 neighbours up |
+V6 without the 10 best days +$7.2k, without 20 +$2.3k | V7 the other way round +$33.2k | V8 beats 95 % of the 4,620 settings; the best
+after the fact is +$54.5k (an overfit number, not used); rank correlation between the periods +0.83.
+Realistic case: median +$11.6k, mean +$14.8k, 87 % of years up, p10 -$1.4k, 8.1 tests a year, money in median $1.9k, p90 $5.0k.
+Weak points: cost 3 bp halves the winning years to 56 %; the year rests on few big days; V4 is not fully unseen for RDM
+(its rule was found on 2012-19) and both rules had been tried on ES before, with other stops.

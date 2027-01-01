@@ -1,0 +1,30 @@
+V1 look-ahead: 0 differences in 252 entries -> PASS
+V2 fake market, avg R per trade: {'NB20': -0.046, 'RDM50': -0.033} -> PASS
+V4 Nasdaq 2011-14 (1015 sessions): win 100% | median +27,190 | mean +25,120 | p10 +10,328 p90 +36,612 | tests  5.0 | payouts  8.1 | money in: median 1,252 p90 3,130
+    coin mean +4,212, 95th +8,970 -> PASS
+    NB20: 817 trades, win 31%, avg +0.108 R, t +1.65
+    RDM50: 475 trades, win 44%, avg +0.117 R, t +1.91
+V3 S&P 2015-26 (2483 sessions): win  93% | median +17,453 | mean +19,363 | p10  +2,013 p90 +41,220 | tests  4.0 | payouts  7.2 | money in: median 1,252 p90 3,756
+    coin mean +5,848, 95th +9,134 -> PASS
+    NB20: 1984 trades, win 33%, avg +0.098 R, t +2.41
+    RDM50: 1101 trades, win 46%, avg +0.070 R, t +1.91
+V3b DAX 2015-26 (2533 sessions): win  77% | median  +7,158 | mean  +6,289 | p10  -7,459 p90 +20,686 | tests  7.5 | payouts  4.7 | money in: median 2,504 p90 8,138
+    coin mean +4,168, 95th +8,064 -> FAIL
+    NB20: 1887 trades, win 30%, avg +0.021 R, t +0.52
+    RDM50: 1239 trades, win 43%, avg -0.010 R, t -0.31
+   whole clock -2 min: win  75% | median +15,042 | mean +11,392 | p10  -4,266 p90 +21,538 | tests  7.0 | payouts  6.1 | money in: median 2,012 p90 5,008
+   whole clock -1 min: win  92% | median +16,262 | mean +17,407 | p10  +2,444 p90 +30,463 | tests  6.5 | payouts  6.1 | money in: median 1,878 p90 3,756
+   whole clock +1 min: win 100% | median +18,983 | mean +24,333 | p10  +3,132 p90 +53,159 | tests  5.0 | payouts  9.1 | money in: median 1,252 p90 3,130
+   whole clock +2 min: win  88% | median +15,640 | mean +23,129 | p10  -1,447 p90 +51,351 | tests  5.6 | payouts  8.8 | money in: median 1,878 p90 4,382
+V5 neighbours: 72 settings, 99% with a median year > 0; medians -2,544 .. +20,319 .. +44,680 -> PASS
+V6 without the 10 best days: win  87% | median  +7,165 | mean  +9,722 | p10    -605 p90 +28,246 | tests  7.0 | payouts  5.5 | money in: median 1,878 p90 4,382 -> PASS
+V6 without the 20 best days: win  57% | median  +2,327 | mean  +3,313 | p10  -3,756 p90 +12,121 | tests  8.3 | payouts  4.5 | money in: median 2,504 p90 5,840 
+   cost 1.5 bp: win  93% | median +14,267 | mean +21,236 | p10    +241 p90 +48,863 | tests  5.9 | payouts  7.5 | money in: median 1,777 p90 3,756
+   cost 2 bp: win  88% | median +12,098 | mean +18,892 | p10    -482 p90 +43,515 | tests  6.4 | payouts  6.8 | money in: median 1,878 p90 3,756
+   cost 3 bp: win  56% | median  +3,807 | mean +12,054 | p10  -8,764 p90 +39,547 | tests  9.5 | payouts  5.1 | money in: median 2,504 p90 8,764
+   cost 4 bp: win  59% | median  +1,676 | mean  +8,460 | p10  -6,253 p90 +27,043 | tests 10.9 | payouts  4.6 | money in: median 2,504 p90 7,512
+REALISTIC (half late 1 min, 1.5 bp, 10% refused): win  87% | median +11,635 | mean +14,809 | p10  -1,355 p90 +34,262 | tests  8.1 | payouts  5.2 | money in: median 1,878 p90 5,008; p25 +3,208 p75 +26,979
+    NB20: 998 trades, win 32%, avg +0.211 R, t +2.41
+    RDM50: 588 trades, win 38%, avg +0.123 R, t +1.80
+V7 chosen on 2021-26: ('NB30', 'RDM10', 'R31_100') (1, 1, 99.0) there 100% +40,881 -> on 2015-20: 90% +33,220 -> PASS
+V8 our median 2021-26 beats 95% of 4620 settings; best after the fact +54,467 ((('NB30', 'RDM10', 'R31_50'), (2, 2, 2.0)), which made +42,443 in 2015-20); rank correlation between the two periods +0.83
