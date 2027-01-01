@@ -172,6 +172,9 @@ def main():
     say("\nKEPT LEGS by account size at 10 % vol (from 10 NNQ up, MNQ is used)")
     for ac in (5000, 10000, 15000, 25000, 50000, 100000): show(f"${ac:,}", row(sim(keep, acct=ac)[0], ac))
 
+    say("\nALL 8 LEGS by account size at 10 % vol (reported, not judged; added after the first run) - how much money keeps the research result?")
+    for ac in (10000, 25000, 50000, 75000, 100000, 150000, 200000, 300000): show(f"${ac:,}", row(sim(allk, acct=ac)[0], ac))
+
     kn, _, kh = sim(keep); r = kn.sum(axis=1)
     say("\nKEPT LEGS at $10,000, $ per year: " + " | ".join(f"{y} {v:+,.0f}" for y, v in r.groupby(r.index.year).sum().items()))
     if kh.shape[1]:
