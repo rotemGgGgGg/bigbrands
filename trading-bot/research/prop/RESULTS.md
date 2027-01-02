@@ -782,3 +782,7 @@ before a payout, FundingPips' floating-loss warnings. Firm rules come from the C
   that traders are normally warned first.
 Open before a test is bought: our frozen plan risks 2 % in the test (0.75 % funded is inside the guideline). Re-run at 1.5 % and 1 %, and count NB + RDM
 open together on the same side as ONE idea. Check the margin on US100.cash. Not run yet.
+Second half of the answer: if risk management worries them they may contact the trader and "take appropriate steps". "Consistently risking a significant
+portion of the Maximum Daily Loss on individual trade ideas" counts as unsustainable and high-risk. Our 2 % is 40 % of the 5 % daily loss, on every
+trade, so plan for 1.5 % at most (30 %), better 1 % (20 %). Spread: variable, no fixed number, widest at news and rollover, the same on all account
+types; live at ftmo.com/en/symbols. So our cost gate (<= 4 points good, > 6 stop) still has to be measured by us.
