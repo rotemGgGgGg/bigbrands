@@ -767,3 +767,9 @@ after the fact is +$54.5k (an overfit number, not used); rank correlation betwee
 Realistic case: median +$11.6k, mean +$14.8k, 87 % of years up, p10 -$1.4k, 8.1 tests a year, money in median $1.9k, p90 $5.0k.
 Weak points: cost 3 bp halves the winning years to 56 %; the year rests on few big days; V4 is not fully unseen for RDM
 (its rule was found on 2012-19) and both rules had been tried on ES before, with other stops.
+
+## Round 78 - ftmo_firms.py: the frozen setting on the other firms' rules (reported, no gate; user, 2027-01-02)
+Numbers in ftmo_firms_results.txt. All static-loss 2-step firms land close together; FTMO 1-Step loses. The choice is therefore made by
+the bot rules, not by the money: FTMO allows bots in writing, Alpha Capital and FundedNext ($50k+) forbid full automation,
+FundingPips, Hola Prime and Crypto Fund Trader were only checked on third-party pages. Not modelled: Hola's 3 winning days of $500
+before a payout, FundingPips' floating-loss warnings. Firm rules come from the Coin Flip Lab file.

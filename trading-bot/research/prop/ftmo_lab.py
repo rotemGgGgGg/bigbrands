@@ -82,10 +82,11 @@ def walk(O, Hi, Lo, T, side, cost, slip):
 @njit(cache=True)
 def year(R, ptr, s0, re, rf, dstop, q, seed, D, rules, det):
     """one 252-day year from day s0. R rows per day ordered by entry. rules = fee, t1, t2, daily, maxloss, minday, paydays, split, refund, trail, best"""
-    fee, t1, t2, dl, ml, md, pdays, split, refund, trail, best = rules
+    fee, t1, t2, dl, ml, md, pdays, split, refund, trail, bestf = rules[:11]
+    beste = rules[11] if len(rules) > 11 and rules[11] > 0 else bestf           # best-day share: test / funded
     np.random.seed(seed); cash = -fee; low = cash; buys = 1; pays = 0; firstday = -1; ph = 0; bal = 0.; fl = -ml; nd = 0; cyc = 0; rf_left = refund; top = 0.; bday = 0.
     for d in range(s0, s0 + D):
-        start = bal; dead = False; tr = ptr[d + 1] > ptr[d]; rk = re if ph < 2 else rf; tg = t1 if ph == 0 else t2; real = 0.
+        best = beste if ph < 2 else bestf; start = bal; dead = False; tr = ptr[d + 1] > ptr[d]; rk = re if ph < 2 else rf; tg = t1 if ph == 0 else t2; real = 0.
         j0, j1 = ptr[d], ptr[d + 1]; m = j1 - j0; sz = np.zeros(m); op = np.zeros(m); bank = False
         for k in range(m + 1):                                               # k = next entry; first close what has ended by then
             now = R[j0 + k, 3] if k < m else 1e9
