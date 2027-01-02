@@ -164,3 +164,26 @@ Follow-up, written after seeing it, built to break it (unbearable_check.py). Lea
 Honest limits: this is the Noise Band family the project already has, not a new secret; the stop size was looked at after the fact; it is an entry with
 the move, not a level; 1:10 is reached in 3-4 % of trades (8-10 % at the 0.05 A stop), so the locked 20 % at 1:10 is NOT met. 2025-26 is no clean exam
 for it: the Noise Band was already judged on those years in round 76.
+
+## Round S6 - fuel.py: S as fuel - does the move run farther when the stupid money is stuck against it? - written before the run
+Trade, frozen from S5: first close each 5 minutes 09:45-15:00 outside the day's usual move (x1), with it, stop 0.10 A, hold to 15:55, 1 bp.
+S: the 6,345 ICT traders of S1, the side AGAINST the move, at the entry minute: TRAPPED (under water now) | STUBBORN (entered against it in the last
+60 minutes) | BURNED (stopped in the last 60) | FUEL (their stops within 0.3 A ahead) | LEAN (share of all open S that is against it).
+Each cleaned of clock, size of the move, range so far and speed. The theory says plus: more S against it, a longer run.
+CHOICE: strongest |z| on 2015-20; JUDGE 2021-24. PASS: (a) same sign, one-sided p < 0.05; (b) larger than the same measure from traders at random
+minutes; (c) the top third earns more R than the bottom third in both periods. Reported: 1:10 rate by thirds, x1.5 and x2. 2025-26 not read.
+If it fails S leaves the equation for good.
+### S6 result -> FAIL. S is not fuel: more S against the move never meant a longer run. Chosen FUEL with the opposite sign, judge p 0.080, random
+traders stronger (3.03 vs 1.40). (A tie-breaking bug in the ranks was fixed between two runs, rules unchanged; the verdict was FAIL both times.)
+By the rule written before, S as stuck fuel leaves the equation.
+What the table showed after the fact: STUBBORN and BURNED are negative in both periods at x1, x1.5 and x2: the move runs farther when almost
+nobody tried to stop it in the last hour.
+## Round S7 - the clean road, one try on fresh data - written before the run
+One measure (STUBBORN, the last 60 minutes), one trade (x1, stop 0.10 A, hold). Exams never used in C1-S6: Nasdaq 2011-2014, and the S&P 2015-24.
+PASS only if BOTH: fewer S = longer run, one-sided p < 0.05 after clock and price, and the few third above the many third (each market's own thirds).
+If not, it was noise and it is closed.
+### S7 result -> FAIL on both. Nasdaq 2011-14: few S -0.05 R, middle +0.49, many -0.22, z 1.45, p 0.073. S&P 2015-24: +0.21 / +0.03 / +0.04, z 1.12, p 0.131.
+Same direction as the hint but not proven, and the one try is used. Closed.
+The S5 trade itself is weaker outside NQ 2015-24: +0.07 R on Nasdaq 2011-14, +0.09 R on the S&P, with the same frozen settings.
+Where the theory stands: S is out (reversal, real orders, broken man, grades, fuel). What is left is HOLD, with the move, which is the known Noise
+Band family (Zarattini, Aziz and Barbon 2024), not something nobody has.
