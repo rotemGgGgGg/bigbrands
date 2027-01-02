@@ -773,3 +773,12 @@ Numbers in ftmo_firms_results.txt. All static-loss 2-step firms land close toget
 the bot rules, not by the money: FTMO allows bots in writing, Alpha Capital and FundedNext ($50k+) forbid full automation,
 FundingPips, Hola Prime and Crypto Fund Trader were only checked on third-party pages. Not modelled: Hola's 3 winning days of $500
 before a payout, FundingPips' floating-loss warnings. Firm rules come from the Coin Flip Lab file.
+
+## FTMO support's answer (3 Jan 2027)
+- EAs are allowed; high-frequency ones are not. An EA of your own is advised; a third-party bot risks refusal if its users together pass the cap.
+- Maximum capital allocation: $400,000 per trader OR per strategy.
+- Each phase is reviewed; strategies and position sizes are not approved in advance.
+- Guideline: risk per trade idea up to 1.5 %, margin per trade idea up to 20 %. Their blog says 1-1.5 % is "a best practice and not a restriction", and
+  that traders are normally warned first.
+Open before a test is bought: our frozen plan risks 2 % in the test (0.75 % funded is inside the guideline). Re-run at 1.5 % and 1 %, and count NB + RDM
+open together on the same side as ONE idea. Check the margin on US100.cash. Not run yet.
