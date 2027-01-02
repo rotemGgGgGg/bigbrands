@@ -123,3 +123,24 @@ AGAINST and WITH change places between the two periods, which is what noise does
 So the parked idea (M with the move after S breaks) was tested here in this form and fails too. DEAD by the locked bar.
 S computed from the chart is now closed in three forms (C1-C3 crowd, S1 population, S3 broken man) and once from real orders (S2).
 Not tested: S measured directly (real retail positioning on the Nasdaq from brokers), if such history can be had at all.
+
+## Round S4 - grades.py: is an A+ setup better than a C setup? - written before the run
+The user's old question: "if A+ exists, why not trade only A+?". Every ICT entry of S1 (47 kinds, 09:30-15:30) gets a grade from what is visible
+that minute, never afterwards. Eight ingredients: inside a 15 / 60 minute FVG | SMT against the S&P | liquidity just taken | discount / premium |
+kill zone (09:30-11:00, 13:30-15:00) | yesterday's direction | displacement in the last 15 minutes | another kind of entry on the same side.
+Simple grade = how many are there. CLEAR = that count minus the count for the other side ("it is obvious" in real time).
+1,000 mentors: each picks 3-6 ingredients with his own weights, half of them also look at the other side. A+ = his top 5 %, C = his lower half
+(both lines set on 2015-20). Result = R before cost at 1:2 with the structure stop, and the 1:10 win rate with a 0.05 A stop; each family weighs the same.
+Three answers are allowed: better, same, worse. REAL only if A+ minus C has the same sign in 2015-20 and 2021-24 with both 95 % day-bootstrap
+intervals off zero. Mentors: how many have A+ above C, and how the best mentor of 2015-20 did in 2021-24. 2025-26 not read.
+### S4 first look: no real difference at 1:2. At 1:10 the simple A+ came out BETTER (+1.2 and +4.4 points). Before believing it, one follow-up,
+written after seeing that number (so it can only kill it, not prove it): A+ against the same kinds of entry in the same 15 minutes, and against the
+OPPOSITE trade at the same moment and price. If the time of day or plain movement explains it, both gaps close. Mean R at 1:10 after cost is shown.
+### S4 result -> THE SAME. A+ is not better than C. 0.65 million ICT entries, 2,054 days.
+At 1:2: A+ minus C -0.06 R in 2015-20, +0.05 R in 2021-24, sign flips. Every grade wins 29-32 %. No ingredient (FVG, SMT, liquidity, discount, kill zone,
+bias, displacement, second entry) helps in both periods.
+1,000 mentors: A+ beats C for 18 % of them in 2015-20 and 63 % in 2021-24; the two periods agree with correlation -0.02. The ten best of 2015-20:
++0.060 R then, +0.006 R after. Their A+ lost 0.11 R a trade after 1 bp.
+1:10: the first look said BETTER in both periods; entering at the close of the same minute it is WORSE than the same family in the same 15 minutes in
+2015-20 (-0.17 R) and +0.10 R [-0.04, +0.24] in 2021-24. The sign flips against the opposite trade too (-0.23 R, then +0.15 R). Both sides lose after cost.
+So neither "A+ works" nor "fade A+" is there. A+ at 1:10 won 4.6 % and 6.9 %, far from the locked 20 %.

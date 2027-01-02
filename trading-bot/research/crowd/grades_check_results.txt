@@ -1,0 +1,21 @@
+1:10 after 1 bp, entry at the close of the signal minute (win% | mean R), and A+ minus the same family in the same 15 minutes
+
+2015-20: 22766 A+ entries on 1092 days
+  A+                4.6% | -0.389
+  A+, other side    6.3% | -0.162
+  all the rest      4.4% | -0.185
+  win, points, same 15 minutes         -0.805 [-1.534, -0.039]
+  R, same 15 minutes                   -0.167 [-0.258, -0.075]
+  win, points, own minus other side    -1.694 [-2.983, -0.387]
+  R, own minus other side              -0.227 [-0.397, -0.063]
+  by year, mean R: 2015 -0.40, 2016 -0.40, 2017 -0.66, 2018 -0.27, 2019 -0.30, 2020 -0.42
+
+2021-24: 16630 A+ entries on 740 days
+  A+                6.9% | -0.156
+  A+, other side    5.5% | -0.307
+  all the rest      4.3% | -0.198
+  win, points, same 15 minutes         +1.666 [+0.439, +2.863]
+  R, same 15 minutes                   +0.098 [-0.042, +0.238]
+  win, points, own minus other side    +1.380 [-0.335, +3.016]
+  R, own minus other side              +0.151 [-0.052, +0.345]
+  by year, mean R: 2021 -0.42, 2022 -0.11, 2023 -0.02, 2024 +0.01
