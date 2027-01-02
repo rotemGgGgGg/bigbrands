@@ -187,3 +187,20 @@ Same direction as the hint but not proven, and the one try is used. Closed.
 The S5 trade itself is weaker outside NQ 2015-24: +0.07 R on Nasdaq 2011-14, +0.09 R on the S&P, with the same frozen settings.
 Where the theory stands: S is out (reversal, real orders, broken man, grades, fuel). What is left is HOLD, with the move, which is the known Noise
 Band family (Zarattini, Aziz and Barbon 2024), not something nobody has.
+
+## Round S8 - verdict.py: one line, two endings (M = P x T) - written before the run
+P: the edge of the day's usual move (mean distance from the 09:30 open at this minute, last 14 days, x1 or x1.5). BREAK: the first 5-minute close
+beyond it, 09:45-14:30. T decides the side. Four endings, each enters at the 5-minute close that proves it (up to 15:00):
+ 1 STUCK: 20 minutes later still outside, but no more than 0.03 A beyond the break candle -> against | 2 QUICK: a close back inside within 10 minutes ->
+ against | 3 TWICE: back inside, a second trip beyond the line within 90 minutes that makes no new extreme, then a close inside -> against |
+ 4 HOLDS: all closes of the next 20 minutes outside and more than 0.03 A of progress -> with the move.
+Stop: behind the failed extreme (for 4: behind the line) + 0.01 A, at least 0.03 A; or 0.10 A. Exit 1:10 or 15:55. 1 bp. 2 x 2 x 2 = 8 versions an ending.
+Control, 200 times: another day of the same period, same minute, side and stop, among the 40 with the most similar last 60 minutes.
+Judged apart: AGAINST (24 versions) and WITH (8). CHOICE 2015-20, >= 200 trades; JUDGE 2021-24. PASS: (a) best above the 95th pct of the control's best;
+(b) judge mean R above its control's 95th; (c) > 0. HUGE OR DEAD: 20 % at 1:10, 2 a week. 2025-26 not read.
+### S8 result -> AGAINST fails all three gates; WITH fails (a) and (b), stays positive.
+AGAINST: chosen TWICE x1.5, +0.06 R in 2015-20 (control's best 95th +0.18), judge -0.17 R. STUCK is too rare (0.2 a week). QUICK x1 was -0.10 .. -0.15 R
+in 2015-20 and +0.19 .. +0.31 R in 2021-24: the sign flips, so it could not have been chosen.
+WITH: chosen HOLDS x1.5, +0.39 R (95th +0.52), judge +0.36 R, 1.2 a week, wins 26 %, but other days with a similar last hour make +0.26 R (95th +0.58):
+it is plain momentum; waiting 20 minutes for proof adds nothing measurable over entering at once (S5: +0.21 / +0.35 R).
+1:10 is reached in 1-6 % of trades in every version. The locked 20 % is not near. T as "how long it holds beyond the line" does not decide the side.
