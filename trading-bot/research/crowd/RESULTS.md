@@ -280,3 +280,13 @@ REAL only if both are > 0 and the two z values together (Stouffer) give one-side
 Nasdaq 2010-2014 861 trades: small gap +0.01 / mid +0.12 / big +0.21 R, z +0.91
 S&P 2015-2024 1796 trades: small gap -0.03 / mid +0.21 / big +0.39 R, z +2.59
 together z +2.47, p 0.007 -> REAL
+
+CORRECTION, after the run: S13b was badly designed. The S&P of 2015-20 is the same days on which the gap was found, so it is not fresh. By period:
+S&P
+  2015-20: small -0.15 / mid +0.13 / big +0.28 R, z +2.07 | after cost: small -0.23, big +0.19
+  2021-24: small +0.24 / mid +0.24 / big +0.55 R, z +1.14 | after cost: small +0.16, big +0.47
+Nasdaq
+  2015-20: small +0.01 / mid +0.27 / big +0.51 R, z +2.42 | after cost: small -0.06, big +0.43
+  2021-24: small +0.20 / mid +0.57 / big +0.43 R, z +0.89 | after cost: small +0.15, big +0.38
+Fresh periods only: Nasdaq 2011-14 z +0.91 and Nasdaq 2021-24 z +0.71 (the S&P of 2021-24 is the same days again): together +1.15, p 0.13.
+Verdict: NOT CONFIRMED. Same direction in every sample, never strong on fresh days. A candidate to watch forward, not a filter.
