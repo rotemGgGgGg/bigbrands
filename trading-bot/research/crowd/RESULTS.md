@@ -263,3 +263,20 @@ people: too few to close that question). BROKEN wins 18 % against 43 %, but that
 One bot slipped through (875 trades of seconds, 0 % wins). Checked after the run, same verdict:
 without the 1 most active: | 60 min: difference -0.7 bp, t -0.65, 717 broken | 240 min: difference +2.1 bp, t +0.74, 662 broken
 without the 3 most active: | 60 min: difference +1.1 bp, t +0.49, 303 broken | 240 min: difference +9.7 bp, t +1.95, 292 broken
+
+## Round S13 - which_days.py: on which days does the move run to the end? - written before the run
+The S5 hold trade (first 5-minute close beyond the day's usual move, with it, stop 0.10 A, to 15:55). Result BEFORE cost (the S10-S11 lesson), money
+shown after 1 bp. 14 things known at the entry, each split at its 2015-20 thirds, high third minus low third:
+ T: TIME of the break | P: GAP size | GAP WITH the trade | NIGHT range | USED = range of the day so far | CLEAN = net move / path since the open |
+ YDAY RANGE | YDAY WITH = yesterday's move in the trade's direction | YDAY CLOSE = where it closed in its range, in the trade's direction | OUTSIDE =
+ distance beyond yesterday's high/low | TREND = last 10 days in the trade's direction | VOL = A against its 60-day mean | S&P = its own move from the
+ open against its usual one, in the trade's direction | BAND = the usual move itself. All ranges in units of A.
+CHOICE 2015-20: the largest |t|; control: results shuffled among the days 2,000 times, the largest |t| of the 14. JUDGE 2021-24: same sign, one-sided
+p < 0.05 by shuffling, and the good third earns more than all trades. PASS = all. HUGE OR DEAD: 20 % at 1:10, two a week. 2025-26 not read.
+### S13 result -> FAIL. Best of 14: GAP, t +2.42 (bar 2.87); judge t +0.71, p 0.23; the good third earns what all days earn after cost (+0.35 R).
+## S13b - one follow-up, written before the run
+GAP alone, high third minus low third (thirds of its own sample), before cost, where this question was never asked: Nasdaq 2011-14 and S&P 2015-24.
+REAL only if both are > 0 and the two z values together (Stouffer) give one-sided p < 0.05. Otherwise the gap is closed.
+Nasdaq 2010-2014 861 trades: small gap +0.01 / mid +0.12 / big +0.21 R, z +0.91
+S&P 2015-2024 1796 trades: small gap -0.03 / mid +0.21 / big +0.39 R, z +2.59
+together z +2.47, p 0.007 -> REAL
