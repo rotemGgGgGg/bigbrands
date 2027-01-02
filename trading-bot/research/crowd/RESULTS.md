@@ -260,3 +260,6 @@ those still alive today, so the truly blown are missing and the count of BROKEN 
 a CALM one +1.8 (difference t -1.33); 240 min: difference +0.2 (t 0.07). After a liquidation -4.5 bp / -9.8 bp (t -1.05 / -0.41; only 61 cases, 20
 people: too few to close that question). BROKEN wins 18 % against 43 %, but that is a few very active wallets: in the SAME person the difference is
 +1 point (t 0.2, 42 people). So with this definition breaking does not even make these people trade worse, and NQ does not react to it.
+One bot slipped through (875 trades of seconds, 0 % wins). Checked after the run, same verdict:
+without the 1 most active: | 60 min: difference -0.7 bp, t -0.65, 717 broken | 240 min: difference +2.1 bp, t +0.74, 662 broken
+without the 3 most active: | 60 min: difference +1.1 bp, t +0.49, 303 broken | 240 min: difference +9.7 bp, t +1.95, 292 broken
