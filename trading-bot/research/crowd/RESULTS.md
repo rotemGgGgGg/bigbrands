@@ -76,3 +76,15 @@ AUC T+P 0.611 | T+P+S 0.610 | T+P+random 0.601 | S alone 0.582. (a) -0.001 [-0.0
 Knowing who is in, stuck or broken adds nothing to clock and price, because S is itself computed from price. Top 5 % of T+P moments: 29.5 % real turns
 against 16.2 %, 1:10 win 5.3 %, +0.17 R (437 overlapping trades) - far below the locked bar (20 %), not a strategy.
 This closes S as a state counted from NQ's 1-minute chart. It does not test S seen in real orders (MNQ ticks by trade size, 256 days, PC only).
+
+## Round S2 - tick_s.py: S from real orders (MNQ ticks with bid / ask, PC only) - written before the run
+Honest limit first: the tick year is 16 Dec 2025 - 11 Dec 2026, INSIDE the locked years. So 2026 is opened here, for order-size questions only.
+Jan 2025 - mid Dec 2025 stays locked. One year cannot prove 1:10; this is a sign-of-life test.
+Orders: prints with the same time stamp and the same side are one order. SMALL = 1-2 contracts, MID 3-9, BIG 10+. Side from bid / ask.
+First, is the small trader stupid? Result of small and big orders 5, 30 minutes later and at 16:00, in points before cost.
+Then the S1 question (new RTH low / high 09:45-15:00: is it the day's extreme within 0.05 A?), five measures of the trapped side, mirrored for highs:
+ PANIC small selling in the last 5 minutes against normal for that time | DIP small buying minus selling in the last 15 minutes |
+ TRAPPED the same since 09:30 | PAIN how far under water the small buyers of today are | GONE small volume of the last 3 minutes against its peak in 30.
+Each is cleaned of clock, depth, range and speed. CHOICE: the strongest on the first half of the days. JUDGE: the second half, same sign.
+PASS: (a) p < 0.05 one-sided, clustered by day; (b) |z| larger than the same measure made from BIG orders; (c) still p < 0.05 after removing the
+same measure made from ALL volume. Reported only: 1:10 trade on the top 10 % of judged moments, all five measures on both halves.
