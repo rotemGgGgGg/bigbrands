@@ -1,0 +1,27 @@
+2281 days, 16.9 million S trades, 6345 traders, 25705 moments (10326 judged), base rate of a real turn 16.2%
+
+how stupid is S? (win% | mean R after 1 bp)
+  FVG              37.8% | -0.116
+  inverse FVG      37.5% | -0.124
+  order block      35.1% | -0.210
+  MSS              40.3% | -0.072
+  OTE              35.2% | -0.199
+  liquidity sweep  36.3% | -0.172
+  ORB              42.5% | -0.037
+  all S            37.1% | -0.149
+  random minutes   37.7% | -0.142
+
+JUDGE 2021-24: how well each one knows that the turn is real (AUC, 0.5 = coin)
+  T+P      0.6114
+  T+P+S    0.6103
+  T+P+R    0.6014
+  S alone  0.5821
+(a) S adds to T+P: -0.0009 [-0.0113, +0.0094] -> FAIL
+(b) S beats random traders: +0.0085 [-0.0040, +0.0199] -> FAIL
+
+reported: 1:10 trade, moments above the 2020 top-5% line, judged 2021-24 (trades | real turn% | 1:10 win% | mean R)
+  every moment 10326 | 16.2% |  5.4% | -0.183
+  T+P            437 | 29.5% |  5.3% | +0.172
+  T+P+S          407 | 24.6% |  3.4% | -0.046
+  T+P+R          372 | 26.6% |  3.0% | -0.060
+  S alone        274 | 24.8% |  2.9% | -0.085

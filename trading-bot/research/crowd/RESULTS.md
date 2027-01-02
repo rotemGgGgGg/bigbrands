@@ -54,3 +54,25 @@ Chosen: all six, anchor yesterday 16:00, k 1.5. 2015-20: 655 trades, -0.02 R (be
 Drift after 60 minutes: +0.01 A over the control, nothing. Betas 2021-24: S&P 1.22, the other five between -0.10 and +0.02: once the S&P is in,
 the other markets say almost nothing about NQ, so "the whole world" was really S&P alone.
 Limits: WTI 2024 missing (HistData), CFD prices, control matched on minute, side and the direction of the last 15 minutes. 2025-26 never opened.
+
+# The S-T-P-M theory (the user's own, 2027-01-02): S stupid money (everyone trading ICT), T time, P price -> M, the secret entry (still open)
+## Round S1 - stm_engine.py: does the state of S say when the day's high / low is in? - written before the run
+S engine: 47 ICT triggers (FVG edge / middle, inverse FVG, order block, MSS, OTE 62 / 70.5 / 79 on 1-5-15 min; sweeps of yesterday, overnight, Asia,
+London, last hour; ORB 5-15-30-60 break / retest) x 3 stops x 3 targets (1-2-3 R) x 3 biases x 5 time windows = 6,345 traders, each at most 3 trades a day.
+Every minute: how many are in, under water, just broken, just entered, how long stuck, how many stops sit just beyond price.
+Moments: new RTH low (high) 09:45-15:00, first per 5 minutes. Question: is it the day's extreme (not passed by more than 0.05 A until 16:00)?
+Three models, same learner: T+P (clock, depth, speed) | T+P+S | T+P+R, R = the same traders entering 10-90 random minutes later.
+Data HistData NQ; learn 2015-19, 2020 sets the threshold, JUDGE 2021-24; 2025-26 locked and not read.
+PASS: (a) AUC of T+P+S above T+P, 95 % day-bootstrap interval above 0; (b) the same against T+P+R (so it is ICT, not any crowd).
+Reported only: S's own win rate and R per family; the 1:10 trade (next open, stop 0.05 A) on the top 5 % of moments.
+"HUGE OR DEAD", the user's bar for the whole theory, locked before any result: the final M must win >= 20 % at 1:10 (or the same money at 1:20 / 1:30),
+at least 2 trades a week, on years it never saw, after cost, and above the 95th pct of its control. Anything less is DEAD; "almost" does not count.
+S1 is only the first brick: failing (a) means S as built here tells nothing about the turn.
+(First start crashed on a type error before any number was printed; nothing in the rules changed.)
+### S1 result -> FAIL, both gates. 16.9 million S trades; 10,326 judged moments 2021-24, 16.2 % of them real turns.
+S really is stupid: 37.1 % wins, -0.15 R a trade after cost, every family loses (ORB least, -0.04; order block most, -0.21). But the same traders
+entering at random minutes lose the same (-0.14 R): ICT itself adds nothing, for them or against them.
+AUC T+P 0.611 | T+P+S 0.610 | T+P+random 0.601 | S alone 0.582. (a) -0.001 [-0.011, +0.009], (b) +0.009 [-0.004, +0.020].
+Knowing who is in, stuck or broken adds nothing to clock and price, because S is itself computed from price. Top 5 % of T+P moments: 29.5 % real turns
+against 16.2 %, 1:10 win 5.3 %, +0.17 R (437 overlapping trades) - far below the locked bar (20 %), not a strategy.
+This closes S as a state counted from NQ's 1-minute chart. It does not test S seen in real orders (MNQ ticks by trade size, 256 days, PC only).
