@@ -218,3 +218,28 @@ every shift of 26 weeks or more. PASS: same sign and beyond the control's 95th p
 Next week: chosen CHANGE (+), 2011-18 gap +0.44 % (t 1.30), judge -0.63 % (t -1.12 against us), p 0.855. Hold trade: chosen CHANGE (-), judge gap has
 the wrong sign, p 0.855. LEAN flips or is zero as well. Real small traders, seen weekly, say nothing about the next week or about how far the move runs.
 Not tested: positions by price, intraday (OANDA position book), and daily retail flow in QQQ (Nasdaq RTAT, needs a key).
+
+## Round S10 - rtat_s.py: daily retail flow (Nasdaq RTAT, bought by the user) - written before the run
+The subscription returns 2026 only, so there is no choose/judge split and a hit is a HINT, never a PASS. At the user's request 2026 is used for S
+questions only. The level and the average of the hold trade in 2026 are NOT printed, only correlations, so its locked exam stays closed.
+S of day d-1 (published before the 09:30 open of day d): SENTIMENT (net retail buying, last 10 days) and its one-day CHANGE, for QQQ, LEV = TQQQ minus
+SQQQ, BIG7 = mean of AAPL MSFT NVDA AMZN META GOOGL TSLA; and ACTIVITY of QQQ + TQQQ + SQQQ. 7 measures.
+Targets: A. NQ move 09:30-16:00 of day d. B. R of the S5 hold trade against S turned to the trade's side (ACTIVITY: not turned). Rank correlation.
+Control: S shifted in time by 15 days or more, the largest |correlation| of all 14 tests. HINT: beyond its 95th percentile and the same sign in
+both halves of the year. Description only: what retail did on the same day when NQ rose or fell.
+### S10 result -> S tells nothing about the next day's direction; one HINT (ACTIVITY).
+197 days of 2026. Retail trades AGAINST the day's move: the change of TQQQ-minus-SQQQ buying correlates -0.55 with NQ the same day. Nothing known before
+the open predicts the day's move (largest 0.13). HINT: after days of high retail ACTIVITY the hold trade pays more (+0.25, bar 0.24, both halves).
+
+## Round S11 - crowd_noise.py: the hint on 14 years - written before the run
+Stand-in for ACTIVITY: dollars traded in TQQQ + SQQQ (Yahoo, free), rank correlation with ACTIVITY in 2026 +0.77 (QQQ's range: +0.60).
+LOUD = that, yesterday, / its mean of the 60 days before. One measure, one sign (+), nothing chosen. Hold trade as in S5, 2011-24, 2025-26 not read.
+PASS, all: (a) top fifth of LOUD minus bottom fifth > 0 in each of 2011-14, 2015-20, 2021-24; (b) rank correlation 2011-24 above the 95th pct of
+LOUD shifted in time by 60 days or more; (c) the same after removing yesterday's QQQ range / its 60-day mean and NQ's 14-day range from both sides
+(ranks) - otherwise it is volatility, not S. Also shown: the hold trade only after the loudest third of days.
+### S11 result -> FAIL, and the S10 hint is WITHDRAWN: it was a measuring error of ours.
+(a) fails: loudest minus quietest +0.42 / -0.56 / -0.22 R. (b) "passed" only because a losing trade costs -1 R minus the spread, and the spread in R is
+smaller when the market is wide, so the RANKS of the losers simply follow volatility (14-day range +0.61 with the result). Before cost there is nothing:
+S11 -0.04 (p 0.99), S10 ACTIVITY +0.01 instead of +0.25, largest of all 14 tests 0.13 (p 0.80).
+What is left of S: in 2026 retail traded against the day's move (-0.55), which describes them but predicts nothing. S leaves the equation.
+Lock: 2026-01 .. 2026-11 was read for S correlations only; the hold trade's level in 2025-26 was not looked at.

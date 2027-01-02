@@ -1,0 +1,8 @@
+2900 hold trades 2011-01-03 .. 2024-12-31 | mean +0.20 R
+  2011-2014: -0.39 +0.16 +0.20 +0.38 +0.04  (quiet .. loud, R) | loudest minus quietest +0.42 R | loudest third +0.04 R, wins 19%, all +0.08 R
+  2015-2020: +0.44 +0.02 +0.22 +0.47 -0.13  (quiet .. loud, R) | loudest minus quietest -0.56 R | loudest third +0.01 R, wins 18%, all +0.21 R
+  2021-2024: +0.22 +0.42 +0.71 +0.38 -0.00  (quiet .. loud, R) | loudest minus quietest -0.22 R | loudest third +0.15 R, wins 19%, all +0.35 R
+(a) FAIL
+(b) correlation -0.044, 95th +0.029, p 0.994 FAIL
+(c) without volatility -0.008, 95th +0.030, p 0.663 FAIL
+    yesterday's range alone -0.055, 14-day range alone +0.022, LOUD with range +0.74
