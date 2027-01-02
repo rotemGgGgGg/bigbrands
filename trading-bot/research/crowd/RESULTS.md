@@ -95,3 +95,8 @@ Chosen PANIC, but with the opposite sign (LESS panic = real turn): 1st half z -3
 1.07 against 1.06, which means nothing: big orders show the same. Top 10 % of judged moments: real turn 24.1 % vs 17.8 %, 1:10 win 3.5 % vs 7.0 %.
 Against the locked bar (20 % at 1:10): DEAD. S has now failed both as a population on the chart (S1) and as real small orders (S2).
 16 Dec 2025 - 11 Dec 2026 is now spent for order-size questions; Jan - mid Dec 2025 is still locked.
+
+## PARKED IDEA - M with the move (2027-01-02; the user finds it interesting and is developing the theory himself: do not test before the user says so)
+S breaks and price does not turn: it keeps running, because they are forced out. Enter WITH the move after S has broken, small stop, 1:10 or more.
+Hints only: Noise Band (enters with the move) passed nearly all its tests; ORB lost least of all ICT families in S1 (-0.04 R).
+Against it: it breaks the user's rule "down to the level = long", and the 20 % at 1:10 bar stays.
