@@ -30,3 +30,7 @@ Frozen: judge 2021-24 win 6.0 % vs 6.1 % on random lines, -0.16 R. Moving: 480 t
 The moving version leans the same way in both periods (+0.12 / +0.11 R over the control) but inside the noise and below zero after cost.
 The two settings that qualify are near copies, so this is one hint, not two. Random lines win 6-7 % at 1:10 here, not 9 %: the day often ends first.
 Next: C3 on the PC with real volume, same rules. If it fails too, the hand-made crowd is dead and only the fitted crowd is left to argue for.
+### C3 result (user's PC, NQ futures with real volume, 2027-01-02) -> FAIL, both versions, all gates. The hand-made crowd is DEAD.
+Frozen: judge 2021-24 538 trades, win 4.8 % vs 6.5 % on random lines, -0.36 R vs -0.18 R (worse than chance).
+Moving: 544 trades, win 7.7 % vs 6.8 % (95th 8.5 %), -0.11 R vs -0.17 R. The hint of C2 (+0.12 / +0.11 R) is gone with real volume:
+-0.03 R in 2015-20, +0.03 R in 2021-24. 2025-26 was never opened.
