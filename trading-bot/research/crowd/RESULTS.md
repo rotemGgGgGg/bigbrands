@@ -88,3 +88,10 @@ Then the S1 question (new RTH low / high 09:45-15:00: is it the day's extreme wi
 Each is cleaned of clock, depth, range and speed. CHOICE: the strongest on the first half of the days. JUDGE: the second half, same sign.
 PASS: (a) p < 0.05 one-sided, clustered by day; (b) |z| larger than the same measure made from BIG orders; (c) still p < 0.05 after removing the
 same measure made from ALL volume. Reported only: 1:10 trade on the top 10 % of judged moments, all five measures on both halves.
+### S2 result (user's PC, 2027-01-02) -> FAIL. 246 days 2025-12-16 .. 2026-12-11, 551 million trades, 2,616 moments (1,238 judged), 16.9 % real turns.
+Small orders: 73 % of orders, 35 % of volume. They lose 0.10 points a contract after 5 minutes, mid 0.09, big 0.21: about the half spread everyone
+pays, so the small trader is not measurably more stupid than the big one.
+Chosen PANIC, but with the opposite sign (LESS panic = real turn): 1st half z -3.37, 2nd half -1.07 (p 0.141) FAIL; (c) p 0.133 FAIL. (b) "passes" by
+1.07 against 1.06, which means nothing: big orders show the same. Top 10 % of judged moments: real turn 24.1 % vs 17.8 %, 1:10 win 3.5 % vs 7.0 %.
+Against the locked bar (20 % at 1:10): DEAD. S has now failed both as a population on the chart (S1) and as real small orders (S2).
+16 Dec 2025 - 11 Dec 2026 is now spent for order-size questions; Jan - mid Dec 2025 is still locked.
