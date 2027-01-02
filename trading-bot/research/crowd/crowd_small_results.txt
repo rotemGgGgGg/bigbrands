@@ -1,0 +1,20 @@
+2281 days 2015-01-02 .. 2024-12-31 (2025-26 locked) | median stop 7.7 bp, 2021-24 9.1 bp
+
+BEST FIVE of 54 on 2015-20 (trades | win% and mean R at 1:10 | control mean)
+  ('chase', 0.6, 20, 'Q80')        144 |  9.7% +0.201 |  5.7% -0.307
+  ('fade', 0.6, 20, 'Q80')         142 |  9.9% +0.115 |  5.8% -0.306
+  ('both', 0.3, 5, 'EDGE')         652 |  9.0% +0.050 |  6.3% -0.220
+  ('fade', 1.0, 1, 'EDGE')         111 |  8.1% -0.039 |  6.3% -0.260
+  ('chase', 1.0, 1, 'Q80')         112 |  8.9% -0.059 |  5.7% -0.295
+best of 54 in the control: mean +0.187, 95th +0.417 -> (a) FAIL
+
+JUDGE 2021-24, ('chase', 0.6, 20, 'Q80'): 70 trades
+  1:10: win 10.0% (control  6.6%, 95th 11.1%) | mean +0.134 R (control -0.154, 95th +0.347)
+  1:20: win  2.9% (control  1.4%, 95th  3.6%) | mean +0.333 R (control -0.136, 95th +0.515)
+  1:30: win  2.9% (control  0.5%, 95th  2.3%) | mean +0.619 R (control -0.092, 95th +0.622)
+(b) FAIL (c) PASS
+
+all 54 on 2021-24 against their own control at 1:10: 74% better, mean edge +0.101 R; 2015-20 edge -0.059 R
+  stop 0.03 A, 1:10: win 8.6% vs 8.1% | -0.161 R vs -0.246
+  stop 0.1 A, 1:10: win 2.9% vs 2.8% | +0.255 R vs -0.062
+  stop 0.15 A, 1:10: win 2.9% vs 1.5% | +0.130 R vs -0.023
