@@ -144,3 +144,23 @@ bias, displacement, second entry) helps in both periods.
 1:10: the first look said BETTER in both periods; entering at the close of the same minute it is WORSE than the same family in the same 15 minutes in
 2015-20 (-0.17 R) and +0.10 R [-0.04, +0.24] in 2021-24. The sign flips against the opposite trade too (-0.23 R, then +0.15 R). Both sides lose after cost.
 So neither "A+ works" nor "fade A+" is there. A+ at 1:10 won 4.6 % and 6.9 %, far from the locked 20 %.
+
+## Round S5 - unbearable.py: M is what S cannot do - written before the run
+The user: the ICT edge is the man, not the model. So maybe M is where people cannot go. He chose all three: (1) go on after a run of losses,
+(2) hold the winner, (3) do nothing for days. Is anyone paid for them?
+Entries, 50, first one of the day 09:35-15:00: the 47 ICT entries and three with-the-move ones (price leaves the day's usual move x 1, 1.5, 2).
+Stops 0.05 / 0.10 / 0.20 A, 1 bp. Exits 1, 2, 3, 5, 10, 20 R or hold to 15:55. Data HistData NQ, 2015-20 and 2021-24; 2025-26 not read.
+HOLD: hold to 15:55 minus exit at 2R. STREAK: trades after >= 5 losses in a row (1:10) minus the others. WAIT: trades after >= 3 days without an entry
+minus the others. Each pooled over all entries; REAL only if both periods have the same sign with 95 % day-bootstrap intervals off zero.
+M: 50 entries x 3 stops x 4 filters (all | after 5 losses | after 3 quiet days | both) x exit 1:10 or hold; CHOICE 2015-20, >= 150 trades; JUDGE 2021-24.
+Control, 200 times: the same trades with coin-flip sides. PASS: (a) best on 2015-20 above the 95th pct of the control's best; (b) judge mean R above
+its control's 95th; (c) > 0 after cost. HUGE OR DEAD stays: 20 % at 1:10 and 2 trades a week.
+### S5 result -> M as defined FAILS (best of 554 +0.53 R in 2015-20 vs coin's best +0.72; judge +0.21 R vs 95th +0.28). STREAK and WAIT: not real.
+HOLD is REAL in both periods at stops 0.05 and 0.10 A (all entries +0.11 / +0.15 R and +0.06 / +0.11 R over taking 2R): the first thing in C1-S5 that lives.
+It pays only WITH the move; ICT entries held to the close make about nothing (-0.05 .. +0.05 R).
+Follow-up, written after seeing it, built to break it (unbearable_check.py). Leaves the day's usual move x1, stop 0.10 A, hold to 15:55:
+2015-20 +0.21 R [+0.05, +0.38], 4.0 trades a week, wins 22 % of 4.8 R; 2021-24 +0.35 R [+0.14, +0.56], 3.6 a week, wins 25 % of 4.6 R. Every year
+2015-24 positive, 3 bp +0.06 / +0.23, a minute late +0.19 / +0.39, without the 10 best +0.09 / +0.17, longest losing run 21 and 15. x1.5 and x2 agree.
+Honest limits: this is the Noise Band family the project already has, not a new secret; the stop size was looked at after the fact; it is an entry with
+the move, not a level; 1:10 is reached in 3-4 % of trades (8-10 % at the 0.05 A stop), so the locked 20 % at 1:10 is NOT met. 2025-26 is no clean exam
+for it: the Noise Band was already judged on those years in round 76.
