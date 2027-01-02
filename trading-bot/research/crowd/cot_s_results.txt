@@ -1,0 +1,11 @@
+865 reports 2010-06-15 .. 2026-12-28 | small traders hold 13% of the open positions | average lean +0.08 | 3296 sessions, 2907 hold trades
+
+NEXT WEEK, %: S most long minus S most short
+  LEAN   2011-18: +0.21% (69) vs +0.30% (98), gap -0.09, t -0.26, all +0.20 | 2019-24: +0.32% (98) vs -0.15% (44), gap +0.47, t +0.95, all +0.35
+  CHANGE 2011-18: +0.52% (79) vs +0.07% (75), gap +0.44, t +1.30, all +0.20 | 2019-24: -0.11% (47) vs +0.52% (46), gap -0.63, t -1.12, all +0.35
+  CHOSEN CHANGE, sign + | judge t -1.12, control 95th +1.69, p 0.855 -> FAIL
+
+HOLD TRADE, R: S most against minus S most with
+  LEAN   2011-18: +0.06 R (366) vs +0.06 R (342), gap -0.00, t -0.01, all +0.14 | 2019-24: +0.49 R (290) vs +0.22 R (312), gap +0.27, t +1.12, all +0.27
+  CHANGE 2011-18: +0.01 R (333) vs +0.26 R (305), gap -0.24, t -1.12, all +0.14 | 2019-24: +0.65 R (197) vs +0.34 R (185), gap +0.31, t +0.98, all +0.27
+  CHOSEN CHANGE, sign - | judge t -0.98, control 95th +1.59, p 0.855 -> FAIL

@@ -204,3 +204,17 @@ in 2015-20 and +0.19 .. +0.31 R in 2021-24: the sign flips, so it could not have
 WITH: chosen HOLDS x1.5, +0.39 R (95th +0.52), judge +0.36 R, 1.2 a week, wins 26 %, but other days with a similar last hour make +0.26 R (95th +0.58):
 it is plain momentum; waiting 20 minutes for proof adds nothing measurable over entering at once (S5: +0.21 / +0.35 R).
 1:10 is reached in 1-6 % of trades in every version. The locked 20 % is not near. T as "how long it holds beyond the line" does not decide the side.
+
+## Round S9 - cot_s.py: S from the government report - written before the run
+Data: CFTC legacy futures-only, "NASDAQ-100 Consolidated" (mini + micro), weekly, Tuesday positions published on Friday. S = non-reportable (small)
+traders. LEAN = (long - short) / (long + short); CHANGE = its change in a week. Both as a rank in their own last 52 weeks. Used only from the Monday
+after publication; weeks with late reports (Oct 2013, Dec 2018 - Mar 2019, Feb - Mar 2023) are left out.
+Prices: HistData NSXUSD 2010-11 .. 2024; 2025-26 not read.
+A. Next week, Monday 09:30 to Friday 16:00: weeks with the rank in the top fifth minus the bottom fifth.
+B. The S5 hold trade (x1, stop 0.10 A, 1 bp): rank of S turned AGAINST the trade's side; top fifth minus bottom fifth, in R.
+Four tests. CHOICE: for A and for B the measure and the sign with the larger |t| in 2011-18. JUDGE 2019-24. Control: the S series shifted in time,
+every shift of 26 weeks or more. PASS: same sign and beyond the control's 95th percentile.
+### S9 result -> FAIL, both. 865 weekly reports; small traders hold 13 % of the open positions.
+Next week: chosen CHANGE (+), 2011-18 gap +0.44 % (t 1.30), judge -0.63 % (t -1.12 against us), p 0.855. Hold trade: chosen CHANGE (-), judge gap has
+the wrong sign, p 0.855. LEAN flips or is zero as well. Real small traders, seen weekly, say nothing about the next week or about how far the move runs.
+Not tested: positions by price, intraday (OANDA position book), and daily retail flow in QQQ (Nasdaq RTAT, needs a key).
