@@ -1,0 +1,12 @@
+158 wallets, 77 left out (bots, makers, under 5 trades) -> 81 people, 8228 trades, 69710 fills, 2025-10-21 .. 2027-01-02
+
+  CALM      4277 trades by   80 people | wins 43% | result per trade: median -0.021%, mean -0.023% | held 65 min
+  BROKEN    2058 trades by   59 people | wins 18% | result per trade: median -0.069%, mean -0.054% | held 2 min
+  other     1893 trades by   81 people | wins 42% | result per trade: median -0.019%, mean -0.014% | held 41 min
+  SAME PERSON, broken minus calm (42 people): wins +1 points (t +0.2), result +0.067% (t +1.0)
+
+WHAT NQ DOES NEXT, in the person's direction (bp; 1 bp = about 2.7 points)
+   60 min: after BROKEN +0.5 (t +0.7), after CALM +1.8 | difference -1.2, t -1.33, 194 days -> no
+  240 min: after BROKEN +1.1 (t +0.5), after CALM +0.9 | difference +0.2, t +0.07, 192 days -> no
+   60 min after BLOWN (61 of 20 people): -4.5, t -1.05, 31 days -> no
+  240 min after BLOWN (53 of 20 people): -9.8, t -0.41, 29 days -> no

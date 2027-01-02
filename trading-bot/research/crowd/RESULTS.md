@@ -255,3 +255,8 @@ First: do broken trades do worse than calm trades of the same person (wins, retu
 after the entry, broken minus calm; and after a BLOWN moment, in the direction of the blown position. Four tests, t from days as clusters.
 HINT: |t| >= 2.5 (four tests). Not a PASS: one pass over one period (Oct 2025 - Jan 2027, S questions only, as in S10). Known bias: the wallets are
 those still alive today, so the truly blown are missing and the count of BROKEN is too low.
+### S12 result -> FAIL: no hint in any of the four tests.
+81 people, 8,228 trades, Oct 2025 - Jan 2027 (248 wallets seen; the rest bots, makers, or too few trades). NQ 60 min after a BROKEN entry +0.5 bp, after
+a CALM one +1.8 (difference t -1.33); 240 min: difference +0.2 (t 0.07). After a liquidation -4.5 bp / -9.8 bp (t -1.05 / -0.41; only 61 cases, 20
+people: too few to close that question). BROKEN wins 18 % against 43 %, but that is a few very active wallets: in the SAME person the difference is
++1 point (t 0.2, 42 people). So with this definition breaking does not even make these people trade worse, and NQ does not react to it.
