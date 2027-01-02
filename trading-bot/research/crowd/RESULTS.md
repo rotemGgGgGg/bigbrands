@@ -243,3 +243,15 @@ smaller when the market is wide, so the RANKS of the losers simply follow volati
 S11 -0.04 (p 0.99), S10 ACTIVITY +0.01 instead of +0.25, largest of all 14 tests 0.13 (p 0.80).
 What is left of S: in 2026 retail traded against the day's move (-0.55), which describes them but predicts nothing. S leaves the equation.
 Lock: 2026-01 .. 2026-11 was read for S correlations only; the hold trade's level in 2025-26 was not looked at.
+
+## Round S12 - real_people.py: real people at the moment they break - written before any result was seen
+Data: Hyperliquid, where every fill is public with its wallet. People = wallets seen trading the Nasdaq-100 or S&P 500 perpetual (xyz:XYZ100, xyz:SP500)
+in a 25-minute stream on 2 Jan 2027, their own fill history from Oct 2025 (the API keeps the last 10,000 fills). Wallets are not stored in the repo.
+Bots out: 2,000 fills in two days, more than 30 trades on an average active day, or under 20 % of fills taking liquidity. These are crypto-exchange
+traders, not ICT traders by proof. A trade = from flat to flat.
+BROKEN entry: opened within 15 minutes after closing a losing trade, and (size >= 1.5 x that trade, or it follows two or more losses in a row that day).
+CALM entry: the previous trade won, or closed more than 2 hours before. BLOWN: a liquidation.
+First: do broken trades do worse than calm trades of the same person (wins, return)? Then M: NQ's move in the person's direction 60 and 240 minutes
+after the entry, broken minus calm; and after a BLOWN moment, in the direction of the blown position. Four tests, t from days as clusters.
+HINT: |t| >= 2.5 (four tests). Not a PASS: one pass over one period (Oct 2025 - Jan 2027, S questions only, as in S10). Known bias: the wallets are
+those still alive today, so the truly blown are missing and the count of BROKEN is too low.
