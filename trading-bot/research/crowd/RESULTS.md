@@ -100,3 +100,26 @@ Against the locked bar (20 % at 1:10): DEAD. S has now failed both as a populati
 S breaks and price does not turn: it keeps running, because they are forced out. Enter WITH the move after S has broken, small stop, 1:10 or more.
 Hints only: Noise Band (enters with the move) passed nearly all its tests; ORB lost least of all ICT families in S1 (-0.04 R).
 Against it: it breaks the user's rule "down to the level = long", and the 20 % at 1:10 bar stays.
+
+## Round S3 - broken.py: the broken MAN, not the broken stop (the user's definition, 2027-01-02) - written before the run
+"Broken" = an ICT trader who lost his discipline: he has lost, is sure that here is the bottom, and enters again to burn another account.
+Strategies, 940: the 47 ICT entries of S1 x 5 confluences (none | inside a 15 / 60 minute FVG | SMT against the S&P | both | after a liquidity grab)
+x 4 time windows, stop behind the structure, target 2R. Each has 4 people: he breaks after 2 or 3 losses in a row on one side; then he enters at the
+market 3 minutes after each loss with no setup, same risk, until a win calms him or 2 or 3 more losses finish the account. 3,760 people.
+After a loss he enters the SAME way (the user's experience) or FLIPS (tested too).
+T: accounts finished on one side in the last 5 or 15 minutes reach the 50th or 80th percentile of the daily peaks of the previous 60 days;
+first time a day a side, 09:45-15:00. P = the next minute's open. M: AGAINST the move (the longs are finished: buy) or WITH it (sell).
+Stop 0.05 or 0.10 A, 1:10, out 15:55, 1 bp. Grid: same / flip x 2 windows x 2 levels x 2 directions x 2 stops = 32.
+Control, 200 times: another day of the same period, same minute, among the 40 with the most similar move over the last 60 minutes.
+Data HistData NQ + S&P, CHOICE 2015-20 (>= 300 trades), JUDGE 2021-24, 2025-26 not read.
+PASS: (a) best on 2015-20 above the 95th pct of the control's best of 32; (b) judge win rate and mean R above the control's 95th; (c) mean R > 0;
+(d) > 0 one minute late. HUGE OR DEAD as locked: 20 % at 1:10 and 2 trades a week. Reported: 1:20, 1:30, and random-minute people instead of ICT.
+### S3 result -> FAIL, all four gates.
+3,760 people, 17.2 million calm trades; they broke 1.19 million times, made 2.13 million revenge trades, 0.39 million accounts finished.
+Revenge trades win 33.1 % at 1:2, calm ones 31.3 %: the broken man does not pick worse moments, he only trades more.
+Chosen on 2015-20: same way, 15 minutes, 80th percentile, WITH the move, stop 0.05 A: +0.14 R (control's best of 32, 95th +0.28). Judge 2021-24:
+358 trades (1.7 a week), 1:10 win 4.2 % vs 6.7 %, -0.36 R vs +0.01 R; 1:20 0.6 %, 1:30 0. Of the 32 versions none is above 6.7 % at 1:10 on 2021-24;
+AGAINST and WITH change places between the two periods, which is what noise does. People with random entries look no worse than ICT people.
+So the parked idea (M with the move after S breaks) was tested here in this form and fails too. DEAD by the locked bar.
+S computed from the chart is now closed in three forms (C1-C3 crowd, S1 population, S3 broken man) and once from real orders (S2).
+Not tested: S measured directly (real retail positioning on the Nasdaq from brokers), if such history can be had at all.

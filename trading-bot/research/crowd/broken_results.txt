@@ -1,0 +1,63 @@
+2281 days 2015-24, S&P present on 90% (2025-26 not read)
+
+===== ICT: 17.2 million calm trades, 31.3% win at 1:2 | broke 1.19 million times | revenge trades 2.13 million, 33.1% win | accounts finished 0.39 million =====
+2015-20, best five (trades | 1:10 win | mean R | control)
+  ('same', 15, 0.8, 'WITH', 0.05)        579 |  8.3% | +0.142 | +0.011
+  ('same', 5, 0.8, 'WITH', 0.05)         598 |  8.2% | +0.114 | +0.004
+  ('same', 5, 0.8, 'WITH', 0.1)          598 |  3.0% | +0.099 | +0.061
+  ('flip', 15, 0.8, 'AGAINST', 0.1)      587 |  2.2% | +0.075 | -0.046
+  ('same', 15, 0.8, 'WITH', 0.1)         579 |  2.9% | +0.067 | +0.048
+control's best of 32: 95th +0.275 -> (a) FAIL
+JUDGE 2021-24, ('same', 15, 0.8, 'WITH', 0.05): 358 trades, 1.7 a week
+  1:10: win  4.2% (control  6.7%, 95th  8.7%) | mean -0.356 R (control +0.012, 95th +0.266)
+  1:20: win  0.6% (control  1.2%, 95th  2.0%) | mean -0.319 R (control +0.033, 95th +0.309)
+  1:30: win  0.0% (control  0.2%, 95th  0.6%) | mean -0.392 R (control +0.034, 95th +0.324)
+(b) FAIL (c) FAIL (d) one minute late -0.168 FAIL
+all on 2021-24, 1:10 (trades | win | mean R | minus control) - not used for choosing
+  ('flip', 15, 0.5, 'AGAINST', 0.05)     877 |  4.7% | -0.291 | -0.258   (2015-20 minus control +0.018)
+  ('flip', 15, 0.5, 'AGAINST', 0.1)      877 |  1.8% | -0.039 | -0.036   (2015-20 minus control -0.023)
+  ('flip', 15, 0.5, 'WITH', 0.05)        877 |  6.3% | -0.087 | -0.052   (2015-20 minus control +0.012)
+  ('flip', 15, 0.5, 'WITH', 0.1)         877 |  1.5% | -0.064 | -0.090   (2015-20 minus control -0.053)
+  ('flip', 15, 0.8, 'AGAINST', 0.05)     356 |  5.9% | -0.076 | -0.056   (2015-20 minus control +0.085)
+  ('flip', 15, 0.8, 'AGAINST', 0.1)      356 |  2.2% | +0.040 | +0.020   (2015-20 minus control +0.121)
+  ('flip', 15, 0.8, 'WITH', 0.05)        356 |  4.8% | -0.175 | -0.134   (2015-20 minus control +0.005)
+  ('flip', 15, 0.8, 'WITH', 0.1)         356 |  0.6% | -0.194 | -0.215   (2015-20 minus control -0.065)
+  ('flip', 5, 0.5, 'AGAINST', 0.05)      889 |  4.9% | -0.235 | -0.182   (2015-20 minus control +0.089)
+  ('flip', 5, 0.5, 'AGAINST', 0.1)       889 |  1.9% | -0.044 | -0.038   (2015-20 minus control +0.028)
+  ('flip', 5, 0.5, 'WITH', 0.05)         889 |  6.0% | -0.078 | -0.050   (2015-20 minus control +0.041)
+  ('flip', 5, 0.5, 'WITH', 0.1)          889 |  1.0% | -0.065 | -0.112   (2015-20 minus control -0.044)
+  ('flip', 5, 0.8, 'AGAINST', 0.05)      378 |  5.3% | -0.155 | -0.048   (2015-20 minus control +0.015)
+  ('flip', 5, 0.8, 'AGAINST', 0.1)       378 |  1.1% | -0.058 | -0.018   (2015-20 minus control +0.009)
+  ('flip', 5, 0.8, 'WITH', 0.05)         378 |  5.8% | -0.104 | -0.053   (2015-20 minus control +0.033)
+  ('flip', 5, 0.8, 'WITH', 0.1)          378 |  0.5% | -0.166 | -0.184   (2015-20 minus control -0.118)
+  ('same', 15, 0.5, 'AGAINST', 0.05)     845 |  6.2% | -0.022 | +0.095   (2015-20 minus control +0.047)
+  ('same', 15, 0.5, 'AGAINST', 0.1)      845 |  1.5% | -0.098 | -0.008   (2015-20 minus control -0.044)
+  ('same', 15, 0.5, 'WITH', 0.05)        845 |  6.6% | +0.005 | -0.078   (2015-20 minus control -0.049)
+  ('same', 15, 0.5, 'WITH', 0.1)         845 |  2.1% | +0.117 | -0.008   (2015-20 minus control -0.053)
+  ('same', 15, 0.8, 'AGAINST', 0.05)     358 |  6.7% | +0.054 | +0.128   (2015-20 minus control -0.172)
+  ('same', 15, 0.8, 'AGAINST', 0.1)      358 |  2.0% | +0.080 | +0.143   (2015-20 minus control -0.127)
+  ('same', 15, 0.8, 'WITH', 0.05)        358 |  4.2% | -0.356 | -0.373   (2015-20 minus control +0.131)
+  ('same', 15, 0.8, 'WITH', 0.1)         358 |  2.0% | -0.076 | -0.162   (2015-20 minus control +0.019)
+  ('same', 5, 0.5, 'AGAINST', 0.05)      859 |  5.1% | -0.171 | -0.122   (2015-20 minus control +0.012)
+  ('same', 5, 0.5, 'AGAINST', 0.1)       859 |  1.0% | -0.116 | -0.077   (2015-20 minus control +0.043)
+  ('same', 5, 0.5, 'WITH', 0.05)         859 |  6.6% | +0.002 | -0.007   (2015-20 minus control -0.065)
+  ('same', 5, 0.5, 'WITH', 0.1)          859 |  1.9% | +0.036 | -0.070   (2015-20 minus control -0.031)
+  ('same', 5, 0.8, 'AGAINST', 0.05)      345 |  4.9% | -0.082 | +0.013   (2015-20 minus control -0.284)
+  ('same', 5, 0.8, 'AGAINST', 0.1)       345 |  2.3% | +0.035 | +0.124   (2015-20 minus control -0.111)
+  ('same', 5, 0.8, 'WITH', 0.05)         345 |  6.1% | -0.132 | -0.182   (2015-20 minus control +0.110)
+  ('same', 5, 0.8, 'WITH', 0.1)          345 |  1.7% | -0.062 | -0.162   (2015-20 minus control +0.038)
+
+===== RANDOM MINUTES: 17.6 million calm trades, 31.8% win at 1:2 | broke 1.38 million times | revenge trades 2.39 million, 32.9% win | accounts finished 0.44 million =====
+2015-20, best five (trades | 1:10 win | mean R | control)
+  ('flip', 5, 0.8, 'WITH', 0.05)         616 |  7.8% | +0.197 | -0.089
+  ('flip', 15, 0.5, 'WITH', 0.05)       1464 |  7.9% | +0.144 | -0.037
+  ('flip', 15, 0.8, 'WITH', 0.05)        613 |  8.0% | +0.107 | -0.036
+  ('same', 15, 0.8, 'WITH', 0.05)        577 |  6.9% | +0.100 | +0.055
+  ('same', 5, 0.8, 'WITH', 0.1)          587 |  2.7% | +0.092 | +0.062
+control's best of 32: 95th +0.302 -> (a) FAIL
+JUDGE 2021-24, ('flip', 5, 0.8, 'WITH', 0.05): 373 trades, 1.8 a week
+  1:10: win  7.5% (control  5.9%, 95th  8.0%) | mean +0.170 R (control -0.055, 95th +0.202)
+  1:20: win  0.0% (control  0.8%, 95th  1.9%) | mean -0.050 R (control -0.026, 95th +0.321)
+  1:30: win  0.0% (control  0.1%, 95th  0.5%) | mean -0.050 R (control -0.024, 95th +0.324)
+(b) FAIL (c) PASS (d) one minute late +0.112 PASS
+all on 2021-24, 1:10 (trades | win | mean R | minus control) - not used for choosing
